@@ -133,6 +133,9 @@ def build(pid):
     css = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('base.css', 'extra.css'))
     if (d / 'page.css').exists():
         css += '\n/* ===== Стили страницы ===== */\n' + (d / 'page.css').read_text(encoding='utf-8')
+    if block['key'] == 'de':
+        css += '\n' + (ROOT / 'engine' / 'de-scene.css').read_text(encoding='utf-8')
+        page_js = (ROOT / 'engine' / 'de-scene.js').read_text(encoding='utf-8') + '\n' + page_js
     engine = (ROOT / 'engine' / 'engine.js').read_text(encoding='utf-8')
     # структура модуля для панели прогресса (только готовые страницы), соседние страницы для навигации внизу
     ready = [p for tp in block['topics'] for p in tp['pages'] if p.get('file')]

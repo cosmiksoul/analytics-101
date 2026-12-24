@@ -2,40 +2,19 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Требование", "Магазину нужна квитанция с номером и днём. Первая редакция имени указана в переменной.", "edition = v1", "Адрес local_file.receipt", "de-demo-v1.txt", "Магазин 17"], ["Пустая папка", "Состояние ещё не указывает на ресурс. План предлагает его добавить.", "Файла нет", "Сравнение с v1", "+ create", "1, 0, 0"], ["Применение", "В отдельной учебной папке создали только квитанцию. Её адрес появился в состоянии.", "Начальный план", "Создание файла", "shop=17", "1 ресурс"], ["Повторная проверка", "Содержимое и имя совпадают с конфигурацией. Вторая запись не нужна.", "Файл v1", "Проверка провайдера", "No changes", "0, 0, 0"], ["Новая редакция", "Передаём переменную v2. Изменится имя на диске, адрес в конфигурации останется прежним.", "de-demo-v1.txt", "edition = v2", "de-demo-v2.txt", "Путь изменён"], ["Предложение замены", "Провайдер пометил путь как требующий замены. План не применяем.", "Ресурс v1", "Сначала −, затем +", "Предложена v2", "1, 0, 1"], ["Ручная правка", "На диске осталась первая версия. Изменим её содержимое вне Terraform.", "shop=17", "Правка файла v1", "shop=18", "Есть расхождение"], ["Проверка пути", "План снова показывает создание по прежнему пути. Прежде чем продолжать, выясним причину ручной правки.", "Ожидается shop=17", "+ create", "Путь уже занят", "1, 0, 0"]];
   const experiment = ["Что предложит провайдер", "Смените редакцию или измените фактическое содержимое. Ищите ситуации, где одинаковые числа в плане требуют разных действий.", ["Действие", "Количество", "Причина"], [["Пустая папка", [["Создание", "1", "Нет объекта"], ["Изменение", "0", "—"], ["Удаление", "0", "—"]], "Создать v1", "Убедитесь, что ожидаемый путь свободен и объявлен один учебный файл."], ["Совпадение", [["Создание", "0", "v1 существует"], ["Изменение", "0", "Текст совпал"], ["Удаление", "0", "—"]], "Без изменений", "После создания команда сравнила свойства файла с описанием и различий не нашла."], ["Имя v2", [["Создание", "1", "Путь v2"], ["Изменение", "0", "—"], ["Удаление", "1", "Путь v1"]], "Замена", "Ноль в строке изменений на месте не отменяет удаления. Проверяйте оба пути."], ["Ручная правка", [["Создание", "1", "Вернуть v1"], ["Изменение", "0", "—"], ["Удаление", "0", "—"]], "Проверить содержимое", "Путь v1 занят файлом с другой записью. Восстановление ожидаемого текста может затереть ручную правку."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "14.3";
   const parts = [{"n": "01", "name": "Описание", "s": [0, 1]}, {"n": "02", "name": "Создание", "s": [2, 3]}, {"n": "03", "name": "Замена", "s": [4, 5]}, {"n": "04", "name": "Расхождение", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, red, ink, dim, navy, each, path, txt, badge, track}) => {
+    const replace=k===4||k===5, drift=k>=6;
+    return badge(200,29,241,k===1?'+ create':k===3?'No changes':k===5?'− / +':k===7?'+ create':'local_file.receipt',blue)+
+      each(['Конфигурация','На диске'],(name,i)=>{
+        const x=104+192*i, missing=i&&k<2, c=!i?blue:missing?dim:drift?red:replace?gold:mint;
+        return track('M200 49V68H'+x+'V93',c,i*.14)+
+          path('M'+(x-75)+' 93h116l34 34v96h-150Z',c,1.7,missing?'4 5':'',navy)+
+          path('M'+(x+41)+' 93v34h34',c)+txt(x,145,missing?'Нет файла':!i&&replace?'v2.txt':'v1.txt',18,c)+
+          txt(x,185,missing?'—':i&&drift?'shop=18':'shop=17',17,ink)+txt(x,246,name,16,c);
+      });
+  }, [6,7]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -226,7 +205,7 @@ const workshop = {
   window.PAGE = {
     id:"de-14-3", short:"DE-14", title:"Описание инфраструктуры в Terraform", where:"модуль «Дата инженерия», тема 14 «Облачная инфраструктура и стоимость», страница 14.3",
     aiData:"Откройте `main.tf`. В начале указаны допустимые версии Terraform и точная версия провайдера `hashicorp/local`. В блоке `variable` переменная `edition` по умолчанию равна `v1`. Допустимы только `v1` и `v2`. В нашем задании это две редакции имени квитанции.",
-    scene: {parts, mount, info:"План Terraform", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"План Terraform",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Магазин собирает отдельную среду для проверки отчёта за 8 марта. В ней должна лежать квитанция с номером магазина и датой. Авторы договорились хранить описание среды вместе с проектом, чтобы коллега мог повторить настройку в новой папке."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "def plan(saved, actual, desired):\n    if saved is None:\n        return \"создать\", (1, 0, 0)\n    if actual != saved:\n        return \"восстановить\", (1, 0, 0)\n    if saved != desired:\n        return \"заменить\", (1, 0, 1)\n    return \"оставить\", (0, 0, 0)\n\n\nfirst = (\"de-demo-v1.txt\", \"shop=17\")\nsecond = (\"de-demo-v2.txt\", \"shop=17\")\nfor args in [(None, None, first), (first, first, first), (first, first, second),\n             (first, (first[0], \"shop=18\"), first)]:\n    print(*plan(*args))\nassert plan(first, first, second)[1] == (1, 0, 1)\nassert plan(first, None, first)[1] == (1, 0, 0)", "out": "создать (1, 0, 0)\nоставить (0, 0, 0)\nзаменить (1, 0, 1)\nвосстановить (1, 0, 0)"}}, glossary:{"word1": {"t": "Инфраструктура как код", "en": "Infrastructure as code", "d": "Описание требуемой среды в файлах, которые можно версионировать и проверять."}, "word2": {"t": "Провайдер", "en": "Provider", "d": "Компонент Terraform для взаимодействия с конкретными типами ресурсов."}, "word3": {"t": "Состояние Terraform", "en": "Terraform state", "d": "Сведения о связи описанных ресурсов с реальными объектами."}, "word4": {"t": "Дрейф", "en": "Drift", "d": "Изменение фактической среды вне согласованного описания."}},

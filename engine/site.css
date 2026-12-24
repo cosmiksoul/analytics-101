@@ -11,6 +11,7 @@
 .home h1 { font-size: clamp(44px, 7vw, 76px); line-height: 1; letter-spacing: -.035em; margin: 12px 0 22px; }
 .home .lead { font-size: 20px; margin: 0 0 26px; }
 .home .acts .btn { padding: 11px 18px; font-size: 15px; }
+.home .acts #resume { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .pill.prog { background: var(--good-soft); color: var(--good); }
 .home section + section { margin-top: 72px; }

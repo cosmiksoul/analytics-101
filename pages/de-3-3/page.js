@@ -2,40 +2,17 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Два прежних заказа", "Суммы уже перевели в копейки. Старый читатель запрашивает только номер и сумму.", "1017 и 1068", "Выбрать id, cents", "2 поля", "Версия 1"], ["Проверка клиента", "Запрос перечисляет обе колонки. Добавление новой не изменит длину ответа.", "Старый отчёт", "Явный список полей", "Две переменные", "Чтение работает"], ["Добавляем валюту", "Пока документов нет, поле разрешено оставить пустым. Оба старых чека ждут сверки.", "2 строки", "Добавить currency", "2 пропуска", "Версия 2"], ["Склад ещё работает", "К двум чекам добавился третий. Клиент передал только знакомые поля.", "1082, 204 000", "Вставить без кода", "3 пропуска", "Заказ принят"], ["Документы кассы", "Подтверждения пришли для двух номеров. Третий пока нельзя включить в рублёвый итог.", "1017 и 1068", "Поставить RUB", "Остался 1082", "1 пропуск"], ["Смена закончилась", "Старый клиент больше не пишет. Подтверждение третьего заказа устраняет последний пробел.", "1082", "Поставить RUB", "936 000 копеек", "0 пропусков"], ["Проверка нового клиента", "Новый заказ пришёл с кодом BYN. Теперь можно требовать валюту при каждой вставке.", "9001, 50 BYN", "Установить NOT NULL", "4 заполненных кода", "Версия 3"], ["Два итога", "Разделим копейки на сто внутри каждой группы. Общей суммы без курса у нас нет.", "4 чека", "Группа по currency", "9 360 RUB и 50 BYN", "2 валюты"]];
   const experiment = ["Кому помешает изменение", "Выберите порядок перехода. Склад пишет два поля, а отчёт ожидает два значения в каждой строке. Найдите первый отказ.", ["Шаг", "Программа", "Результат"], [["Сразу NOT NULL", [["До поставки", "База", "2 старых пропуска"], ["Ужесточение", "Миграция", "Отказ"]], "Нет версии 3", "Ограничение нельзя установить, пока у двух прежних чеков нет кода."], ["Оставить SELECT *", [["Добавление", "База", "3 поля"], ["Чтение", "Отчёт", "Ждёт 2 поля"]], "Ошибка распаковки", "Старый читатель получил три значения. Даже верное заполнение кодов не уменьшит число столбцов."], ["Рано закрыть запись", [["Заполнить два", "База", "0 пропусков"], ["Установить NOT NULL", "База", "Успех"], ["Вставить 1082", "Склад", "Отказ"]], "Нет заказа 1082", "В момент проверки пропусков не было. Прежний загрузчик остался на смене без поддержки нового поля."], ["Переход по этапам", [["Явные поля", "Отчёт", "2 значения"], ["Запись 1082", "Склад", "Принята"], ["Сверка и 9001", "База", "0 пропусков"], ["NOT NULL", "База", "Успех"]], "4 заказа", "До установки ограничения обновили обе программы и сверили три старых заказа с кассой."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "3.3";
   const parts = [{"n": "01", "name": "Старая схема", "s": [0, 1]}, {"n": "02", "name": "Переход", "s": [2, 3]}, {"n": "03", "name": "Проверки", "s": [4, 5]}, {"n": "04", "name": "Итоги", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, txt, appear, table}) => {
+    const rows=[['id','cents','currency'],['1017','286 000'],['1068','446 000']];
+    if(k>=3) rows.push(['1082','204 000']);
+    if(k>=2) rows.slice(1).forEach((r,i)=>r.push(k>=5||k===4&&i<2?['RUB',mint]:['NULL',gold]));
+    else rows[0].pop();
+    if(k>=6) rows.push(['9001','5 000',['BYN',violet]]);
+    return table(rows,k<2?[142,183]:[98,144,130],20,42)+
+      (k<2?appear(txt(200,186,'SELECT id, cents',23,blue)):txt(200,245,k<6?'currency допускает NULL':'currency NOT NULL',16,k<6?gold:mint));
+  }, [4]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -222,7 +199,7 @@ const workshop = {
   window.PAGE = {
     id:"de-3-3", short:"DE-03", title:"Типы данных и изменение схемы", where:"модуль «Дата инженерия», тема 03 «Как устроена база магазина», страница 3.3",
     aiData:"В базе `shop` суммы записаны в целых рублях. Для этого упражнения сделаем копию двух заказов в таблице `bills` и умножим каждую сумму на 100. У заказа 1017 получится 286 000 копеек, у 1068 — 446 000. Загрузчик в упражнении уже присылает копейки. Мы меняем только способ указать валюту.",
-    scene: {parts, mount, info:"Валюта в заказах", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Валюта в заказах",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"В два часа дня вы обновили базу. На ноутбуке менеджера работает новая программа, а на складе до конца смены запускают старую. Она отправляет номер заказа и сумму, без валюты. Сможет ли магазин принять заказ до обновления склада?"},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Фрагмент на Python", "lang": "python", "code": "for order_id, cents in db.execute(\"SELECT * FROM bills\"):\n    print(order_id, cents)"}, "sample2": {"title": "Запрос SQL", "lang": "sql", "code": "SELECT b.id, b.currency, p.currency AS confirmed\nFROM bills AS b\nLEFT JOIN proof AS p ON p.id=b.id\nWHERE p.id IS NULL OR b.currency IS NULL\n   OR b.currency <> p.currency"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from datetime import datetime, timezone\nimport sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE bills(id INTEGER PRIMARY KEY, cents INTEGER NOT NULL)\")\nold = \"INSERT INTO bills(id,cents) VALUES (?,?)\"\ndb.executemany(old, [(1017, 286000), (1068, 446000)])\ndb.execute(\"\"\"ALTER TABLE bills ADD COLUMN currency TEXT\n              CHECK (currency IN ('RUB','BYN'))\"\"\")\ndb.execute(old, (1082, 204000))\n\ndef missing():\n    return [r[0] for r in db.execute(\n        \"SELECT id FROM bills WHERE currency IS NULL ORDER BY id\")]\n\nprint(\"После старой загрузки:\", missing())\ndb.execute(\"UPDATE bills SET currency='RUB' WHERE id IN (1017,1068)\")\nassert missing() == [1082]\nprint(\"До последней сверки:\", missing())\n\n# Пришло подтверждение по третьему чеку. Старый загрузчик остановлен.\ndb.execute(\"UPDATE bills SET currency='RUB' WHERE id=1082\")\ndb.execute(\"INSERT INTO bills VALUES (9001, 5000, 'BYN')\")\nassert missing() == []\ndb.execute(\"\"\"CREATE TABLE checked(\n    id INTEGER PRIMARY KEY, cents INTEGER NOT NULL,\n    currency TEXT NOT NULL CHECK (currency IN ('RUB','BYN'))\n) STRICT\"\"\")\ndb.execute(\"INSERT INTO checked SELECT id,cents,currency FROM bills\")\nrows = db.execute(\"\"\"SELECT currency,SUM(cents) FROM checked\n                     GROUP BY currency ORDER BY currency\"\"\").fetchall()\nprint(\"По валютам:\", rows)\nassert rows == [('BYN', 5000), ('RUB', 936000)]\nstamp = datetime.fromisoformat(\"2026-03-09T00:09:59+03:00\")\nprint(\"В UTC:\", stamp.astimezone(timezone.utc).isoformat())", "out": "После старой загрузки: [1017, 1068, 1082]\nДо последней сверки: [1082]\nПо валютам: [('BYN', 5000), ('RUB', 936000)]\nВ UTC: 2026-03-08T21:09:59+00:00"}}, glossary:{"word1": {"t": "Миграция", "en": "Schema migration", "d": "Управляемый переход к новой структуре базы вместе с переносом или заполнением данных."}, "word2": {"t": "Обратная совместимость", "en": "Backward compatibility", "d": "Возможность старой программы работать с новой версией базы."}, "word3": {"t": "Значение по умолчанию", "en": "Default value", "d": "Значение, которое база подставляет при вставке, если поле пропустили."}, "word4": {"t": "Ограничение", "en": "Constraint", "d": "Правило, которое база проверяет при записи данных."}, "word5": {"t": "Масштаб", "en": "Scale", "d": "Число десятичных разрядов после запятой для рассматриваемого денежного типа."}},

@@ -2,40 +2,19 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Чужой компьютер", "У коллеги другой путь к проекту. Он распаковывает материалы и проверяет версию Python.", "Папка shop", "python --version", "Python 3.11", "Старт"], ["Отдельная среда", "Установленные позже пакеты останутся внутри каталога проекта. Скрипт можно вызвать по полному пути.", "Python 3.11", "python -m venv .venv", ".venv", "Среда готова"], ["Команда", "Выбираем шестое число. Скрипт проверит календарную дату до чтения файла.", "--day 2026-03-06", "date.fromisoformat", "6 марта", "Дата принята"], ["Папка запуска", "В команде указано имя без каталога. В рабочей папке work файла нет.", "work", "--input days.csv", "work/days.csv", "Код 1"], ["Исправленный путь", "Ссылаемся на выгрузку в подпапке shop. Обе даты хранятся в одном файле.", "shop/days.csv", "Чтение CSV", "11 заказов", "Файл открыт"], ["Отбор", "Шесть марта встречается у восьми заказов. Четыре из них оплачены на момент снимка.", "11 строк", "День → статус", "8 → 4", "21 520 ₽"], ["Запись", "Имя результата указано явно. Сохраняем ещё и день, чтобы отличить этот отчёт от соседнего.", "6 марта", "--out six.csv", "2026-03-06,8,21520", "1 строка"], ["Повтор без данных", "На седьмое число в выгрузке строк нет. Ранее записанный файл по-прежнему содержит шестое число.", "7 марта", "0 строк за день", "six.csv без изменений", "Код 1"]];
   const experiment = ["Что увидит следующая программа", "Терминал открыт в work. В папке shop есть days.csv. Перед каждым опытом в six.csv записан результат за шестое. Предскажите, что останется в нём.", ["Признак", "Значение"], [["Восьмое", [["Вход", "shop/days.csv"], ["День", "8 марта"], ["Строк", "3"], ["В файле", "6 500 ₽"]], "Код 0", "Две суммы дают 6 500 ₽. Содержимое six.csv заменено, хотя имя файла осталось прежним."], ["Седьмое", [["Вход", "shop/days.csv"], ["День", "7 марта"], ["Строк", "0"], ["В файле", "21 520 ₽"]], "Код 1 · нет строк", "До записи дело не дошло. В файле остался результат за шестое."], ["Мимо папки", [["Вход", "days.csv"], ["День", "8 марта"], ["Строк", "не читали"], ["В файле", "21 520 ₽"]], "Код 1 · нет входа", "Не найден сам источник. Фильтр по дате ещё не применялся."], ["Ошибка даты", [["Вход", "shop/days.csv"], ["День", "30 февраля"], ["Строк", "не читали"], ["В файле", "21 520 ₽"]], "Код 2 · параметры", "Парсер отклонил дату до входа в функцию расчёта."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "2.1";
   const parts = [{"n": "01", "name": "Среда", "s": [0, 1]}, {"n": "02", "name": "Пути", "s": [2, 3]}, {"n": "03", "name": "Расчёт", "s": [4, 5]}, {"n": "04", "name": "Проверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, red, ink, dim, rail, each, path, box, dot, txt, appear, track, mark}) => {
+    const bad=k===3||k===7;
+    const cmd=['python --version','python -m venv .venv','--day 2026-03-06','--input days.csv','--input shop/days.csv','status == "paid"','--out six.csv','--day 2026-03-07'][k];
+    return box(12,17,376,226,rail,'#0a1322',13)+
+      each([red,gold,mint],(c,i)=>dot(34+i*18,38,4,c))+
+      txt(367,38,k===3?'~/work':'~/shop',16,dim,164,'end')+path('M13 58H387')+
+      txt(31,88,'$',21,mint)+appear(txt(52,88,cmd,19,ink,310,'start'),.05,-15,0)+
+      track('M32 114v29h20',bad?red:mint)+
+      appear(txt(65,143,k===3?'Нет файла':k===7?'Нет заказов':f[4],20,bad?red:blue,297,'start'),.3)+
+      appear(txt(31,207,f[5],24,bad?red:mint,280,'start')+mark(348,207,!bad),.45);
+  }, [3,7]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -208,7 +187,7 @@ const workshop={
   window.PAGE = {
     id:"de-2-1", short:"DE-02", title:"Скрипт с параметрами и журналом", where:"модуль «Дата инженерия», тема 02 «Рабочая среда инженера», страница 2.1",
     aiData:"В `days.csv` есть заказы за 6 и 8 марта. В каждой строке записаны номер, день создания, состояние на начало 12 марта и сумма в рублях. Для 8 марта получаем три строки. Два оплаченных заказа на 4 460 и 2 040 ₽ дают 6 500 ₽. За шестое в файле восемь строк, из них оплачены четыре.",
-    scene: {parts, mount, info:"Параметры и журнал", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Параметры и журнал",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"В первом уроке мы меняли момент, до которого известна история заказа. Сейчас зафиксируем его на начало 12 марта. Менять будем день создания заказов. Так можно разобраться с запуском программы, не пересчитывая заодно всю историю статусов."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Команды терминала", "lang": "text", "code": "python shop/example.py --input shop/days.csv --day 2026-03-08 --out sales.csv"}, "sample2": {"title": "Команды терминала", "lang": "text", "code": ".venv/Scripts/python.exe example.py --day 2026-03-06 --input days.csv --out six.csv\n.venv/bin/python example.py --day 2026-03-06 --input days.csv --out six.csv"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import argparse\nimport logging\nimport sys\nfrom datetime import date\nfrom pathlib import Path\nfrom daily import calculate\n\nlogging.basicConfig(level=logging.INFO, stream=sys.stdout,\n                    format=\"%(levelname)s %(message)s\")\nparser = argparse.ArgumentParser(description=\"Сумма оплаченных заказов\")\nparser.add_argument(\"--day\", type=date.fromisoformat, default=date(2026, 3, 8))\nparser.add_argument(\"--input\", type=Path, default=Path(__file__).with_name(\"days.csv\"))\nparser.add_argument(\"--out\", type=Path)\nargs = parser.parse_args()\ntry:\n    rows, total = calculate(args.input, args.day)\n    if len(sys.argv) == 1:\n        assert (rows, total) == (3, 6500)\n    if args.out:\n        if args.out.resolve() == args.input.resolve():\n            raise ValueError(\"выход совпал со входом\")\n        args.out.write_text(f\"day,rows,total\\n{args.day},{rows},{total}\\n\", encoding=\"utf8\")\n    logging.info(\"день=%s строк=%s сумма=%s\", args.day, rows, total)\nexcept (ValueError, OSError) as error:\n    reason = str(error) if type(error) is ValueError else type(error).__name__\n    logging.error(\"день=%s причина=%s\", args.day, reason)\n    sys.exit(1)", "out": "INFO день=2026-03-08 строк=3 сумма=6500"}}, glossary:{"word1": {"t": "Параметр", "en": "argument", "d": "Значение, которое пользователь передаёт программе при запуске."}, "word2": {"t": "Виртуальное окружение", "en": "virtual environment", "d": "Каталог с интерпретатором Python и изолированным набором пакетов проекта."}, "word3": {"t": "Рабочая папка", "en": "working directory", "d": "Каталог, относительно которого процесс разрешает относительные пути."}, "word4": {"t": "Журнал", "en": "log", "d": "Последовательность сообщений о ходе работы программы."}, "word5": {"t": "Код возврата", "en": "exit status", "d": "Число, которое получает вызывающая программа после завершения процесса."}},

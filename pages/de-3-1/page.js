@@ -2,40 +2,22 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Что видит покупатель", "Плед и наволочка попали в один заказ. За оба товара покупатель заплатит одной суммой.", "Плед и наволочка", "Оформить заказ", "Чек 1068", "4 460 ₽"], ["Что видит склад", "Сотруднику нужны коды обоих товаров. В заказе будет две позиции по одной штуке.", "Чек 1068", "Разобрать по товарам", "Коды 3 и 4", "2 позиции"], ["Общие поля", "Запишем дату и сумму один раз. По номеру 1068 находим всю покупку.", "8 марта, 4 460 ₽", "Запись в orders", "Заказ 1068", "1 строка"], ["Номера внутри чека", "Обе строки ссылаются на 1068. Номер позиции различает их внутри этого заказа.", "Заказ 1068", "Запись в lines", "1068 · 1 и 1068 · 2", "2 строки"], ["Первая пара", "Соединяем по номеру заказа. Рядом с пледом видны его цена и сумма всего чека.", "1068 · 1", "1 × 3 340 ₽", "Плед за 3 340 ₽", "Чек 4 460 ₽"], ["Вторая пара", "У наволочки тот же номер заказа. Сумма чека появляется ещё раз.", "1068 · 2", "1 × 1 120 ₽", "Наволочка за 1 120 ₽", "Чек 4 460 ₽"], ["Двойной счёт", "Сложим суммы заказа в двух строках. Один номер дал вклад за две покупки.", "Две строки 1068", "4 460 + 4 460", "8 920 ₽", "Лишние 4 460 ₽"], ["Сверка позиций", "Теперь сложим стоимости позиций. Получим сумму, которую видел покупатель.", "Плед и наволочка", "3 340 + 1 120", "4 460 ₽", "Расхождение 0 ₽"]];
   const experiment = ["Как записать вторую наволочку", "К исходной покупке добавили ещё одну наволочку за 900 ₽. Касса объявила итог 5 360 ₽. Выберите место для цены и количества и проверьте, сохранились ли условия продажи.", ["Товар", "Штук × цена", "Сумма, ₽"], [["Цена в позиции", [["Плед", "1 × 3 340", "3 340"], ["Наволочка", "1 × 1 120", "1 120"], ["Наволочка", "1 × 900", "900"]], "5 360 ₽", "У каждой позиции своя цена. Видно, какую наволочку продали по купону."], ["Цена в каталоге", [["Плед", "1 × 3 340", "3 340"], ["Наволочка", "2 × 1 120", "2 240"]], "5 580 ₽", "По одному коду нашли одну цену. Скидка 220 ₽ исчезла."], ["Количество из заказа", [["Плед", "3 × 3 340", "10 020"], ["Наволочка", "3 × 1 120", "3 360"], ["Наволочка", "3 × 900", "2 700"]], "16 080 ₽", "Вместо количества конкретного товара каждой позиции присвоили общее число штук в заказе. Итог вырос втрое."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "3.1";
   const parts = [{"n": "01", "name": "Чек", "s": [0, 1]}, {"n": "02", "name": "Связи", "s": [2, 3]}, {"n": "03", "name": "Соединение", "s": [4, 5]}, {"n": "04", "name": "Проверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, red, ink, dim, navy, each, box, txt, badge, appear, track, mark, table}) => {
+    const whole=k===6;
+    if(k===2) return table([['order_id','day','amount'],[['1068',blue],'8 марта',['4 460',mint]]],[113,120,128],52,56)+
+      appear(txt(200,211,'orders · 1 строка',19,blue));
+    return badge(200,36,216,'Заказ 1068  ·  4 460 ₽',blue,45)+
+      each(['Плед','Наволочка'],(s,i)=>{
+        const x=106+i*188, c=whole?red:k===4+i?gold:i?mint:violet;
+        return track('M200 60V78Q200 91 '+x+' 91V115',c,.08*i)+
+          box(x-86,115,172,97,c,navy,12)+
+          txt(x,139,s,18,c)+txt(x,167,k===0?'1 шт.':k===1?'Код '+(i+3):whole?'4 460 ₽':i?'1 120 ₽':'3 340 ₽',24,ink)+
+          txt(x,198,k===4+i?'Чек 4 460 ₽':k>=3?'1068 · '+(i+1):'',15,k===4+i?gold:dim)+
+          (k>=6?appear(mark(x,236,!whole),.4):'');
+      });
+  }, [6]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -214,7 +196,7 @@ const workshop = {
   window.PAGE = {
     id:"de-3-1", short:"DE-03", title:"Что означает одна строка", where:"модуль «Дата инженерия», тема 03 «Как устроена база магазина», страница 3.1",
     aiData:"Возьмём три заказа от 8 марта из учебного магазина. Заказ 1017 на 2 860 ₽ содержит настольную лампу, 1082 на 2 040 ₽ — вазу. В заказе 1068 плед за 3 340 ₽ и наволочка за 1 120 ₽. Все товары купили по одной штуке. В задаче нет доставки, общей скидки или доплаты.",
-    scene: {parts, mount, info:"Строки чека", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Строки чека",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"В заказе 1068 есть плед и наволочка. На складе нужно знать, что именно положить в посылку. Покупатель при оплате видит одну сумму за весь заказ. Если в выгрузке рядом с каждым товаром напечатать эту сумму, что произойдёт при сложении столбца?"},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "WITH contents AS (\n    SELECT order_id, COUNT(*) AS positions, SUM(qty*price) AS goods\n    FROM lines\n    GROUP BY order_id\n)\nSELECT o.id, o.amount, c.positions, c.goods\nFROM orders AS o\nLEFT JOIN contents AS c ON c.order_id=o.id\nWHERE o.day='2026-03-08'\nORDER BY o.id"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE orders(id INTEGER PRIMARY KEY, day TEXT, amount INTEGER);\nCREATE TABLE lines(order_id INTEGER, line_no INTEGER, product_id INTEGER,\n                   qty INTEGER, price INTEGER, PRIMARY KEY(order_id,line_no));\nINSERT INTO orders VALUES\n (1017,'2026-03-08',2860),(1068,'2026-03-08',4460),(1082,'2026-03-08',2040);\nINSERT INTO lines VALUES\n (1017,1,25,1,2860), (1068,1,3,1,3340), (1068,2,4,1,1120), (1082,1,31,1,2040);\nCREATE VIEW receipt AS\n SELECT o.id, l.line_no, l.product_id, o.amount, l.qty*l.price AS subtotal\n FROM orders AS o JOIN lines AS l ON o.id=l.order_id\n WHERE o.day='2026-03-08';\n\"\"\")\n\nfor row in db.execute(\"SELECT * FROM receipt ORDER BY id,line_no\"):\n    print(*row)\nbefore = db.execute(\"SELECT COUNT(*), SUM(amount) FROM orders WHERE day='2026-03-08'\").fetchone()\nafter = db.execute(\"\"\"\n    SELECT COUNT(*), COUNT(DISTINCT id), SUM(amount), SUM(subtotal)\n    FROM receipt\n\"\"\").fetchone()\nprint(\"До соединения:\", *before)\nprint(\"После соединения:\", *after)\nassert before == (3, 9360) and after == (4, 3, 13820, 9360)\nassert not db.execute(\"\"\"\n    SELECT id FROM receipt GROUP BY id HAVING SUM(subtotal) <> MAX(amount)\n\"\"\").fetchall()", "out": "1017 1 25 2860 2860\n1068 1 3 4460 3340\n1068 2 4 4460 1120\n1082 1 31 2040 2040\nДо соединения: 3 9360\nПосле соединения: 4 3 13820 9360"}}, glossary:{"word1": {"t": "Уровень детализации", "en": "Grain", "d": "Что именно описывает одна строка набора данных."}, "word2": {"t": "Ключ", "en": "Candidate key", "d": "Минимальный набор полей, однозначно определяющий строку по правилам задачи."}, "word3": {"t": "Кратность связи", "en": "Cardinality", "d": "Сколько записей могут соответствовать одной записи с другой стороны связи."}, "word4": {"t": "Соединение", "en": "Join", "d": "Операция, которая сопоставляет строки двух наборов по заданному правилу."}, "word5": {"t": "Проекция", "en": "Projection", "d": "Выбор столбцов и выражений для результата запроса."}},

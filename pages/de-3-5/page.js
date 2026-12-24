@@ -2,40 +2,18 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Первая оплата", "У заказа 1017 меняется значение. Условие вызова функции выполнено.", "Сайт, 1017", "created → paid", "Вызов функции", "1 переход"], ["История записана", "В журнал поступают обе версии. После подтверждения их можно прочитать вместе с карточкой.", "Заказ 1017", "Вставить переход", "created → paid", "1 запись"], ["Сайт повторяет запрос", "Новое значение совпадает с прежним. Повторной оплаты в журнале нет.", "Сайт, 1017", "paid → paid", "Функция пропущена", "1 запись"], ["Сотрудник меняет заказ", "Поддержка пишет напрямую в таблицу. То же правило срабатывает для второго заказа.", "Поддержка, 1082", "created → paid", "Вызов функции", "2 записи"], ["Новый статус", "В приложении появилось новое действие. В журнале список допустимых значений остался прежним.", "Поддержка, 1017", "paid → returned", "Проверка CHECK", "Отказ"], ["Откат изменения", "Запись в журнал не прошла. Заказ 1017 сохраняет последнее подтверждённое состояние.", "Ошибка журнала", "Откат обновления", "1017 всё ещё paid", "2 записи"], ["Массовая отмена", "Одна команда нашла два оплаченных заказа. Условие срабатывает на обеих строках.", "1017 и 1082", "paid → cancelled", "2 вызова функции", "+2 записи"], ["Сверка по номерам", "У каждого заказа есть оплата и отмена. Неудавшийся возврат не попал в историю.", "2 заказа", "2 + 2 перехода", "4 строки журнала", "0 возвратов"]];
   const experiment = ["Какой путь записи сохранит обе оплаты", "Сравните первые успешные оплаты сайта и поддержки. Повтор и возврат пока отложим. У сотрудника есть прямой доступ к обновлению заказа.", ["Где журнал", "Сайт", "Поддержка"], [["Только на сайте", [["Карточка", "paid", "paid"], ["История", "1", "0"]], "Одна запись", "Второй клиент меняет только карточку. История оплаты 1082 отсутствует."], ["Оба приложения", [["Карточка", "paid", "paid"], ["История", "1", "1"]], "Две записи", "Обе программы выполняют запись в журнал. При добавлении третьего клиента это правило придётся проверить снова."], ["Только триггер", [["Карточка", "paid", "paid"], ["История", "1", "1"], ["Вызовы функции", "1", "1"]], "Два вызова", "Прямое обновление тоже вызывает функцию. В каждой транзакции есть запись истории."], ["Сайт и триггер", [["Карточка", "paid", "paid"], ["История", "2", "1"]], "Три записи", "Сайт сохранил прежнюю команду добавления истории. Без защиты от повтора оплата 1017 записана дважды."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "3.5";
   const parts = [{"n": "01", "name": "Два приложения", "s": [0, 1]}, {"n": "02", "name": "Журнал", "s": [2, 3]}, {"n": "03", "name": "Ошибка", "s": [4, 5]}, {"n": "04", "name": "Проверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, red, txt, badge, appear, track, table}) => {
+    const bad=k===4||k===5;
+    const changes=[['Заказ','Было','Стало'],['1017','created',['paid',mint]]];
+    if(k>=3) changes.push(['1082','created',['paid',mint]]);
+    if(k>=6) [1017,1082].forEach(id=>changes.push([id,'paid',['cancelled',gold]]));
+    return badge(84,31,144,'UPDATE',blue)+track('M156 31H241',bad?red:k===2?gold:mint)+
+      badge(313,31,142,bad?k===4?'CHECK':'ROLLBACK':k===2?'Пропуск':k===1?'Журнал':k===7?'Итог':'Триггер',bad?red:k===2?gold:mint)+
+      table(changes,[92,121,143],65,38)+
+      (bad?appear(txt(200,214,'×  returned',22,red)):'');
+  }, [4]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -210,7 +188,7 @@ const workshop = {
   window.PAGE = {
     id:"de-3-5", short:"DE-03", title:"Функции, триггеры и обработка ошибок", where:"модуль «Дата инженерия», тема 03 «Как устроена база магазина», страница 3.5",
     aiData:"Возьмём два номера из учебного магазина и начнём с момента создания заказов 1017 и 1082. Дальше специально изменим ход событий. Все последующие команды относятся только к копии. В исходном магазине у 1082 не было отмены.",
-    scene: {parts, mount, info:"Журнал статусов", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Журнал статусов",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Сайт после успешной оплаты выполняет две команды. Первая меняет статус в карточке, вторая добавляет строку истории. Программа сотрудника выполняет только первую. Пока аналитик смотрит на карточку, разницы не видно."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "CREATE TRIGGER log_status AFTER UPDATE OF status ON orders\nFOR EACH ROW WHEN (OLD.status IS DISTINCT FROM NEW.status)\nEXECUTE FUNCTION pg_temp.log_status()"}, "sample2": {"title": "Запрос SQL", "lang": "sql", "code": "UPDATE orders\nSET status = CASE WHEN id=1017 THEN 'returned'\n                  ELSE 'cancelled' END\nWHERE id IN (1017,1082,9001,9002,9003,9004)"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE orders(id INTEGER PRIMARY KEY, status TEXT NOT NULL);\nINSERT INTO orders VALUES (1017,'created'),(1082,'created');\nCREATE TABLE history (\n    id INTEGER, was TEXT,\n    now TEXT CHECK(now IN ('paid','cancelled'))\n);\nCREATE TRIGGER log_status AFTER UPDATE OF status ON orders\nFOR EACH ROW WHEN OLD.status <> NEW.status\nBEGIN\n  INSERT INTO history VALUES(NEW.id, OLD.status, NEW.status);\nEND;\n\"\"\")\n\ndef change(key, value):\n    try:\n        with db:\n            db.execute(\"UPDATE orders SET status=? WHERE id=?\", (value, key))\n    except sqlite3.IntegrityError:\n        print(\"Отказ журнала:\", key, value)\n\nchange(1017, \"paid\")\nchange(1017, \"paid\")\nchange(1082, \"paid\")\nchange(1017, \"returned\")\nbefore = db.execute(\"SELECT * FROM orders ORDER BY id\").fetchall()\nprint(\"После ошибки:\", before)\nassert before == [(1017, \"paid\"), (1082, \"paid\")]\n\nwith db:\n    db.execute(\"UPDATE orders SET status='cancelled' WHERE status='paid'\")\nevents = db.execute(\"SELECT * FROM history ORDER BY rowid\").fetchall()\nprint(\"Переходы:\", events)\nassert sorted(events) == sorted(\n    (k, a, b) for k in [1017, 1082]\n    for a, b in [(\"created\", \"paid\"), (\"paid\", \"cancelled\")]\n)", "out": "Отказ журнала: 1017 returned\nПосле ошибки: [(1017, 'paid'), (1082, 'paid')]\nПереходы: [(1017, 'created', 'paid'), (1082, 'created', 'paid'), (1017, 'paid', 'cancelled'), (1082, 'paid', 'cancelled')]"}}, glossary:{"word1": {"t": "Триггер", "en": "Trigger", "d": "Правило базы, которое запускает заданное действие при событии в таблице."}, "word2": {"t": "Функция", "en": "Function", "d": "Именованный фрагмент программы, которому база может передать строки операции."}, "word3": {"t": "Обработчик", "en": "Exception handler", "d": "Участок кода, который выполняется при определённой ошибке."}, "word4": {"t": "Массовое обновление", "en": "Bulk update", "d": "Изменение множества строк одной командой."}},

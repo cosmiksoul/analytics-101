@@ -2,40 +2,19 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Запрос аналитика", "К восьми утра нужен отчёт. Пока неизвестно, к какому дню привязать отмену.", "Заказ 1032", "Оплачен 6 марта", "Отменён 9 марта", "5 720 ₽"], ["Выбор дня", "Аналитик сравнивает судьбу заказов по моменту создания. Оставляем одну строку на день.", "Создан 6 марта", "Группировка", "6 марта", "Ключ day"], ["Первая граница", "В полночь перед девятым числом отмены ещё нет. Оплата входит в сумму.", "1032", "До 9 марта", "paid", "+5 720 ₽"], ["Первый эталон", "Складываем пять покупок из восьми. Три отмены уже известны.", "8 заказов", "5 оплаченных", "27 240 ₽", "Версия 09"], ["Отмена", "В 07:04:10 девятого числа статус меняется. Покупка остаётся в количестве созданных.", "Заказ 1032", "paid → cancelled", "−5 720 ₽", "Версия 10"], ["Второй эталон", "На начало десятого статус уже известен. Проверяем три поля одной строки.", "8 заказов", "4 оплаченных", "21 520 ₽", "6 марта"], ["Встречное изменение", "Оплата 1068 увеличила сумму другого дня. Разница по всему периоду стала меньше.", "−5 720 ₽", "+4 460 ₽", "−1 260 ₽", "Две причины"], ["Согласование", "Сохраняем разные версии для сравнения, общую дату среза и договор о задержке.", "Три дня", "Три среза", "9 строк эталона", "Есть приёмка"]];
   const experiment = ["Что меняется при переносе границы", "Сначала назовите заказы, которые повлияют на следующую версию. В ячейках показаны оплаченные заказы и сумма. Сравните шестое и восьмое.", ["День", "Оплачено", "Сумма"], [["9 марта", [["6 марта", "5", "27 240 ₽"], ["7 марта", "4", "16 980 ₽"], ["8 марта", "2", "4 900 ₽"]], "49 120 ₽", "На этот момент 1032 ещё оплачен, а 1068 ещё ждёт оплаты."], ["10 марта", [["6 марта", "4", "21 520 ₽"], ["7 марта", "4", "16 980 ₽"], ["8 марта", "3", "9 360 ₽"]], "47 860 ₽", "Две строки изменились по разным причинам. День 7 марта остался прежним."], ["12 марта", [["6 марта", "4", "21 520 ₽"], ["7 марта", "4", "16 980 ₽"], ["8 марта", "2", "6 500 ₽"]], "45 000 ₽", "Изменился статус 1017. Восьмое потеряло 2 860 ₽."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "15.1";
   const parts = [{"n": "01", "name": "Запрос", "s": [0, 1]}, {"n": "02", "name": "Правило", "s": [2, 3]}, {"n": "03", "name": "Эталон", "s": [4, 5]}, {"n": "04", "name": "Сдача", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, red, ink, navy, path, dot, txt, badge, track, table, bars}) => {
+    if(k===7) return table([['Срез','6 мар','7 мар','8 мар'],['09','27 240','16 980','4 900'],
+      ['10',['21 520',mint],'16 980',['9 360',mint]],['12','21 520','16 980',['6 500',mint]]],[76,98,98,98],28,51);
+    if(k===6) return table([['День','Изменение'],['6 марта',['−5 720 ₽',red]],['8 марта',['+4 460 ₽',mint]]],[142,188],27,48)+txt(200,220,'−1 260 ₽',24,gold);
+    if(k>=3) return bars([['Срез 09',27240,blue],['Срез 10',k===3?0:21520,k===4?red:gold,k===3?'—':'21 520 ₽']],27240,' ₽');
+    return badge(200,37,212,k===1?'Ключ · 6 марта':k===2?'+5 720 ₽':'Заказ 1032',blue)+track('M42 149H351',blue)+
+      dot(76,149,9,mint,navy)+dot(321,149,9,red,navy)+
+      txt(76,109,'Оплата',18,mint)+txt(321,109,'Отмена',18,red)+
+      txt(76,190,'6 марта',16,ink)+txt(321,190,'9 марта',16,ink)+
+      path('M244 74V212',gold,2,'4 5')+txt(244,232,'Срез 09',16,gold);
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -202,7 +181,7 @@ const workshop={
   window.PAGE = {
     id:"de-15-1", short:"DE-15", title:"Договориться о результате", where:"модуль «Дата инженерия», тема 15 «Итоговый проект. Витрина продаж», страница 15.1",
     aiData:"Предложите четыре столбца. В `day` поместим день создания, в `orders` число заказов, в `paid` количество оплаченных по последнему статусу и в `sales` их сумму в целых рублях. Одна строка соответствует одному дню создания. Это зерно витрины. Дата среза будет общей для всей публикуемой версии.",
-    scene: {parts, mount, info:"Условия приёмки", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Условия приёмки",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Заказ 1032 появился 6 марта в 18:34:10. В 19:04:10 он перешёл в состояние `paid`. Ещё через три дня, 9 марта в 07:04:10, покупку отменили. Сумма заказа составляет 5 720 ₽. В каком отчёте теперь искать изменения?"},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "TEXT", "lang": "text", "code": "1032     5 720\n1071     7 480\n1153     8 030\n1181     2 500\n1193     3 510\nВсего   27 240"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import csv\nimport sqlite3\nfrom pathlib import Path\n\nfolder = Path(__file__).resolve().parent\ndef read(name):\n    with (folder / name).open(encoding=\"utf8\", newline=\"\") as f:\n        return list(csv.reader(f))[1:]\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE orders(order_id INTEGER PRIMARY KEY, day TEXT, amount INTEGER);\nCREATE TABLE events(order_id INTEGER, status TEXT, changed_at TEXT,\n                    PRIMARY KEY(order_id, changed_at));\n\"\"\")\ndb.executemany(\"INSERT INTO orders VALUES(?,?,?)\", read(\"orders.csv\"))\ndb.executemany(\"INSERT INTO events VALUES(?,?,?)\", read(\"events-12.csv\"))\nsql = (folder / \"reference.sql\").read_text(encoding=\"utf8\")\ndef snapshot(cut):\n    return db.execute(sql, {\"cutoff\": f\"2026-03-{cut} 00:00:00\"}).fetchall()\n\nfor cut in (\"09\", \"10\", \"12\"):\n    rows = snapshot(cut)\n    expected = [(d,int(n),int(p),int(s)) for k,d,n,p,s in read(\"expected.csv\") if k==cut]\n    assert rows == expected\n    print(cut, \"марта · шестое\", *rows[0][1:], \"всего\", sum(r[3] for r in rows))\n\ndb.execute(\"INSERT INTO orders VALUES(0,'2026-03-05',100)\")\ndb.execute(\"INSERT INTO events VALUES(0,'created','2026-03-05 01:00:00')\")\ndb.execute(\"INSERT INTO events VALUES(0,'paid','2026-03-09 00:00:00')\")\nassert snapshot(\"09\")[0][-1] == 0 and snapshot(\"10\")[0][-1] == 100\ndb.close()", "out": "09 марта · шестое 8 5 27240 всего 49120\n10 марта · шестое 8 4 21520 всего 47860\n12 марта · шестое 8 4 21520 всего 45000"}}, glossary:{"word1": {"t": "Зерно витрины", "en": "grain", "d": "Правило, которое описывает, чему соответствует одна строка результата."}, "word2": {"t": "Дата среза", "en": "cutoff date", "d": "В этом проекте начало суток, до которого берутся события."}, "word3": {"t": "Контрольный пример", "en": "acceptance example", "d": "Согласованный вход и ожидаемый результат, которые можно проверить вручную."}, "word4": {"t": "Карточка показателя", "en": "metric specification", "d": "Описание потребителя, правил расчёта, примеров и условий выдачи."}},

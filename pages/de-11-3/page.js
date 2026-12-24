@@ -2,40 +2,20 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Первая продажа", "До полуночи три минуты. Воскресное окно пока открыто.", "A в 23:57", "Оценка −3 − 2", "Знак −5", "400 ₽"], ["Новые сутки", "Покупка B относится к понедельнику. Её время меняет оценку прогресса.", "B в 00:04", "Оценка 4 − 2", "Знак +2", "За понедельник 300 ₽"], ["Первая публикация", "Оценка уже прошла полночь. Воскресенье пока включает только A.", "Граница 0", "+2 ≥ 0", "Сводка готова", "400 ₽"], ["Касса снова в сети", "C приходит позже B, но на чеке стоит воскресная дата. Для суммы нужно проверить возможность исправления.", "Продажа 23:59", "Получение 00:07", "Воскресенье", "Задержка 8 мин"], ["Без ожидания", "Срок истёк при достижении нуля. Запишем идентификатор C в список для сверки.", "Знак +2", "+2 ≥ 0", "Чек C в late", "400 ₽"], ["Три минуты на правку", "Во втором опыте окончательная граница стоит на +3. Оценка ещё не достигла её.", "Знак +2", "+2 < +3", "400 + 150", "550 ₽"], ["Сбой до подтверждения", "Строка в базе уже есть. После остановки обработчик вернётся к прежней позиции.", "Запись C", "Сбой после фиксации", "Позиция 2", "Ещё одно чтение"], ["Та же операция", "У повторной записи тот же ключ C. Вторая вставка пропущена.", "Повтор C", "Конфликт ключа", "1 строка с C", "550 ₽"]];
   const experiment = ["Почему две суммы одинаковы", "Выберите срок и место остановки. Сначала предскажите сумму, затем проверьте список опозданий и число чтений.", ["Показатель", "Факт", "Эталон"], [["Без ожидания", [["Воскресенье", "400 ₽", "550 ₽"], ["Чтений", "3", "3"], ["В late", "1", "0"]], "Недостача 150 ₽", "Чек C опоздал по принятому правилу. Его можно найти в списке сверки."], ["Три минуты", [["Воскресенье", "550 ₽", "550 ₽"], ["Чтений", "3", "3"], ["В late", "0", "0"]], "Сумма совпала", "При водяном знаке +2 срок +3 ещё не наступил. Все операции обработаны один раз."], ["Сбой после записи", [["Воскресенье", "550 ₽", "550 ₽"], ["Чтений", "4", "3"], ["В late", "0", "0"]], "Повтор без прибавки", "Позиция осталась на C, но её идентификатор уже есть в базе. Четвёртое чтение не увеличило сумму."], ["Сбой после подтверждения", [["Воскресенье", "400 ₽", "550 ₽"], ["Чтений", "3", "3"], ["В late", "0", "0"]], "Чек пропущен", "Позиция указывает за конец входа. В базе и списке сверки C нет."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "11.3";
   const parts = [{"n": "01", "name": "Два дня", "s": [0, 1]}, {"n": "02", "name": "Граница", "s": [2, 3]}, {"n": "03", "name": "Опоздание", "s": [4, 5]}, {"n": "04", "name": "Повтор", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, red, dim, path, box, dot, txt, badge, appear, track}) => {
+    const late=k>=3, accept=k>=5, marker=k?215:45;
+    return txt(98,26,'Воскресенье',17,blue)+txt(291,26,'Понедельник',17,violet)+
+      box(12,104,155,56,blue,blue+'22',5)+box(167,104,221,56,violet,violet+'22',5)+
+      path('M167 45V211',dim,1.5,'4 5')+
+      txt(167,185,'00:00',15,dim)+dot(94,133,6,blue)+txt(70,85,'A · 400',17,blue)+
+      (k?dot(263,133,6,violet)+txt(316,78,'B · 300',17,violet):'')+
+      track('M24 157H'+marker,gold)+
+      (late?track('M336 131Q262 15 143 128',accept?mint:red,.14)+
+        badge(184,62,99,'C · 150',accept?mint:red):'')+
+      appear(txt(200,229,k===2?'Окно закрыто':k===4?'C → late':k===6?'Сбой после записи C':k===7?'В окне 1 чек C':'Водяной знак  '+(k?'+2':'−5')+' мин',18,gold));
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -218,7 +198,7 @@ const workshop = {
   window.PAGE = {
     id:"de-11-3", short:"DE-11", title:"Окна, опоздания и повтор записи", where:"модуль «Дата инженерия», тема 11 «События и потоковая обработка», страница 11.3",
     aiData:"Условимся измерять время в целых минутах относительно полуночи. Воскресная продажа A на 400 ₽ произошла за три минуты до неё и пришла сразу. Продажу B на 300 ₽ касса провела в 00:04 понедельника, сообщение тоже пришло сразу. Продажу C на 150 ₽ совершили за минуту до полуночи, получили через семь минут после неё.",
-    scene: {parts, mount, info:"Окна и опоздания", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Окна и опоздания",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Чек C пробили в 23:59 в воскресенье. В учётную систему он попал в понедельник в 00:07. Покупатель ушёл с товаром ещё в воскресенье. Если отнести чек ко дню получения сообщения, воскресная касса не сойдётся с деньгами за смену."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\n# Минуты от полуночи. Идентификатор, продажа, получение, сумма.\nevents = [(\"A\", -3, -3, 400), (\"B\", 4, 4, 300), (\"C\", -1, 7, 150)]\n\n\ndef run(grace, crash):\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE sales(id TEXT PRIMARY KEY, t INT, amount INT)\")\n    db.execute(\"CREATE TABLE late(id TEXT PRIMARY KEY)\")\n    pos = reads = 0\n    watermark = float(\"-inf\")\n    while pos < len(events):\n        key, t, arrival, amount = events[pos]\n        reads += 1\n        watermark = max(watermark, t - 2)\n        if key == \"C\" and crash == \"early\":\n            pos += 1  # Сбой сразу после преждевременного подтверждения.\n            continue\n        with db:\n            if t < 0 and watermark >= grace:\n                db.execute(\"INSERT INTO late VALUES (?) ON CONFLICT(id) DO NOTHING\",\n                           (key,))\n            else:\n                db.execute(\"\"\"INSERT INTO sales VALUES (?, ?, ?)\n                              ON CONFLICT(id) DO NOTHING\"\"\", (key, t, amount))\n        if key == \"C\" and crash == \"after\":\n            crash = None  # Восстановим позицию, не отменяя успешную запись.\n            continue\n        pos += 1\n    value = db.execute(\"SELECT sum(amount) FROM sales WHERE t < 0\").fetchone()[0]\n    late = db.execute(\"SELECT count(*) FROM late\").fetchone()[0]\n    db.close()\n    return value, reads, late\n\n\nbatch = sum(a for _, t, _, a in events if t < 0)\nprint(\"Пакетный итог\", batch)\nfor grace, crash in [(0, None), (3, None), (3, \"after\"), (3, \"early\")]:\n    print(grace, crash or \"без сбоя\", *run(grace, crash))\nassert run(3, \"after\") == (batch, 4, 0)\nassert run(0, None) == (400, 3, 1)\nassert run(3, \"early\") == (400, 3, 0)", "out": "Пакетный итог 550\n0 без сбоя 400 3 1\n3 без сбоя 550 3 0\n3 after 550 4 0\n3 early 400 3 0"}}, glossary:{"word1": {"t": "Время события", "en": "Event time", "d": "Момент, когда произошло действие в источнике."}, "word2": {"t": "Окно", "en": "Window", "d": "Промежуток времени для совместного расчёта по группе событий."}, "word3": {"t": "Водяной знак", "en": "Watermark", "d": "Оценка продвижения потока по времени событий."}, "word4": {"t": "Позиция", "en": "Offset", "d": "Место в журнале, с которого нужно возобновить чтение."}},

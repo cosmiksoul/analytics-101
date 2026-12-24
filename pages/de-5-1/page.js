@@ -2,40 +2,23 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Магазин закрыл день", "В системе оформления получены три заказа. Источник фиксирует сумму перед передачей.", "1017, 1068, 1082", "Сложить заказы", "9 360 ₽", "3 заказа"], ["Магазин делит снимок", "Две строки записаны в первую часть. Заказ 1082 попадёт во вторую.", "3 заказа", "Разнести по файлам", "2 строки и 1 строка", "2 части"], ["Пришёл перечень", "Теперь приёмник знает состав поставки до её открытия. Каждому имени соответствует контрольная сумма.", "manifest.json", "Прочитать files", "part-1 и part-2", "Ожидаем 2"], ["Первая доставка", "Первая часть читается без ошибок. До полного итога не хватает стоимости вазы.", "part-1.csv", "2 860 + 4 460", "7 320 ₽", "Нет part-2"], ["Часть задержалась", "Магазин подтвердил существование второй части. До срока приёма ещё есть время.", "1 из 2 файлов", "Отложить расчёт", "Ждём part-2", "Итог не готов"], ["Вторая доставка", "Теперь оба имени встречаются ровно по одному разу. Сверяем байты до разбора строк.", "part-2.csv", "Сравнить SHA-256", "Байты совпали", "2 из 2"], ["Чтение заказов", "У новой строки номер 1082 и сумма 2 040 ₽. Такого номера в первой части не было.", "Две части", "Проверить номера", "3 разных заказа", "Без повторов"], ["Разрешение расчёта", "Количество и сумма совпали с сообщением магазина. Первый неполный результат не попадал в отчёт.", "7 320 + 2 040", "Сверить с перечнем", "9 360 ₽", "Принято"]];
   const experiment = ["Можно ли обновлять отчёт", "Решите, на какой проверке остановиться. Последний вариант относится к отдельной поставке с собственным перечнем.", ["Часть", "Заказов", "Проверка"], [["Обе части", [["part-1", "2", "Совпала"], ["part-2", "1", "Совпала"]], "Принято 9 360 ₽", "Два файла, три разных заказа и ожидаемый итог."], ["Нет второй", [["part-1", "2", "Есть"], ["part-2", "Неизвестно", "Нет файла"]], "Не публикуем", "Есть 7 320 ₽ из первой части. У источника в перечне остался второй файл."], ["Повтор доставки", [["part-1", "2", "Есть"], ["part-2", "1", "Есть"], ["part-2", "1", "Повтор"]], "Не публикуем", "Три имени вместо двух. При механическом сложении получилось бы 11 400 ₽."], ["Другая кодировка", [["part-1", "2", "Совпала"], ["part-2", "1", "Другие байты"]], "Не публикуем", "Лишних строк нет. Контрольная сумма второй части изменилась после пересохранения."], ["Пустой день", [["zero.json", "0", "Итог источника"], ["zero.csv", "0", "Есть заголовок"]], "Подтверждено 0 ₽", "Для отдельной поставки ожидается один файл без заказов. Он получен полностью."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "5.1";
   const parts = [{"n": "01", "name": "Снимок", "s": [0, 1]}, {"n": "02", "name": "Доставка", "s": [2, 3]}, {"n": "03", "name": "Сверка", "s": [4, 5]}, {"n": "04", "name": "Решение", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, red, ink, navy, each, path, txt, badge, appear, track, mark, bars}) => {
+    const ready=k>=5;
+    if(!k) return bars([['1017',2860,blue],['1068',4460,mint],['1082',2040,violet]],4460,' ₽');
+    return badge(200,30,193,k<2?'3 заказа':'manifest.json',blue)+
+      each([['1017','1068'],['1082']],(rows,i)=>{
+        const x=13+i*198, waiting=i&&k>=2&&!ready;
+        const c=waiting?k===4?red:gold:k===2?blue:mint;
+        return track('M200 49V65H'+(x+87)+'V84',c,.1*i)+
+          path('M'+x+' 87h141l33 33v117h-174Z',c,1.6,waiting?'5 5':'',navy)+
+          path('M'+(x+141)+' 87v33h33',c)+txt(x+74,115,'part-'+(i+1)+'.csv',16,c,130)+
+          (waiting?txt(x+87,177,k===2?'1 строка':k===4?'Стоп':'Ждём файл',17,gold):each(rows,(id,j)=>appear(
+            txt(x+87,154+j*34,k===7?({1017:'2 860',1068:'4 460',1082:'2 040'})[id]+' ₽':id,19,ink),.14+j*.1)))+
+          (ready?appear(k===5?txt(x+87,211,'SHA-256',15,mint):mark(x+87,234),.48):'');
+      });
+  }, [3,4]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -225,7 +208,7 @@ const workshop = {
   window.PAGE = {
     id:"de-5-1", short:"DE-05", title:"Полный снимок и контроль поставки", where:"модуль «Дата инженерия», тема 05 «Как получать изменения из источников», страница 5.1",
     aiData:"Возьмём три заказа учебного магазина с датой создания 8 марта. В снимок входят все оформленные заказы, независимо от оплаты. Первая часть содержит 1017 на 2 860 ₽ и 1068 на 4 460 ₽. Во второй лежит заказ 1082 на 2 040 ₽. Источник сообщил, что в комплекте три заказа на 9 360 ₽. У поставки есть обозначение `2026-03-08-v1`.",
-    scene: {parts, mount, info:"Проверка поставки", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Проверка поставки",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Если в папке лежит один файл из двух, его можно успешно открыть и сосчитать все строки. Итог будет точным для полученного файла. Но откуда программе знать, что источник собирался прислать ещё один?"},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import csv\nimport hashlib\nimport io\nimport json\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nmanifest = json.loads(Path(\"manifest.json\").read_text(encoding=\"utf-8\"))\nempty = json.loads(Path(\"zero.json\").read_text(encoding=\"utf-8\"))\nnames = [\"part-1.csv\", \"part-2.csv\"]\noriginal = [(name, Path(name).read_bytes()) for name in names]\n\ndef validate(parts, control):\n    expected = control[\"files\"]\n    if sorted(name for name, _ in parts) != sorted(expected):\n        raise ValueError(\"состав файлов\")\n    orders = {}\n    for name, raw in parts:\n        spec = expected[name]\n        if hashlib.sha256(raw).hexdigest() != spec[\"sha256\"]:\n            raise ValueError(\"байты файла \" + name)\n        reader = csv.reader(io.StringIO(raw.decode(\"utf-8\"), newline=\"\"), strict=True)\n        if next(reader, []) != [\"id\", \"amount\", \"item\"]:\n            raise ValueError(\"заголовок\")\n        count = 0\n        for key, value, item in reader:\n            key, value = int(key), int(value)\n            if key <= 0 or key in orders or value < 0 or not item.strip():\n                raise ValueError(\"поля заказа\")\n            orders[key] = value\n            count += 1\n        if count != spec[\"rows\"]:\n            raise ValueError(\"число строк\")\n    if (len(orders), sum(orders.values())) != (control[\"rows\"], control[\"total\"]):\n        raise ValueError(\"итог\")\n    return orders\n\none, two = original\ncases = {\n    \"full\": original,\n    \"zero\": [(\"zero.csv\", Path(\"zero.csv\").read_bytes())],\n    \"missing\": [one],\n    \"repeat\": [one, two, two],\n    \"encoding\": [one, (two[0], two[1].decode(\"utf-8\").encode(\"cp1251\"))],\n}\nwith TemporaryDirectory() as tmp:\n    for label, parts in cases.items():\n        try:\n            data = validate(parts, empty if label == \"zero\" else manifest)\n        except (ValueError, csv.Error) as exc:\n            folder = Path(tmp) / \"rejected\" / label\n            folder.mkdir(parents=True)\n            for i, (_, raw) in enumerate(parts):\n                (folder / f\"{i}.csv\").write_bytes(raw)\n            print(label, \"отклонён:\", exc)\n            assert label not in (\"full\", \"zero\") and len(list(folder.iterdir())) == len(parts)\n        else:\n            print(label, \"принят:\", len(data), sum(data.values()))\n            if label == \"zero\":\n                assert data == {}\n            else:\n                assert label == \"full\" and data == {1017: 2860, 1068: 4460, 1082: 2040}", "out": "full принят: 3 9360\nzero принят: 0 0\nmissing отклонён: состав файлов\nrepeat отклонён: состав файлов\nencoding отклонён: байты файла part-2.csv"}}, glossary:{"word1": {"t": "Полный снимок", "en": "Full snapshot", "d": "Все записи в согласованных границах на выбранный момент."}, "word2": {"t": "Манифест", "en": "Manifest", "d": "Сообщение источника с составом поставки и контрольными сведениями."}, "word3": {"t": "Контрольная сумма", "en": "Checksum", "d": "Значение для проверки совпадения полученных байтов с отправленными."}, "word4": {"t": "Кодировка", "en": "Character encoding", "d": "Правило представления текстовых символов байтами."}, "word5": {"t": "Карантин", "en": "Quarantine", "d": "Отдельное место для отклонённых данных на время разбора."}},

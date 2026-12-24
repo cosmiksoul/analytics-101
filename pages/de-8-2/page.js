@@ -2,40 +2,15 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Дата из параметра", "Оператор запускает проверку воскресенья. Очередная попытка получит тот же день.", "day", "Разобрать дату", "2026-03-08", "1 запуск"], ["Адрес из подключения", "Исполнитель находит общий каталог в настройках. В журнал достаточно записать день и имя задачи.", "shop_files", "Поле root", "Папка 8 марта", "Без пароля"], ["Первая попытка", "Сеть не ответила вовремя. О числе заказов пока ничего не известно.", "06:00", "Тайм-аут", "Пауза 3 минуты", "Попытка 1"], ["Вторая попытка", "Чтение прошло. Манифест подтверждает завершение поставки за нужную дату.", "06:03", "manifest.json", "Ожидаем 3 строки", "Попытка 2"], ["Проверка", "Список содержит три разных целых номера. Сравнение с описанием прошло.", "orders.json", "1082, 1017, 1068", "3 из 3", "Полный файл"], ["Передача ссылки", "Первая задача возвращает путь и число строк. Передавать файл через служебную базу не требуется.", "Путь и число 3", "XCom", "Задача choose", "2 поля"], ["Обычная ветвь", "Число положительное, поэтому выбираем загрузку. Задача нулевого дня пропущена.", "rows = 3", "choose", "load", "3 заказа"], ["Другой день", "В корректном пустом файле нет номеров. Манифест тоже обещал ноль, поэтому это штатный исход.", "0 из 0", "choose", "record_zero", "Без повтора"]];
   const experiment = ["Как закончится загрузка", "Подставьте исход первой попытки. Сравните число обращений, выбранную ветвь и причину остановки.", ["Момент", "Наблюдение", "Решение"], [["Тайм-аут, затем успех", [["06:00", "Тайм-аут", "Повтор"], ["06:03", "3 из 3", "load"]], "2 попытки", "После временного сбоя пришла подтверждённая поставка. Ещё один повтор не нужен."], ["Не хватает строки", [["06:00", "Ожидается 3", "Проверить файл"], ["06:00", "Найдено 2", "Остановить"]], "1 попытка", "Готовая поставка нарушила договор. Нужна новая версия файла."], ["Подтверждённый ноль", [["06:00", "В описании 0", "Проверить файл"], ["06:00", "Список пуст", "record_zero"]], "Успех с нулём", "Обе стороны совпали. Тайм-аут дал бы другой результат."], ["Три тайм-аута", [["06:00", "Тайм-аут", "Повтор"], ["06:03", "Тайм-аут", "Повтор"], ["06:06", "Тайм-аут", "Остановить"]], "3 попытки", "Использованы первоначальная попытка и две дополнительные. Число заказов осталось неизвестным."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "8.2";
   const parts = [{"n": "01", "name": "Параметры", "s": [0, 1]}, {"n": "02", "name": "Попытки", "s": [2, 3]}, {"n": "03", "name": "Передача", "s": [4, 5]}, {"n": "04", "name": "Решение", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, red, dim, txt, track, graph}) => {
+    return graph([[200,29,'shop_files',143,blue],[200,97,k===2?'Тайм-аут':'manifest.json',171,k===2?red:k>=3?mint:dim],
+      [200,164,'choose',128,k>=5?blue:dim],[99,235,'load',122,k===6?mint:dim],[299,235,'record_zero',154,k===7?gold:dim]],
+      [[0,1,k===2?red:blue],[1,2,k>=3?mint:null],[2,3,k===6?mint:null],[2,4,k===7?gold:null]])+
+      (k===2?track('M286 97C383 97 374 28 272 28',gold,.25)+txt(337,125,'3 мин',16,gold):
+      k>=5?txt(321,165,'XCom',16,blue):'');
+  }, [2]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -220,7 +195,7 @@ const workshop = {
   window.PAGE = {
     id:"de-8-2", short:"DE-08", title:"Передача параметров и ошибки задач", where:"модуль «Дата инженерия», тема 08 «Оркестрация в Airflow», страница 8.2",
     aiData:"Поставщик кладёт в папку `2026-03-08` два файла. В `manifest.json` указаны дата, признак завершения и число строк. Такое описание поставки называют манифестом. В `orders.json` лежат номера заказов. Для воскресенья это `[1082, 1017, 1068]`. Считаем, что поставщик открывает манифест читателям последним и после этого опубликованные файлы не меняет.",
-    scene: {parts, mount, info:"Ошибки и повторы задач", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Ошибки и повторы задач",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"После временного сбоя сети тот же запрос через три минуты может пройти. После ошибки в уже опубликованном файле повторное чтение той же версии обычно даёт ту же ошибку. Повторять всё подряд дорого для источника и неудобно для дежурного, который поздно узнаёт о дефекте."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Фрагмент на Python", "lang": "python", "code": "return {\"path\": str(path), \"rows\": count}"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "def run(events):\n    log = []\n    for attempt, event in enumerate(events[:3]):\n        time = f\"06:{3 * attempt:02}\"\n        if event == \"timeout\":\n            log.append((time, \"retry\" if attempt < 2 else \"failed\"))\n            continue\n        expected, keys = event\n        if len(keys) != expected or len(set(keys)) != expected:\n            log.append((time, \"invalid\"))\n        else:\n            log.append((time, \"load\" if keys else \"record_zero\"))\n        break\n    print(log)\n    return log[-1][1]\n\nassert run([\"timeout\", (3,[1082,1017,1068])]) == \"load\"\nassert run([(3,[1082,1017])]) == \"invalid\"\nassert run([(0,[])]) == \"record_zero\"\nassert run([\"timeout\"] * 3) == \"failed\"\nassert run([\"timeout\", (2,[1082,1082])]) == \"invalid\"", "out": "[('06:00', 'retry'), ('06:03', 'load')]\n[('06:00', 'invalid')]\n[('06:00', 'record_zero')]\n[('06:00', 'retry'), ('06:03', 'retry'), ('06:06', 'failed')]\n[('06:00', 'retry'), ('06:03', 'invalid')]"}}, glossary:{"word1": {"t": "Попытка", "en": "Try", "d": "Одно выполнение задачи внутри заданного запуска."}, "word2": {"t": "Манифест", "en": "Manifest", "d": "Согласованное описание ожидаемой поставки и признаков её готовности."}, "word3": {"t": "Параметр запуска", "en": "Run parameter", "d": "Значение, заданное для конкретного выполнения графа."}, "word4": {"t": "Ветвление", "en": "Branching", "d": "Выбор исполняемых задач на основании результата предыдущего шага."}},

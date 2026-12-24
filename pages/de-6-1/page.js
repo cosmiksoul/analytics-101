@@ -2,40 +2,24 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Покупатель платит", "В 00:09:59 касса принимает оплату заказа, созданного в воскресенье. Состояние сайта меняется сразу.", "1068 · создан", "Запись в журнал", "1068 · оплачен", "4 460 ₽"], ["Открывается отчёт", "К 00:12 аналитик получил только полуночный срез. В нём третья покупка ещё ждёт оплаты.", "Экран · 00:12", "Срез до 00:00", "2 оплаты из 3", "4 900 ₽"], ["Источник готовит порцию", "В 00:15 источник подтверждает, что все события до этой минуты доступны. В порцию входит одна новая запись.", "[00:00, 00:15)", "Отбор по времени", "Оплата 1068", "1 событие"], ["Копия пополняется", "К пяти строкам журнала прибавилась шестая. Старую запись о создании заказа сохраняем.", "5 событий", "Добавить оплату", "6 событий", "2 у 1068"], ["Статусы получают номера", "Время оплаты позже времени создания. При обратной сортировке оплата стоит первой.", "2 события 1068", "По времени убыв.", "paid перед created", "Номер 1"], ["Остаётся строка на заказ", "Все три последние записи говорят об оплате. Датой продажи в сводке остаётся день создания.", "6 событий", "Оставить первые", "3 заказа за 8 марта", "3 оплаты"], ["Проверяется итог", "К двум прежним суммам прибавляется ровно один чек. Сверяем число заказов и сумму перед публикацией.", "4 900 ₽", "Плюс 4 460 ₽", "8 марта · 9 360 ₽", "До 00:15"], ["Появляется новая версия", "В 00:17 читатель открывает готовый итог. Кассе не нужно отвечать на этот запрос.", "Экран · 00:17", "Чтение витрины", "3 оплаты из 3", "9 360 ₽"]];
   const experiment = ["Как часто обращаться к магазину", "Выберите число открытий за час и шаг поставки. Оцените число запросов к кассе и наибольший возраст сводки перед обновлением. На подготовку уходит две минуты. Открытия распределены равномерно.", ["За час", "Чтений витрины", "Выгрузок"], [["15 минут · 20 раз", [["За 15 мин", "5", "1"], ["За час", "20", "4"]], "Возраст до 17 минут", "За час проходит четыре поставки. Все двадцать обращений к итогу обслуживает хранилище."], ["5 минут · 20 раз", [["За 15 мин", "5", "3"], ["За час", "20", "12"]], "Возраст до 7 минут", "Выигрываем десять минут ценой восьми дополнительных выгрузок за час."], ["30 минут · 60 раз", [["За 30 мин", "30", "1"], ["За час", "60", "2"]], "Возраст до 32 минут", "Даже при шестидесяти открытиях к источнику идут две выгрузки. Уложиться в требование 20 минут не получится."], ["15 минут · 60 раз", [["За 15 мин", "15", "1"], ["За час", "60", "4"]], "Возраст до 17 минут", "Троекратный рост числа открытий по сравнению с первым вариантом не изменил число выгрузок."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "6.1";
   const parts = [{"n": "01", "name": "Касса", "s": [0, 1]}, {"n": "02", "name": "Загрузка", "s": [2, 3]}, {"n": "03", "name": "Сводка", "s": [4, 5]}, {"n": "04", "name": "Проверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, ink, dim, navy, each, path, box, dot, txt, badge, appear, track, table}) => {
+    const fresh=k>=6;
+    if(k===3||k===4||k===5){
+      const data=k===5?[[1082,'paid'],[1017,'paid'],[1068,'paid']]:k===4?[[1068,'paid'],[1068,'created']]:[[1068,'created'],[1068,'paid']];
+      return txt(200,27,k===5?'Последний статус':'События заказа 1068',19,blue)+
+        table([['№','Заказ','Статус'],...data.map(([id,s],i)=>[i+1,id,[s,s==='paid'?mint:gold]])],[65,124,154],58,45);
     }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+    return txt(34,30,k===1?'Экран · 00:12':k===7?'Экран · 00:17':'9 марта',18,blue,130,'start')+
+      path('M36 131H368',dim)+box(46,102,294,58,blue,blue+'10',4)+
+      track('M46 131H'+(k<2?46:k<6?241:340),mint)+
+      each(['00:00','00:09:59','00:15'],(s,i)=>{
+        const x=[46,241,340][i];
+        return dot(x,131,7,i===1?gold:blue,navy)+txt(x,177,s,16,ink);
+      })+path('M241 83V120',gold)+badge(241,65,208,'1068  +4 460 ₽',gold)+
+      appear(txt(200,226,fresh?'9 360 ₽':k?'4 900 ₽':'Оплата 1068',26,fresh?mint:ink));
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -210,7 +194,7 @@ const workshop = {
   window.PAGE = {
     id:"de-6-1", short:"DE-06", title:"От рабочей базы к витрине", where:"модуль «Дата инженерия», тема 06 «Хранилище и история заказов», страница 6.1",
     aiData:"Откройте журнал в начале 9 марта. До полуночи за 8 марта оплачены ваза на 2 040 ₽ и лампа на 2 860 ₽. Заказ 1068 на 4 460 ₽ создан в 23:38:59. Покупатель подтвердил оплату в 00:09:59. Все часы показывают местное время. Статус определяем по последней записи строго до границы среза, как в первой главе.",
-    scene: {parts, mount, info:"От кассы к витрине", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"От кассы к витрине",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"При оплате заказа 1068 сайт записал в журнал одну строку. Отчёт о продажах за квартал читает тысячи таких строк и выбирает последнее событие для каждого заказа. Если двадцать руководителей откроют один отчёт, зачем двадцать раз запрашивать всю историю у кассы?"},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "select day, cut, total\nfrom mart.daily as d\nwhere cut = (\n  select max(s.cut)\n  from mart.daily as s\n  where s.day = d.day\n)"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nattach ':memory:' as raw;\nattach ':memory:' as mart;\ncreate table raw.orders(id integer primary key, day text, amount int);\ninsert into raw.orders values\n (1082,'2026-03-08',2040),(1017,'2026-03-08',2860),(1068,'2026-03-08',4460);\ncreate table raw.events(id int, ts text, status text);\ninsert into raw.events values\n (1082,'2026-03-08 10:25:42','created'),(1082,'2026-03-08 10:52:42','paid'),\n (1017,'2026-03-08 16:54:49','created'),(1017,'2026-03-08 16:57:49','paid'),\n (1068,'2026-03-08 23:38:59','created'),(1068,'2026-03-09 00:09:59','paid');\ncreate temp table bounds(cut text);\ncreate temp view stage as\n select *, row_number() over (partition by id order by ts desc) as pos\n from raw.events cross join bounds where ts < cut;\ncreate table mart.daily(day text, cut text, paid int, total int,\n primary key(day, cut));\n\"\"\")\nfor time in (\"00:00:00\", \"00:15:00\"):\n    db.execute(\"delete from bounds\")\n    db.execute(\"insert into bounds values (?)\", (\"2026-03-09 \" + time,))\n    db.execute(\"\"\"\n        insert into mart.daily\n        select day, cut, count(*), sum(amount)\n        from raw.orders join stage using(id)\n        where pos = 1 and status = 'paid' group by day, cut\n    \"\"\")\nrows = list(db.execute(\"select * from mart.daily order by cut\"))\nfor row in rows:\n    print(*row)\nassert [r[2:] for r in rows] == [(2, 4900), (3, 9360)]", "out": "2026-03-08 2026-03-09 00:00:00 2 4900\n2026-03-08 2026-03-09 00:15:00 3 9360"}}, glossary:{"word1": {"t": "Хранилище данных", "en": "Data warehouse", "d": "Система, в которой собирают и подготавливают данные для аналитики."}, "word2": {"t": "Операционная база", "en": "Operational database", "d": "База приложения, в которой оно фиксирует текущие операции."}, "word3": {"t": "Представление", "en": "View", "d": "Именованный запрос, к которому можно обращаться как к таблице."}, "word4": {"t": "Граница охвата", "en": "Coverage boundary", "d": "Момент, до которого поставщик подтверждает полноту событий."}, "word5": {"t": "Схема", "en": "Schema", "d": "Пространство имён для объектов базы."}},

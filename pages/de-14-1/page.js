@@ -2,40 +2,18 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Граница среза", "Магазин выбрал оплаченные заказы 8 марта по состоянию до начала 10 марта. Каждый номер в партии встречается один раз.", "8 марта", "Срез до 10 марта", "1082, 1017, 1068", "3 заказа"], ["Объект", "Сохраняем содержимое отдельно от будущего рабочего процесса. Для чтения понадобятся контейнер и ключ.", "Файл CSV", "Запись в raw", "batch-01.csv", "1 объект"], ["Чтение", "Роль вычислителя получает доступ к этой партии. Номера проверяем перед сложением.", "3 строки", "Проверка номеров", "3 разных заказа", "Повторов 0"], ["Первая попытка", "Процесс успел сложить суммы. До записи в витрину машина остановилась.", "2 040 + 2 860 + 4 460", "Сбой после суммы", "Строк ещё нет", "Вход сохранён"], ["Новый процесс", "Второй запуск получает прежний ключ. Из временной памяти первого запуска ничего не потребуется.", "batch-01.csv", "Прочитать заново", "9 360 ₽", "3 заказа"], ["Публикация", "Закрепляем результат за днём и срезом. Теперь его можно получить из аналитической базы.", "8 и 10 марта", "Запись в mart", "1 строка", "9 360 ₽"], ["Повтор", "После успешной записи задача запустилась ещё раз. По тому же ключу в витрине уже есть запись.", "День и срез", "Обновление по ключу", "Всё ещё 1 строка", "9 360 ₽"], ["Чтение отчёта", "Рабочий процесс остановлен. Аналитику доступна только агрегированная строка без исходных номеров.", "Аналитик", "Чтение mart", "Один итог", "9 360 ₽"]];
   const experiment = ["Кто продолжит работу после отказа", "Выберите вариант размещения и причину остановки. Сопоставьте обязанности команды с тем, какие данные уцелели.", ["Объект проверки", "Состояние", "Кто действует"], [["Своя машина", [["Входная партия", "Есть", "Инженер"], ["Система машины", "Сбой", "Команда"], ["Витрина", "0 строк", "Инженер"]], "Повтор из объекта", "Команда восстанавливает рабочую среду. Вход из трёх чеков сохранён независимо."], ["Управляемая задача", [["Входная партия", "Есть", "Инженер"], ["Среда запуска", "Сбой", "Провайдер"], ["Витрина", "0 строк", "Инженер"]], "Проверить повтор", "После восстановления среды команда сверяет результат и при необходимости запускает задачу снова."], ["Отказ в чтении", [["Входная партия", "Есть", "Владелец"], ["Роль процесса", "Нет чтения", "Команда"], ["Витрина", "0 строк", "Инженер"]], "Проверить права", "Переход на управляемую задачу сам по себе не выдаёт ей разрешение на исходную партию."], ["После публикации", [["Входная партия", "Есть", "Владелец"], ["Вычислитель", "Остановлен", "Команда"], ["Витрина", "1 строка", "Аналитик"]], "9 360 ₽ доступны", "Аналитическая база продолжает обслуживать чтение. Чтобы открыть итог, возвращать вычислитель не нужно."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "14.1";
   const parts = [{"n": "01", "name": "Вход", "s": [0, 1]}, {"n": "02", "name": "Обработка", "s": [2, 3]}, {"n": "03", "name": "Витрина", "s": [4, 5]}, {"n": "04", "name": "Повтор", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, red, dim, rail, box, txt, badge, appear, track, mark, bars, stack}) => {
+    const bad=k===3;
+    if(!k) return bars([['1082',2040,blue],['1017',2860,gold],['1068',4460,mint]],4460,' ₽');
+    return stack(78,160,120,4,blue)+txt(78,214,'raw',19,blue)+
+      (k>=5?stack(321,160,120,2,mint):box(270,129,104,55,rail,'none',11,'5 5'))+
+      txt(321,214,'mart',19,k>=5?mint:dim)+
+      track('M78 97V58H155',blue)+badge(202,58,129,k===1?'Загрузка':k===2?'Проверка':k===6?'Повтор':k===7?'Чтение':'Расчёт',bad?red:violet)+
+      (k>=5?track('M267 58H321V119',mint,.32):bad?appear(mark(306,58,false),.25):'')+
+      (k>=4?appear(txt(200,241,'9 360 ₽',20,mint)):'');
+  }, [3]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -219,7 +197,7 @@ const workshop = {
   window.PAGE = {
     id:"de-14-1", short:"DE-14", title:"Хранение и вычисления в облаке", where:"модуль «Дата инженерия», тема 14 «Облачная инфраструктура и стоимость», страница 14.1",
     aiData:"Возьмём заказы от 8 марта на срез до 10 марта. В файле уже отобраны оплаченные заказы 1082, 1017 и 1068. Их суммы равны 2 040, 2 860 и 4 460 ₽. Здесь не нужно восстанавливать статус из журнала. За отбор отвечает программа выгрузки у источника. Это существенная граница ответственности. Ошибка в статусах способна дойти до отчёта даже при безупречной доставке.",
-    scene: {parts, mount, info:"Хранение и вычисления", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Хранение и вычисления",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"У программы есть три разных результата. Выгрузка отвечает на вопрос, что прислал магазин. Промежуточное число помогает продолжить расчёт, пока программа работает. Готовая строка витрины нужна аналитику и после завершения задачи."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import csv\nimport io\nimport json\nimport sqlite3\nfrom tempfile import TemporaryDirectory\nfrom pathlib import Path\n\ncfg = json.loads(Path(\"resources.json\").read_text(encoding=\"utf-8\"))\nbatch = b\"order_id,paid_rub\\n1082,2040\\n1017,2860\\n1068,4460\\n\"\n\n\ndef transform(body):\n    rows = list(csv.DictReader(io.StringIO(body.decode())))\n    assert len(rows) == len({row[\"order_id\"] for row in rows}) == 3\n    return sum(int(row[\"paid_rub\"]) for row in rows)\n\n\nif __name__ == \"__main__\":\n    db = sqlite3.connect(\":memory:\")\n    db.execute(\"CREATE TABLE mart(day TEXT, cut TEXT, total INT, PRIMARY KEY(day,cut))\")\n    with TemporaryDirectory() as folder:\n        obj = Path(folder) / cfg[\"bucket\"] / cfg[\"key\"]\n        obj.parent.mkdir(parents=True)\n        obj.write_bytes(batch)\n        for stop in [True, False, False]:\n            value = transform(obj.read_bytes())\n            if not stop:\n                with db:\n                    db.execute(\"\"\"INSERT INTO mart VALUES (?,?,?)\n                                  ON CONFLICT(day,cut) DO UPDATE SET total=excluded.total\"\"\",\n                               (cfg[\"day\"], cfg[\"cut\"], value))\n            print(\"Вход\", obj.exists(), \"витрина\",\n                  db.execute(\"SELECT count(*),sum(total) FROM mart\").fetchone())\n        assert db.execute(\"SELECT total FROM mart\").fetchall() == [(9360,)]\n    db.close()", "out": "Вход True витрина (0, None)\nВход True витрина (1, 9360)\nВход True витрина (1, 9360)"}}, glossary:{"word1": {"t": "Объектное хранилище", "en": "Object storage", "d": "Хранилище, в котором по ключу обращаются к содержимому объекта и его метаданным."}, "word2": {"t": "Ключ", "en": "Object key", "d": "Имя, которое указывает на объект внутри контейнера."}, "word3": {"t": "Вычислитель", "en": "Compute worker", "d": "Процесс или выделенный для него ресурс, на котором выполняется задача."}, "word4": {"t": "Управляемый сервис", "en": "Managed service", "d": "Услуга, в которой провайдер поддерживает оговорённую часть программной среды."}},

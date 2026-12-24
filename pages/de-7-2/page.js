@@ -2,40 +2,16 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Контрольная поставка", "Срез содержит и отменённый заказ. Строк три, оплачены два номера.", "8 марта", "3 заказа", "2 оплаты", "6 500 ₽"], ["Повторяем ключ", "Заменяем один номер другим, не меняя его сумму. Число записей остаётся три.", "1068 → 1082", "unique", "Повтор 1082", "1 группа"], ["Проверяем покупателя", "Возвращаем ключ на место и меняем клиента. Строка с номером 999 отсутствует в справочнике.", "111 → 999", "relationships", "Нет клиента", "1 ссылка"], ["Исправляем ссылку", "Подставляем прежний номер 111. Он есть в списке зарегистрированных покупателей.", "999 → 111", "Справочник", "Клиент найден", "0 нарушений"], ["Меняем букву", "Вместо договорённой записи об отмене поступил другой вариант написания. В оплатах ничего не меняется.", "cancelled → canceled", "accepted_values", "Нет в списке", "1 значение"], ["Теряем ноль", "Возвращаем статус и меняем сумму. Номера заказов, клиенты и статусы по-прежнему допустимы.", "4 460 → 446 ₽", "Сложить оплаты", "2 486 ₽", "3 заказа"], ["Сравниваем с кассой", "В контрольной поставке всё ещё 6 500 ₽. Группа за 8 марта попадает в результат теста.", "6 500 ₽", "Минус 2 486 ₽", "Разница 4 014 ₽", "1 дата"], ["Пропадает весь файл", "Ключи больше не повторяются, ведь записей нет. Отдельная контрольная строка всё ещё требует три заказа.", "0 строк", "Сверка с кассой", "Нет 8 марта", "1 дата"]];
   const experiment = ["Какой набор проверок достаточен", "Выберите набор. В каждой строке отдельная поставка. Попробуйте сократить набор, сохранив обнаружение всех четырёх дефектов.", ["Дефект", "Пойман", "Чем"], [["Только количество", [["Повтор номера", "Нет", "3 строки"], ["Клиент 999", "Нет", "3 строки"], ["Статус canceled", "Нет", "3 строки"], ["Сумма 446", "Нет", "3 строки"]], "0 из 4", "Все четыре изменения сохраняют число записей."], ["Ключ и ссылка", [["Повтор номера", "Да", "unique"], ["Клиент 999", "Да", "relationships"], ["Статус canceled", "Нет", "—"], ["Сумма 446", "Нет", "—"]], "2 из 4", "Правильные ключи не гарантируют привычное написание статуса или правильную цену."], ["Добавить список статусов", [["Повтор номера", "Да", "unique"], ["Клиент 999", "Да", "relationships"], ["Статус canceled", "Да", "accepted_values"], ["Сумма 446", "Нет", "—"]], "3 из 4", "Последняя поставка проходит все проверки полей этого набора."], ["Добавить сверку по дням", [["Повтор номера", "Да", "unique"], ["Клиент 999", "Да", "relationships"], ["Статус canceled", "Да", "accepted_values"], ["Сумма 446", "Да", "reconcile"]], "4 из 4", "Каждая проверка нужна хотя бы для одного из этих четырёх дефектов. Пустые ключи потребуют отдельного условия."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "7.2";
   const parts = [{"n": "01", "name": "Основа", "s": [0, 1]}, {"n": "02", "name": "Ключи", "s": [2, 3]}, {"n": "03", "name": "Суммы", "s": [4, 5]}, {"n": "04", "name": "Контроль", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, red, badge, appear, mark, table, bars}) => {
+    if(k>=5) return bars([['Касса',6500,blue],['Витрина',k===7?0:2486,red,k===7?'Нет даты':'2 486']]);
+    return table([['Номер','Статус','Сумма'],
+      [1017,k===4?['canceled',red]:'cancelled','2 860'],
+      [k===1?['1082',red]:1068,'paid','4 460'],[k===1?['1082',red]:1082,'paid','2 040']],[102,138,116],12,44)+
+      (k===2||k===3?appear(badge(200,224,283,k===2?'Клиент 999 · нет связи':'Клиент 111 · найден',k===2?red:mint)):
+      appear(mark(200,224,k===0)));
+  }, [1,2,4,6,7]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -220,7 +196,7 @@ const workshop = {
   window.PAGE = {
     id:"de-7-2", short:"DE-07", title:"Какие ошибки ловят тесты данных", where:"модуль «Дата инженерия», тема 07 «Витрины на SQL и dbt», страница 7.2",
     aiData:"Срез на начало 12 марта содержит три состояния заказов за 8 марта. Запись 1082 принадлежит клиенту 113 и даёт 2 040 ₽, запись 1068 — клиенту 111 и даёт 4 460 ₽. У клиента 103 заказ 1017 на 2 860 ₽ отменён. Его номер должен присутствовать, хотя в сумму оплаты он ничего не добавляет.",
-    scene: {parts, mount, info:"Тесты данных в dbt", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Тесты данных в dbt",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Пусть магазин обещал одну строку на заказ. Представьте, что при повторной отправке заказа 1082 он попал в файл дважды. Запрос, который группирует строки по номеру и оставляет группы размером больше единицы, покажет именно такой сбой. На исходной поставке он должен вернуть пустой результат."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Конфигурация YAML", "lang": "text", "code": "- name: customer_id\n  data_tests:\n    - not_null\n    - relationships:\n        arguments:\n          to: ref('customers')\n          field: customer_id"}, "sample2": {"title": "Команды Bash", "lang": "bash", "code": "python -m pip install -r requirements.txt\npython project.py\ncd shop_72\ndbt build --profiles-dir ."}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from collections import Counter\n\nbase = [(1082,113,\"paid\",2040), (1017,103,\"cancelled\",2860),\n        (1068,111,\"paid\",4460)]\ncustomers = {113,103,111}\nstatuses = {\"created\",\"paid\",\"cancelled\"}\n\ndef checks(rows):\n    ids = Counter(r[0] for r in rows if r[0] is not None)\n    bad = {\n        \"not_null\": any(None in r for r in rows),\n        \"unique\": any(n > 1 for n in ids.values()),\n        \"relationships\": any(r[1] not in customers for r in rows),\n        \"accepted_values\": any(r[2] not in statuses for r in rows),\n        \"reconcile\": (len(rows), sum(r[3] for r in rows if r[2]==\"paid\"))\n                     != (3, 6500),\n    }\n    return [name for name, failed in bad.items() if failed]\n\nassert checks(base) == []\nfor i, field, value, expected in [\n    (2, 0, 1082, \"unique\"),\n    (2, 1, 999, \"relationships\"),\n    (1, 2, \"canceled\", \"accepted_values\"),\n    (2, 3, 446, \"reconcile\"),\n]:\n    copy = [list(r) for r in base]\n    copy[i][field] = value\n    print(value, checks(copy))\n    assert checks(copy) == [expected]\nprint(\"empty\", checks([]))\nassert checks([]) == [\"reconcile\"]", "out": "1082 ['unique']\n999 ['relationships']\ncanceled ['accepted_values']\n446 ['reconcile']\nempty ['reconcile']"}}, glossary:{"word1": {"t": "Тест данных", "en": "Data test", "d": "Запрос, который ищет нарушения заданного условия в таблице или представлении."}, "word2": {"t": "Полное внешнее соединение", "en": "Full outer join", "d": "Соединение, которое сохраняет несовпавшие строки обеих сторон."}, "word3": {"t": "Модульный тест", "en": "Unit test", "d": "Проверка вычисления на заранее заданных входных данных и ожидаемом ответе."}, "word4": {"t": "Контрольная строка", "en": "Control record", "d": "Независимые ожидаемые показатели поставки для сверки."}},

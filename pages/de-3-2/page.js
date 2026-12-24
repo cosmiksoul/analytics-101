@@ -2,40 +2,17 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Цена без скидки", "В чеке 1068 осталась наволочка по полной цене. Сегодня в каталоге такая же цена.", "Заказ 1068", "Товар 4", "Продано за 1 120 ₽", "1 120 ₽"], ["Покупка по купону", "Во втором чеке тот же артикул. Касса применила скидку только к этой продаже.", "Заказ 9001", "Скидка 220 ₽", "Продано за 900 ₽", "2 020 ₽ за обе"], ["Новая цена", "Магазин поменял цену одной карточки. По коду 4 теперь найдём новое предложение.", "Товар 4", "1 120 → 1 290", "Каталог сегодня", "1 290 ₽"], ["Пересчёт по каталогу", "Умножим новую цену на две покупки. Такую сумму не подтверждают чеки покупателей.", "2 наволочки", "2 × 1 290", "2 580 ₽", "Лишние 560 ₽"], ["Цена сделки", "Вернём обе цены в строки позиций. По одному коду товара нельзя восстановить скидку.", "1068 и 9001", "1 120 + 900", "2 020 ₽", "Разница 0 ₽"], ["Название категории", "У двух строк один номер категории. Новое название можно записать по этому номеру один раз.", "Категория 7", "Переименование", "Домашний текстиль", "1 правка"], ["Соединение", "Обе позиции ссылаются на товар 4. Его ссылка ведёт в одну строку категории 7.", "Два чека", "4 → 7", "Домашний текстиль", "2 совпадения"], ["Проверка ссылки", "Попытаемся добавить позицию заказа, которого нет. База проверяет номер при записи и отклоняет строку.", "Позиция 9999 · 1", "Поиск заказа 9999", "Заказ отсутствует", "Осталось 2 строки"]];
   const experiment = ["Что изменит переименование", "Поменяйте место хранения названия и цены продажи. В каталоге цена выросла до 1 290 ₽. Покупателям повторно ничего не выставляли.", ["Чек", "Категория", "Цена, ₽"], [["Оба поля из каталога", [["1068", "Домашний текстиль", "1 290"], ["9001", "Домашний текстиль", "1 290"]], "2 580 ₽", "Название едино, но потеряны прежняя цена и скидка. Итог выше на 560 ₽."], ["Правка первой копии", [["1068", "Домашний текстиль", "1 120"], ["9001", "Текстиль", "900"]], "2 020 ₽ и две группы", "Цены сохранены. Из-за частичной правки у одной категории в отчёте два названия."], ["Цена из позиции", [["1068", "Домашний текстиль", "1 120"], ["9001", "Домашний текстиль", "900"]], "2 020 ₽ и одна группа", "Одна запись в справочнике определяет имя группы для обеих покупок. Цены каждой сделки сохранены."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "3.2";
   const parts = [{"n": "01", "name": "Покупки", "s": [0, 1]}, {"n": "02", "name": "Каталог", "s": [2, 3]}, {"n": "03", "name": "Зависимости", "s": [4, 5]}, {"n": "04", "name": "Проверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, red, dim, txt, appear, graph}) => {
+    const catalog=k>=2?'1 290 ₽':'1 120 ₽';
+    return graph([[89,40,'Товар 4',140,blue],[304,40,k>=5?'Домашний текстиль':'Категория 7',175,violet],
+      [92,169,'Чек 1068',142,mint],[302,169,!k?'—':k===7?'Чек 9999':'Чек 9001',144,!k?dim:k===7?red:mint]],
+      [[0,1,violet],[0,2,blue],[0,3,k===7?red:k?blue:null]])+
+      txt(262,98,'Каталог · '+catalog,17,gold,206)+
+      appear(txt(92,223,k===3?catalog:'1 120 ₽',23,k===3?red:mint)+
+        txt(302,223,!k?'—':k===7?'Отказ':k===3?catalog:'900 ₽',23,k===3||k===7?red:mint));
+  }, [3]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -213,7 +190,7 @@ const workshop = {
   window.PAGE = {
     id:"de-3-2", short:"DE-03", title:"Ключи, зависимости и нормализация", where:"модуль «Дата инженерия», тема 03 «Как устроена база магазина», страница 3.2",
     aiData:"Представьте файл, в котором рядом с каждой позицией хранятся дата заказа, код товара, артикул, номер и название категории, текущая цена каталога и цена продажи. Артикул — короткий код, по которому сотрудники находят карточку товара. В нашем магазине этот код уникален.",
-    scene: {parts, mount, info:"Цена в чеке", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Цена в чеке",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Менеджер просит выгрузить прошлые продажи по сегодняшним названиям категорий. У двух покупок одного товара в выгрузке должны совпасть названия, даже если товар успели переименовать. Что будет с ценами в той же выгрузке, если все сведения о товаре брать из его сегодняшней карточки?"},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "WITH old_lines(category_id, name) AS (\n    VALUES (7, 'Текстиль'), (7, 'Домашний текстиль'),\n           (9, 'Декор'), (9, 'Декор')\n)\nSELECT category_id, COUNT(*) AS receipts,\n       COUNT(DISTINCT name) AS names\nFROM old_lines\nGROUP BY category_id\nHAVING COUNT(DISTINCT name) > 1"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from pathlib import Path\nimport sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"PRAGMA foreign_keys = ON\")\ndb.executescript(Path(\"schema.sql\").read_text(encoding=\"utf-8\"))\n\ndef prices():\n    return db.execute(\"\"\"\n        SELECT l.order_id, c.name, p.list_price, l.sale_price\n        FROM lines l JOIN products p ON l.product_id=p.id\n        JOIN categories c ON p.category_id=c.id\n        ORDER BY l.order_id\n    \"\"\").fetchall()\n\nprint(\"До:\", prices())\ndb.execute(\"UPDATE products SET list_price=1290 WHERE id=4\")\ndb.execute(\"UPDATE categories SET name='Домашний текстиль' WHERE id=7\")\ndb.commit()\nprint(\"После:\", prices())\nassert [(r[2], r[3]) for r in prices()] == [(1290, 1120), (1290, 900)]\n\ntests = [\n    (\"позиция\", \"INSERT INTO lines VALUES (1068,1,4,1,900)\"),\n    (\"артикул\", \"INSERT INTO products VALUES (9,'P04',7,1200)\"),\n    (\"заказ\", \"INSERT INTO lines VALUES (9999,1,4,1,900)\"),\n]\nfor label, sql in tests:\n    try:\n        db.execute(sql)\n    except sqlite3.IntegrityError:\n        db.rollback()\n        print(\"Отказ:\", label)\n    else:\n        raise AssertionError(label)\nassert len(prices()) == 2", "out": "До: [(1068, 'Текстиль', 1120, 1120), (9001, 'Текстиль', 1120, 900)]\nПосле: [(1068, 'Домашний текстиль', 1290, 1120), (9001, 'Домашний текстиль', 1290, 900)]\nОтказ: позиция\nОтказ: артикул\nОтказ: заказ"}}, glossary:{"word1": {"t": "Функциональная зависимость", "en": "Functional dependency", "d": "Если определяющие поля совпадают, зависимое значение тоже должно совпадать."}, "word2": {"t": "Аномалия обновления", "en": "Update anomaly", "d": "Расхождение между копиями факта, когда изменились лишь некоторые из них."}, "word3": {"t": "Нормализация", "en": "Normalization", "d": "Проектирование таблиц с учётом зависимостей полей для уменьшения избыточности и ошибок обновления."}, "word4": {"t": "Первичный ключ", "en": "Primary key", "d": "Выбранный ключ таблицы. Его поля обязательны и вместе уникальны."}, "word5": {"t": "Внешний ключ", "en": "Foreign key", "d": "Ограничение, которое проверяет существование записи по ссылке."}, "word6": {"t": "Артикул", "en": "SKU", "d": "Идентификатор товарной позиции в системе магазина."}},

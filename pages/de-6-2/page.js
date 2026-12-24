@@ -2,40 +2,21 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Один чек", "В заголовке заказа находится сумма за оба товара. Она принадлежит всему номеру 1068.", "1068", "Чек", "4 460 ₽", "1 заказ"], ["Две позиции", "В строках чека видны плед и наволочка. Их можно раздельно отнести к товарам.", "1068", "Коды 3 и 4", "3 340 и 1 120 ₽", "2 позиции"], ["Повтор суммы", "Соединение переносит сумму заголовка в обе строки. Если сложить её, чек удвоится.", "4 460 ₽", "2 совпадения", "8 920 ₽", "Лишние 4 460 ₽"], ["Выбор меры", "Для товаров считаем количество, умноженное на цену продажи. Первоначальный итог восстанавливается.", "Плед и наволочка", "Сумма позиций", "4 460 ₽", "Расхождение 0 ₽"], ["Акция", "Кассир применяет одну скидку ко всему чеку. Её нельзя вычесть целиком из каждой позиции.", "4 460 ₽", "Минус 100 ₽", "4 360 ₽", "Одна скидка"], ["Доля пледа", "Считаем долю первой позиции в копейках и отбрасываем дробную часть.", "334 000 коп.", "Минус 7 488 коп.", "326 512 коп.", "3 265,12 ₽"], ["Доля наволочки", "Второй позиции достаётся весь оставшийся вычет. Сумма скидок точно равна ста рублям.", "112 000 коп.", "Минус 2 512 коп.", "109 488 коп.", "1 094,88 ₽"], ["Сверка", "Складываем два остатка. Прибавляем лампу и вазу по старым ценам.", "4 360 ₽", "Плюс 4 900 ₽", "9 260 ₽", "3 чека"]];
   const experiment = ["Что сложить после соединения", "Выберите поле суммы и уровень группировки. Найдите, в каком месте возникла разница с кассой.", ["Группа", "Строк", "Сумма, ₽"], [["По заказам", [["1082", "1", "2 040"], ["1017", "1", "2 860"], ["1068", "1", "4 460"]], "9 360 ₽", "У каждого заголовка одна сумма. Это контроль до учебной акции."], ["По товарам с суммой чека", [["Ваза", "1", "2 040"], ["Лампа", "1", "2 860"], ["Плед", "1", "4 460"], ["Наволочка", "1", "4 460"]], "13 820 ₽", "Сумма 1068 посчитана дважды. Перенос обеих строк в категорию «текстиль» ошибку не исправит."], ["По категориям до скидки", [["Декор", "1", "2 040"], ["Свет", "1", "2 860"], ["Текстиль", "2", "4 460"]], "9 360 ₽", "Стоимость позиций по отдельности сохраняет кассовый итог."], ["По категориям со скидкой", [["Декор", "1", "2 040"], ["Свет", "1", "2 860"], ["Текстиль", "2", "4 360"]], "9 260 ₽", "Обе позиции со скидкой относятся к текстилю. Две доли вместе уменьшают итог ровно на 100 ₽."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "6.2";
   const parts = [{"n": "01", "name": "Чек", "s": [0, 1]}, {"n": "02", "name": "Позиции", "s": [2, 3]}, {"n": "03", "name": "Скидка", "s": [4, 5]}, {"n": "04", "name": "Проверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, red, ink, dim, each, path, box, txt, badge, appear, track, fmt, bars}) => {
+    const discount=k>=4, bad=k===2;
+    if(!k) return badge(200,68,226,'Заказ 1068',blue)+track('M200 87V141',blue)+appear(txt(200,179,'4 460 ₽',36,mint));
+    if(k===7) return bars([['1068',4360,mint],['Прочие',4900,blue]],4900,' ₽');
+    const a=bad?4460:discount?3265.12:3340, b=bad?4460:discount?1094.88:1120;
+    const w=356*a/(a+b);
+    return txt(200,32,k===4?'Скидка 100 ₽':k===5?'Плед  −74,88 ₽':k===6?'Наволочка  −25,12 ₽':k===3?'Сумма позиций':'Заказ 1068',19,dim)+
+      appear(txt(200,82,fmt(a+b)+' ₽',33,bad?red:mint))+
+      each([[22,w,a,'Плед',blue],[22+w,356-w,b,'Наволочка',violet]],([x,width,value,name,c],i)=>
+        appear(box(x,124,width-3,42,bad?red:c,bad?red+'44':c+'44',6)+
+        path('M'+(x+width/2)+' 166v21',c)+txt(x+width/2,204,name,16,c,width-5)+
+        txt(x+width/2,233,fmt(value),19,ink,width-4),.14+i*.15,-10,0));
+  }, [2]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -208,7 +189,7 @@ const workshop = {
   window.PAGE = {
     id:"de-6-2", short:"DE-06", title:"Факты, измерения и цена ошибки", where:"модуль «Дата инженерия», тема 06 «Хранилище и история заказов», страница 6.2",
     aiData:"Возьмём уже оплаченные к началу 10 марта заказы. В базе `shop` заказ 1082 содержит вазу на 2 040 ₽, заказ 1017 — лампу на 2 860 ₽. В 1068 лежат плед на 3 340 ₽ и наволочка на 1 120 ₽. Все четыре товара куплены по одной штуке. Проверочная сумма равна 9 360 ₽.",
-    scene: {parts, mount, info:"Факты и измерения", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Факты и измерения",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Покупатель взял плед и наволочку. В журнале заказов у него один номер 1068 и одна сумма 4 460 ₽. В списке товаров под тем же номером стоят две цены. То, что именно описывает одна строка таблицы, инженеры называют её зерном [1]."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\npragma foreign_keys=on;\ncreate table products(pid integer primary key, category text);\ninsert into products values (31,'decor'),(25,'light'),(3,'textile'),(4,'textile');\ncreate table days(day text primary key, weekday text);\ninsert into days values ('2026-03-08','Sun');\ncreate table orders(order_id integer primary key, amount int);\ninsert into orders values (1082,2040),(1017,2860),(1068,4460);\ncreate table lines(order_id int, pid int references products,\n day text references days, qty int, price int, primary key(order_id,pid));\ninsert into lines values\n (1082,31,'2026-03-08',1,2040),(1017,25,'2026-03-08',1,2860),\n (1068,3,'2026-03-08',1,3340),(1068,4,'2026-03-08',1,1120);\n\"\"\")\ndef scalar(sql):\n    return db.execute(sql).fetchone()[0]\n\nchecks = scalar(\"select sum(amount) from orders\")\nrepeated = scalar(\"select sum(amount) from orders join lines using(order_id)\")\nprint(checks, repeated)\nassert (checks, repeated) == (9360, 13820)\nassert not db.execute(\"\"\"\n    select order_id from orders left join lines using(order_id)\n    group by order_id having coalesce(sum(qty*price),0) <> amount\n\"\"\").fetchall()\ngroups = list(db.execute(\"\"\"\n    select weekday, category, sum(qty*price) from lines\n    join products using(pid) join days using(day)\n    group by weekday,category order by category\n\"\"\"))\nfor row in groups:\n    print(*row)\nassert sum(r[2] for r in groups) == checks\n\na, b = [r[0] * 100 for r in db.execute(\n    \"select qty*price from lines where order_id=1068 order by pid\")]\ndiscount = 10000\nassert a + b > 0\nfirst = discount * a // (a + b)\nnet = (a - first, b - (discount - first))\nprint(*net, checks * 100 - discount)\nassert net == (326512, 109488) and sum(net) == a + b - discount", "out": "9360 13820\nSun decor 2040\nSun light 2860\nSun textile 4460\n326512 109488 926000"}}, glossary:{"word1": {"t": "Зерно", "en": "Grain", "d": "Точное описание того, чему соответствует одна запись."}, "word2": {"t": "Таблица фактов", "en": "Fact table", "d": "Таблица наблюдений на заданном уровне детализации."}, "word3": {"t": "Измерение", "en": "Dimension", "d": "Описание объектов или обстоятельств, по которым группируют наблюдения."}, "word4": {"t": "Звезда", "en": "Star schema", "d": "Модель, в которой таблица фактов связана со справочниками измерений."}},

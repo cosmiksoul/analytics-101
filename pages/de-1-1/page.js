@@ -26,27 +26,30 @@
     });
     return {rows, sum: rows.reduce((v,o)=>v+o.value,0)};
   }
-  function mount(root, api) {
-    const memo = {key:''};
-    return { render(k,p) {
-      const prior = k ? frames[k-1][4] : 0, n = frames[k][4];
-      const part = p<.18 && prior!==n ? prior : n;
-      const partKey = k+'-'+part;
-      if (memo.key!==partKey) {
-        memo.key=partKey;
-        const {rows,sum} = snapshot(part);
-        const items = orders.map(o=>{
-          const r=rows.find(v=>v.id===o.id);
-          const active = [o.created,o.paid,o.cancelled].includes(n) && prior!==n && n===part;
-          return '<div class="de-line '+(active?'de-focus':'')+'"><div class="de-record"><strong>№ '+o.id+'</strong><span>'+(r?r.status:'Ещё нет')+'</span><b>'+(r?money(r.value):'—')+'</b></div><div class="de-track"><div style="width:'+(r?100*r.value/4460:0)+'%"></div></div></div>';
-        }).join('');
-        root.innerHTML='<div class="de-board"><div class="de-sky"><b>'+frames[k][2]+'</b><span>Март 2026</span></div><div class="de-ticks">'+frames.map((f,i)=>'<i class="'+(i<=k?'de-lit':'')+'"></i>').join('')+'</div><div class="de-ledger">'+items+'</div><div class="de-caption">'+frames[k][3]+'</div></div>';
-        api.hud('rub',money(sum)); api.hud('paid',rows.filter(r=>r.value).length+' из '+rows.length);
-      }
-      const el = root.querySelector('.de-focus .de-track div');
-      if(el) el.style.transform='scaleX('+Math.min(1,Math.max(0,(p-.18)/.55))+')';
-      root.querySelector('.de-caption').style.opacity=String(.5+.5*Math.min(1,p*1.8));
-    }};
+  function mount(root) {
+    return window.deScene(root, frames, (k, f, {mint, blue, gold, red, dim, rail, navy, each, repeat, path, dot, txt, badge, appear, track}) => {
+      const n=f[4], {rows,sum}=snapshot(n);
+      const pos=i=>27+i*49, level=i=>184-snapshot(i).sum/77;
+      const graph=repeat(4,i=>path('M20 '+(184-i*42)+'H385',rail,1,'3 5'))+
+        repeat(n+1,i=>{
+          const x=pos(i), y=level(i), prev=level(Math.max(0,i-1));
+          const c=y>prev?red:y<prev?mint:blue;
+          return (i?track('M'+pos(i-1)+' '+prev+'H'+x+'V'+y,c,.05*i,3):'')+
+            dot(x,y,4,c,navy)+txt(x,201,i||'0',14,i===n?mint:dim);
+        });
+      const recent=orders.find(o=>o.created===n||o.paid===n||o.cancelled===n);
+      const event=n>5?'':appear(
+        path('M'+pos(n)+' '+(level(n)-8)+'V76H285',recent.paid===n?mint:gold,1.5,'3 4')+
+        badge(277,76,198,recent.id+'  ·  '+money(recent.rub),recent.paid===n?mint:gold,43),.14,0,-7);
+      const legend=each(orders,(o,j)=>{
+        const r=rows.find(v=>v.id===o.id), x=73+j*127;
+        const c=!r?dim:r.value?mint:r.status==='Отменён'?red:gold;
+        return txt(x,226,r?o.id:'',16,c)+txt(x,247,r?r.status:'—',15,r?c:dim);
+      });
+      return {from:f[2],to:'Оплачено · '+rows.filter(r=>r.value).length+' из '+rows.length,
+        svg:txt(19,27,'В отчёте',18,dim,120,'start')+appear(txt(381,27,money(sum),32,mint,222,'end'))+graph+event+legend,
+        action:f[3],result:''};
+    });
   }
   function lab(box) {
     const cuts = [9,10,12];
@@ -172,7 +175,6 @@ ORDER BY t;`,
     scene: {
       parts: [{"n":"01","name":"Заказ","s":[0,1]},{"n":"02","name":"Оплаты","s":[2,3]},{"n":"03","name":"Срез","s":[4,5]},{"n":"04","name":"Ночь","s":[6,7]},{"n":"05","name":"Отмена","s":[8,9]}],
       steps: frames.map(([title,body])=>({title,body:"<p>"+body+"</p>",dur:2300})),
-      hud: [{"id":"rub","label":"В отчёте"},{"id":"paid","label":"Оплачено"}],
       info: "08.03.26", mount, aiNote: "Вклад равен сумме заказа, если его последний известный статус paid. Суммы в рублях."
     },
     widgets:{lab}, questions, code,

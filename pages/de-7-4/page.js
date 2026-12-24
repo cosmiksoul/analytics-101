@@ -2,40 +2,17 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Старый читатель", "Бухгалтерия читает сумму в рублях и добавляет подпись валюты. Сохраняем это ожидаемое значение.", "sales v1", "amount", "Бухгалтерия", "6 500 ₽"], ["Новый запрос", "Мобильному приложению нужна целая сумма в копейках. Умножить число на сто следует один раз.", "6 500 ₽", "Умножить на 100", "paid_kopecks", "650 000 коп."], ["Отдельная база", "В ветке изменяем проект и собираем его в новом файле. Старое подключение пока не трогаем.", "3 заказа", "shop.duckdb", "base", "1 день"], ["Две версии", "Обе модели читают одну основу. Отличаются имя поля и его единица.", "base", "v1 и v2", "Два отчёта", "2 ссылки"], ["Пробная сборка", "dbt строит оба запроса. Пропавшая колонка остановила бы этот шаг.", "dbt build", "report_old", "report_new", "Поля доступны"], ["Проверка чисел", "Тест сравнивает ответы с ожидаемыми суммами и между собой. Ошибка множителя выявится здесь.", "6 500 и 650 000", "pytest", "3 условия", "1 тест"], ["Переход приложения", "Вторая версия уже доступна. После переключения проверяем отображение копеек в рублях.", "v2 · 650 000", "Деление на 100", "Экран", "6 500 ₽"], ["Срок возврата", "Бухгалтерия пока читает первую версию. Её отключение отложено до миграции и проверки всех читателей.", "v1 · 6 500", "Старый отчёт", "Доступ сохранён", "2 версии"]];
   const experiment = ["В каком порядке выпускать изменение", "Выберите порядок и найдите первый шаг, где один из двух отчётов перестал работать или показывает неверную сумму.", ["Шаг", "Бухгалтерия", "Приложение"], [["Сразу заменить v1", [["Исходно", "6 500 ₽", "Не запущено"], ["Убрать amount", "Нет поля", "Не запущено"], ["Включить v2", "Нет поля", "6 500 ₽"]], "Сбой на втором шаге", "Новая версия помогает приложению. Старому запросу по-прежнему нужен столбец amount."], ["Сначала приложение", [["Исходно", "6 500 ₽", "Не запущено"], ["Включить отчёт", "6 500 ₽", "Нет v2"], ["Добавить v2", "6 500 ₽", "6 500 ₽"]], "Сбой на втором шаге", "Новый запрос обогнал создание модели. Поздняя выкладка устранит ошибку, но пользователи уже могли её увидеть."], ["Сменить единицу молча", [["Исходно", "6 500 ₽", "Не запущено"], ["amount в копейках", "650 000 ₽", "Не запущено"], ["Читать копейки", "650 000 ₽", "6 500 ₽"]], "Ошибка в 100 раз", "Столбец доступен, поэтому проверка одного только наличия поля пройдёт."], ["Две версии рядом", [["Исходно", "6 500 ₽", "Не запущено"], ["Добавить v2", "6 500 ₽", "Проверка v2"], ["Переключить", "6 500 ₽", "6 500 ₽"]], "Оба ответа верны", "У каждого потребителя доступно своё поле. При проблеме у нового остаётся возможность возврата."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "7.4";
   const parts = [{"n": "01", "name": "Клиенты", "s": [0, 1]}, {"n": "02", "name": "Разработка", "s": [2, 3]}, {"n": "03", "name": "Проверки", "s": [4, 5]}, {"n": "04", "name": "Переход", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, dim, txt, appear, mark, table, graph}) => {
+    if(k===1||k===5||k===6) return table([['Модель','Поле','Значение'],['v1','amount',[6500,mint]],
+      ['v2','paid_kopecks',[650000,violet]]],[81,164,119],26,49)+
+      appear(k===5?mark(200,216):txt(200,220,k===1?'6 500 × 100':'650 000 ÷ 100',24,blue));
+    return graph([[200,36,k===2?'shop.duckdb':'base',k===2?162:122,blue],[98,129,'sales v1',138,mint],
+      [302,129,'sales v2',138,k?violet:dim],[98,222,k===7?'6 500 ₽':'report_old',159,k===4?gold:mint],[302,222,k===7?'650 000 коп.':'report_new',159,k===4?gold:k>=3?violet:dim]],
+      [[0,1,mint],[0,2,k?violet:null],[1,3,mint],[2,4,k>=3?violet:null]])+
+      txt(52,175,'₽',20,mint)+txt(347,175,'коп.',16,violet);
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -216,7 +193,7 @@ const workshop = {
   window.PAGE = {
     id:"de-7-4", short:"DE-07", title:"Как выпустить новую версию витрины", where:"модуль «Дата инженерия», тема 07 «Витрины на SQL и dbt», страница 7.4",
     aiData:"Срез заказов на начало 12 марта даёт 2 040 + 4 460 = 6 500 ₽. Отменённые 2 860 ₽ в оплату не входят. Версия 1 модели `sales` возвращает день и поле `amount` в рублях. Версия 2 возвращает тот же день и `paid_kopecks` в копейках. Для учебного магазина все чеки выражены целым числом рублей.",
-    scene: {parts, mount, info:"Смена версии витрины", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Смена версии витрины",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Отчёт читает поле `amount`. В нём лежит число 6500, а подпись «₽» добавляет сам отчёт. Переименуйте поле в `paid_kopecks`, и старый запрос не выполнится. Если же оставить имя и умножить число на сто, запрос успешно покажет 650 000 ₽. Такую ошибку заметить бывает труднее."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "select created_day, amount\nfrom {{ ref('sales', v=1) }}"}, "sample2": {"title": "Команды Bash", "lang": "bash", "code": "python -m pip install -r requirements.txt\npython project.py\ncd shop_74\ndbt build --profiles-dir .\npython -m pytest -q"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"create table sales_v1(amount int)\")\ndb.execute(\"create table sales_v2(paid_kopecks int)\")\ndb.execute(\"insert into sales_v1 values (6500)\")\ndb.execute(\"insert into sales_v2 values (650000)\")\n\ndef read(sql):\n    try:\n        return db.execute(sql).fetchone()[0]\n    except sqlite3.OperationalError as problem:\n        if \"no such column\" not in str(problem):\n            raise\n        return \"missing\"\n\nfor name, old, new in [\n    (\"replace\", \"sales_v2\", \"sales_v2\"),\n    (\"early\", \"sales_v1\", \"sales_v1\"),\n    (\"unit\", \"(select paid_kopecks as amount from sales_v2)\", \"sales_v2\"),\n    (\"both\", \"sales_v1\", \"sales_v2\"),\n]:\n    rub = read(f\"select amount from {old}\")\n    kop = read(f\"select paid_kopecks from {new}\")\n    valid = (rub, kop) == (6500, 650000)\n    print(name, rub, kop, valid)\n    assert valid == (name == \"both\")", "out": "replace missing 650000 False\nearly 6500 missing False\nunit 650000 650000 False\nboth 6500 650000 True"}}, glossary:{"word1": {"t": "Версия модели", "en": "Model version", "d": "Отдельный доступный вариант модели с собственным интерфейсом для читателей."}, "word2": {"t": "Потребитель", "en": "Consumer", "d": "Приложение, отчёт или процесс, который читает данные."}, "word3": {"t": "Непрерывная интеграция", "en": "Continuous integration", "d": "Практика автоматического запуска сборки и проверок при изменениях проекта."}, "word4": {"t": "Ветка", "en": "Branch", "d": "Отдельная линия изменений кода в системе контроля версий."}},

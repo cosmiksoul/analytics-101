@@ -2,40 +2,14 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Чистая папка", "На компьютере коллеги есть только проект и Python. Встроенная SQLite создаст базу при первом запуске.", "Файлы проекта", "python run.py", "shop-demo.sqlite", "45 000 ₽"], ["Новая серия", "Начнём отдельно с первой из трёх версий. Сверяем ключи событий в реестре.", "Срез 09", "35 событий", "16 заказов", "Вход принят"], ["Кандидат", "После выбора последних состояний получаем по строке на дату создания. Покупателей в результате нет.", "16 заказов", "Группировка", "3 дня", "49 120 ₽"], ["Приёмка", "Проверяем обе разницы, чтобы найти и лишние, и отсутствующие строки.", "Три строки", "EXCEPT ALL в обе стороны", "0 расхождений", "Можно выдать"], ["Версия 10", "Два новых события затрагивают разные дни. Строка за седьмое остаётся прежней.", "37 событий", "6 и 8 марта", "2 изменения", "47 860 ₽"], ["Подтверждение", "В той же транзакции обновляем границу отчёта. Читатель увидит обе части.", "Дни и срез", "COMMIT", "Версия 10", "Вместе"], ["Повтор версии", "Снова считаем те же три результата. Все они уже есть в таблице в точности.", "Версия 10", "Сравнение", "Ничего не записано", "0 строк"], ["Чтение", "На начало двенадцатого поменялось только восьмое число. Проверяем три суммы от имени аналитика.", "Версия 12", "1 обновление", "3 дня доступны", "45 000 ₽"]];
   const experiment = ["Сколько дней пришлось записать", "В каждом варианте расчёт охватывает три дня. Предскажите число операций записи дней при переходе с версии 09 к 10 и повторе версии 10.", ["Дата", "Первый переход", "Повтор"], [["Полная запись", [["6 марта", "Запись", "Запись"], ["7 марта", "Запись", "Запись"], ["8 марта", "Запись", "Запись"]], "3 и 3 дня", "Каждая выдача заменяет результат целиком, даже если часть значений совпадает."], ["Только изменения", [["6 марта", "Запись", "Без записи"], ["7 марта", "Без записи", "Без записи"], ["8 марта", "Запись", "Без записи"]], "2 и 0 дней", "Оплата и отмена изменили два дня. Повторная поставка не изменила ни одного."], ["Только восьмое", [["6 марта", "Пропуск", "Пропуск"], ["7 марта", "Без записи", "Без записи"], ["8 марта", "Запись", "Без записи"]], "Ошибка 5 720 ₽", "Если считать затронутым лишь последний день, старая оплата 1032 останется в таблице. Такую выдачу нужно отклонить."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "15.2";
   const parts = [{"n": "01", "name": "Проект", "s": [0, 1]}, {"n": "02", "name": "Сборка", "s": [2, 3]}, {"n": "03", "name": "Приёмка", "s": [4, 5]}, {"n": "04", "name": "Повтор", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, ink, txt, appear, fmt, table}) => {
+    const version=k===7||k===0?12:k<4?9:10, changes=version===10;
+    return table([['День','Заказы','Оплаты, ₽'],['6 марта','8',[version===9?'27 240':'21 520',changes?mint:ink]],
+      ['7 марта','5','16 980'],['8 марта','3',[version===9?'4 900':changes?'9 360':'6 500',version===9?ink:mint]]],[110,106,146],16,43)+
+      appear(txt(200,227,(['Итог','35 событий','Срез 09','Проверено','Срез 10','COMMIT','Повтор','Срез 12'][k])+'   ·   '+fmt(version===9?49120:changes?47860:45000)+' ₽',23,blue));
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -196,7 +170,7 @@ const workshop={
   window.PAGE = {
     id:"de-15-2", short:"DE-15", title:"Собрать и передать витрину", where:"модуль «Дата инженерия», тема 15 «Итоговый проект. Витрина продаж», страница 15.2",
     aiData:"Аналитик открывает итоговую таблицу. Разработчику из вашей команды нужны ещё два ответа. Из какого файла получилась каждая версия? Что именно переписали в таблице при её публикации? Предложите коллеге независимо пройти цепочку от первой поставки до последней.",
-    scene: {parts, mount, info:"Передача витрины", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Передача витрины",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"В распакованной папке проекта выполните `python run.py`. Появится локальная база `shop-demo.sqlite`. За 6, 7 и 8 марта на начало двенадцатого в ней должны быть суммы 21 520, 16 980 и 6 500 ₽. Вместе ровно 45 000 ₽. Начать можно с компьютера, на котором установлен только Python 3.11 со стандартной библиотекой."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "(SELECT * FROM de15_work.candidate\n EXCEPT ALL SELECT * FROM de15_in.expected)\nUNION ALL\n(SELECT * FROM de15_in.expected\n EXCEPT ALL SELECT * FROM de15_work.candidate)"}, "sample2": {"title": "Запрос SQL", "lang": "sql", "code": "SELECT c.cut, d.day, d.orders, d.paid, d.sales\nFROM daily AS d\nJOIN current_cut AS c ON c.id = 1\nORDER BY d.day;"}, "sample3": {"title": "Команды терминала", "lang": "text", "code": "python run.py --cut 09 --db demo.sqlite\npython run.py --cut 10 --partial --db demo.sqlite\npython run.py --cut 10 --partial --db demo.sqlite\npython -m unittest -v test_project"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\nfrom core import run, visible\n\nfull = sqlite3.connect(\":memory:\")\npartial = sqlite3.connect(\":memory:\")\ncounts = []\nfor cut in (\"09\", \"10\", \"10\", \"12\"):\n    a = run(full, cut)\n    b = run(partial, cut, partial=True)\n    assert visible(full) == visible(partial)\n    counts.append((len(a), len(b)))\n    print(cut, len(a), len(b), \"итог\", sum(row[3] for row in visible(full)))\n\nassert counts == [(3, 3), (3, 2), (3, 0), (3, 1)]\nfull.close()\npartial.close()", "out": "09 3 3 итог 49120\n10 3 2 итог 47860\n10 3 0 итог 47860\n12 3 1 итог 45000"}}, glossary:{"word1": {"t": "Полный снимок", "en": "full snapshot", "d": "Полный договорённый набор данных на выбранный момент."}, "word2": {"t": "Кандидат на публикацию", "en": "candidate table", "d": "Промежуточная версия отчёта, которую ещё предстоит проверить."}, "word3": {"t": "Частичная запись", "en": "partial write", "d": "Обновление только тех итоговых строк, которые отличаются от опубликованных."}, "word4": {"t": "Транзакция", "en": "transaction", "d": "Группа действий, которую база подтверждает или отменяет как единое целое."}, "word5": {"t": "Плановый интервал", "en": "data interval", "d": "Период данных, связанный с конкретным запуском по расписанию."}},

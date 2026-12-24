@@ -2,40 +2,15 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["До поставки", "За 180 дней клиент 108 сделал 180 покупок. На них приходится одна тысячная всех строк.", "180 из 180 000", "Собрать статистику", "Доля клиента 108", "0,1%"], ["Крупная партия", "Все новые заказы пришли с одним номером клиента. Сведения о частотах в orders ещё старые.", "180 покупок", "Добавить 60 000", "60 180 из 240 000", "Больше 25%"], ["Поиск заказов", "В первом плане база ожидала сотни заказов. Реальный список оказался гораздо длиннее.", "Прогноз 238", "Фильтр buyer=108", "Факт 60 180", "В 253 раза"], ["Внутренний поиск", "Для каждого номера идём за позициями. За один вызов получаем две строки.", "60 180 заказов", "Поиск по order_id", "2 строки за вызов", "60 180 циклов"], ["Соединение", "Умножаем среднее число строк на количество запусков. Проверяем результат у Nested Loop.", "2 × 60 180", "Nested Loop", "120 360 строк", "Прогноз 474"], ["Общая сумма", "Итоговый агрегат в любом случае вернёт одну строку. В нём уже не видна ошибка отбора.", "120 360 позиций", "Сложить стоимости", "122 961 600 ₽", "1 строка"], ["Новая выборка", "После ANALYZE число заказов осталось тем же. Планировщик заметил частого клиента.", "240 000 заказов", "Обновить статистику", "Прогноз 59 840", "Не хватило 340"], ["Новый план", "База проходит таблицу позиций один раз и проверяет номера по хеш-таблице. Совпадений столько же.", "480 000 позиций", "Hash Join", "120 360 совпадений", "3 236 обращений"]];
   const experiment = ["Как вырастет число поисков", "В первых двух вариантах посчитайте работу вложенного цикла при разном размере партии. Затем сравните два измеренных плана полной поставки.", ["Шаг", "Ожидание или расчёт", "Факт или модель"], [["Без поставки", [["Заказы", "180 дней × 1", "180"], ["Поиски", "1 на заказ", "180"], ["Позиции", "2 на заказ", "360"]], "180 поисков", "Модель для прежнего распределения. Поиск по одному номеру возвращает всего две позиции."], ["Ещё 30 тысяч", [["Заказы", "180 + 30 000", "30 180"], ["Поиски", "1 на заказ", "30 180"], ["Позиции", "2 на заказ", "60 360"]], "30 180 поисков", "Если сохранить вложенный цикл, он вызовет внутренний узел ещё 30 000 раз."], ["60 тысяч до ANALYZE", [["Заказы", "238", "60 180"], ["Позиции", "474", "120 360"], ["Вызовы line_ref", "1 на заказ", "60 180"]], "301 512 обращений", "Первый сохранённый план. Число строк на вызов оценено точно, а вызовов получилось гораздо больше ожидаемого."], ["60 тысяч после ANALYZE", [["Заказы", "59 840", "60 180"], ["Позиции", "119 252", "120 360"], ["Проходы по lines", "1", "1"]], "3 236 обращений", "После анализа тот же набор обработан соединением Hash Join. Позиции прочитаны за один проход."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "4.2";
   const parts = [{"n": "01", "name": "Загрузка", "s": [0, 1]}, {"n": "02", "name": "Заказы", "s": [2, 3]}, {"n": "03", "name": "Позиции", "s": [4, 5]}, {"n": "04", "name": "Новый план", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, red, badge, bars, graph}) => {
+    if(k<2) return bars([['Клиент 108',k?60180:180,mint],['Всего',k?240000:180000,blue]]);
+    if(k===5||k===7) return graph([[200,30,'240 000 заказов',184,blue],[200,130,'120 360 позиций',194,violet],[200,230,'1 итог',98,mint]],[[0,1,blue],[1,2,mint]]);
+    const values=[[180,180],[180,60180],[238,60180],[238,60180],[474,120360],[474,120360],[59840,60180],[59840,60180]][k];
+    return bars([['Оценка',values[0],gold],['Факт',values[1],mint]])+
+      (k===2||k===4?badge(92,65,131,'≈ ×253',red):'');
+  }, [2,4]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -213,7 +188,7 @@ const workshop = {
   window.PAGE = {
     id:"de-4-2", short:"DE-04", title:"План запроса и статистика", where:"модуль «Дата инженерия», тема 04 «Как база выполняет запрос», страница 4.2",
     aiData:"Возьмём 180 000 заказов из предыдущего урока. У клиента 108 каждый день по одному заказу, всего 180 за 180 дней. Его доля составляет 0,1%. Запустим `ANALYZE orders`, чтобы база собрала статистику для такой таблицы [2].",
-    scene: {parts, mount, info:"План и статистика", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"План и статистика",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Если у человека два заказа, удобно найти каждый по номеру и прочитать его позиции. Представьте, что по номерам придётся обращаться к таблице позиций шестьдесят тысяч раз. Возможно, теперь проще пройти её целиком за один раз."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from pathlib import Path\nimport re\n\n# Читаем именно приложенный текстовый формат PostgreSQL 16.\nsaved = Path(\"plan.txt\").read_text(encoding=\"utf-8\")\nplans = saved.split(\"QUERY PLAN\")[1:]\npattern = re.compile(r\"rows=(\\d+).*actual rows=(\\d+) loops=(\\d+)\")\n\ndef counts(plan, node):\n    line = next(s for s in plan.splitlines() if node in s)\n    estimate, rows, loops = map(int, pattern.search(line).groups())\n    return estimate, rows, loops\n\nfor step, plan in enumerate(plans):\n    expected, actual, loops = counts(plan, \"Bitmap Heap Scan on orders\")\n    print(\"Оценка и факт:\", expected, actual, \"отношение\", round(actual/expected, 2))\n    assert actual == 60_180 and loops == 1\n    join = \"Nested Loop\" if step == 0 else \"Hash Join\"\n    _, total, _ = counts(plan, join)\n    assert total == 2*actual\n    hit, read = map(int, re.search(r\"local hit=(\\d+) read=(\\d+)\", plan).groups())\n    print(join, \"строк:\", total, \"обращений:\", hit+read)\n\n_, rows, loops = counts(plans[0], \"Index Scan using line_ref\")\nprint(\"Позиции:\", rows, \"×\", loops, \"=\", rows*loops)\nassert (rows, loops) == (2, 60_180)", "out": "Оценка и факт: 238 60180 отношение 252.86\nNested Loop строк: 120360 обращений: 301512\nОценка и факт: 59840 60180 отношение 1.01\nHash Join строк: 120360 обращений: 3236\nПозиции: 2 × 60180 = 120360"}}, glossary:{"word1": {"t": "Планировщик", "en": "Planner", "d": "Часть базы, которая сравнивает возможные способы исполнения запроса."}, "word2": {"t": "Статистика", "en": "Statistics", "d": "Сводные сведения о таблице и распределении значений."}, "word3": {"t": "План запроса", "en": "Query plan", "d": "Дерево операций, выбранных для получения результата."}, "word4": {"t": "Соединение вложенными циклами", "en": "Nested loop join", "d": "Для каждой строки внешнего входа запускается поиск на внутреннем."}, "word5": {"t": "Хеш-таблица", "en": "Hash table", "d": "Структура для быстрого поиска совпадений по ключу."}},

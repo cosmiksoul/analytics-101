@@ -2,40 +2,19 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Договорились о версии", "Обе машины получают образ с PostgreSQL 16. Тег задаёт основную версию.", "compose.yaml", "Сервис db", "postgres:16", "Версия 16"], ["Выделили место", "При первом запуске именованный том пуст. В него попадут файлы базы.", "shop_data", "Подключить том", "Каталог данных", "Пусто"], ["С компьютера", "Клиенту на компьютере нужен опубликованный порт. Внутри сервер слушает другой.", "127.0.0.1", "55432 → 5432", "db", "Маршрут А"], ["Соседний сервис", "В общей сети обращаемся к имени сервиса и порту PostgreSQL.", "Загрузчик", "db:5432", "Тот же сервер", "Маршрут Б"], ["Первый старт", "Образ создаёт базу и исполняет SQL. Процесс уже виден, но проверка сети может ещё не проходить.", "Пустой том", "shop.sql", "6 таблиц", "Подготовка"], ["Сервер отвечает", "Успешный результат означает готовность принять подключение. Запрос к данным ещё впереди.", "pg_isready", "Код 0", "Соединения доступны", "Есть ответ"], ["Читаем", "Считаем отдельно заказы и историю статусов. На один номер бывает несколько событий.", "shop", "Два count(*)", "231 и 483", "Есть данные"], ["Новый запуск", "Сервер видит заполненный каталог и открывает прежние таблицы. Повторного импорта нет.", "Прежний том", "Запуск db", "231 заказ", "Без удвоения"]];
   const experiment = ["Какой адрес выбрать", "Сервер уже отвечает и пароль верен. Сравните подключения к одной службе из разных мест.", ["Настройка", "Значение"], [["С компьютера", [["Клиент", "Компьютер"], ["Адрес", "127.0.0.1"], ["Порт", "55432"], ["Назначение", "db"]], "231 заказ", "Сработало опубликованное соответствие портов."], ["Из загрузчика", [["Клиент", "Сервис загрузки"], ["Адрес", "db"], ["Порт", "5432"], ["Назначение", "db"]], "231 заказ", "В той же сети работает имя сервиса и внутренний порт."], ["Петля", [["Клиент", "Сервис загрузки"], ["Адрес", "localhost"], ["Порт", "55432"], ["Назначение", "Сам загрузчик"]], "Нет соединения", "В учебном загрузчике нет PostgreSQL. Запрос до db не дошёл."], ["Перезапуск", [["Клиент", "Компьютер"], ["Адрес", "127.0.0.1"], ["Порт", "55432"], ["Назначение", "db с прежним томом"]], "231 заказ", "После повторного старта файл загрузки не исполняется снова."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "2.4";
   const parts = [{"n": "01", "name": "Образ", "s": [0, 1]}, {"n": "02", "name": "Сеть", "s": [2, 3]}, {"n": "03", "name": "Запуск", "s": [4, 5]}, {"n": "04", "name": "Данные", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, dim, path, box, txt, badge, appear, track, mark, stack}) => {
+    const host=k===2, job=k===3;
+    return box(129,13,256,163,violet,violet+'0d',16,'5 5')+txt(258,35,'Сеть Compose',16,violet)+
+      badge(66,127,106,'127.0.0.1',host?mint:dim)+txt(64,91,'55432',16,blue)+
+      badge(204,82,119,'Загрузчик',job?mint:dim)+
+      (host?track('M119 127H279'):path('M119 127H279'))+
+      (job?track('M264 82H328V106'):path('M264 82H328V106'))+
+      badge(324,127,102,'db:5432',blue)+
+      (k?track('M324 147V204',gold,.22)+stack(324,231,89,3,gold)+txt(250,222,'shop_data',18,gold,150,'end'):'')+
+      (k>=4?appear(txt(26,194,k===4?'shop.sql':k===5?'pg_isready':'231 заказ',18,mint,200,'start')+mark(57,225),.3):'');
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -210,7 +189,7 @@ const workshop={
   window.PAGE = {
     id:"de-2-4", short:"DE-02", title:"PostgreSQL в контейнере", where:"модуль «Дата инженерия», тема 02 «Рабочая среда инженера», страница 2.4",
     aiData:"Представьте, что у вас уже есть PostgreSQL на стандартном порту 5432. Чтобы ему не мешать, опубликуем учебный порт только на локальном адресе компьютера. В файле Compose указан маршрут `127.0.0.1:55432:5432`. С компьютера клиент обращается к `127.0.0.1` на порт 55432. Docker направляет соединение внутрь контейнера на 5432.",
-    scene: {parts, mount, info:"PostgreSQL в контейнере", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"PostgreSQL в контейнере",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"На компьютере с Docker и Compose вы описываете, какой сервер нужен и где он будет хранить файлы. Docker получает образ с программой и её окружением. На его основе создаёт контейнер, внутри которого работает процесс PostgreSQL."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "SELECT current_database(), current_user;\nSELECT count(*) FROM orders;\nSELECT count(*) FROM order_status_log;"}, "sample2": {"title": "Запрос SQL", "lang": "sql", "code": "SELECT current_database(), current_user,\n       inet_server_addr(), inet_server_port();"}, "sample3": {"title": "Запрос SQL", "lang": "sql", "code": "SELECT table_schema, table_name\nFROM information_schema.tables\nWHERE table_name IN ('orders', 'order_status_log')\nORDER BY table_schema, table_name;"}, "sample4": {"title": "Запрос SQL", "lang": "sql", "code": "CREATE TABLE public.restart_note (label text PRIMARY KEY);\nINSERT INTO public.restart_note VALUES ('before-stop');\nSELECT label FROM public.restart_note;"}, "sample5": {"title": "Команды терминала", "lang": "text", "code": "python make_password.py\ndocker compose config --quiet\ndocker compose up -d --wait\ndocker compose ps\ndocker compose exec -T db pg_isready -h 127.0.0.1 -U student -d shop\ndocker compose exec -T db psql -U student -d shop -f /checks/check.sql"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from pathlib import Path\nimport sqlite3\n\nfolder = Path(__file__).resolve().parent\ndb = sqlite3.connect(\":memory:\")\ndb.executescript((folder / \"shop.sql\").read_text(encoding=\"utf8\"))\nquery = (folder / \"check.sql\").read_text(encoding=\"utf8\")\norders, events = db.execute(query).fetchone()\nprint(\"Заказов\", orders, \"событий\", events)\nassert (orders, events) == (231, 483)\ndb.close()", "out": "Заказов 231 событий 483"}}, glossary:{"word1": {"t": "Образ", "en": "image", "d": "Набор файлов и настроек, на основе которого создают контейнер."}, "word2": {"t": "Контейнер", "en": "container", "d": "Изолированная среда выполнения процесса с собственной файловой системой и сетевыми настройками."}, "word3": {"t": "Том", "en": "volume", "d": "Хранилище данных Docker с жизненным циклом, независимым от отдельного контейнера."}, "word4": {"t": "Порт", "en": "port", "d": "Числовой адрес службы на выбранном сетевом узле."}, "word5": {"t": "Проверка готовности", "en": "healthcheck", "d": "Команда, результат которой помогает определить, можно ли обращаться к сервису."}},

@@ -2,40 +2,16 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Первое сообщение", "В сохранённой копии графика воскресная сумма ниже кассовой. Уточняем дату и выпуск.", "8 марта", "dashboard · v1", "2 486 ₽", "Старая копия"], ["Ищем выпуск", "У завершившейся работы report указан конкретный вход. Текущий график мог читать уже другой файл.", "dashboard · v1", "report", "daily · v1", "8 марта"], ["Возвращаемся к файлу", "У записи создания дневного результата находим имя исходной поставки. Отдельно открываем её содержимое.", "daily · v1", "aggregate", "raw · v1", "Первая поставка"], ["Находим расхождение", "По заказу 1068 значение в первом файле уже неверно. Чек кассы поможет измерить разницу.", "4 460 ₽", "Минус 446 ₽", "4 014 ₽", "Потерян ноль"], ["Ищем читателей", "Первую дневную сводку использовали два выпуска. Один из них ещё не фигурировал в обращении.", "daily · v1", "report и rewards", "График и бонусы", "2 получателя"], ["Проверяем соседний день", "Другой запуск той же программы работал с независимым файлом понедельника. Ошибочная версия не участвовала.", "9 марта", "Отдельный raw", "700 ₽", "Вне цепочки"], ["Смотрим текущий экран", "Из второй воскресной поставки уже выпущен обновлённый график. Историческая копия от этого не изменилась.", "raw · v2", "daily · v2", "dashboard · v2", "6 500 ₽"], ["Остаётся ведомость", "В реестре нет второй версии для лояльности. Нужен новый выпуск и проверка получения.", "bonus · v1", "Кому сообщить", "Отдел лояльности", "1 текущий файл"]];
   const experiment = ["Кому придётся сообщить о проблеме", "Выберите исходный файл, который считаете ошибочным. Посмотрите на все результаты и отдельно на текущие версии читателей.", ["Выход", "Версия", "Состояние"], [["8 марта · v1", [["Сводка", "08 v1", "Заменена"], ["График", "08 v1", "Архив"], ["Бонусы", "08 v1", "Текущая"]], "3 результата, 1 текущий отчёт", "Первую копию читали два отдела. В реестре у команды лояльности пока остаётся старая версия."], ["9 марта · v1", [["Сводка", "09 v1", "Текущая"], ["График", "09 v1", "Текущий"]], "2 результата, 1 текущий отчёт", "Для понедельника в журнале нет выпуска бонусов. Проверять воскресенье по этой цепочке оснований нет."], ["8 марта · v2", [["Сводка", "08 v2", "Текущая"], ["График", "08 v2", "Текущий"]], "2 результата, 1 текущий отчёт", "Если дефект во второй поставке, он попадёт в текущий график. Ведомость всё ещё читает первую версию."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "9.3";
   const parts = [{"n": "01", "name": "Жалоба", "s": [0, 1]}, {"n": "02", "name": "Обратный путь", "s": [2, 3]}, {"n": "03", "name": "Последствия", "s": [4, 5]}, {"n": "04", "name": "Проверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, red, dim, txt, graph}) => {
+    const current=k>=6, c=current?mint:red;
+    return graph([[70,43,current?'raw v2':'raw v1',101,k>=2?c:dim],[193,129,current?'daily v2':'daily v1',123,k?c:dim],
+      [324,45,'dashboard',141,c],[321,218,'bonus · v1',130,k>=4?gold:dim],[69,218,'9 марта',109,k===5?blue:dim]],
+      [[0,1,k>=2?c:null],[1,2,k?c:null],[1,3,k>=4?gold:null]])+
+      txt(70,86,current?'4 460 ₽':k>=3?'446 ₽':'',17,c)+txt(325,86,current?'6 500 ₽':'2 486 ₽',16,c)+
+      (k===5?txt(69,177,'700 ₽',17,blue):k===7?txt(321,176,'Сообщить',16,gold):'');
+  }, [0,3]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -204,7 +180,7 @@ const workshop={
   window.PAGE = {
     id:"de-9-3", short:"DE-09", title:"Откуда взялась неверная сумма", where:"модуль «Дата инженерия», тема 09 «Качество данных и разбор инцидентов», страница 9.3",
     aiData:"Будем читать историю расчётов за два дня создания заказов. Время технического журнала на этой странице указано в UTC. В исходном файле `raw/2026-03-08/v1` сайт передал 446 ₽ вместо 4 460 ₽. С учётом оставшихся 2 040 ₽ в дневной витрине получилось 2 486 ₽. В отчёт и ведомость бонусов ушло одно и то же значение.",
-    scene: {parts, mount, info:"Происхождение суммы", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Происхождение суммы",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Откройте схему зависимостей из проекта dbt. Она подскажет, что отчёт и ведомость бонусов читают дневную витрину. Теперь представьте, что за утро витрина менялась дважды. Схема осталась прежней и не подскажет, успела ли ведомость прочитать вторую версию."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from collections import defaultdict\nfrom lineage_events import events\n\nforward, backward = defaultdict(set), defaultdict(set)\ncompleted = []\nfor event in events():\n    if event[\"eventType\"] != \"COMPLETE\":\n        continue\n    completed.append(event[\"run\"][\"runId\"])\n    for source in event[\"inputs\"]:\n        for target in event[\"outputs\"]:\n            src, dst = source[\"name\"], target[\"name\"]\n            forward[src].add(dst)\n            backward[dst].add(src)\n\ndef walk(start, graph):\n    seen, todo = {start}, [start]\n    while todo:\n        for item in graph[todo.pop()]:\n            if item not in seen:\n                seen.add(item)\n                todo.append(item)\n    return seen - {start}\n\nfile = \"raw/2026-03-08/v1\"\nreport = \"dashboard/2026-03-08/v1\"\nbonus = \"bonus/2026-03-08/v1\"\ncurrent = {\"dashboard/2026-03-08/v2\", \"dashboard/2026-03-09/v1\", bonus}\nprevious = walk(report, backward)\naffected = walk(file, forward)\nprint(\"inputs\", sorted(previous))\nprint(\"all\", sorted(affected))\nprint(\"current\", sorted(affected & current))\nassert len(set(completed)) == 7\nassert previous == {file, \"daily/2026-03-08/v1\"}\nassert affected == {\"daily/2026-03-08/v1\", report, bonus}\nassert affected & current == {bonus}", "out": "inputs ['daily/2026-03-08/v1', 'raw/2026-03-08/v1']\nall ['bonus/2026-03-08/v1', 'daily/2026-03-08/v1', 'dashboard/2026-03-08/v1']\ncurrent ['bonus/2026-03-08/v1']"}}, glossary:{"word1": {"t": "Происхождение данных", "en": "Data lineage", "d": "Связи между результатами, работами и входами, по которым их получили."}, "word2": {"t": "Идентификатор запуска", "en": "Run ID", "d": "Обозначение отдельного выполнения работы."}, "word3": {"t": "Пространство имён", "en": "Namespace", "d": "Область, в которой имя объекта однозначно его определяет."}, "word4": {"t": "Словарь смежности", "en": "Adjacency map", "d": "Структура для поиска соседних узлов графа по одному узлу."}},

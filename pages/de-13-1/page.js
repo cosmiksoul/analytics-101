@@ -2,40 +2,15 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Исходные оплаты", "Владелец создаёт таблицу и запрос, который сворачивает покупки в итог за день.", "Две покупки", "Группировка по дню", "6 500 ₽", "1 строка"], ["Запись", "Загрузчик вставляет две оплаты. Операция чтения ему не требуется.", "de13_loader", "INSERT", "2 строки", "Принято"], ["Читатель", "Аналитик получает доступ к схеме и право читать итог.", "de13_reader", "SELECT daily", "2 оплаты", "6 500 ₽"], ["Прежняя работа", "Читатель остался в группе поддержки. Её права наследуются.", "de13_support", "SELECT receipt", "Видны коды", "Лишнее право"], ["Прямой отзыв", "Убрали прямую выдачу. Группа всё ещё открывает исходные строки.", "REVOKE SELECT", "Группа осталась", "2 строки", "Не помогло"], ["Смена назначения", "Убираем ненужное членство после проверки обязанностей.", "Читатель", "REVOKE de13_support", "Только daily", "Путь закрыт"], ["Отрицательный тест", "Под читателем обращаемся к исходной таблице. Ловим именно ошибку прав.", "SELECT receipt", "Проверка прав", "Отказ", "42501"], ["Положительный тест", "Дневной итог по-прежнему читается. Полезный доступ сохранён.", "SELECT daily", "2 оплаты", "6 500 ₽", "Готово"]];
   const experiment = ["Что разрешено читателю", "Проследите, каким путём приходит право читать подробности. Во всех вариантах есть доступ к схеме и представлению.", ["Проверка", "Результат"], [["Есть группа", [["Прямой SELECT", "Нет"], ["Поддержка", "Да"], ["Чтение receipt", "2 строки"], ["Чтение daily", "6 500 ₽"]], "Лишний доступ", "Членство даёт доступ даже без прямой выдачи."], ["Два пути", [["Прямой SELECT", "Да"], ["Поддержка", "Да"], ["Чтение receipt", "2 строки"], ["Чтение daily", "6 500 ₽"]], "Потребуются два изменения", "Одного отзыва будет недостаточно. Оставшееся разрешение продолжит действовать."], ["Только прямой", [["Прямой SELECT", "Да"], ["Поддержка", "Нет"], ["Чтение receipt", "2 строки"], ["Чтение daily", "6 500 ₽"]], "Нужен отзыв SELECT", "Группы больше нет, но разрешение выдали напрямую."], ["Только итог", [["Прямой SELECT", "Нет"], ["Поддержка", "Нет"], ["Чтение receipt", "Отказ"], ["Чтение daily", "6 500 ₽"]], "Совпало с матрицей", "Исходные строки закрыты, представление остаётся доступным."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "13.1";
   const parts = [{"n": "01", "name": "Роли", "s": [0, 1]}, {"n": "02", "name": "Объекты", "s": [2, 3]}, {"n": "03", "name": "Ошибка", "s": [4, 5]}, {"n": "04", "name": "Сверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, red, dim, appear, mark, graph}) => {
+    const leak=k===3||k===4;
+    return graph([[83,36,'reader',136,k===2||k===7?mint:blue],[318,36,'loader',136,k===1?gold:violet],[198,132,k===4?'Группа':'support',139,leak?red:dim],
+      [83,228,'daily',136,mint],[318,228,'receipt',136,k===6?red:gold]],
+      [[0,3,mint],[1,4,violet],[0,2,leak?red:null],[2,4,leak?red:null]])+
+      (k>=5?appear(mark(152,90,false)+mark(83,133)):'');
+  }, [3,4]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -199,7 +174,7 @@ const workshop={
   window.PAGE = {
     id:"de-13-1", short:"DE-13", title:"Кто может прочитать витрину", where:"модуль «Дата инженерия», тема 13 «Доступ, хранение и восстановление», страница 13.1",
     aiData:"Разделим работу между тремя ролями. Владелец создаёт таблицу и представление. Загрузчик записывает новые оплаты. Читатель запрашивает итог. Проверять будем только эти операции в отдельной учебной схеме. Список ожиданий есть в `matrix.csv`.",
-    scene: {parts, mount, info:"Доступ к витрине", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Доступ к витрине",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"У магазина есть таблица с двумя оплатами за 8 марта. В ней видны суммы 4 460 и 2 040 ₽ и два учебных кода покупателей. Вы хотите выдать читателю одну строку с датой, числом покупок и суммой 6 500 ₽. Изменять исходные строки ему тоже незачем."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "GRANT USAGE ON SCHEMA de13 TO de13_reader;\nGRANT SELECT ON de13.daily TO de13_reader;"}, "sample2": {"title": "Запрос SQL", "lang": "sql", "code": "REVOKE SELECT ON de13.receipt FROM de13_reader;\nSET LOCAL ROLE de13_reader;\nSELECT current_user, count(*) FROM de13.receipt;\nRESET ROLE;"}, "sample3": {"title": "Запрос SQL", "lang": "sql", "code": "SELECT has_schema_privilege('de13_reader', 'de13', 'USAGE') AS use_schema,\n       has_table_privilege('de13_reader', 'de13.daily', 'SELECT') AS report,\n       has_table_privilege('de13_reader', 'de13.receipt', 'SELECT') AS details;"}, "sample4": {"title": "Команды терминала", "lang": "text", "code": "psql -X -v ON_ERROR_STOP=1 -d shop -f access.sql"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "direct = {\"daily\"}\ngroups = {\"support\": {\"receipt\"}}\nmember = {\"support\"}\n\ndef visible():\n    return direct.union(*(groups[name] for name in member))\n\nprint(\"До\", sorted(visible()))\ndirect.discard(\"receipt\")\nprint(\"Прямой отзыв\", sorted(visible()))\nassert \"receipt\" in visible()\nmember.remove(\"support\")\nprint(\"Без группы\", sorted(visible()))\nassert visible() == {\"daily\"}", "out": "До ['daily', 'receipt']\nПрямой отзыв ['daily', 'receipt']\nБез группы ['daily']"}}, glossary:{"word1": {"t": "Роль", "en": "role", "d": "Субъект, которому PostgreSQL может назначить права на объекты."}, "word2": {"t": "Владелец", "en": "owner", "d": "Роль, которая управляет созданным объектом и его разрешениями."}, "word3": {"t": "Схема", "en": "schema", "d": "Именованное пространство для таблиц, представлений и других объектов базы."}, "word4": {"t": "Представление", "en": "view", "d": "Сохранённый запрос, к результату которого обращаются как к таблице."}, "word5": {"t": "Отрицательная проверка", "en": "negative test", "d": "Тест, который подтверждает отказ при определённом действии по ожидаемой причине."}},

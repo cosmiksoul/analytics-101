@@ -2,40 +2,16 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Запуск импорта", "Для очередной попытки подготовлены отдельные приёмники. Ожидаются три заказа на 9 360 ₽.", "PrepareBatch", "Новая попытка", "ImportOrders", "3 строки"], ["Чтение текста", "Пока сумма хранится текстом. Все три строки читаются, включая последнюю букву O.", "incoming.csv", "Flat File Source", "3 текстовых суммы", "Без отказа"], ["Верная запись", "Первая сумма состоит из цифр. После преобразования она попадёт в основной приёмник.", "1017 · 2860", "Data Conversion", "Число 2860", "1 принято"], ["Второй заказ", "У вазы сумма тоже преобразуется успешно. Теперь в основной таблице два заказа.", "1082 · 2040", "Data Conversion", "Число 2040", "Всего 4 900 ₽"], ["Третья строка", "Вместо последнего нуля оказалась буква. Это ошибка преобразования поля суммы.", "1068 · 446O", "Преобразовать в DT_I4", "Ошибка поля", "1 отказ"], ["Перенаправление", "Проблемная запись уходит в отдельную таблицу. Приёмник сохраняет исходный текст для разбора.", "Redirect Row", "RejectedOrders", "Строка 3 · 1068", "2 + 1 = 3"], ["Контроль поставки", "Задача импорта завершилась. Проверка вернула ноль из-за одной отклонённой строки.", "CheckBatch", "4 900 вместо 9 360", "BatchOK = 0", "Публикации нет"], ["Исправленная версия", "Поставщик подтвердил сумму 4 460 ₽. Импорт новой попытки заполнил все три строки.", "Новый файл", "Повторить проверку", "BatchOK = 1", "9 360 ₽"]];
   const experiment = ["Как изменится решение о публикации", "Выберите ветку ошибки и порядок задач. Число принятых относится к учебной модели до возможного отката. При ошибочном порядке показана сумма, которую увидит менеджер.", ["Вариант", "Принято", "В отказах", "Итог"], [["Redirect Row", [["Импорт", "2", "1", "4 900"], ["Сверка", "2", "1", "Стоп"]], "Данные удержаны", "Два заказа готовы, один лежит в отдельном приёмнике. Правило требует три успешных записи."], ["Fail Component", [["До ошибки", "2", "0", "4 900"], ["Строка 3", "2", "0", "Ошибка"]], "Задача прервана", "В модели первые две строки дошли до приёмника. В реальной базе проверьте, были ли они подтверждены."], ["Потерять строку", [["Импорт", "2", "0", "4 900"], ["Сверка", "2", "0", "Стоп"]], "Строки не сходятся", "В исходнике три заказа. Если учтены только два и отклонённых нет, одна строка потеряна."], ["Сначала Publish", [["Импорт", "2", "1", "4 900"], ["Публикация", "2", "1", "4 900"], ["Сверка", "2", "1", "Поздно"]], "В отчёте 4 900 ₽", "Нарушен порядок задач. Проверка сработала после обновления отчёта, разница 4 460 ₽ уже видна."], ["Исправленный файл", [["Импорт", "3", "0", "9 360"], ["Сверка", "3", "0", "Успех"]], "Можно публиковать", "У новой попытки три разных номера и точная сумма. Результат предыдущей попытки не подмешивался."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "5.5";
   const parts = [{"n": "01", "name": "Управление", "s": [0, 1]}, {"n": "02", "name": "Строки", "s": [2, 3]}, {"n": "03", "name": "Ошибка", "s": [4, 5]}, {"n": "04", "name": "Публикация", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, red, dim, path, txt, appear, graph}) => {
+    const err=k>=4&&k<7;
+    return graph([[85,38,k?'incoming.csv':'PrepareBatch',146,blue],[85,133,k===6?'Проверка':'DT_I4',112,violet],
+      [293,81,'Принято · '+[0,0,1,2,2,2,2,3][k],152,mint],[293,193,'Отказ · '+(err?1:0),152,err?red:dim]],
+      [[0,1,blue],[1,2,mint],[1,3,err?red:null]])+
+      appear(txt(83,218,k===5?'1068':err?'446O':k===7?'4460':k===3?'2040':'2860',25,err?red:mint,126))+
+      (k===4?path('M99 238h20',red,3):'');
+  }, [4,6]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -219,7 +195,7 @@ const workshop = {
   window.PAGE = {
     id:"de-5-5", short:"DE-05", title:"Как читать пакет SSIS", where:"модуль «Дата инженерия», тема 05 «Как получать изменения из источников», страница 5.5",
     aiData:"В архиве есть карта учебного пакета `SalesImport` и файл `incoming.csv`. На входе три строки без учёта заголовка. В первой заказ 1017 на 2 860 ₽, во второй 1082 на 2 040 ₽. В третьей заказ 1068. В поле `amount_text` у него записано `446O`. Последний символ — латинская буква O.",
-    scene: {parts, mount, info:"Как читать SSIS", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Как читать SSIS",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"SQL Server Integration Services, или SSIS, позволяет собирать загрузку из связанных задач. В одной задаче можно открыть файл, преобразовать поля и отправить записи в таблицу. При этом отдельные строки с ошибками могут уйти в другой приёмник. По одной отметке об окончании импорта нельзя понять, что произошло со всеми заказами."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import csv\nimport json\nfrom pathlib import Path\n\nplan = json.loads(Path(\"package-map.json\").read_text(encoding=\"utf-8\"))\nwith Path(plan[\"input\"]).open(newline=\"\", encoding=\"utf-8\") as f:\n    source = list(csv.DictReader(f))\n\ndef simulate(rows, route):\n    stage, rejects = [], []\n    completed = True\n    for row in rows:\n        text = row[\"amount_text\"]\n        if not (text.isascii() and text.isdigit() and int(text) <= 2147483647):\n            if route == \"Fail Component\":\n                completed = False\n                break\n            if route == \"Redirect Row\":\n                rejects.append((row[\"line\"], row[\"id\"], text))\n            continue\n        stage.append((int(row[\"id\"]), int(text)))\n\n    expected = plan[\"control\"]\n    total = sum(amount for _, amount in stage)\n    eligible = (completed and not rejects\n                and len(rows) == len(stage) == expected[\"rows\"]\n                and len({key for key, _ in stage}) == len(stage)\n                and total == expected[\"total\"])\n    print(route, \"завершён:\", completed, \"принято:\", len(stage), \"отклонено:\", len(rejects),\n          \"сумма:\", total, \"публикация:\", eligible)\n    return eligible, rejects\n\nallowed, errors = simulate(source, plan[\"error_route\"])\nassert not allowed and errors == [(\"3\", \"1068\", \"446O\")]\nassert not simulate(source, \"Fail Component\")[0]\nassert not simulate(source, \"discard\")[0]\n\n# Для новой попытки поставщик подтвердил сумму документом.\ncorrected = [dict(row) for row in source]\ncorrected[2][\"amount_text\"] = \"4460\"\nassert simulate(corrected, \"Redirect Row\")[0]", "out": "Redirect Row завершён: True принято: 2 отклонено: 1 сумма: 4900 публикация: False\nFail Component завершён: False принято: 2 отклонено: 0 сумма: 4900 публикация: False\ndiscard завершён: True принято: 2 отклонено: 0 сумма: 4900 публикация: False\nRedirect Row завершён: True принято: 3 отклонено: 0 сумма: 9360 публикация: True"}}, glossary:{"word1": {"t": "Пакет SSIS", "en": "SSIS package", "d": "Набор задач, подключений и правил выполнения загрузки."}, "word2": {"t": "Поток управления", "en": "Control flow", "d": "Схема задач и условий перехода между ними."}, "word3": {"t": "Поток данных", "en": "Data flow", "d": "Путь записей через источник, преобразования и приёмники."}, "word4": {"t": "Выход ошибок", "en": "Error output", "d": "Путь для строк, на которых компонент обнаружил ошибку или усечение."}, "word5": {"t": "Контрольная точка", "en": "Checkpoint", "d": "Сохранённое состояние выполнения пакета на уровне потока управления."}},

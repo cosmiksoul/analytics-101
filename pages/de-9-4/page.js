@@ -2,40 +2,20 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Сверка остановила выпуск", "Контроль отличился от утреннего расчёта на стоимость одного заказа. Причина пока не подтверждена.", "07:18 · 2 040 ₽", "Контроль 6 500 ₽", "Разница 4 460 ₽", "42 минуты"], ["Сохраняем прежний срез", "Читатели видят проверенную дату. Бонусы приостановлены, назначено следующее сообщение.", "07:22", "Срез до 11 марта", "9 360 ₽", "Выдача закрыта"], ["Сравниваем времена", "Список файлов получен до появления сайта. Одного чтения каталога оказалось недостаточно.", "07:12 · 2 файла", "07:14 · пришёл web", "В журнале нет 1068", "Найден пропуск"], ["Подтверждаем вход", "Проверили версию и дату файла сайта. К 07:36 снова доступны все три части.", "2 отделения", "Добавить сайт", "3 именных файла", "24 минуты"], ["Собираем отдельно", "Расчёт одной даты завершается в 07:42. Пользователи всё ещё читают прежний срез.", "07:36", "6 минут расчёта", "Кандидат 6 500 ₽", "Без выдачи"], ["Проверяем строки", "У отменённого 1017 сохранился нулевой вклад. Два остальных заказа дают контрольную сумму.", "3 ключа", "2 040 + 0 + 4 460", "Сверка в 07:47", "Совпало"], ["Переключаем", "Обновляем указатель и открываем привычное представление от лица читателя.", "07:47", "Версия 1 → 2", "07:49 · 6 500 ₽", "Есть доступ"], ["Подтверждаем восстановление", "Проверяем выгрузку для бонусов и передаём время среза аналитику. До открытия магазина остаётся восемь минут.", "07:49", "Проверка выдачи", "07:52 · сообщение", "8 минут"]];
   const experiment = ["На что хватит оставшегося времени", "Сейчас 07:36. На каждый день уходит шесть минут, сверка занимает пять минут на весь выбранный набор, переключение две, проверка чтения и сообщение три. Выберите следующий шаг.", ["Операция", "Минут", "Готово к"], [["Один день со сверкой", [["Расчёт", "6", "07:42"], ["Сверка", "5", "07:47"], ["Переход", "2", "07:49"], ["Подтверждение", "3", "07:52"]], "Запас 8 минут", "Только один день зависит от потерянного файла. При заданных условиях весь план помещается до открытия."], ["Вся неделя по очереди", [["Расчёт", "42", "08:18"], ["Сверка", "5", "08:23"], ["Переход", "2", "08:25"], ["Подтверждение", "3", "08:28"]], "Опоздание на 28 минут", "Остальные шесть дней уже сверены и не зависят от воскресенья. Их повтор не даёт дополнительных гарантий в этом сценарии."], ["Проверить только итог", [["Расчёт", "6", "07:42"], ["Сумма", "1", "07:43"], ["Переход", "2", "07:45"], ["Подтверждение", "3", "07:48"]], "Подмена ключа не замечена", "Выиграли четыре минуты. При замене нулевого заказа чужим номером итог останется 6 500 ₽. Открывать такую версию нельзя."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "9.4";
   const parts = [{"n": "01", "name": "Обнаружение", "s": [0, 1]}, {"n": "02", "name": "Границы", "s": [2, 3]}, {"n": "03", "name": "Пересчёт", "s": [4, 5]}, {"n": "04", "name": "Подтверждение", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, gold, red, ink, dim, rail, navy, each, repeat, dot, txt, appear, track, mark}) => {
+    const minute=[18,22,14,36,42,47,49,52][k];
+    const point=m=>[120+79*Math.sin(Math.PI*m/30),130-79*Math.cos(Math.PI*m/30)];
+    const [x,y]=point(minute), c=k<3?red:k<6?gold:mint;
+    return dot(120,130,100,rail,navy)+repeat(12,i=>{
+      const [a,b]=point(i*5);
+      return dot(a,b,2.5,i?dim:gold);
+    })+track('M120 51 A79 79 0 '+(minute>30?1:0)+' 1 '+x+' '+y,c,0,6)+
+      txt(120,118,'07:'+minute,27,c)+txt(120,159,'до 08:00',16,dim)+
+      each(['Север','Юг','Сайт'],(s,i)=>txt(280,73+57*i,s,17,ink,99)+
+        appear(i===2&&k<2?txt(358,187,'?',22,gold):mark(358,73+57*i,i<2||k>=3),i*.12));
+  }, [2]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -205,7 +185,7 @@ const workshop={
   window.PAGE = {
     id:"de-9-4", short:"DE-09", title:"Как восстановить отчёт после сбоя", where:"модуль «Дата инженерия», тема 09 «Качество данных и разбор инцидентов», страница 9.4",
     aiData:"Опись обещает три части за 8 марта. У каждого отделения один заказ. У севера есть 1082 с оплатой 2 040 ₽. У юга есть 1017, его отменили, вклад в сумму равен нулю. Для сайта ожидается заказ 1068 с оплатой 4 460 ₽. В утренней сборке присутствуют только север и юг.",
-    scene: {parts, mount, info:"Восстановление отчёта", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Восстановление отчёта",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Вчерашняя версия за 8 марта показывает 9 360 ₽. Она проверена на момент до начала 11 марта. С тех пор отменили покупку на 2 860 ₽, поэтому выдавать вчерашний результат за свежий нельзя. Утреннюю версию на начало 12 марта тоже пока открывать нельзя, поскольку она расходится с контролем."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nfrom contextlib import closing\n\ncontrol = {1082: 2040, 1017: 0, 1068: 4460}\nparts = {\"north\", \"south\", \"web\"}\n\ndef prepare(db, rows):\n    if {p for p, _, _ in rows} != parts or len(rows) != len(parts):\n        return \"incomplete\"\n    values = {i: amount for _, i, amount in rows}\n    if len(values) != len(rows) or values != control:\n        return \"bad keys or amounts\"\n    total = sum(values.values())\n    assert total == 6500\n    with db:\n        db.execute(\"insert into versions values (2,'2026-03-12',?)\", (total,))\n    return \"ready\"\n\ndef switch(db, old, new):\n    with db:\n        cur = db.execute(\"update active set rev=? where rev=?\", (new, old))\n        if cur.rowcount != 1:\n            raise ValueError(\"another release\")\n\ndef read(path):\n    with closing(sqlite3.connect(path.as_uri() + \"?mode=ro\", uri=True)) as ro:\n        return ro.execute(\"select cut, amount from report\").fetchone()\n\nwith TemporaryDirectory() as tmp:\n    path = Path(tmp) / \"training.sqlite\"\n    with closing(sqlite3.connect(path)) as db:\n        db.execute(\"pragma foreign_keys=on\")\n        db.executescript(\"\"\"\n        create table versions(rev int primary key, cut text, amount int);\n        insert into versions values (1,'2026-03-11',9360);\n        create table active(rev int references versions);\n        insert into active values (1);\n        create view report as select '2026-03-08' day, cut, amount\n          from versions join active using(rev);\n        \"\"\")\n        good = [(\"north\",1082,2040), (\"south\",1017,0), (\"web\",1068,4460)]\n        wrong = [good[0], (\"south\",9999,0), good[2]]\n        for rows in [good[:2], wrong, good]:\n            print(prepare(db, rows), read(path))\n            assert read(path)[1] == 9360\n        for old, new, expected in [(1,2,6500), (2,1,9360)]:\n            switch(db, old, new)\n            print(\"active\", new, read(path))\n            assert read(path)[1] == expected", "out": "incomplete ('2026-03-11', 9360)\nbad keys or amounts ('2026-03-11', 9360)\nready ('2026-03-11', 9360)\nactive 2 ('2026-03-12', 6500)\nactive 1 ('2026-03-11', 9360)"}}, glossary:{"word1": {"t": "Инцидент", "en": "Incident", "d": "Нарушение ожидаемого качества или доступности, при котором требуется согласованная реакция команды."}, "word2": {"t": "Транзакция", "en": "Transaction", "d": "Группа операций с возможностью подтвердить изменения или отменить их вместе."}, "word3": {"t": "Точка сохранения", "en": "Savepoint", "d": "Метка внутри транзакции для возврата части сделанных изменений."}, "word4": {"t": "Разбор", "en": "Postmortem", "d": "Анализ обстоятельств происшествия, последствий, обнаружения и мер против повтора."}},

@@ -2,40 +2,16 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Чек на вазу", "Надёжный пример начинается с независимой суммы кассы. По этому номеру можно проверить обе версии.", "1082", "Чек", "2 040 ₽", "1 позиция"], ["Старая запись", "Первая схема обещает целые рубли. Валюта и единица указаны отдельно.", "v1 · RUB", "ruble", "2040", "Совпало"], ["Новое свойство", "В файл добавлено имя терминала. Обязательные значения сохранились, а читатель выбирает поля по имени.", "terminal", "Допустимо", "2040", "Принимаем"], ["Пропало поле", "Вместо amount появилось total. У читателя больше нет необходимого свойства.", "amount → total", "Проверка схемы", "Нет amount", "Карантин"], ["Тихая смена единиц", "Название и тип прежние, а число выросло в сто раз. Описание структуры пока подходит.", "v1 · ruble", "2040 → 204000", "Целое число", "Тип подходит"], ["Сверка с чеком", "Контроль кассы по-прежнему содержит 2 040 ₽. Новая запись первой версии не проходит сверку.", "204 000 ₽", "Сравнить с 2 040 ₽", "Лишние 201 960 ₽", "Карантин"], ["Явная версия", "Поставщик прислал вторую версию с полем единицы kopeck. Для этой записи контроль переводим в копейки.", "v2 · kopeck", "2 040 × 100", "204 000 коп.", "Совпало"], ["Две модели", "Бухгалтерия продолжает читать рубли. Мобильный отчёт уже читает копейки и показывает ту же цену.", "amount_rub", "amount_kop", "Одна цена", "2 040 ₽"]];
   const experiment = ["Что делать с записью", "Выберите изменение и определите, где оно обнаружится. Для всех вариантов проверяем один контрольный заказ 1082.", ["Поле", "Ожидаем", "Получили"], [["Добавили terminal", [["amount", "2040", "2040"], ["terminal", "Необязательно", "desk2"]], "Принять v1", "Читатель выбирает поля по имени. Дополнительное свойство разрешено договором."], ["Переименовали amount", [["amount", "2040", "Нет"], ["total", "Не задано", "2040"]], "Карантин на входе", "Нет обязательного имени. Совпадающее значение другой колонки не подтверждает её смысл."], ["Изменили только число", [["unit", "ruble", "ruble"], ["amount", "2040", "204000"]], "Карантин после сверки", "Структура подходит, но цена в рублях завышена в сто раз."], ["Прислали v2", [["version", "2", "2"], ["unit", "kopeck", "kopeck"], ["amount", "204000", "204000"]], "Принять как v2", "Новая комбинация согласована. Значение подходит второй модели, старую она не заменяет."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "9.2";
   const parts = [{"n": "01", "name": "Образец", "s": [0, 1]}, {"n": "02", "name": "Структура", "s": [2, 3]}, {"n": "03", "name": "Смысл", "s": [4, 5]}, {"n": "04", "name": "Переход", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, red, txt, badge, appear, track, table}) => {
+    const wrong=k===4||k===5, v2=k>=6;
+    if(!k) return badge(200,65,209,'Заказ 1082',blue)+track('M200 84V139',mint)+txt(200,174,'2 040 ₽',34,mint);
+    return badge(200,32,146,v2?'v2 · kopeck':'v1 · ruble',blue)+
+      table([['Поле','Значение'],[k===3?['total',red]:'amount',[wrong||v2?'204 000':'2 040',wrong?gold:mint]],k===2?['terminal',['Допустимо',mint]]:['currency','RUB']],[148,183],72,38)+
+      appear(k===3?badge(200,226,243,'Нет поля amount',red):
+        txt(200,225,k===4?'Тип · integer':wrong?'204 000 ≠ 2 040 ₽':k===7?'2 040 ₽':v2?'204 000 ÷ 100 = 2 040 ₽':'2 040 ₽',23,wrong?red:mint),.23);
+  }, [3,5]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -212,7 +188,7 @@ const workshop = {
   window.PAGE = {
     id:"de-9-2", short:"DE-09", title:"Контракт с поставщиком", where:"модуль «Дата инженерия», тема 09 «Качество данных и разбор инцидентов», страница 9.2",
     aiData:"По договору одна поставка содержит оплаченные заказы за день создания. Срез составляем на начало 12 марта по последнему событию строго до этой границы. Заказ 1017 уже отменён. Остаются два номера. У 1082 ожидаем 2 040 ₽, у 1068 — 4 460 ₽. Ожидаемая сумма по файлу равна 6 500 ₽.",
-    scene: {parts, mount, info:"Контракт с поставщиком", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Контракт с поставщиком",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Поле `amount` в базе имеет целый тип. По нему можно решить, как хранить значение, но невозможно определить, за что заплатил покупатель и в каких единицах измерена сумма. В том же формате могут прийти цена одной штуки, сумма позиций до скидки или итог чека."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Структура JSON", "lang": "text", "code": "{\"version\":1,\"order_id\":1082,\"currency\":\"RUB\",\"unit\":\"ruble\",\"amount\":2040}"}, "sample2": {"title": "Конфигурация YAML", "lang": "text", "code": "- name: amount_kop\n  data_type: bigint\n  description: Kopecks"}, "sample3": {"title": "Команды Bash", "lang": "bash", "code": "python -m pip install -r requirements.txt\npython project.py\ncd shop_92\ndbt build --profiles-dir ."}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import json\n\nreference = {1082: 2040, 1068: 4460}\nbase = json.loads('{\"version\":1,\"order_id\":1082,\"currency\":\"RUB\",'\n                  '\"unit\":\"ruble\",\"amount\":2040}')\n\ndef verify(row):\n    if not set(base) <= row.keys():\n        return \"schema\"\n    version = row[\"version\"]\n    if type(version) is not int or version not in (1, 2):\n        return \"schema\"\n    unit, factor = (\"ruble\", 1) if version == 1 else (\"kopeck\", 100)\n    if row[\"currency\"] != \"RUB\" or row[\"unit\"] != unit:\n        return \"schema\"\n    key, amount = row[\"order_id\"], row[\"amount\"]\n    if type(key) is not int or key < 1 or type(amount) is not int or amount < 0:\n        return \"schema\"\n    if key not in reference or amount != reference[key] * factor:\n        return \"control\"\n    return f\"v{version}\"\n\nrenamed = base.copy()\nrenamed[\"total\"] = renamed.pop(\"amount\")\nfor case, row, result in [\n    (\"extra\", base | {\"terminal\": \"desk2\"}, \"v1\"),\n    (\"renamed\", renamed, \"schema\"),\n    (\"wrong unit\", base | {\"unit\": \"kopeck\"}, \"schema\"),\n    (\"silent\", base | {\"amount\": 204000}, \"control\"),\n    (\"new\", base | {\"version\": 2, \"unit\": \"kopeck\", \"amount\": 204000}, \"v2\"),\n]:\n    print(case, verify(row))\n    assert verify(row) == result", "out": "extra v1\nrenamed schema\nwrong unit schema\nsilent control\nnew v2"}}, glossary:{"word1": {"t": "Контракт данных", "en": "Data contract", "d": "Соглашение о структуре, смысле, сроках и порядке изменения набора."}, "word2": {"t": "Контракт модели", "en": "Model contract", "d": "Описание имён и типов столбцов, которым должен соответствовать результат модели."}, "word3": {"t": "Карантин", "en": "Quarantine", "d": "Отдельное хранение непроверенной поставки с указанием причины остановки."}, "word4": {"t": "Контрольный пример", "en": "Reference example", "d": "Проверочный вход с заранее известным ожидаемым ответом."}},

@@ -2,40 +2,27 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Заказов много", "За 180 дней покупатели оформили 180 000 заказов. Для одного клиента нужна всего неделя.", "Клиент 108", "8–14 марта", "7 заказов", "180 000 строк"], ["Без указателя", "Первый план проверяет всю таблицу. Строки остальных покупателей не входят в сумму.", "Seq Scan", "433 + 714", "1 147 обращений", "7 совпадений"], ["Корень дерева", "В индексе сначала указан покупатель. По границам ключей выбираем нужную ветвь.", "108, 8 марта", "Поиск от корня", "Ветка с клиентом 108", "Нижняя граница"], ["Лист индекса", "Ключи за неделю идут подряд. На 15 марта диапазон заканчивается.", "108, 8 марта", "Читать до 15 марта", "Адреса заказов", "7 ключей"], ["Переход в таблицу", "Цены в индексе нет. Собираем адреса, чтобы прочитать нужные страницы вместе.", "Карта адресов", "Bitmap Heap Scan", "7 страниц таблицы", "21 580 ₽"], ["Учёт индекса", "В счётчике верхнего узла уже учтены обращения к дереву. Складываем попадания и чтения.", "7 попаданий", "Ещё 3 чтения", "10 обращений", "Было 1 147"], ["Частый клиент", "Клиент 7 покупает по 400 раз в день. Его заказы обнаруживаются на всех страницах.", "400 × 180", "72 000 заказов", "1 147 страниц данных", "40% заказов"], ["Цена поиска", "К таблице прибавим обращения к индексу. Для широкого фильтра работы по этому показателю стало больше.", "1 147 страниц", "Добавить 63 обращения", "1 210 обращений", "Было 1 147"]];
   const experiment = ["Какой диапазон придётся просмотреть", "В модели на каждой странице ровно сто заказов. Сравните ключи в диапазоне до проверки остальных условий и число страниц с нужными суммами.", ["Порядок полей", "Ключей", "Страниц данных"], [["108 за неделю", [["Клиент и дата", "7", "7"], ["Дата и клиент", "7 000", "7"]], "7 покупок", "Фильтр по клиенту превращает семь тысяч ключей недели в семь покупок. При первом порядке они идут подряд."], ["7 за неделю", [["Клиент и дата", "2 800", "70"], ["Дата и клиент", "7 000", "70"]], "2 800 покупок", "Даты те же. Покупки клиента 7 нашлись на всех семидесяти условных страницах недели."], ["7 за весь период", [["Клиент и дата", "72 000", "1 800"], ["Дата и клиент", "180 000", "1 800"]], "72 000 покупок", "Второй диапазон включает всё дерево модели. Обоим порядкам нужны все страницы данных."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "4.1";
   const parts = [{"n": "01", "name": "Запрос", "s": [0, 1]}, {"n": "02", "name": "Дерево", "s": [2, 3]}, {"n": "03", "name": "Таблица", "s": [4, 5]}, {"n": "04", "name": "Сравнение", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, ink, dim, rail, navy, repeat, path, box, dot, txt, badge, appear, track, bars, stack}) => {
+    const many=k>=6;
+    if(k===0) return txt(200,25,'Заказы клиента 108',18,blue)+
+      repeat(7,i=>txt(38+i*54,92,8+i,18,mint)+stack(38+i*54,159,43,1,blue))+
+      track('M25 199H375',mint)+txt(200,231,'8–14 марта · 7 заказов',18,mint);
+    if(k===1||k===6) return txt(200,24,k===1?'Последовательное чтение':'Клиент 7 · 40% заказов',18,ink)+
+      repeat(24,i=>{const x=32+i%8*48, y=61+Math.floor(i/8)*53;
+        return appear(box(x-18,y-12,36,42,gold,gold+'1f',4)+
+          repeat(3,j=>path('M'+(x-11)+' '+(y+10*j)+'h22',j===1&&k===6?mint:gold,2)),i*.019);
+      })+txt(200,240,'Все 1 147 страниц',18,gold);
+    if(k===5||k===7) return bars([['Без индекса',1147,blue],['С индексом',many?1210:10,many?gold:mint]]);
+    return txt(200,22,'Индекс по клиенту и дате',18,ink)+
+      path('M200 55V75M66 99V75H334V99')+path('M200 75V99')+
+      track('M200 56V75H66V99',mint)+dot(200,49,9,blue,navy)+
+      repeat(3,i=>badge(66+i*134,110,99,i?'…':'108',!i?mint:dim,30))+
+      (k>=3?track('M66 125V154H350',mint,.24):'')+
+      repeat(7,i=>stack(38+i*54,208,43,3,k<4?rail:mint))+
+      txt(200,246,k===2?'От 8 марта':k===3?'До 15 марта':'7 страниц с совпадениями',18,k<4?dim:mint);
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -215,7 +202,7 @@ const workshop = {
   window.PAGE = {
     id:"de-4-1", short:"DE-04", title:"Страницы и индексы", where:"модуль «Дата инженерия», тема 04 «Как база выполняет запрос», страница 4.1",
     aiData:"Увеличим учебный магазин до 180 000 заказов. Суммы возьмём из чеков 8 марта, а номера заказов и клиентов сгенерируем заново. У нас 180 дней с 1 января по 29 июня 2026 года, по 1 000 покупок в день. Все заказы оплачены. Вместо одного огромного покупателя представьте агрегатор, через которого магазин принимает часть заказов.",
-    scene: {parts, mount, info:"Поиск по индексу", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Поиск по индексу",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"В таблице заказы лежат примерно в порядке поступления. Между двумя покупками одного человека успевают пройти сотни чужих заказов. Если искать по номеру покупателя без подходящего указателя, можно просмотреть всю таблицу ради семи строк."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "CREATE INDEX by_client_day ON orders(buyer,day)"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from bisect import bisect_left\n\n# Порядок строк в таблице задаёт n. В условной странице по 100 строк.\ndef order(n):\n    slot = (37*n + 17) % 1000\n    buyer = 7 if slot < 400 else slot - 300\n    return buyer, n//1000, n\n\nrows = [order(n) for n in range(180_000)]\nby_buyer = sorted(rows)\nby_day = sorted((day, buyer, n) for buyer, day, n in rows)\n\ndef lookup(buyer, start, stop):\n    lo = bisect_left(by_buyer, (buyer, start))\n    hi = bisect_left(by_buyer, (buyer, stop))\n    hits = [n for _, _, n in by_buyer[lo:hi]]\n    pages = {n//100 for n in hits}\n    a = bisect_left(by_day, (start,))\n    b = bisect_left(by_day, (stop,))\n    other = [n for _, key, n in by_day[a:b] if key == buyer]\n    assert hits == other\n    total = sum((2040, 2860, 4460)[(n+17)%3] for n in hits)\n    return len(hits), b-a, len(pages), total\n\nnarrow = lookup(108, 66, 73)\nwide = lookup(7, 0, 180)\nprint(\"Клиент, дата | Дата | Страницы данных | Сумма\")\nprint(*narrow)\nprint(*wide)\nassert narrow == (7, 7000, 7, 21580)\nassert wide == (72000, 180000, 1800, 224640000)", "out": "Клиент, дата | Дата | Страницы данных | Сумма\n7 7000 7 21580\n72000 180000 1800 224640000"}}, glossary:{"word1": {"t": "Страница", "en": "Page", "d": "Блок фиксированного размера, с которым работает база."}, "word2": {"t": "Индекс", "en": "Index", "d": "Отдельная структура для поиска записей по выбранным полям."}, "word3": {"t": "Буфер", "en": "Buffer", "d": "Область памяти, в которой база удерживает прочитанную страницу."}, "word4": {"t": "Лист индекса", "en": "Leaf page", "d": "Страница нижнего уровня дерева с ключами и указателями к строкам таблицы."}, "word5": {"t": "Табличная куча", "en": "Heap", "d": "Основная область хранения строк таблицы в PostgreSQL."}},

@@ -2,40 +2,20 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Один снимок", "На начало 12 марта в файле есть два оплаченных заказа и одна отмена. Пока функция складывает всё.", "3 заказа", "Сумма всех строк", "9 360 ₽", "Ошибка"], ["Проверка разницы", "Убираем из суммы отмену и получаем контрольный ответ раньше, чем меняем программу.", "9 360 ₽", "− 2 860 ₽", "6 500 ₽", "Эталон"], ["Новая ветка", "Ветка для работы над фильтром пока ссылается на ту же исходную версию.", "main", "git switch -c fix/paid", "fix/paid", "1 коммит"], ["Фильтр", "На диске уже исправленная функция и новый тест. Git ещё не знает, что вы собираетесь сохранить.", "sales.py", "status == paid", "6 500 ₽", "Тест прошёл"], ["Неполный индекс", "Добавили лишь функцию. В выводе сравнения нет ни строки про проверку.", "2 файла", "git add sales.py", "Только функция", "1 из 2"], ["Дополняем", "Теперь в подготовленном снимке есть пример с отменой. Выгрузку оставили за пределами репозитория.", "check.py", "git add check.py", "Функция и тест", "2 из 2"], ["Обсуждение", "Ветка содержит один новый коммит. К сравнению прилагаем сумму и команду для проверки.", "fix/paid", "Сравнение с main", "−2 860 ₽", "6 500 ₽"], ["Обратный коммит", "В локальном опыте возвращаем ошибочный фильтр. Уже записанный отчёт при этом не менялся.", "6 500 ₽ на диске", "git revert", "Код даёт 9 360 ₽", "Файл прежний"]];
   const experiment = ["Какой снимок останется в Git", "На диске всегда есть исправление, новый тест и выгрузка. Сравните варианты подготовки коммита. В последнем опыте правило игнорирования ещё не добавили.", ["Файл", "В индексе"], [["Только код", [["sales.py", "новый"], ["check.py", "нет"], ["orders.csv", "нет"]], "Проверка потеряна", "Сумма верна, но коллега не получит пример для проверки."], ["С тестом", [["sales.py", "новый"], ["check.py", "да"], ["orders.csv", "нет"]], "Можно обсуждать", "Обе части изменения попадут в историю. Отдельная выгрузка не нужна."], ["Только тест", [["sales.py", "старый"], ["check.py", "да"], ["orders.csv", "нет"]], "Тест упадёт", "Сохранённая версия сложит 9 360 ₽, когда проверка требует 6 500 ₽."], ["Всё подряд", [["sales.py", "новый"], ["check.py", "да"], ["orders.csv", "да"]], "Лишняя выгрузка", "Перед сохранением проверьте список путей. В этом опыте выгрузка попала в индекс вместе с кодом."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "2.2";
   const parts = [{"n": "01", "name": "Сумма", "s": [0, 1]}, {"n": "02", "name": "Правка", "s": [2, 3]}, {"n": "03", "name": "Индекс", "s": [4, 5]}, {"n": "04", "name": "Проверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, red, dim, rail, navy, path, dot, txt, badge, appear, track, table}) => {
+    const staged=k===4?1:k>=5?2:0, reverted=k===7;
+    return txt(22,30,'main',18,blue,112,'start')+path('M38 61H365',rail,2,'4 5')+
+      dot(38,61,8,blue,navy)+(k<2?'':k<6?
+        path('M38 71V109H75',mint,2)+badge(133,109,116,'fix/paid',mint):
+        track('M38 61C116 61 90 124 176 124H'+(reverted?355:257),mint)+txt(152,88,'fix/paid',16,mint))+
+      (k>=6?dot(257,124,8,mint)+txt(257,93,'commit',16,mint):'')+
+      (reverted?dot(355,124,8,gold)+txt(355,93,'revert',16,gold):'')+
+      (k<3||k>5?appear(txt(200,192,k===0||reverted?'9 360 ₽':'6 500 ₽',31,k===0||reverted?red:mint)+
+      txt(200,232,reverted?'Результат кода':k?'Ожидаем':'Все заказы',17,dim)):
+      table([['Файл','В индексе'],['sales.py',[staged?'да':'нет',staged?mint:gold]],['check.py',[staged===2?'да':'нет',staged===2?mint:gold]]],[180,156],152,35));
+  }, [0]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -210,7 +190,7 @@ const workshop={
   window.PAGE = {
     id:"de-2-2", short:"DE-02", title:"Изменение кода в Git", where:"модуль «Дата инженерия», тема 02 «Рабочая среда инженера», страница 2.2",
     aiData:"Коллега просит показать исправление и короткий тест на случай отмены. На вашем компьютере рядом лежат выгрузка `orders.csv`, функция `sales.py` и новый тест `check.py`. Если передать только функцию, коллега не увидит, на чём вы её проверяли. Если приложить полную выгрузку, в истории проекта останутся данные, для которых она не предназначена.",
-    scene: {parts, mount, info:"Изменение кода в Git", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Изменение кода в Git",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Сумма 9 360 ₽ уже встречалась в первой главе. Такой она была до отмены заказа 1017. В нашем файле отмена уже есть. Теперь завышенную сумму выдаёт функция, которая складывает все заказы подряд. Одно число подходит сразу к двум объяснениям ошибки."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Фрагмент на Python", "lang": "python", "code": "def total(rows):\n    return sum(amount for status, amount in rows)"}, "sample2": {"title": "Команды терминала", "lang": "text", "code": "git add sales.py .gitignore\ngit commit -m \"Сложить заказы за день\"\ngit switch -c fix/paid"}, "sample3": {"title": "Команды терминала", "lang": "text", "code": "git status --short\ngit diff\ngit add sales.py check.py\ngit diff --cached\ngit commit -m \"Учитывать только оплаченные заказы\"\ngit diff main...HEAD"}, "sample4": {"title": "Команды терминала", "lang": "text", "code": "git show :sales.py\ngit show HEAD:sales.py"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "rows = [(\"cancelled\", 2860), (\"paid\", 4460), (\"paid\", 2040)]\n\ndef before(rows):\n    return sum(amount for status, amount in rows)\n\ndef after(rows):\n    return sum(amount for status, amount in rows if status == \"paid\")\n\nold, new = before(rows), after(rows)\nprint(\"До\", old, \"после\", new, \"убрали\", old - new)\nassert (old, new, old - new) == (9360, 6500, 2860)", "out": "До 9360 после 6500 убрали 2860"}}, glossary:{"word1": {"t": "Коммит", "en": "commit", "d": "Сохранённый снимок проекта со сведениями об авторе и месте в истории."}, "word2": {"t": "Репозиторий", "en": "repository", "d": "Хранилище объектов и ссылок Git."}, "word3": {"t": "Рабочая копия", "en": "working tree", "d": "Файлы проекта в том виде, в котором вы их редактируете."}, "word4": {"t": "Ветка", "en": "branch", "d": "Именованный указатель на коммит, который сдвигается при продолжении истории ветки."}, "word5": {"t": "Индекс", "en": "staging area", "d": "Подготовленное содержимое следующего коммита."}},

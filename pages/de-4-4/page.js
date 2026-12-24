@@ -2,40 +2,19 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Список покупателей", "Первый запрос получает три профиля. Связанные заказы пока не прочитаны.", "Запрос клиентов", "Выбрать 1, 2 и 3", "3 объекта", "1 запрос"], ["Первый клиент", "Код просит длину коллекции. Для клиента 1 пришлось получить строки заказов.", "Клиент 1", "Чтение orders", "1017 и 1082", "2 запроса"], ["Второй клиент", "У второго профиля отдельная коллекция. Её нужно загрузить по другому ключу.", "Клиент 2", "Чтение orders", "1068", "3 запроса"], ["Нет покупок", "У клиента 3 пустую коллекцию удалось установить только после запроса. В колонке будет ноль.", "Клиент 3", "Чтение orders", "Пустой ответ", "4 запроса"], ["Общий список", "В новом сеансе заранее запросим заказы для всей группы. Собираем три номера.", "selectinload", "Чтение клиентов", "Ключи 1, 2 и 3", "1 запрос"], ["Одна порция", "Заказы трёх клиентов выбраны одним условием. Повторный обход объектов запросов не создаёт.", "IN (1, 2, 3)", "Раздать покупки", "2, 1 и 0", "2 запроса"], ["Подсчёт в SQL", "Для сводки достаточно номеров и количества. Внешнее соединение сохраняет пустой профиль.", "LEFT JOIN", "COUNT по заказам", "2, 1 и 0", "1 запрос"], ["Граница порции", "Добавим пустые профили. Для связи в версии 2.0 понадобилось две порции, хотя заказов всего три.", "501 клиент", "500 ключей и 1 ключ", "502, 3 и 1", "Пары совпали"]];
   const experiment = ["Сколько раз программа обратится к базе", "Меняйте число клиентов и сравните все способы. Во всех вариантах в базе три заказа. В столбце «Заказы» считаются отдельные запросы коллекций.", ["Способ", "Клиенты или сводка", "Заказы", "Всего"], [["1 клиент", [["По одному", "1", "1", "2"], ["Порцией", "1", "1", "2"], ["Группировка", "1", "0", "1"]], "2, 2 и 1", "Один ключ не с чем объединять. Сводка всё равно получает готовое число за один запрос."], ["3 клиента", [["По одному", "1", "3", "4"], ["Порцией", "1", "1", "2"], ["Группировка", "1", "0", "1"]], "4, 2 и 1", "Даже пустая коллекция потребовала отдельного запроса в первом варианте. В порции три ключа."], ["501 клиент", [["По одному", "1", "501", "502"], ["Порцией", "1", "2", "3"], ["Группировка", "1", "0", "1"]], "502, 3 и 1", "Последний ключ не поместился в первую порцию из 500. Оба запроса заказов учитываются, включая пустой ответ."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "4.4";
   const parts = [{"n": "01", "name": "Клиенты", "s": [0, 1]}, {"n": "02", "name": "Цикл", "s": [2, 3]}, {"n": "03", "name": "Общая загрузка", "s": [4, 5]}, {"n": "04", "name": "Сводка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, red, dim, rail, navy, each, path, dot, txt, badge, track, bars}) => {
+    if(k===7) return bars([['По одному',502,red],['Пакет',3,gold],['JOIN',1,mint]]);
+    const batch=k>=4;
+    return badge(200,34,162,'Клиенты',blue)+
+      each([2,1,0],(count,i)=>{
+        const x=70+i*130, done=batch?k>=5:i<k;
+        return track('M200 54V79H'+x+'V104',blue,.07*i)+badge(x,122,108,'№ '+(i+1),blue)+
+          (done?track('M'+x+' 141V188',batch?mint:gold,.22+i*.08):path('M'+x+' 141V188',rail,2,'5 6'))+
+          dot(x,205,21,done?mint:rail,navy)+txt(x,205,done?count:'?',21,done?mint:dim)+txt(x,245,'заказов',14,dim);
+      })+(batch?path('M70 162H330',mint,2,'4 4'):'');
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -212,7 +191,7 @@ const workshop = {
   window.PAGE = {
     id:"de-4-4", short:"DE-04", title:"SQLAlchemy и число запросов", where:"модуль «Дата инженерия», тема 04 «Как база выполняет запрос», страница 4.4",
     aiData:"Для проверки заведём в копии магазина три условных профиля и назначим им знакомые номера заказов. У клиента 1 два заказа, 1017 и 1082. У клиента 2 только 1068. У клиента 3 покупок нет. В этом упражнении связь заказов с покупателями придумана специально. Она отличается от исходной базы магазина.",
-    scene: {parts, mount, info:"SQLAlchemy и запросы", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"SQLAlchemy и запросы",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"В Python можно написать `len(client.orders)` и получить число заказов. Если список уже в памяти, для этого достаточно узнать его длину. Если список ещё никто не загружал, обращение к полю `orders` может сначала отправить запрос в базу."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Фрагмент на Python", "lang": "python", "code": "print(len(log))\nprint(len(clients[0].orders), len(log))\nprint(len(clients[0].orders), len(log))\nprint(len(clients[1].orders), len(log))"}, "sample2": {"title": "Фрагмент на Python", "lang": "python", "code": "clients = session.scalars(query).all()\nresult = [(c.id, len(c.orders)) for c in clients]"}, "sample3": {"title": "Фрагмент на Python", "lang": "python", "code": "query = query.options(selectinload(Client.orders))"}, "sample4": {"title": "Запрос SQL", "lang": "sql", "code": "SELECT c.id, COUNT(o.id)\nFROM customers c LEFT JOIN orders o ON o.buyer=c.id\nGROUP BY c.id\nORDER BY c.id"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE customers(id INTEGER PRIMARY KEY);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, buyer INTEGER);\nINSERT INTO orders VALUES (1017,1),(1082,1),(1068,2);\n\"\"\")\ndb.executemany(\"INSERT INTO customers VALUES (?)\", [(i,) for i in range(1, 502)])\nlog = []\ndb.set_trace_callback(log.append)\n\ndef report(mode, n):\n    log.clear()\n    if mode == \"group\":\n        result = db.execute(\"\"\"\n            SELECT c.id, COUNT(o.id)\n            FROM customers c LEFT JOIN orders o ON o.buyer=c.id\n            WHERE c.id<=? GROUP BY c.id ORDER BY c.id\n        \"\"\", (n,)).fetchall()\n    else:\n        counts = {key: 0 for key, in db.execute(\n            \"SELECT id FROM customers WHERE id<=? ORDER BY id\", (n,))}\n        keys = list(counts)\n        size = 1 if mode == \"lazy\" else 500\n        for i in range(0, n, size):\n            batch = keys[i:i+size]\n            marks = \",\".join(\"?\" for _ in batch)\n            sql = \"SELECT buyer FROM orders WHERE buyer IN (\" + marks + \")\"\n            for buyer, in db.execute(sql, batch):\n                counts[buyer] += 1\n        result = list(counts.items())\n    return result, len(log)\n\nfor n in (1, 3, 501):\n    reports = [report(m, n) for m in (\"lazy\", \"batch\", \"group\")]\n    assert reports[0][0] == reports[1][0] == reports[2][0]\n    calls = [r[1] for r in reports]\n    print(\"Клиентов:\", n, \"Запросов:\", *calls)\n    assert calls == [1+n, 1+(n+499)//500, 1]\n    if n == 3:\n        print(\"По клиентам:\", reports[0][0])\n        assert reports[0][0] == [(1, 2), (2, 1), (3, 0)]", "out": "Клиентов: 1 Запросов: 2 2 1\nКлиентов: 3 Запросов: 4 2 1\nПо клиентам: [(1, 2), (2, 1), (3, 0)]\nКлиентов: 501 Запросов: 502 3 1"}}, glossary:{"word1": {"t": "ORM", "en": "Object-relational mapping", "d": "Механизм связи объектов программы с записями реляционной базы."}, "word2": {"t": "Ленивая загрузка", "en": "Lazy loading", "d": "Получение связанных данных при первом обращении к ним."}, "word3": {"t": "Проблема N+1", "en": "N+1 problem", "d": "Один запрос списка и отдельный запрос связанных записей для каждого объекта."}, "word4": {"t": "Сеанс SQLAlchemy", "en": "SQLAlchemy Session", "d": "Объект, который отслеживает загруженные экземпляры и работу с базой."}, "word5": {"t": "Драйвер", "en": "Database driver", "d": "Компонент, через который программа отправляет команды базе."}},

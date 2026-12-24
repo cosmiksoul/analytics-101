@@ -2,40 +2,16 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Полная опись", "Магазин назвал два отделения и сайт. Именно эти имена ожидает итоговая задача.", "parts.json", "Прочитать опись", "north, south, web", "3 части"], ["Развёртывание", "Граф описывает одну функцию обработки. По списку появились три отдельных экземпляра.", "3 имени", "process.expand", "3 работы", "По 1 файлу"], ["Северное отделение", "Север прислал оплату вазы. Готовность одной части ещё не открывает общий отчёт.", "north", "1082", "2 040 ₽", "1 из 3"], ["Сайт", "Вторая успешная часть уже довела сумму до контроля. Третьего результата всё ещё нет.", "web", "Плюс 4 460 ₽", "6 500 ₽", "2 из 3"], ["Южное отделение", "В файле зафиксирован ноль по отменённой покупке. Это полноценная часть поставки.", "south", "1017 отменён", "0 ₽", "3 из 3"], ["Проверка имён", "Списки совпадают с учётом повторов. Можно сформировать новый файл.", "3 ответа", "Сравнить с описью", "3 разных имени", "Комплект"], ["Публикация", "Записывается сумма всего дня. После успешного завершения издатель сообщает об обновлении.", "6 500 ₽", "daily.json", "Asset обновлён", "1 сигнал"], ["Чтение", "Связанный граф получает основание запуститься. Чтение подтверждает сумму уже готового файла.", "shop_consumer", "Открыть daily.json", "8 марта", "6 500 ₽"]];
   const experiment = ["Пора ли запускать график", "Выберите поставку и предскажите решение по одной сумме. Затем проверьте состав имён и успешность обработки.", ["Часть", "Сумма, ₽", "Состояние"], [["Юг ещё не ответил", [["north", "2 040", "Готов"], ["web", "4 460", "Готов"], ["south", "—", "Ожидается"]], "Сигнала нет", "Сумма уже 6 500 ₽. Закрывать день нельзя, пока нет ответа третьего отделения."], ["Юг подтвердил ноль", [["north", "2 040", "Готов"], ["web", "4 460", "Готов"], ["south", "0", "Готов"]], "Публикуем 6 500 ₽", "Подтверждены три разных имени. Нулевая строка завершила комплект."], ["Повтор севера", [["north", "2 040", "Готов"], ["north", "2 040", "Готов"], ["web", "4 460", "Готов"]], "Сигнала нет", "Ответов три, но вместо юга повторно записан север. Ошибочная сумма составила бы 8 540 ₽."], ["Сайт не прочитан", [["north", "2 040", "Готов"], ["south", "0", "Готов"], ["web", "—", "Ошибка"]], "Сигнала нет", "Неуспешный экземпляр блокирует издателя. После восстановления нужно проверить весь комплект."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "8.4";
   const parts = [{"n": "01", "name": "Описание", "s": [0, 1]}, {"n": "02", "name": "Части", "s": [2, 3]}, {"n": "03", "name": "Сборка", "s": [4, 5]}, {"n": "04", "name": "Сигнал", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, dim, each, badge, appear, graph}) => {
+    const counts=[0,0,1,2,3,3,3,3];
+    return graph([[200,29,'parts.json',147,blue],
+      ...['north','web','south'].map((s,i)=>[70+130*i,125,s,106,i<counts[k]?mint:dim]),
+      [200,232,'daily.json',155,k>=6?mint:dim]],
+      [1,2,3].flatMap(i=>[[0,i,k?blue:null],[i,4,k>=5?mint:null]]))+
+      each(['2 040 ₽','4 460 ₽','0 ₽'],(v,i)=>i<counts[k]?appear(badge(70+130*i,168,100,v,mint,28),.15*i):'');
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -213,7 +189,7 @@ const workshop = {
   window.PAGE = {
     id:"de-8-4", short:"DE-08", title:"От файлов к готовой витрине", where:"модуль «Дата инженерия», тема 08 «Оркестрация в Airflow», страница 8.4",
     aiData:"Для занятия разложим учебные заказы по трём условным источникам. Северное отделение сообщает 2 040 ₽ за заказ 1082. Южное передаёт ноль, поскольку заказ 1017 отменён. Сайт сообщает 4 460 ₽ за 1068. Это разбиение придумано для упражнения. Все источники передают срез на начало 12 марта по заказам 8 марта.",
-    scene: {parts, mount, info:"Готовность набора файлов", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Готовность набора файлов",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"В понедельник могут работать две кассы, а во вторник одна из них закрыта. Поставщик перечисляет ожидаемые части в манифесте. Для каждой части требуется однотипная работа. Менять код графа вручную перед каждым закрытием смены неудобно."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Фрагмент на Python", "lang": "python", "code": "parts = discover()\npublish(parts, process.expand(part=parts))"}, "sample2": {"title": "Фрагмент на Python", "lang": "python", "code": "READY = Asset(\"shop_daily_ready\")\n@task(outlets=[READY])\ndef publish(expected, results):\n    ..."}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "expected = [\"north\", \"south\", \"web\"]\n\ndef publish(results):\n    names = [name for name, _ in results]\n    total = sum(amount for _, amount in results)\n    complete = (bool(expected) and len(set(expected)) == len(expected)\n                and sorted(names) == sorted(expected))\n    print(names, total, \"ready\" if complete else \"blocked\")\n    return total if complete else None\n\npartial = [(\"north\", 2040), (\"web\", 4460)]\nassert publish(partial) is None\nassert publish(partial + [(\"south\", 0)]) == 6500\nassert publish(partial + [(\"north\", 2040)]) is None\nassert publish([(\"north\", 2040), (\"south\", 0)]) is None", "out": "['north', 'web'] 6500 blocked\n['north', 'web', 'south'] 6500 ready\n['north', 'web', 'north'] 8540 blocked\n['north', 'south'] 2040 blocked"}}, glossary:{"word1": {"t": "Динамическое развёртывание задач", "en": "Dynamic task mapping", "d": "Создание экземпляров задачи по данным, которые становятся известны при выполнении графа."}, "word2": {"t": "Экземпляр", "en": "Task instance", "d": "Конкретное исполнение задачи для запуска и при необходимости отдельного элемента списка."}, "word3": {"t": "Оператор", "en": "Operator", "d": "Описание работы, которую должен выполнить Airflow."}, "word4": {"t": "Хук", "en": "Hook", "d": "Компонент для подключения к определённой системе и работы с ней."}, "word5": {"t": "Опись", "en": "Manifest", "d": "Список частей, которые поставщик объявил обязательными для текущей поставки."}},

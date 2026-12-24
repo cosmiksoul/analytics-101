@@ -2,40 +2,21 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Доставка", "В 07:42 есть файл из 38 событий. Приёмка остановилась. Пока выдаём старый проверенный срез.", "Версия 10", "38 строк на входе", "Версия 10", "47 860 ₽"], ["Вопрос аналитику", "Предупреждаем о задержке и называем время следующего сообщения. Дату в старом отчёте не меняем.", "07:42", "Уведомление", "Следующая связь", "07:55"], ["Лишняя запись", "Сравнение кратности пар выявило повтор оплаты заказа 1068. Второй оплаты в реестре нет.", "1068", "Дважды вместо раза", "1 лишнее событие", "+1"], ["Пропуск", "Обратная разница нашла пропавшую оплату. Создание заказа осталось, поэтому список номеров совпал.", "1193", "Нет оплаты", "1 пропуск", "−1"], ["Настоящая отмена", "Изменение статуса 1017 подтверждено магазином. Оно должно повлиять на день создания заказа.", "1017", "Отмена 11 марта", "Исправить 8 марта", "−2 860 ₽"], ["Повторный файл", "Магазин выдал полную историю ещё раз. Проверяем обе разницы и контрольные суммы по дням.", "38 строк", "0 лишних и 0 пропусков", "3 дня проверены", "Вход принят"], ["Выдача", "Шестое и седьмое числа не изменились. Одной транзакцией обновляем восьмое и дату среза.", "47 860 ₽", "− 2 860 ₽", "45 000 ₽", "Версия 12"], ["Защита", "Читаем версию под нужной ролью. Повтор того же входа не требует нового изменения дней.", "3 суммы", "Повтор", "0 записей", "Подтверждено"]];
   const experiment = ["Какое исправление принять", "Сравните результат трёх решений. Числа соответствуют доступным пользователю суммам по дням. Объясните каждое отклонение до открытия вывода.", ["День", "Сумма"], [["Оставить прежнее", [["6 марта", "21 520 ₽"], ["7 марта", "16 980 ₽"], ["8 марта", "9 360 ₽"]], "47 860 ₽ · версия 10", "Допустимо на время расследования при явной пометке. Отмены 1017 здесь ещё нет."], ["Только убрать дубль", [["6 марта", "18 010 ₽"], ["7 марта", "16 980 ₽"], ["8 марта", "6 500 ₽"]], "41 490 ₽ · отклонить", "У 1193 пропала оплата на 3 510 ₽. Проверка лишь восьмого дала бы ложное подтверждение."], ["Взять полный файл", [["6 марта", "21 520 ₽"], ["7 марта", "16 980 ₽"], ["8 марта", "6 500 ₽"]], "45 000 ₽ · версия 12", "Оплата 1193 на месте. Изменение единственного дня объясняется отменой 1017."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "15.3";
   const parts = [{"n": "01", "name": "Сигнал", "s": [0, 1]}, {"n": "02", "name": "Поиск", "s": [2, 3]}, {"n": "03", "name": "Ремонт", "s": [4, 5]}, {"n": "04", "name": "Сдача", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, red, ink, dim, each, box, txt, badge, appear, mark, bars}) => {
+    const ready=k>=5;
+    if(k===4) return bars([['До отмены',9360,gold],['После',6500,mint]],9360,' ₽');
+    if(k>=6) return bars([['6 марта',21520,blue],['7 марта',16980,violet],['8 марта',6500,k===7?blue:mint]]);
+    return txt(200,26,k===1?'07:42 → 07:55':'События в поставке',18,dim)+
+      each([1068,1193],(id,i)=>{
+        const y=86+i*78, warn=k>=2+i&&!ready;
+        return txt(54,y,id,18,ink)+
+          (warn&&i?box(119,y-19,154,38,red,'none',8,'4 4')+txt(196,y,'Нет оплаты',16,red):
+          badge(165,y,99,ready||warn?'paid':'?',ready?mint:warn?blue:dim)+(warn?appear(badge(274,y,96,'paid',red)):''))
+          +(warn||ready?appear(mark(366,y,ready)):'');
+      })+txt(200,230,ready?'События совпали':k>=2?'38 строк · проверяем ключи':'38 строк · ждём сверки',17,ready?mint:gold);
+  }, [2,3]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -207,7 +188,7 @@ const workshop={
   window.PAGE = {
     id:"de-15-3", short:"DE-15", title:"Восстановить данные после инцидента", where:"модуль «Дата инженерия», тема 15 «Итоговый проект. Витрина продаж», страница 15.3",
     aiData:"Первая гипотеза звучит так. Магазин передал новую отмену, поэтому сумма упала. Найдите в истории заказ 1017. У него действительно есть отмена 11 марта в 14:57:49. Она должна уменьшить сумму за восьмое на 2 860 ₽. Вы нашли объяснение для одной даты. Объясняет ли оно ещё и ошибку приёмки?",
-    scene: {parts, mount, info:"Разбор сбоя и защита", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Разбор сбоя и защита",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Откройте предыдущую версию и её дату. В нашем случае на начало 10 марта сумма за три дня равна 47 860 ₽. Таблица открывается. У аналитика есть корректные старые данные и пока нет обещанного обновления. Если заменить дату на сегодняшнюю, эта разница станет незаметна."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Команды терминала", "lang": "text", "code": "python run.py --db case.sqlite --cut 10\npython run.py --db case.sqlite --cut 12 --partial --broken"}, "sample2": {"title": "Команды терминала", "lang": "text", "code": "python run.py --db case.sqlite --cut 12 --partial\npython run.py --db case.sqlite --cut 12 --partial"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\nfrom collections import Counter\nfrom core import run, visible, records, reference\n\nexpected = Counter((i,t) for k,i,t in records(\"manifest.csv\") if k==\"12\")\nreceived = Counter((i,t) for i,_,t in records(\"incident.csv\"))\nmissing = expected - received\nprint(\"Пропуск\", list(missing), \"дубль\", list(received - expected))\nassert expected.total() == received.total() == 38\n\ndb = sqlite3.connect(\":memory:\")\nrun(db, \"10\")\nbefore = visible(db)\nfor reason, options in [(ValueError, {\"broken\": True}),\n                        (RuntimeError, {\"interrupt\": True})]:\n    try:\n        run(db, \"12\", partial=True, **options)\n    except reason as error:\n        print(\"Отказ\", error)\n    else:\n        raise AssertionError(\"Ожидался отказ\")\n    assert visible(db) == before == reference(\"10\")\n    assert db.execute(\"SELECT cut FROM current_cut\").fetchone() == (\"10\",)\n\nchanged = run(db, \"12\", partial=True)\nafter = visible(db)\nassert after == reference(\"12\") and before[:2] == after[:2]\nassert changed == [\"2026-03-08\"]\nassert run(db, \"12\", partial=True) == []\nprint(\"Обновили\", *changed, \"итог\", sum(r[3] for r in after))\ndb.close()", "out": "Пропуск [('1193', '2026-03-06 13:54:38')] дубль [('1068', '2026-03-09 00:09:59')]\nОтказ дубли [1068], пропуски [1193]\nОтказ остановка до подтверждения\nОбновили 2026-03-08 итог 45000"}}, glossary:{"word1": {"t": "Критерий восстановления", "en": "recovery criterion", "d": "Проверяемое условие, при котором получателю снова можно передать результат."}, "word2": {"t": "Составной ключ", "en": "composite key", "d": "Набор полей, совместное значение которых определяет одну запись."}, "word3": {"t": "Кратность", "en": "multiplicity", "d": "Число вхождений конкретного ключа в набор."}, "word4": {"t": "Частичная запись", "en": "partial write", "d": "Обновление только отличающихся итоговых строк."}},

@@ -2,40 +2,19 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Два ответа", "Поддержка нашла всех, кто успел оплатить заказ. В список попал и отменённый 1017.", "7 событий", "Найти все оплаты", "3 номера", "9 360 ₽"], ["Проверка номера", "В сводке по последнему статусу заказ 1017 отменён. Убираем его сумму из оплаты.", "1017", "paid → cancelled", "2 номера", "6 500 ₽"], ["Источник", "Присваиваем входной таблице имя в проекте. Оба отчёта смогут читать одну подготовку.", "main.status_log", "source", "shop · status_log", "7 строк"], ["Подготовка", "Приводим время и суммы к нужным типам. Число событий остаётся прежним.", "7 строк", "stg_events", "7 событий", "Потерь нет"], ["Последний статус", "Фильтр по времени и нумерация дают одну запись на каждый номер. До проверки оплаты сохраняем и отмены.", "7 событий", "latest", "3 состояния", "2 оплачены"], ["Дневной итог", "Аналитик получает сумму по дате создания. Результат записывается таблицей.", "3 состояния", "daily", "8 марта", "6 500 ₽"], ["Список поддержки", "Вторая ветвь берёт те же три состояния. Оставляем два номера с истинным признаком оплаты.", "3 состояния", "paid_orders", "1068 и 1082", "2 строки"], ["Отдельная сборка", "При выборе дневной модели с предками список поддержки не нужен. Сама таблица источника уже загружена.", "+daily", "2 представления", "1 таблица", "3 модели"]];
   const experiment = ["Какие модели затронет изменение", "Меняйте ссылку или точку выбора. Следите отдельно за входами, конечными моделями и возможностью выполнить граф.", ["Узел", "Читает", "Результат"], [["Выбрать +daily", [["stg_events", "Источник", "Входит"], ["latest", "stg_events", "Входит"], ["daily", "latest", "Входит"], ["paid_orders", "latest", "Вне выбора"]], "3 модели", "Знак слева ведёт от итоговой таблицы к её входам. Источник уже загружен."], ["Выбрать latest+", [["latest", "stg_events", "Входит"], ["daily", "latest", "Входит"], ["paid_orders", "latest", "Входит"]], "Обе витрины", "Знак справа добавил оба результата. Для запуска нужно уже существующее представление stg_events."], ["Обойти latest", [["paid_orders", "stg_events", "Нет is_paid"], ["daily", "latest", "Без изменений"]], "Список не соберётся", "У входных событий нет поля is_paid. Простая замена ссылки не переносит правило определения последнего статуса."], ["Замкнуть граф", [["latest", "daily", "Ждёт daily"], ["daily", "latest", "Ждёт latest"]], "Цикл", "Для двух моделей нельзя определить, какую создать первой."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "7.1";
   const parts = [{"n": "01", "name": "Расхождение", "s": [0, 1]}, {"n": "02", "name": "Разбор", "s": [2, 3]}, {"n": "03", "name": "Ветви", "s": [4, 5]}, {"n": "04", "name": "Сборка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, red, dim, txt, appear, table, graph}) => {
+    const selected=k===7;
+    if(k<2) return table([['Заказ','Была оплата','В итог'],
+      ['1017','да',[k?'0':'2 860',k?red:gold]],['1068','да',['4 460',mint]],['1082','да',['2 040',mint]]],[96,140,124],16,46)+
+      appear(txt(200,233,f[5],28,k?mint:gold));
+    return graph([[200,25,'status_log',149,selected?dim:blue],[200,92,'stg_events',149,k>=3?mint:dim],
+      [200,157,'latest',128,k>=4?mint:dim],[97,232,'daily',139,k>=5?mint:dim],
+      [302,232,'paid_orders',161,k===6?violet:dim]],
+      [[0,1,k>=3&&!selected?blue:null],[1,2,k>=4?mint:null],[2,3,k>=5?mint:null],[2,4,k===6?violet:null]])+
+      txt(334,93,'7 строк',15,dim,84)+txt(329,157,'3 заказа',15,dim,91);
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -230,7 +209,7 @@ const workshop = {
   window.PAGE = {
     id:"de-7-1", short:"DE-07", title:"Граф зависимостей моделей", where:"модуль «Дата инженерия», тема 07 «Витрины на SQL и dbt», страница 7.1",
     aiData:"Семь событий описывают три покупки 8 марта. К началу 12 марта у 1082 последнее событие — оплата 2 040 ₽, у 1068 — оплата 4 460 ₽. У 1017 после оплаты была отмена. Для упражнения мы добавили к строкам журнала дату создания и сумму из таблицы заказов. Они повторяются в каждом событии. Складывать их на этом уровне нельзя.",
-    scene: {parts, mount, info:"Граф моделей dbt", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Граф моделей dbt",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Сотрудник поддержки нашёл все заказы, у которых встречался статус `paid`. Аналитик проверил, сохранился ли этот статус к началу 12 марта. Пока никто не отменял оплаченную покупку, оба запроса возвращали одно и то же. На заказе 1017 разница составила 2 860 ₽."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "select cast(changed_at as timestamp) as changed_at,\n       trim(status) as status\nfrom {{ source('shop', 'status_log') }}"}, "sample2": {"title": "Запрос SQL", "lang": "sql", "code": "select order_id, created_day, amount, status,\n       status = 'paid' as is_paid\nfrom ranked where pos = 1"}, "sample3": {"title": "Команды Bash", "lang": "bash", "code": "python -m pip install -r requirements.txt\npython project.py\ncd shop_71\ndbt seed --profiles-dir .\ndbt build --profiles-dir . --select \"+daily\"\ndbt build --profiles-dir . --select \"latest+\""}, "sample4": {"title": "Фрагмент на Python", "lang": "python", "code": "import duckdb\ncon = duckdb.connect(\"shop.duckdb\", read_only=True)\nprint(con.sql(\"from daily\").fetchall())\nprint(con.sql(\"from paid_orders order by order_id\").fetchall())\ncon.close()"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from graphlib import TopologicalSorter, CycleError\n\nparents = {\n    \"stg_events\": [],\n    \"latest\": [\"stg_events\"],\n    \"daily\": [\"latest\"],\n    \"paid_orders\": [\"latest\"],\n}\n\ndef branch(start, edges):\n    found = {start}\n    todo = [start]\n    while todo:\n        for node in edges[todo.pop()]:\n            if node not in found:\n                found.add(node)\n                todo.append(node)\n    order = TopologicalSorter(parents).static_order()\n    return [node for node in order if node in found]\n\nchildren = {n: [] for n in parents}\nfor name, inputs in parents.items():\n    for item in inputs:\n        children[item].append(name)\n\ndaily = branch(\"daily\", parents)\nlatest = branch(\"latest\", children)\nprint(\"+daily\", daily)\nprint(\"latest+\", latest)\nassert daily == [\"stg_events\", \"latest\", \"daily\"]\nassert set(latest) == {\"latest\", \"daily\", \"paid_orders\"}\n\nparents[\"latest\"].append(\"daily\")\ntry:\n    list(TopologicalSorter(parents).static_order())\nexcept CycleError:\n    print(\"cycle: latest -> daily -> latest\")\nelse:\n    raise AssertionError(\"cycle missed\")", "out": "+daily ['stg_events', 'latest', 'daily']\nlatest+ ['latest', 'daily', 'paid_orders']\ncycle: latest -> daily -> latest"}}, glossary:{"word1": {"t": "Модель", "en": "Model", "d": "В этом проекте именованный SQL-запрос dbt с настройками его сборки."}, "word2": {"t": "Граф зависимостей", "en": "Dependency graph", "d": "Набор объектов со стрелками, показывающими, чей результат требуется для вычисления следующего."}, "word3": {"t": "Материализация", "en": "Materialization", "d": "Способ, которым dbt создаёт или обновляет объект в базе."}, "word4": {"t": "Цикл", "en": "Cycle", "d": "Цепочка зависимостей, которая возвращается к исходному узлу."}, "word5": {"t": "Адаптер", "en": "Adapter", "d": "Компонент dbt, отвечающий за работу с конкретным движком базы."}},

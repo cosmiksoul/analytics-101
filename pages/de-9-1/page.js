@@ -2,40 +2,19 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Срок", "Календарь заранее называет утра, когда нужен отчёт. На этой неделе суббота исключена.", "7 дат", "Минус суббота", "6 обязательных", "Срок 08:00"], ["Понедельник", "Все части поступили вовремя. Проверенная сумма доступна за пять минут до открытия отчёта.", "07:40", "Расчёт до 07:55", "Успех", "1 из 1"], ["Вторник", "Файл поступил после срока. Верный итог к началу встречи прочитать было нельзя.", "08:04", "Расчёт до 08:12", "Опоздание", "1 из 2"], ["Среда", "Три точки подтвердили отсутствие оплат. Контрольная сумма тоже равна нулю.", "3 из 3", "0 ₽ = 0 ₽", "Готово в 07:50", "2 из 3"], ["Четверг", "Расчёт завершён быстро и суммы совпали. Одной ожидаемой части нет, выдачу приостанавливаем.", "2 из 3", "07:45", "Нет комплекта", "2 из 4"], ["Пятница", "Календарь сохранил строку пятницы даже без поставки. Выдать ноль оснований нет.", "Ожидаются 3", "Нет описи", "Задержка", "2 из 5"], ["Суббота", "Совещания по договорённости нет. Отсутствующая поставка не меняет ни числитель, ни знаменатель.", "Нет срока", "Исключить дату", "Без тревоги", "2 из 5"], ["Воскресенье", "К 07:59 доступен полный и верный итог. Делим число успехов на все обязательные утра.", "3 успеха", "Разделить на 6", "Итог недели", "50%"]];
   const experiment = ["Как изменится оценка при другом сроке", "Выберите срок и период. Решите, изменился ли опыт читателя или только правило подсчёта.", ["Показатель", "Значение"], [["Неделя к 08:00", [["Обязательных дат", "6"], ["Успехов", "3"], ["Неудач", "3"]], "50%", "Не прошли вторник, четверг и пятница. Подтверждённый ноль среды засчитан."], ["Неделя к 08:15", [["Обязательных дат", "6"], ["Успехов", "4"], ["Неудач", "2"]], "66,7%", "Вторник стал успешным по новому сроку. Недостающие части эта поправка не восстановила."], ["Последние три календарных дня", [["Обязательных дат", "2"], ["Успехов", "1"], ["Неудач", "1"]], "50% к 08:00", "С пятницы по воскресенье есть одна пропажа и один успех. Такой же процент за неделю получен на другом числе наблюдений."], ["Без календаря выходных", [["Дат в расчёте", "7"], ["Успехов", "3"], ["Тревог", "4"]], "42,9% к 08:00", "Суббота дала лишнюю тревогу. Обещания опубликовать отчёт в это утро не было."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "9.1";
   const parts = [{"n": "01", "name": "Условия", "s": [0, 1]}, {"n": "02", "name": "Время", "s": [2, 3]}, {"n": "03", "name": "Полнота", "s": [4, 5]}, {"n": "04", "name": "Итог", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, dim, rail, navy, each, path, dot, txt, appear, track, mark}) => {
+    const wins=[1,3,7], count=wins.filter(i=>i<=k).length;
+    return path('M87 149A113 113 0 0 1 313 149',rail,16)+
+      (count?track('M87 149A113 113 0 0 1 '+(200-113*Math.cos(Math.PI*count/6))+' '+(149-113*Math.sin(Math.PI*count/6)),mint,0,16):'')+
+      txt(200,109,count+' / 6',30,mint)+txt(200,141,'за неделю',16,dim)+
+      each(['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],(d,i)=>{
+        const x=38+i*54;
+        return txt(x,233,d,15,dim)+(i===5?txt(x,199,'–',22,dim):i>=k?dot(x,199,12,rail,navy):
+          appear(mark(x,199,wins.includes(i+1)),i*.05));
+      });
+  }, [2,4,5]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -221,7 +200,7 @@ const workshop = {
   window.PAGE = {
     id:"de-9-1", short:"DE-09", title:"Когда отчёту можно доверять", where:"модуль «Дата инженерия», тема 09 «Качество данных и разбор инцидентов», страница 9.1",
     aiData:"В учебную неделю со 2 по 8 марта отчёт нужен каждое утро, кроме субботы. Даты на этой странице обозначают **утро выдачи**. Например, в воскресенье 8 марта аналитик открывает итог за субботу 7 марта. Календарь выпуска может отличаться от календаря продаж.",
-    scene: {parts, mount, info:"Готовность отчёта к сроку", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Готовность отчёта к сроку",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Если поставщик подтвердил, что все точки закрыли смену и оплат не было, ноль помогает аналитику понять результат дня. Если отчёт заменил отсутствующее значение нулём, та же цифра скрыла сбой. Различить эти случаи по одному числу на экране невозможно."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Команды Bash", "lang": "bash", "code": "python -m pip install -r requirements.txt\npython project.py\ncd shop_91\npython heartbeat.py 5\ndbt source freshness --profiles-dir .\npython heartbeat.py 45\ndbt source freshness --profiles-dir .\npython heartbeat.py 90\ndbt source freshness --profiles-dir ."}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\ncreate table calendar(day int primary key, required int, expected int);\ninsert into calendar values\n (2,1,3),(3,1,3),(4,1,3),(5,1,3),(6,1,3),(7,0,0),(8,1,3);\ncreate table deliveries(day int primary key, received text, ready text,\n parts int, amount int, control int);\ninsert into deliveries values\n (2,'07:40','07:55',3,300,300),\n (3,'08:04','08:12',3,400,400),\n (4,'07:34','07:50',3,0,0),\n (5,'07:30','07:45',2,600,600),\n (8,'07:50','07:59',3,800,800);\n\"\"\")\ndef score(limit, first=2):\n    rows = db.execute(\"\"\"\n        select day, case when parts = expected and amount = control\n                           and received <= ready and ready <= ?\n                    then 1 else 0 end as ok\n        from calendar left join deliveries using(day)\n        where required=1 and day>=? order by day\n    \"\"\", (limit, first)).fetchall()\n    n = sum(ok for _, ok in rows)\n    print(limit, rows, f\"{n}/{len(rows)}\", f\"{n/len(rows):.1%}\")\n    return n, len(rows)\n\nassert score(\"08:00\") == (3,6)\nassert score(\"08:15\") == (4,6)\nassert score(\"08:00\",6) == (1,2)", "out": "08:00 [(2, 1), (3, 0), (4, 1), (5, 0), (6, 0), (8, 1)] 3/6 50.0%\n08:15 [(2, 1), (3, 1), (4, 1), (5, 0), (6, 0), (8, 1)] 4/6 66.7%\n08:00 [(6, 0), (8, 1)] 1/2 50.0%"}}, glossary:{"word1": {"t": "Показатель уровня сервиса", "en": "Service level indicator", "d": "Измеримая характеристика качества услуги с точки зрения читателя."}, "word2": {"t": "Целевой уровень сервиса", "en": "Service level objective", "d": "Согласованное значение показателя для выбранного периода."}, "word3": {"t": "Свежесть источника", "en": "Source freshness", "d": "Время с последнего поступления данных по выбранному полю."}, "word4": {"t": "Контрольная сумма", "en": "Control total", "d": "В этом примере независимо полученная сумма оплат для сверки."}},

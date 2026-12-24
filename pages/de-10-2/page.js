@@ -2,40 +2,22 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Размечаем таблицу", "В каждом магазине за четыре дня появилось восемь заказов. Номера магазина 2 начинаются с девятого.", "4 магазина", "По 8 заказов", "32 заказа", "8 гранул"], ["Условие отчёта", "Из восьми заказов магазина 2 нужны первые четыре. Суммой номеров потом удобно проверить отбор.", "Магазин 2", "Дни 1–2", "9, 10, 11, 12", "Сумма 42"], ["Соседние записи", "Сначала сгруппируем записи по магазину. Четыре нужных номера уложились в одну гранулу.", "Ключ shop, d", "Номера 9–12", "Гранула 2", "4 строки"], ["Разрыв между днями", "В порядке по дате между двумя порциями магазина 2 лежат заказы других магазинов.", "Ключ d, shop", "По 2 совпадения", "Гранулы 0 и 2", "8 строк"], ["Другой отчёт", "Директор хочет сравнить магазины за второй день. Теперь нужны две записи от каждого магазина.", "День 2", "Все 4 магазина", "8 заказов", "Сумма 124"], ["Дата на втором месте", "Первая половина заказов каждого магазина включает второй день. Нужно прочитать четыре отдельных участка.", "Ключ shop, d", "По 2 совпадения", "Гранулы 0, 2, 4, 6", "16 строк"], ["Дата на первом месте", "Все заказы за один день идут подряд. Две соседние гранулы образуют один диапазон.", "Ключ d, shop", "Все 8 совпадений", "Гранулы 2 и 3", "8 строк"], ["Повторяем по расписанию", "Сорок местных отчётов дают преимущество первому порядку. Для итогового решения ещё нужны планы базы.", "40 местных и 1 общий", "Минимум гранул", "44 против 82", "Сначала магазин"]];
   const experiment = ["Сколько гранул содержат совпадения", "Поменяйте запрос. Сравните оба порядка по числу нужных гранул и числу отдельных диапазонов. В таблице приведён точный минимум для модели.", ["Первое поле", "Гранулы", "Диапазоны"], [["Магазин 2, дни 1–2", [["Магазин", "2", "1"], ["День", "0, 2", "2"]], "4 заказа", "Сначала магазин даёт одну гранулу с четырьмя заказами. При другом порядке в каждой из двух гранул подходят только два."], ["Вся сеть, день 2", [["Магазин", "0, 2, 4, 6", "4"], ["День", "2, 3", "1"]], "8 заказов", "Соседние гранулы 2 и 3 можно прочитать одним диапазоном. В первой раскладке придётся обратиться к четырём участкам."], ["Магазин 2, все дни", [["Магазин", "2, 3", "1"], ["День", "0, 2, 4, 6", "4"]], "8 заказов", "По сравнению с общим отчётом преимущество поменялось местами. Все дни одного магазина идут подряд при первом порядке."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "10.2";
   const parts = [{"n": "01", "name": "Нагрузка", "s": [0, 1]}, {"n": "02", "name": "Магазин", "s": [2, 3]}, {"n": "03", "name": "Сеть", "s": [4, 5]}, {"n": "04", "name": "Выбор", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, dim, rail, navy, repeat, box, txt, appear, bars}) => {
+    if(k===7) return bars([['shop, d',44,mint],['d, shop',82,gold]]);
+    const byDay=k===3||k===6, selected=k===0?[]:k<=2?[2]:k===3?[0,2]:k===6?[2,3]:[0,2,4,6];
+    return txt(200,26,byDay?'ORDER BY d, shop':'ORDER BY shop, d',19,blue)+
+      repeat(8,i=>{
+        const x=12+i%4*96, y=79+Math.floor(i/4)*105;
+        const read=selected.includes(i), c=read?mint:rail;
+        return txt(x+43,y-16,'№ '+i,15,read?mint:dim)+
+          box(x,y,86,60,c,navy,8)+repeat(4,j=>{
+            const hit=read&&(k===3?j>=2:k===4||k===5?j>=2:true);
+            return appear(box(x+8+18*j,y+10,14,40,hit?mint:c,hit?mint:c+'2b',3),.04*i);
+          });
+      });
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -218,7 +200,7 @@ const workshop = {
   window.PAGE = {
     id:"de-10-2", short:"DE-10", title:"Почему порядок строк важен в ClickHouse", where:"модуль «Дата инженерия», тема 10 «Файлы и аналитические хранилища», страница 10.2",
     aiData:"Четыре магазина работали четыре дня. В каждом магазине ежедневно оформляли по два заказа. Номера заказов присвоим сначала магазину 1, затем магазину 2 и так далее. Магазину 2 достались номера 9–16. За первый день это 9 и 10, за второй — 11 и 12.",
-    scene: {parts, mount, info:"Порядок в ClickHouse", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Порядок в ClickHouse",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Возьмите четыре чека одного магазина. Если они хранятся рядом, для отчёта может хватить одного чтения. Если между ними сотни чужих чеков, придётся обратиться к нескольким участкам таблицы. Сколько лишних строк попадёт в работу, зависит в том числе от того, как таблица была создана."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from itertools import groupby\nfrom operator import itemgetter\n\norders = [(shop, d, 2 * ((shop - 1) * 4 + d) - offset)\n          for shop in range(1, 5) for d in range(1, 5)\n          for offset in (1, 0)]\n\n\ndef layout(key, accept):\n    rows = sorted(orders, key=key)\n    hits = [i for i, row in enumerate(rows) if accept(*row)]\n    marks = sorted({i // 4 for i in hits})\n    # У соседних номеров разность «номер минус позиция» одинакова.\n    ranges = sum(1 for _ in groupby(enumerate(marks), lambda p: p[1] - p[0]))\n    return len(hits), marks, ranges\n\n\nqueries = [\n    (\"Магазин 2, дни 1–2\", lambda s, d, i: s == 2 and d <= 2),\n    (\"День 2\", lambda s, d, i: d == 2),\n    (\"Магазин 2\", lambda s, d, i: s == 2),\n]\nfor name, test in queries:\n    for key in [itemgetter(0, 1, 2), itemgetter(1, 0, 2)]:\n        print(name, *layout(key, test))\nassert layout(itemgetter(0, 1, 2), queries[0][1]) == (4, [2], 1)\nassert layout(itemgetter(1, 0, 2), queries[0][1]) == (4, [0, 2], 2)", "out": "Магазин 2, дни 1–2 4 [2] 1\nМагазин 2, дни 1–2 4 [0, 2] 2\nДень 2 8 [0, 2, 4, 6] 4\nДень 2 8 [2, 3] 1\nМагазин 2 8 [2, 3] 1\nМагазин 2 8 [0, 2, 4, 6] 4"}}, glossary:{"word1": {"t": "Движок таблицы", "en": "Table engine", "d": "Механизм хранения и обработки данных таблицы."}, "word2": {"t": "Ключ сортировки", "en": "Sorting key", "d": "Поля или выражения, по которым упорядочены строки внутри части."}, "word3": {"t": "Гранула", "en": "Granule", "d": "Участок строк, который движок выбирает для чтения как единое целое."}, "word4": {"t": "Разреженный индекс", "en": "Sparse index", "d": "Указатель на отдельные позиции упорядоченных данных, по которым можно сузить область поиска."}},

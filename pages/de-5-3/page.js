@@ -2,40 +2,22 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Первый номер", "Самым ранним виден заказ 1082. Пока он только создан.", "Старт (−1, 0)", "Взять одну строку", "(20, 1082)", "created"], ["Одинаковое время", "В минуту 100 видны два заказа. По номеру первым идёт 1017.", "(20, 1082)", "Сортировка по паре", "(100, 1017)", "2 заказа"], ["Ошибка одного времени", "Если продолжать строго после минуты 100, второй оплаченный заказ той же минуты останется в источнике.", "Время 100", "Искать время > 100", "Пустой ответ", "Пропуск 1068"], ["Читаем по паре", "При равенстве времени сравниваем номера. В приёмнике теперь все три текущие записи.", "(100, 1017)", "1068 больше 1017", "(100, 1068)", "3 заказа"], ["Поздняя оплата", "Источник показывает обновлённый 1082 с отметкой 75. По этому заказу раньше видели только 20.", "1082 · created", "20 → 75", "1082 · paid", "Позади на 25"], ["Узкое окно", "Отступим на двадцать минут. Две известные записи попадут в выборку, а новое состояние 1082 останется за ней.", "100 − 20", "После (80, 0)", "1017 и 1068", "1 расхождение"], ["Точная граница", "Нулевой номер меньше любого реального. После пары (75, 0) видна вся минута 75.", "100 − 25", "После (75, 0)", "1082, 1017 и 1068", "1082 исправлен"], ["Полная сверка", "У обоих наборов одинаковые номера, статусы и времена. Контрольная точка не отступила.", "src и dst", "Сравнить по id", "(100, 1068)", "0 расхождений"]];
   const experiment = ["Сколько минут перечитать", "Перед каждым вариантом в приёмнике уже есть исходные три строки. Сравните начало окна и отставание нового состояния. У последнего опыта другая отметка обновления.", ["Окно", "Минута начала", "Версия 1082"], [["Строго вперёд", [["0 минут", "После пары 100", "Осталась 20"], ["Источник", "75", "Нужна 75"]], "1 расхождение", "Даже корректная пара не вернёт позднее изменение за границей."], ["Окно 20", [["20 минут", "80", "Осталась 20"], ["Источник", "75", "Нужна 75"]], "Не хватило 5 минут", "Два оплаченных заказа минуты 100 попадут в повтор, а изменение 1082 не пройдёт."], ["Окно 25", [["25 минут", "75", "Принята 75"], ["Источник", "75", "Нужна 75"]], "Копии совпали", "Старт после пары (75 и 0) охватывает все положительные номера в минуту 75."], ["Окно 30", [["30 минут", "70", "Принята 75"], ["Источник", "75", "Нужна 75"]], "Копии совпали", "Запас пять минут. Три записи прочитаны, новая версия одна."], ["Оплата в минуту 69", [["30 минут", "70", "Осталась 20"], ["Источник", "69", "Нужна 69"]], "Не хватило минуты", "При большем отставании того же окна в полчаса недостаточно."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "5.3";
   const parts = [{"n": "01", "name": "Две метки", "s": [0, 1]}, {"n": "02", "name": "Граница", "s": [2, 3]}, {"n": "03", "name": "Задержка", "s": [4, 5]}, {"n": "04", "name": "Сверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, gold, red, dim, each, path, txt, badge, appear, track}) => {
+    const late=k>=4, recover=k>=6, miss=k===2||late&&!recover;
+    return txt(20,27,'Время изменения',17,dim,227,'start')+
+      path('M30 136H380',dim)+each([20,75,100],(t,i)=>{
+        const x=[90,248,320][i];
+        return path('M'+x+' 128v16',blue)+txt(x,161,t,15,dim);
+      })+badge(late?216:90,74,84,'1082',late&&!recover?red:mint)+
+      path('M'+(late?248:90)+' 93V127',late&&!recover?red:mint)+
+      badge(342,74,82,'1017',k?blue:dim)+path('M342 93L320 127',blue)+
+      badge(320,212,90,'1068',k===2?red:k>=3?blue:dim)+path('M320 176V193',blue)+
+      (late?track('M90 76H174',recover?mint:red):track('M30 136H'+(k?320:90)))+
+      (k>=5?path('M'+(recover?243:265)+' 98V192',gold,2,'4 5'):'')+
+      appear(txt(111,218,miss?'Пропуск':recover?'Дочитано':'(время, id)',18,miss?red:mint,179));
+  }, [2,4,5]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -219,7 +201,7 @@ const workshop = {
   window.PAGE = {
     id:"de-5-3", short:"DE-05", title:"Инкрементальная загрузка", where:"модуль «Дата инженерия», тема 05 «Как получать изменения из источников», страница 5.3",
     aiData:"Упражнение устроено как отдельная копия магазина. Чтобы считать интервалы в уме, время `updated_at` записано в минутах от полуночи одного дня. Например, 20 означает 00:20, а 100 — 01:40. Это искусственные отметки обновления для нашего опыта. Они отличаются от времени оплаты в журнале первой главы.",
-    scene: {parts, mount, info:"Инкрементальная загрузка", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Инкрементальная загрузка",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Магазин готов отдать все заказы, изменившиеся после заданного момента. Если принимать по одной строке и запоминать только время последней, что станет со вторым заказом той же минуты? А если заказ впервые станет доступен с отметкой на полчаса раньше?"},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "SELECT updated_at, id, status\nFROM src\nWHERE (updated_at, id) > (100, 1017)\nORDER BY updated_at, id\nLIMIT 1"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE src(id INTEGER PRIMARY KEY, updated_at INTEGER NOT NULL, status TEXT NOT NULL);\nCREATE TABLE dst(id INTEGER PRIMARY KEY, updated_at INTEGER NOT NULL, status TEXT NOT NULL);\nCREATE TABLE state(t INTEGER NOT NULL, k INTEGER NOT NULL);\nINSERT INTO state VALUES (-1,0);\nINSERT INTO src VALUES\n (1082,20,'created'), (1017,100,'paid'), (1068,100,'paid');\n\"\"\")\n\ndef position():\n    return db.execute(\"SELECT t,k FROM state\").fetchone()\n\ndef sync(overlap=0):\n    high = position()\n    cursor = (high[0]-overlap, 0) if overlap else high\n    read = []\n    while True:\n        row = db.execute(\"\"\"\n            SELECT updated_at,id,status FROM src\n            WHERE (updated_at,id) > (?,?)\n            ORDER BY updated_at,id LIMIT 1\n        \"\"\", cursor).fetchone()\n        if row is None:\n            return read\n        t, k, status = row\n        cursor = t, k\n        high = max(high, cursor)\n        with db:\n            db.execute(\"\"\"\n                INSERT INTO dst(id,updated_at,status) VALUES (?,?,?)\n                ON CONFLICT(id) DO UPDATE SET\n                    updated_at=excluded.updated_at, status=excluded.status\n                WHERE excluded.updated_at > dst.updated_at\n            \"\"\", (k, t, status))\n            db.execute(\"UPDATE state SET t=?,k=?\", high)\n        read.append(k)\n\ndef diff():\n    source = {k: (t, status) for k, t, status in db.execute(\"SELECT * FROM src\")}\n    target = {k: (t, status) for k, t, status in db.execute(\"SELECT * FROM dst\")}\n    return sorted(k for k in source.keys() | target.keys()\n                  if source.get(k) != target.get(k))\n\nprint(\"Первый проход:\", sync(), position())\nassert position() == (100, 1068) and diff() == []\nwith db:\n    db.execute(\"UPDATE src SET updated_at=75,status='paid' WHERE id=1082\")\nfor width in (0, 20, 25, 30):\n    print(\"Окно:\", width, \"прочитали:\", sync(width), \"расхождения:\", diff())\n    assert diff() == ([1082] if width < 25 else [])\nassert position() == (100, 1068)", "out": "Первый проход: [1082, 1017, 1068] (100, 1068)\nОкно: 0 прочитали: [] расхождения: [1082]\nОкно: 20 прочитали: [1017, 1068] расхождения: [1082]\nОкно: 25 прочитали: [1082, 1017, 1068] расхождения: []\nОкно: 30 прочитали: [1082, 1017, 1068] расхождения: []"}}, glossary:{"word1": {"t": "Инкрементальная загрузка", "en": "Incremental load", "d": "Перенос изменений относительно сохранённого ранее состояния."}, "word2": {"t": "Граница чтения", "en": "High-water mark", "d": "Наибольшая обработанная позиция в согласованном порядке."}, "word3": {"t": "Перекрытие", "en": "Overlap", "d": "Интервал перед сохранённой позицией, который читают повторно."}, "word4": {"t": "UPSERT", "en": "Upsert", "d": "Вставка новой строки либо обновление существующей при конфликте ключа."}, "word5": {"t": "Сверка", "en": "Reconciliation", "d": "Сопоставление исходных и полученных записей по ключам и значениям."}},

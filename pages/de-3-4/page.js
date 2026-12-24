@@ -2,40 +2,20 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Последняя ваза", "На складе одна свободная ваза. Резервов ещё нет, поэтому по двум таблицам получается единица.", "Товар 31", "Сверить склад", "1 + 0", "1 штука"], ["Два чтения", "Оба покупателя прочитали количество до изменения. Право на покупку пока никто не получил.", "A и B", "Прочитать запас", "A видит 1, B видит 1", "0 резервов"], ["Запись A", "Остаток подходит под условие. Внутри A он стал нулевым.", "Заказ 9001", "1 − 1", "Возвращён код 31", "Осталось 0"], ["Резерв A", "Код товара перешёл в запись о резерве. До подтверждения эту запись ещё можно отменить.", "Код 31", "Вставить 9001", "Резерв в A", "Пока без COMMIT"], ["Запись B", "Заказ 9002 просит изменить ту же строку. База ждёт исхода первой транзакции.", "Заказ 9002", "Изменить товар 31", "Строка занята A", "B ждёт"], ["Подтверждение A", "Остаток и резерв подтверждены вместе. Теперь B может продолжить.", "A", "COMMIT", "0 свободно, 1 резерв", "9001 подтверждён"], ["Повтор условия", "В Read Committed база проверяет обновлённый остаток. Код товара для второго резерва не вернётся.", "B видит 0", "Проверить 0 ≥ 1", "Нет совпадения", "0 новых резервов"], ["Сверка", "По заказу 9002 изменений нет. Сумма свободных и зарезервированных ваз вернулась к исходной единице.", "Склад и резервы", "0 + 1", "Только 9001", "1 штука"]];
   const experiment = ["Кто успеет зарезервировать вазу", "Оба сеанса уже прочитали единицу. Выберите порядок и уровень изоляции. В варианте с повтором вернитесь к чтению остатка.", ["Первый шаг", "Ответ второго", "Резерв"], [["A подтверждает", [["A пишет", "B ждёт", "В работе"], ["A фиксирует", "B меняет 0 строк", "9001"]], "Ваза у 9001", "При Read Committed после ожидания B проверяет обновлённый остаток. Свободных ваз нет."], ["A отменяет", [["A пишет", "B ждёт", "В работе"], ["A отменяет", "B меняет 1 строку", "9002"]], "Ваза у 9002", "Откат восстановил единицу. При подтверждении B сохраняется один резерв."], ["B пишет раньше", [["B пишет", "A ждёт", "В работе"], ["B фиксирует", "A меняет 0 строк", "9002"]], "Ваза у 9002", "В Read Committed первой изменила строку B. Время предварительного чтения не дало A преимущества."], ["Repeatable Read", [["A пишет", "B ждёт", "В работе"], ["A фиксирует", "Ошибка 40001", "9001"], ["Повтор B", "Остаток 0", "9001"]], "B начинает заново", "Прежнее чтение B устарело. Повтор всей транзакции уже видит ноль и не создаёт второго резерва."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "3.4";
   const parts = [{"n": "01", "name": "Два клиента", "s": [0, 1]}, {"n": "02", "name": "Резерв", "s": [2, 3]}, {"n": "03", "name": "Ожидание", "s": [4, 5]}, {"n": "04", "name": "Результат", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, red, dim, rail, navy, path, box, txt, badge, appear, track, mark}) => {
+    const busy=k>=2&&k<5;
+    return txt(65,26,'Сеанс A',18,blue)+txt(335,26,'Сеанс B',18,violet)+
+      badge(65,67,104,'9001',blue)+badge(335,67,104,'9002',violet)+
+      track('M65 86V136Q65 151 80 151H122',blue)+
+      (k>=4?track('M335 86V136Q335 151 319 151H278',k>=6?red:gold,.23):path('M335 86V151H278',rail,2,'4 4'))+
+      box(122,91,156,119,busy?gold:mint,navy,20)+txt(200,111,'Товар 31',16,dim)+
+      appear(txt(200,152,k>=2?'0':'1',42,busy?gold:mint))+
+      txt(200,190,busy?'Блокировка':'Свободно',16,busy?gold:mint)+
+      (k>=5?mark(66,181):'')+(k>=6?mark(334,181,false):k===4?txt(334,184,'Ждёт',16,gold):'')+
+      txt(200,241,k<3?'Резервов нет':k<5?'Резерв в A':'Резерв 9001 подтверждён',18,k>=5?mint:dim);
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -217,7 +197,7 @@ const workshop = {
   window.PAGE = {
     id:"de-3-4", short:"DE-03", title:"Транзакции и конкурирующие записи", where:"модуль «Дата инженерия», тема 03 «Как устроена база магазина», страница 3.4",
     aiData:"После пополнения на складе снова есть одна ваза с кодом 31. Создадим для опыта два новых заказа, 9001 и 9002. Каждый запрашивает по одной штуке. В таблице `stock` одна строка на товар, в `reservations` одна строка на заказ. В конце опыта сверим количество и номер покупателя, которому досталась ваза.",
-    scene: {parts, mount, info:"Последняя ваза", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Последняя ваза",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Пусть сайт вычитает единицу из прочитанного числа и записывает результат. Оба клиента прочитали единицу. Оба записали ноль. Если каждый ещё и подтвердил свой заказ, у магазина две обещанные вазы при одном товаре на складе."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "UPDATE de34.stock SET qty=qty-1\nWHERE sku=31 AND qty>=1\nRETURNING sku"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\", isolation_level=None)\ndb.executescript(\"\"\"\nCREATE TABLE stock(sku INTEGER PRIMARY KEY, qty INTEGER NOT NULL CHECK(qty>=0));\nINSERT INTO stock VALUES (31,1);\nCREATE TABLE reservations(order_id INTEGER PRIMARY KEY, sku INTEGER);\n\"\"\")\n\ndef reserve(order_id, cancel=False):\n    db.execute(\"BEGIN\")\n    row = db.execute(\"\"\"\n        UPDATE stock SET qty=qty-1\n        WHERE sku=31 AND qty>=1\n        RETURNING qty\n    \"\"\").fetchone()\n    if row is None:\n        db.execute(\"ROLLBACK\")\n        return \"нет товара\"\n    db.execute(\"INSERT INTO reservations VALUES (?,31)\", (order_id,))\n    db.execute(\"ROLLBACK\" if cancel else \"COMMIT\")\n    return \"отмена\" if cancel else \"резерв\"\n\nprint(9000, reserve(9000, cancel=True))\nassert db.execute(\"SELECT qty FROM stock\").fetchone() == (1,)\nprint(9001, reserve(9001))\nprint(9002, reserve(9002))\nleft = db.execute(\"SELECT qty FROM stock\").fetchone()[0]\nheld = db.execute(\"SELECT order_id FROM reservations\").fetchall()\nprint(\"Остаток:\", left, \"Заказы:\", held)\nassert (left, held) == (0, [(9001,)])\nassert left + len(held) == 1", "out": "9000 отмена\n9001 резерв\n9002 нет товара\nОстаток: 0 Заказы: [(9001,)]"}}, glossary:{"word1": {"t": "Инвариант", "en": "Invariant", "d": "Условие, которое должно сохраняться после каждой завершённой операции."}, "word2": {"t": "Транзакция", "en": "Transaction", "d": "Набор действий, изменения которого база подтверждает или отменяет вместе."}, "word3": {"t": "Сеанс", "en": "Session", "d": "Работа клиента в одном подключении к базе."}, "word4": {"t": "Уровень изоляции", "en": "Isolation level", "d": "Правила видимости и взаимодействия параллельных транзакций."}, "word5": {"t": "Блокировка строки", "en": "Row lock", "d": "Механизм, который заставляет конфликтующие операции с записью дождаться исхода транзакции."}},

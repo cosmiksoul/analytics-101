@@ -2,40 +2,22 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Файл чеков", "Прочитаем максимум три записи за раз. За семью чеками стоят повторные клиенты.", "7 чеков", "Лимит 3", "3 + 3 + 1", "3 порции"], ["Первая порция", "Последний клиент совпал с первым. Для среднего нужны все три суммы, для списка покупателей хватит двух номеров.", "3, 1, 3", "120 + 240 + 60", "420 ₽ за 3 чека", "Ключи 1, 3"], ["Дальнейшие покупки", "Вторая порция содержит три разных номера. У третьей только один чек.", "2, 4, 1 и 2", "540 + 300", "840 ₽ за 4 чека", "Ключи 1, 2, 4 и 2"], ["Считаем среднее", "Сначала сложим суммы и количества. Последний чек войдёт один раз, как и каждый из остальных.", "420 + 540 + 300", "Делим на 7", "180 ₽", "7 покупок"], ["Три файла", "В каждой части ключи по отдельности уже уникальны. При сложении длин получается слишком много покупателей.", "1, 3 и 1, 2, 4 и 2", "2 + 3 + 1", "6 номеров", "Есть повторы"], ["Начало слияния", "Сравним первые числа каждого файла. После выдачи наименьшего двинемся только по тому файлу, из которого взяли число.", "1, 1, 2", "Берём первую 1", "3, 1, 2", "Следом снова 1"], ["Общий порядок", "При числовой сортировке повторные номера стоят рядом. Это позволяет выделять группы на ходу.", "3 файла", "Слияние", "1, 1, 2, 2, 3, 4", "6 значений"], ["Подсчёт групп", "Каждая серия равных номеров увеличивает счётчик один раз. Покупки клиента 3 уже объединили внутри первой порции.", "1 1, 2 2, 3, 4", "Считаем серии", "Клиенты 1–4", "4 покупателя"]];
   const experiment = ["Что меняет размер порции", "Сравните число временных файлов и наибольшее число разных ключей внутри одной порции. Лимит исходной задачи составляет три чека.", ["Показатель", "Значение", "Предел"], [["По 2", [["Чеков в порции", "2", "3"], ["Ключей до", "2", "3"], ["Файлов", "4", "16"]], "180 ₽ и 4 клиента", "Потребовалось открыть четыре файла. Меньшая порция не уменьшила число клиентов."], ["По 3", [["Чеков в порции", "3", "3"], ["Ключей до", "3", "3"], ["Файлов", "3", "16"]], "180 ₽ и 4 клиента", "Обеим границам рабочей порции соответствует вторая тройка покупок."], ["По 4", [["Чеков в порции", "4", "3"], ["Ключей до", "3", "3"], ["Файлов", "2", "16"]], "Нарушен лимит чеков", "Ответ по-прежнему 180 ₽ и четыре клиента. Для такого опыта пришлось разрешить четвёртый чек."], ["Все разные", [["Чеков в порции", "3", "3"], ["Ключей до", "3", "3"], ["Файлов", "3", "16"]], "180 ₽ и 7 клиентов", "В каждом чеке теперь новый клиент. Пик числа ключей внутри одной порции остался равным трём, общий счётчик вырос."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "12.1";
   const parts = [{"n": "01", "name": "Порции", "s": [0, 1]}, {"n": "02", "name": "Суммы", "s": [2, 3]}, {"n": "03", "name": "Ключи", "s": [4, 5]}, {"n": "04", "name": "Слияние", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, navy, each, box, dot, txt, appear, track, bars}) => {
+    const merge=k>=4;
+    if(k===4) return bars([['Часть 1',2,blue],['Часть 2',3,violet],['Часть 3',1,gold]],3);
+    return each(merge?[[1,3],[1,2,4],[2]]:[[3,1,3],[2,4,1],[2]],(ids,i)=>{
+      const c=[blue,violet,gold][i], x=70+i*130;
+      return txt(x,29,'Часть '+(i+1),16,c)+box(x-57,49,114,56,c,c+'12',8)+
+        each(ids,(v,j)=>appear(txt(x+(j-(ids.length-1)/2)*34,77,v,21,c),.09*j))+
+        (merge?track('M'+x+' 105L200 158',c,i*.1):
+          appear(txt(x,156,!k||k===1&&i?'—':[420,540,300][i]+' ₽',18,c)));
+    })+(merge?each(k===7?[1,2,3,4]:k===5?[1]:[1,1,2,2,3,4],(v,i)=>{
+        const x=(k===7?110:k===5?200:50)+60*i;
+        return appear(dot(x,211,21,mint,navy)+txt(x,211,v,20,mint),i*.08);
+      }):txt(200,222,k===3?'1 260 ÷ 7 = 180 ₽':'7 чеков',21,mint));
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -223,7 +205,7 @@ const workshop = {
   window.PAGE = {
     id:"de-12-1", short:"DE-12", title:"Как обработать файл по частям", where:"модуль «Дата инженерия», тема 12 «Когда данные не помещаются в память», страница 12.1",
     aiData:"Оставим в рабочей порции максимум три исходных чека. Отдельно разрешим хранить служебные счётчики, до трёх разных ключей текущей порции и читать несколько временных файлов. Ограничение на число чеков удобно проверить вручную. Реальный расход в байтах измерим во втором опыте.",
-    scene: {parts, mount, info:"Обработка по частям", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Обработка по частям",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Представьте, что кассир выдаёт вам чеки пачками. Чтобы посчитать общий оборот, достаточно прибавлять сумму каждой пачки к предыдущему результату. Для среднего чека придётся сохранить ещё и количество покупок. С числом покупателей сложнее, ведь один и тот же человек мог побывать в магазине и в первой, и в последней пачке."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from contextlib import ExitStack\nfrom heapq import merge\nfrom itertools import groupby, islice\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\n\ndef summary(source, portion, max_runs=16):\n    if portion < 1:\n        raise ValueError(\"Нужен положительный размер порции\")\n    total = count = 0\n    it = iter(source)\n    with TemporaryDirectory() as tmp, ExitStack() as stack:\n        runs = []\n        while chunk := list(islice(it, portion)):\n            if len(runs) == max_runs:\n                raise ValueError(\"Нужен ещё один проход слияния\")\n            count += len(chunk)\n            total += sum(amount for _, amount in chunk)\n            path = Path(tmp) / f\"{len(runs)}.txt\"\n            with path.open(\"w\", encoding=\"ascii\") as out:\n                for buyer in sorted({b for b, _ in chunk}):\n                    print(buyer, file=out)\n            runs.append(path)\n            del chunk\n        inputs = [map(int, stack.enter_context(p.open(encoding=\"ascii\")))\n                  for p in runs]\n        unique = sum(1 for _ in groupby(merge(*inputs)))\n        return total, count, unique, len(runs)\n\n\nif __name__ == \"__main__\":\n    amounts = [120, 240, 60, 300, 180, 60, 300]\n    buyers = [3, 1, 3, 2, 4, 1, 2]\n    for n, ids in [(2, buyers), (3, buyers), (4, buyers), (3, range(1, 8))]:\n        total, count, unique, runs = summary(zip(ids, amounts), n)\n        print(n, \"файлов\", runs, \"среднее\", total / count, \"покупателей\", unique)\n        assert (total, count, unique) == (sum(amounts), 7, len(set(ids)))\n    assert summary([], 3) == (0, 0, 0, 0)", "out": "2 файлов 4 среднее 180.0 покупателей 4\n3 файлов 3 среднее 180.0 покупателей 4\n4 файлов 2 среднее 180.0 покупателей 4\n3 файлов 3 среднее 180.0 покупателей 7"}}, glossary:{"word1": {"t": "Частичный агрегат", "en": "Partial aggregate", "d": "Промежуточный итог, который можно объединить с итогами других частей."}, "word2": {"t": "Внешняя сортировка", "en": "External sort", "d": "Сортировка с временным хранением частей на диске."}, "word3": {"t": "Слияние", "en": "Merge", "d": "Чтение упорядоченных входов с выдачей общего упорядоченного потока."}, "word4": {"t": "Итератор", "en": "Iterator", "d": "Объект, у которого программа по очереди запрашивает следующие элементы."}},

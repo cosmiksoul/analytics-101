@@ -2,40 +2,16 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Исходный файл", "В снимке три номера. Два статуса paid, один cancelled.", "3 заказа", "Сложить оплаты", "6 500 ₽", "Эталон"], ["Первая запись", "Отчёт ещё не создан. Прибавление к нулю случайно даёт нужный ответ.", "0 ₽", "+ 6 500 ₽", "6 500 ₽", "Совпало"], ["Ответ потерян", "Файл сохранился, хотя дежурный не получил подтверждение. Он повторяет тот же запуск.", "Файл на месте", "Ещё одна попытка", "Тот же снимок", "Вход прежний"], ["Вторая запись", "В файле уже есть первая сумма. Программа вновь прибавляет значения двух оплат.", "6 500 ₽", "+ 6 500 ₽", "13 000 ₽", "Сбой"], ["Проверка чтением", "Обе команды могли вернуть код ноль. Сравнение содержимого файла показывает расхождение.", "Ожидали 6 500", "Прочли 13 000", "Разница 6 500", "Тест упал"], ["Замена дня", "Поменяли способ записи. Две загрузки полных данных подряд приводят к одному состоянию.", "6 500 ₽", "Записать 6 500 ₽", "6 500 ₽", "Повтор прошёл"], ["Исправление", "Во втором снимке смоделируем ещё одну отмену. Нельзя просто пропустить уже известный день.", "1068 отменён", "− 4 460 ₽", "2 040 ₽", "Новый вход"], ["Плохой снимок", "В третьем файле дважды встретился номер 1082. Проверим и отказ, и старый результат.", "Дубль 1082", "Отказ до записи", "2 040 ₽", "Без изменений"]];
   const experiment = ["Какая проверка различает три реализации", "Первая попытка всегда начинается с пустого отчёта. Для каждой реализации отдельно проверьте повтор первого файла и замену его исправленным.", ["Проверка", "Получили", "Ожидали"], [["Прибавлять", [["Первый", "6 500", "6 500"], ["Повтор", "13 000", "6 500"], ["Вместо повтора исправление", "8 540", "2 040"]], "Два расхождения", "В обоих вторых запусках осталась сумма первой попытки."], ["Пропускать", [["Первый", "6 500", "6 500"], ["Повтор", "6 500", "6 500"], ["Вместо повтора исправление", "6 500", "2 040"]], "Одно расхождение", "Повтор пройдёт. Изменение того же дня останется незамеченным."], ["Заменять", [["Первый", "6 500", "6 500"], ["Повтор", "6 500", "6 500"], ["Вместо повтора исправление", "2 040", "2 040"]], "Три совпадения", "Каждый корректный снимок задаёт весь результат за день."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "2.3";
   const parts = [{"n": "01", "name": "День", "s": [0, 1]}, {"n": "02", "name": "Повтор", "s": [2, 3]}, {"n": "03", "name": "Тест", "s": [4, 5]}, {"n": "04", "name": "Поправка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, red, dim, badge, appear, mark, fmt, bars}) => {
+    const actual=[0,6500,6500,13000,13000,6500,2040,2040][k];
+    const expected=k>=6?2040:6500;
+    return bars([['Ожидание',expected,blue],['В отчёте',actual,k===0?dim:actual===expected?mint:red,k?fmt(actual):'—']],13000)+
+      (k===0?'':appear(mark(200,31,actual===expected&&k!==7),.32))+
+      (k===2||k===5?badge(200,73,136,'Повтор',blue):k===4?badge(100,85,146,'+6 500 ₽',red):
+      k===7?badge(200,76,164,'Дубль 1082',red):'');
+  }, [3,4]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -206,7 +182,7 @@ const workshop={
   window.PAGE = {
     id:"de-2-3", short:"DE-02", title:"Как проверить загрузчик с pytest", where:"модуль «Дата инженерия», тема 02 «Рабочая среда инженера», страница 2.3",
     aiData:"Сначала возьмите функцию, которая получает три строки и возвращает целое число. В её работе нет файлов и повторов. Интересно, исключает ли она отменённые заказы, замечает ли одинаковые номера и умеет ли отличить пустой день от нулевой суммы. Такой небольшой опыт с одной функцией называют модульным тестом.",
-    scene: {parts, mount, info:"Тестирование загрузки", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Тестирование загрузки",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Представьте две команды. Одна заменяет сумму дня значением из выгрузки. Вторая прибавляет его к тому, что уже записано. На пустом месте обе дадут одинаковый ответ. Чтобы увидеть разницу, нужен ещё один запуск, причём первый результат должен остаться на месте."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Фрагмент на Python", "lang": "python", "code": "load(source, report)\nassert report.read_text(encoding=\"utf8\") == \"6500\"\nload(source, report)\nassert report.read_text(encoding=\"utf8\") == \"6500\""}, "sample2": {"title": "Фрагмент на Python", "lang": "python", "code": "with pytest.raises(ValueError):\n    load(source, report)\n    assert report.read_text(encoding=\"utf8\") == \"17\""}, "sample3": {"title": "Команды терминала", "lang": "text", "code": "python -m pip install -r requirements.txt\npython -m pytest -q test_loader.py\npython -m pytest -q test_loader.py -k repeat"}, "sample4": {"title": "Фрагмент на Python", "lang": "python", "code": "if Path(report).exists():\n    result += int(Path(report).read_text(encoding=\"utf8\"))"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nfrom loader import load\n\ndata = \"1017,cancelled,2860\\n1068,paid,4460\\n1082,paid,2040\\n\"\nwith TemporaryDirectory() as folder:\n    source = Path(folder) / \"day.csv\"\n    report = Path(folder) / \"sales.txt\"\n    source.write_text(data, encoding=\"utf8\")\n    added = 0\n    for attempt in (1, 2):\n        added += load(source, report)\n        actual = int(report.read_text(encoding=\"utf8\"))\n        print(attempt, \"прибавление\", added, \"замена\", actual)\n        assert actual == 6500\n    assert added == 13000", "out": "1 прибавление 6500 замена 6500\n2 прибавление 13000 замена 6500"}}, glossary:{"word1": {"t": "Идемпотентность", "en": "idempotence", "d": "Повтор одной и той же операции оставляет выбранное состояние таким же, как после первой попытки."}, "word2": {"t": "Модульный тест", "en": "unit test", "d": "Проверка отдельной небольшой части программы на заданном входе."}, "word3": {"t": "Интеграционный тест", "en": "integration test", "d": "Проверка нескольких частей программы в совместной работе."}, "word4": {"t": "Фикстура", "en": "fixture", "d": "Механизм подготовки условий теста, например временной папки."}, "word5": {"t": "Параметризация", "en": "parametrization", "d": "Запуск одной проверки на нескольких наборах аргументов."}, "word6": {"t": "Мутация", "en": "mutation", "d": "Небольшая намеренная правка реализации, с помощью которой проверяют чувствительность тестов к ошибкам."}},

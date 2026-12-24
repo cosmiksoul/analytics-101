@@ -2,40 +2,16 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["На входе", "Служба прислала сумму цифрами и тестовый адрес. В общей диагностике адрес не нужен.", "Файл r41", "Читаем сумму", "4460", "Есть число"], ["Временная копия", "Сырые строки могут попасть в промежуточную таблицу. У неё отдельный доступ.", "Файл", "Рабочая таблица", "Адрес ещё там", "Копия 1"], ["Сдвиг поля", "Во второй поставке в сумме оказался адрес. Проверка типа остановила обработку строки.", "Файл r42", "int(amount)", "ValueError", "Сбой"], ["Плохая диагностика", "Вывод полного исключения может повторить адрес внутри сообщения. Удаление поля email уже не поможет.", "Исключение", "Полный текст", "Адрес в логе", "Копия 2"], ["Выбор категории", "Оставляем три поля, которые определили заранее. Значение суммы в них не переносим.", "r42", "Проверка суммы", "invalid_amount", "3 поля"], ["Чтение дежурным", "По номеру запуска специалист найдёт нужную поставку. Повторять её без исправления рано.", "r42", "Неверная сумма", "Проверить вход", "Есть решение"], ["Тест ошибки", "В готовом тексте ищем контрольную строку и сверяем ключи записи.", "2 сообщения", "Поиск маркера", "0 совпадений", "Тест прошёл"], ["Другие выходы", "Успешный тест журнала ничего не сказал о рабочей таблице. Её проверяет владелец загрузки.", "Таблица", "Контроль копий", "Отдельный тест", "Ещё 1 проверка"]];
   const experiment = ["Где появится адрес", "Сравните три правила подготовки сообщения. У плохой строки адрес есть и в поле суммы.", ["Канал", "Содержимое"], [["Полная запись", [["Успех", "Адрес в строке"], ["Ошибка", "Адрес в строке"], ["Решение", "Есть детали"]], "Два сообщения с маркером", "Обе строки содержат исходный адрес."], ["Убрать email", [["Успех", "Только код"], ["Ошибка", "Текст исключения"], ["Решение", "Есть детали"]], "Одна ошибка с маркером", "Адрес попал во второе поле. Копирование текста исключения вернуло его в журнал."], ["Три поля", [["Успех", "Код ok"], ["Ошибка", "Код invalid_amount"], ["Решение", "Проверить вход"]], "Маркер не найден", "Номер запуска и категория ошибки достаточны для первого действия."], ["Молчание", [["Успех", "Нет записи"], ["Ошибка", "Нет записи"], ["Решение", "Неизвестно"]], "Нет диагностики", "Поиск адреса ничего не обнаружит. Проверка числа событий выявит потерю сообщений."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "13.2";
   const parts = [{"n": "01", "name": "Событие", "s": [0, 1]}, {"n": "02", "name": "Ошибка", "s": [2, 3]}, {"n": "03", "name": "Запись", "s": [4, 5]}, {"n": "04", "name": "Контроль", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, red, dim, rail, navy, box, txt, badge, appear, track, mark}) => {
+    const safe=k>=4;
+    return badge(200,28,122,k<2?'r41':'r42',blue)+track('M200 48V82',blue)+
+      box(22,83,356,92,safe?mint:k===3?red:rail,navy,10)+
+      txt(200,109,k===6?'0 совпадений':k===7?'Рабочая таблица':safe?'invalid_amount':k>=2?'ValueError':'amount = 4460',20,safe?mint:k>=2?red:blue)+
+      appear(txt(200,148,k===5?'Проверить вход':k===7?'Отдельный тест':safe?'код · строка · причина':k===3?'Адрес виден в журнале':k===1?'Адрес в таблице':'Исходный файл',16,dim))+
+      (k>=3?appear(mark(200,214,safe)+txt(200,247,safe?'Журнал без адреса':'Лишняя копия',16,safe?mint:red)):'');
+  }, [2,3]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -200,7 +176,7 @@ render(v,u){
   window.PAGE = {
     id:"de-13-2", short:"DE-13", title:"Что попадает в файлы и журналы", where:"модуль «Дата инженерия», тема 13 «Доступ, хранение и восстановление», страница 13.2",
     aiData:"Для опыта дадим двум вымышленным оплатам адрес `marker@example.invalid`. У первой сумма записана цифрами. У второй в поле суммы по ошибке оказался тот же адрес. Такая ошибка правдоподобна, если входной файл разделили по запятым без учёта кавычек. Поля сдвинулись, названия столбцов остались прежними.",
-    scene: {parts, mount, info:"Диагностика без лишних данных", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Диагностика без лишних данных",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Дежурный собирается ответить на три вопроса. Какой запуск пострадал? В каком месте остановилась обработка? Есть ли смысл повторить её прямо сейчас? От ответов зависит, позвонит он поставщику выгрузки или просто дождётся следующей попытки."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "TEXT", "lang": "text", "code": "06:03 ошибка оплаты\n06:04 готово"}, "sample2": {"title": "TEXT", "lang": "text", "code": "06:03 r42 amount  invalid_amount\n06:04 r41 publish ok"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import io\nimport json\nimport logging\n\nmarker = \"marker@example.invalid\"\nstream = io.StringIO()\nlogger = logging.getLogger(\"course.payment\")\nlogger.setLevel(logging.INFO)\nlogger.propagate = False\nlogger.addHandler(logging.StreamHandler(stream))\n\nfor run, row in [(\"r41\", {\"email\": marker, \"amount\": \"4460\"}),\n                 (\"r42\", {\"email\": marker, \"amount\": marker})]:\n    try:\n        int(row[\"amount\"])\n    except (TypeError, ValueError):\n        result = \"invalid_amount\"\n    else:\n        result = \"ok\"\n    event = {\"run\": run, \"stage\": \"amount\", \"result\": result}\n    logger.info(\"%s\", json.dumps(event))\n\ntext = stream.getvalue()\nevents = [json.loads(line) for line in text.splitlines()]\nassert marker not in text\nassert all(set(e) == {\"run\", \"stage\", \"result\"} for e in events)\nassert [(e[\"run\"], e[\"result\"]) for e in events] == [\n    (\"r41\", \"ok\"), (\"r42\", \"invalid_amount\")]\nprint(text, end=\"\")", "out": "{\"run\": \"r41\", \"stage\": \"amount\", \"result\": \"ok\"}\n{\"run\": \"r42\", \"stage\": \"amount\", \"result\": \"invalid_amount\"}"}}, glossary:{"word1": {"t": "Идентификатор запуска", "en": "run ID", "d": "Значение для связи событий одной попытки обработки."}, "word2": {"t": "Структурированный журнал", "en": "structured log", "d": "Сообщения в согласованном формате с полями для поиска и сравнения."}, "word3": {"t": "Исключение", "en": "exception", "d": "Сигнал программы о ситуации, которую нельзя обработать обычным ходом выполнения."}, "word4": {"t": "Маркер", "en": "marker", "d": "Контрольная строка для обнаружения нежелательного переноса данных."}, "word5": {"t": "Секрет", "en": "secret", "d": "Значение, которое должно оставаться доступным только уполномоченным получателям."}},

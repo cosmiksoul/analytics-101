@@ -2,40 +2,22 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Исходные строки", "По каждому из трёх заказов доступны два среза. Аналитик указал более раннюю границу.", "3 заказа", "По 2 состояния", "6 строк", "Старт 07:30"], ["Условие отчёта", "Берём только оплаченные заказы в первом срезе. Позднюю отмену сверяем отдельно.", "До 10 марта", "3 оплаты", "9 360 ₽", "Срок 08:00"], ["Подготовка в AWS", "Сначала принимаем объект в S3, затем Glue готовит проверенный файл для аналитической базы.", "S3 за 4 мин", "Glue за 9 мин", "Готовый Parquet", "07:43"], ["Расчёт в Redshift", "Читаем файл в таблицу и запускаем сверку. Из полного получаса осталось восемь минут.", "COPY за 5 мин", "SQL за 4 мин", "9 360 ₽", "07:52"], ["Запуск в Google Cloud", "На второй схеме снова начинаем в 07:30. Управляемый Airflow замечает готовность объекта и запускает загрузку.", "Cloud Storage за 4 мин", "Airflow за 2 мин", "Задание принято", "07:36"], ["Расчёт в BigQuery", "Подготовка и вычисление суммы выполняются уже внутри аналитической базы.", "Загрузка за 5 мин", "SQL за 6 мин", "9 360 ₽", "07:47"], ["Проверка второго среза", "У заказа 1017 больше нет статуса оплаты. В обоих вариантах результат должен уменьшиться на одну и ту же сумму.", "До 12 марта", "9 360 − 2 860", "6 500 ₽", "Совпадение"], ["Суточное расписание", "Для одного расчёта сравниваем расход на запуск и выделенную среду. Оба варианта успевают к восьми.", "AWS и Google", "1 запуск в сутки", "10 и 28 баллов", "Предел 100"]];
   const experiment = ["Как изменится решение о размещении", "Сравните маршруты при разной частоте и попробуйте разместить Redshift в другом регионе или отозвать чтение у загрузчика BigQuery.", ["Маршрут", "Минуты", "Баллы за сутки"], [["Раз в день", [["AWS", "22", "10"], ["Google", "17", "28"]], "Оба успевают", "У первого пути меньше расходов, у второго дополнительно пять минут запаса."], ["Семь раз", [["AWS", "22", "70"], ["Google", "17", "70"]], "Равные расходы", "Семь запусков по 10 баллов равны семи по 7 с добавкой 21 балла."], ["Каждый час", [["AWS", "22", "240"], ["Google", "17", "189"]], "Оба выше 100", "При сохранении длительности отдельный запуск успевает. За сутки средств не хватит."], ["Redshift в другом регионе", [["AWS", "Проверить регион", "—"], ["Google", "17", "28"]], "Первый путь прерван", "Для COPY из Parquet выбранное сочетание регионов S3 и Redshift не подходит."], ["Нет чтения объекта", [["AWS", "22", "10"], ["Google", "Нет доступа", "—"]], "Второй путь прерван", "Оркестратор может принять задание, но загрузка не сможет прочитать исходную партию."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "14.4";
   const parts = [{"n": "01", "name": "Контракт", "s": [0, 1]}, {"n": "02", "name": "AWS", "s": [2, 3]}, {"n": "03", "name": "Google Cloud", "s": [4, 5]}, {"n": "04", "name": "Выбор", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, ink, dim, rail, each, path, box, txt, appear, bars}) => {
+    if(k===7) return bars([['AWS',10,blue],['Google',28,violet],['Предел',100,gold]]);
+    return each([['AWS',[4,9,5,4]],['Google Cloud',[4,2,5,6]]],([name,steps],i)=>{
+      const y=64+i*108, count=i?k<4?0:k===4?2:4:k<2?0:k===2?2:4;
+      const total=steps.slice(0,count).reduce((a,b)=>a+b,0);
+      return txt(23,y-28,name,17,ink,160,'start')+path('M23 '+(y+25)+'H365',rail,2)+
+        each(steps.slice(0,count),(v,j)=>{
+          const x=23+steps.slice(0,j).reduce((a,b)=>a+b,0)*11.4, w=v*11.4;
+          const c=[blue,violet,mint,gold][j];
+          return appear(box(x,y-15,w-3,34,c,c+'30',4)+txt(x+w/2,y+2,v,15,c),j*.13,-12,0);
+        })+txt(341,y-28,'07:'+(30+total),17,mint,94,'end');
+    })+path('M365 24V209',gold,2,'4 4')+txt(23,230,'07:30',16,dim,92,'start')+
+      txt(200,230,'Минуты',16,dim)+txt(381,230,'08:00',16,gold,100,'end');
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -215,7 +197,7 @@ const workshop = {
   window.PAGE = {
     id:"de-14-4", short:"DE-14", title:"Одна поставка в AWS и Google Cloud", where:"модуль «Дата инженерия», тема 14 «Облачная инфраструктура и стоимость», страница 14.4",
     aiData:"Исходный файл Parquet содержит шесть строк. У каждого из трёх заказов 8 марта есть по одной записи на две границы среза. До начала 10 марта оплачены все три заказа. До начала 12 марта заказ 1017 на 2 860 ₽ уже отменён. У двух остальных статус оплаты сохранился.",
-    scene: {parts, mount, info:"Поставка в двух облаках", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Поставка в двух облаках",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Пусть одна команда уже хранит выгрузки в Amazon S3, а другая ведёт аналитику в BigQuery. Первая предлагает подготовить заказы в AWS Glue. Вторая предлагает запустить загрузку по расписанию в Composer. Чтобы сравнить предложения, выясним, где в каждом случае изменятся данные и кто запустит следующую операцию."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Запрос SQL", "lang": "sql", "code": "SELECT id, cut_day, COUNT(*) AS copies\nFROM stage_sales\nGROUP BY id, cut_day\nHAVING COUNT(*) > 1"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import json\nimport sqlite3\nfrom pathlib import Path\n\nplans = json.loads(Path(\"routes.json\").read_text(encoding=\"utf-8\"))\n\n\ndef check(plan, runs=1):\n    if plan[\"source\"] != plan[\"warehouse\"]:\n        return \"проверить регион\"\n    if not plan[\"can_read\"]:\n        return \"нет чтения\"\n    minutes = sum(plan[\"minutes\"].values())\n    cost = runs * plan[\"units_per_run\"] + plan[\"units_per_day\"]\n    return minutes, cost, minutes <= 30 and cost <= 100\n\n\ndb = sqlite3.connect(\":memory:\")\ndb.create_function(\"IF\", 3, lambda test, yes, no: yes if test else no)\ndb.execute(\"CREATE TABLE stage_sales(id INT, order_day TEXT, cut_day TEXT,\"\n           \"status TEXT, amount INT)\")\ndb.executemany(\"INSERT INTO stage_sales VALUES (?, '2026-03-08', ?, ?, ?)\", [\n    (1082, \"2026-03-10\", \"paid\", 2040),\n    (1017, \"2026-03-10\", \"paid\", 2860),\n    (1068, \"2026-03-10\", \"paid\", 4460),\n    (1017, \"2026-03-12\", \"cancelled\", 2860),\n    (1082, \"2026-03-12\", \"paid\", 2040),\n    (1068, \"2026-03-12\", \"paid\", 4460),\n])\nfor name, plan in plans.items():\n    sql = Path(plan[\"query\"]).read_text(encoding=\"utf-8\")\n    result = db.execute(sql).fetchall()\n    print(name, result[0], check(plan), check(plan, 24))\n    assert result == [(\"2026-03-08\", \"2026-03-10\", 9360)]\n    assert check(plan)[2] and not check(plan, 24)[2]\n    later = db.execute(sql.replace(\"2026-03-10\", \"2026-03-12\")).fetchone()\n    assert later[-1] == 6500\nprint(check(dict(plans[\"AWS\"], warehouse=\"eu-central-1\")))\nprint(check(dict(plans[\"Google\"], can_read=False)))\ndb.close()", "out": "AWS ('2026-03-08', '2026-03-10', 9360) (22, 10, True) (22, 240, False)\nGoogle ('2026-03-08', '2026-03-10', 9360) (17, 28, True) (17, 189, False)\nпроверить регион\nнет чтения"}}, glossary:{"word1": {"t": "Поставка", "en": "Data delivery", "d": "Передача и обработка партии до публикации проверенного результата."}, "word2": {"t": "Оркестратор", "en": "Orchestrator", "d": "Программа, которая запускает задачи с учётом расписания и зависимостей."}, "word3": {"t": "Промежуточная таблица", "en": "Staging table", "d": "Место для приёма и проверки партии перед публикацией."}, "word4": {"t": "Регион", "en": "Region", "d": "Географическая область размещения облачных ресурсов."}},

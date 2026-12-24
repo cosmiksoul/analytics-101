@@ -1,13 +1,3 @@
-.scene .flow-board {width:100%;max-width:530px;font-family:var(--ui);overflow-wrap:anywhere}
-.flow-node {display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:16px;min-height:76px;opacity:var(--alpha);padding:12px 17px;border-radius:12px;background:var(--s-panel);border:1px solid var(--s-line)}
-.flow-node svg {color:var(--s-acc)}
-.flow-node small {display:block;color:var(--s-ink2);font:12px/1.3 var(--ui);margin-bottom:4px}
-.flow-node b {font:600 clamp(15px,1.65cqw,19px)/1.25 var(--ui);color:var(--s-ink)}
-.flow-active {border-color:var(--s-acc);background:color-mix(in srgb,var(--s-acc) 7%,var(--s-panel))}
-.flow-wire {height:24px;width:2px;margin-left:32px;background:var(--s-line)}
-.flow-wire span {display:block;height:100%;background:var(--s-acc);transform-origin:top}
-.flow-final {margin-top:24px;padding:12px 16px;font:600 17px/1.35 var(--mono);color:var(--s-ink);background:var(--s-panel);border-left:3px solid var(--s-acc)}
-.scene.fs .sc-info {display:none}
 .sc-panel, .sc-meta,.sc-panel h3,.sc-body,.sc-body p,.sc-nav,.sc-next span {min-width:0;overflow-wrap:anywhere}
 .sc-panel .sc-next span {white-space:normal}
 .article .block[data-w] {container-type:inline-size}
@@ -37,17 +27,6 @@
 @container (max-width:510px) {
  .flow-tools,.flow-before {padding:12px 11px 0}.flow-tables{padding:14px 10px}
  .flow-tab th,.flow-tab td {padding:8px 5px;font-size:13px}
-}
-@container (max-width:1080px){.scene .sc-info{display:none}}
-@container (max-width:860px){.scene .sc-stage{height:500px}}
-@container (max-width:620px){
- .flow-node {min-height:64px;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px}
- .flow-node svg{width:24px}
- .flow-node small{font-size:11px}
- .flow-node b{font-size:14px}
- .flow-wire {height:17px;margin-left:22px}
- .flow-final{font-size:14px;margin-top:14px;padding:9px}
- .scene .sc-html{padding:70px 11px 56px}
 }
 @container (min-width:861px) {.scene.fs .sc-stage{min-height:530px}}
 @container (max-width:365px){.scene.fs .sc-close{top:12px;right:8px;padding:7px 9px;font-size:11px}}

@@ -2,40 +2,18 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Товар на экране", "Клиент открыл карточку по известному номеру. Вернём свойства одного товара вместе.", "Номер 1", "Документ товара", "Белая воронка", "1 карточка"], ["Корзина", "Те же номера товаров пригодятся как содержимое записи покупателя. Чтобы найти корзину, нужен её собственный ключ.", "cart:17", "Значение по ключу", "Товары 1 и 2", "2 позиции"], ["Семейства", "Отдельно представим признаки товара и наличие по складам. Карточке нужны только общие свойства.", "Строка товара 1", "Семейство свойств", "Цвет белый", "1 семейство"], ["Поиск по цвету", "Менеджер знает цвет и ищет все подходящие номера. Сравним столбец и документы.", "4 карточки", "Цвет белый", "1, 2, 4", "3 товара"], ["Граф", "Из воронки есть две рекомендации. Каждую направленную ссылку хранит одна пара номеров.", "Товар 1", "Первый переход", "2 и 3", "2 соседа"], ["Ещё один шаг", "К чайнику пришли двумя путями. В выдаче у него останется одна строка с расстоянием два.", "Товары 2 и 3", "Второй переход", "4 и 4", "1 новый номер"], ["Возврат", "Из чайника есть ссылка к исходной карточке. Остановим обход по глубине и исключим саму воронку.", "Товар 4", "Ссылка к 1", "Выдача 2, 3, 4", "3 рекомендации"], ["Подтверждение", "Номер операции связываем с заказом. При повторе сверяем уже принятую сумму и получателя платежа.", "Два подтверждения", "Один номер операции", "Одна запись оплаты", "Сверить сумму"]];
   const experiment = ["Какой ответ нужен прямо сейчас", "Выберите запрос. Посмотрите, что придётся найти и какое условие требуется для правильного результата.", ["Операция", "Ключ или вход", "Ответ"], [["Корзина", [["Открыть", "cart:17", "1 и 2"], ["Добавить", "Версия 5", "Версия 6"]], "Условная запись", "Если с двух устройств пришла запись для версии 5, второе изменение нужно проверить заново."], ["Белые товары", [["Столбец", "colour", "1, 2, 4"], ["Документ", "attrs", "1, 2, 4"]], "3 совпадения", "Обе формы дали один ответ. Поиск по признаку отличается от чтения по номеру корзины."], ["Переходы", [["Шаг 1", "Товар 1", "2, 3"], ["Шаг 2", "Товары 2 и 3", "4"], ["Шаг 3", "Товар 4", "Снова 1"]], "3 новых товара", "У чайника два пути, а возврат к воронке не должен добавлять её в рекомендации."], ["Платёж", [["Первое сообщение", "Номер P7", "Записать"], ["Повтор", "Тот же P7", "Сверить"]], "Одна операция", "Уникальность номера защищает локальную запись. Внешнее списание сверяют независимо."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "12.4";
   const parts = [{"n": "01", "name": "Карточка", "s": [0, 1]}, {"n": "02", "name": "Другие чтения", "s": [2, 3]}, {"n": "03", "name": "Связи", "s": [4, 5]}, {"n": "04", "name": "Оплата", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, blue, violet, gold, dim, txt, track, table, graph}) => {
+    if(k===7) return graph([[98,43,'Платёж',130,blue],[302,43,'Повтор',130,gold],
+      [200,138,'Один ключ',160,violet],[200,229,'1 запись',150,mint]],[[0,2,blue],[1,2,gold],[2,3,mint]]);
+    if(k<4) return table([[k===1?'Ключ':'Товар',k===1?'Позиции':'Цвет'],
+      ...(k===1?[['cart:17',['1, 2',mint]]]:[1,2,4].slice(0,k===3?3:1).map(id=>[id,['Белый',blue]]))],[154,181],29,47)+
+      txt(200,235,['Документ','Ключ и значение','Семейство свойств','Отбор по цвету'][k],18,dim);
+    return graph([[63,133,'1',62,blue],[198,47,'2',62,mint],[198,216,'3',62,mint],[336,133,'4',62,k>=5?violet:dim]],
+      [[0,1,mint],[0,2,mint],[1,3,k>=5?violet:null],[2,3,k>=5?violet:null]])+
+      (k===6?track('M305 132H94',gold,.3):'');
+  });
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -226,7 +204,7 @@ const workshop = {
   window.PAGE = {
     id:"de-12-4", short:"DE-12", title:"Как выбрать хранилище под запрос", where:"модуль «Дата инженерия», тема 12 «Когда данные не помещаются в память», страница 12.4",
     aiData:"Присвоим воронке номер 1, фильтрам 2, кувшину 3, чайнику 4. Воронка, фильтры и чайник белые, кувшин синий. Первая проверка — найти все белые товары и получить номера 1, 2 и 4 независимо от устройства карточки.",
-    scene: {parts, mount, info:"Выбор хранилища", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Выбор хранилища",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Покупатель открывает карточку по номеру и ждёт, что вместе с заголовком появятся цвет и размер. Менеджер категории начинает с противоположной стороны. Он хочет найти все товары белого цвета. Для первого запроса достаточно найти одну запись. Второму понадобится способ найти одинаковое свойство у множества товаров."},
     widgets:{lab,sandbox}, questions, code:{"example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import json\nimport sqlite3\n\nitems = [(1, \"Воронка\", \"белый\"), (2, \"Фильтры\", \"белый\"),\n         (3, \"Кувшин\", \"синий\"), (4, \"Чайник\", \"белый\")]\nedges = [(1, 2), (1, 3), (2, 4), (3, 4), (4, 1)]\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\n    CREATE TABLE catalog(id INTEGER PRIMARY KEY, name TEXT, colour TEXT);\n    CREATE TABLE edge(src INT, dst INT, PRIMARY KEY(src, dst));\n\"\"\")\ndb.executemany(\"INSERT INTO catalog VALUES (?,?,?)\", items)\ndb.executemany(\"INSERT INTO edge VALUES (?,?)\", edges)\ndocuments = {k: json.dumps({\"name\": name, \"colour\": colour}, ensure_ascii=False)\n             for k, name, colour in items}\nwhite = [k for k in documents if json.loads(documents[k])[\"colour\"] == \"белый\"]\nrows = db.execute(\"SELECT id FROM catalog WHERE colour='белый' ORDER BY id\")\nassert white == [k for (k,) in rows] == [1, 2, 4]\nprint(\"Белый цвет\", white)\nfor limit in [1, 2, 3]:\n    found = db.execute(\"\"\"\n        WITH RECURSIVE walk(id, depth) AS (\n          SELECT 1, 0\n          UNION\n          SELECT e.dst, w.depth + 1 FROM walk w JOIN edge e ON e.src = w.id\n          WHERE w.depth < ?\n        )\n        SELECT id, min(depth) FROM walk WHERE id <> 1 GROUP BY id ORDER BY id\n    \"\"\", (limit,)).fetchall()\n    print(\"Глубина\", limit, found)\n    assert len(found) == (2 if limit == 1 else 3)\ndb.close()", "out": "Белый цвет [1, 2, 4]\nГлубина 1 [(2, 1), (3, 1)]\nГлубина 2 [(2, 1), (3, 1), (4, 2)]\nГлубина 3 [(2, 1), (3, 1), (4, 2)]"}}, glossary:{"word1": {"t": "Модель данных", "en": "Data model", "d": "Способ представления объектов, их свойств и связей."}, "word2": {"t": "Граф", "en": "Graph", "d": "Множество вершин и соединяющих их рёбер."}, "word3": {"t": "Рекурсивный запрос", "en": "Recursive query", "d": "Запрос, который использует строки предыдущего шага для получения следующих."}, "word4": {"t": "Семейство столбцов", "en": "Column family", "d": "Именованная группа столбцов, которую хранилище обрабатывает по общим правилам."}, "word5": {"t": "Транзакция", "en": "Transaction", "d": "Набор изменений, которые фиксируются или отменяются вместе."}},

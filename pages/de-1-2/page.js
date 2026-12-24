@@ -29,33 +29,33 @@
     const dup=ids.find((id,j)=>ids.indexOf(id)!==j);
     return {rows,sum,cut,error:dup?'Дубль '+dup:missing.length?'Нет заказа '+missing.join(', '):''};
   }
-  function mount(root,api) {
-    let was='';
-    return {render(k,p){
-      const i=k<6?0:k<8?1:3, {rows,sum,cut,error}=inspect(i);
-      const progress=Math.max(0,Math.min(1,p*1.6));
-      const stage=frames[k][3];
-      const done=k===4 && progress<.65 ? 0 : frames[k][4];
-      const key=k+'-'+done;
-      if(was!==key){
-        was=key;
-        const tags=(k===0?Object.keys(registry):rows.map(r=>r.id)).map(id=>'<span>'+id+'</span>').join('');
-        const lines=[
-          ['Вход', k===0?'Контрольный реестр':'Срез на '+cut+' марта', '<div class="de-tags">'+tags+'</div>'],
-          ['Сверка',k<2 || k===6?'Ждём проверки':error || (k===8?'Файл устарел':'Номера совпали'),k<2?'':money(sum)],
-          ['Витрина',done?'8 марта · срез на 12-е':'Пока пуста',done?money(6500):'—']
-        ];
-        root.innerHTML='<div class="de-board">'+lines.map(([a,b,c],j)=>
-          '<div class="de-node '+(Math.max(1,stage)===j+1?'de-focus':'')+'"><span class="de-number">0'+(j+1)+'</span><div><small>'+a+'</small><strong>'+b+'</strong></div><b>'+c+'</b></div>'+
-          (j===2?'':'<div class="de-link"><i></i></div>')).join('')+'<div class="de-caption">'+frames[k][2]+'</div></div>';
-        api.hud('files',k===0?'—':String(rows.length));api.hud('saved',done?money(6500):'—');
-      }
-      root.querySelectorAll('.de-link i').forEach((el,j)=>{
-        el.style.transform='scaleY('+(stage>j+2?1:stage===j+2?progress:0)+')';
-      });
-      root.querySelector('.de-focus').style.setProperty('--rise', (1-progress)*5+'px');
-      root.querySelector('.de-caption').style.opacity=String(.5+.5*progress);
-    }};
+  function mount(root) {
+    return window.deScene(root, frames, (k, f, {mint, blue, gold, red, ink, dim, rail, navy, each, repeat, path, box, txt, appear, track, mark, fmt}) => {
+      const {rows,sum,cut,error}=inspect(k<6||k===9?0:k<8?1:3);
+      const saved=f[4], ids=Object.keys(registry).map(Number);
+      const paper=(x,w,c)=>path('M'+x+' 15h'+w+'v202'+
+        repeat(10,()=> 'l-'+w/20+' -5 -'+w/20+' 5')+'Z',c,1.4,'',navy);
+      const file=k?cut+' марта':'Файл';
+      const receipts=paper(9,142,blue)+paper(215,176,error?red:k?mint:rail)+
+        txt(80,38,'Реестр',19,blue)+txt(303,38,file,19,error?red:k?mint:dim)+
+        path('M20 58h120M226 58h154',rail,1.5,'4 4')+
+        each(ids,(id,i)=>{
+          const y=84+46*i, r=rows.find(row=>row.id===id);
+          const c=!k?rail:!r?red:r.paid?mint:gold;
+          let s=txt(24,y,id,17,ink,48,'start')+txt(139,y,fmt(registry[id]),16,dim,59,'end');
+          if (!k) return s+box(227,y-18,152,36,rail,'none',5,'4 4');
+          s+=track('M151 '+y+'H215',c,i*.14);
+          if (!r) return s+appear(mark(183,y,false)+box(225,y-18,156,36,red,red+'13',6,'4 4')+
+            txt(303,y,'Нет строки',17,red),.24,0,-6);
+          const amount=r.paid?money(r.rub):k<3?'Отмена':'0 ₽';
+          return s+(k>=2?appear(mark(183,y),.23+i*.14):'')+
+            appear(txt(231,y,id,17,ink,48,'start')+txt(375,y,amount,17,c,91,'end'),.16+i*.14,-13,0);
+        });
+      return {from:'В файле · '+(k?rows.length+' из 3':'—'),to:k>2?'Оплаты · '+money(sum):'Заказы за 8 марта',
+        svg:receipts+txt(13,245,'Витрина',17,dim,94,'start')+
+          txt(387,245,saved?'Срез на '+saved+' марта  ·  '+money(inspect(0).sum):'Пока пуста',18,saved?mint:dim,270,'end'),
+        action:f[2],result:''};
+    });
   }
   function lab(box) {
     let idx=0, saved=null, count=0, history=[];
@@ -198,7 +198,6 @@ db.close()`,
     scene: {
       parts: [{"n":"01","name":"Файл","s":[0,1]},{"n":"02","name":"Сверка","s":[2,3]},{"n":"03","name":"Запись","s":[4,5]},{"n":"04","name":"Пропуск","s":[6,7]},{"n":"05","name":"Версии","s":[8,9]}],
       steps: frames.map(([title,body])=>({title,body:"<p>"+body+"</p>",dur:2300})),
-      hud: [{"id":"files","label":"В файле"},{"id":"saved","label":"Витрина"}],
       info: "08.03.26", mount, aiNote: "Повтор или старый срез оставляет прежний итог. Отсутствие отменённого заказа не меняет сумму, но нарушает полноту."
     },
     widgets:{lab}, questions, code,

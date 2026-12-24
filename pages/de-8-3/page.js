@@ -2,40 +2,19 @@
   const escapeText = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('`','');
   const frames = [["Календарь", "Ожидаются все дни со второго по восьмое число включительно. Сначала ничего не предполагаем об успехе.", "2–8 марта", "Список дат", "7 ключей", "7 дней"], ["Состояния", "Журнал содержит четыре успеха и одно неуспешное завершение. Двух записей нет.", "5 запусков", "Сравнить с календарём", "Нет 3 и 5 марта", "2 пропуска"], ["Ошибка воскресенья", "В рабочей таблице сохранилась предварительная сумма. Подтверждения нет, поэтому дату включаем в план.", "8 марта", "failed", "9 360 ₽ до сверки", "1 ошибка"], ["Политика", "Для режима failed подходят пропуски и неуспешные работы. Повтор четырёх успехов не требуется.", "2 пропуска", "Добавить 8 марта", "3, 5, 8 марта", "3 запуска"], ["Первая пара", "Два доступных чтения занимают четыре минуты. Получаем вторник и четверг.", "3 и 5 марта", "400 + 600", "1 000 ₽", "4 минуты"], ["Замена строки", "Воскресенье занимает ещё четыре минуты. Заменяем прежнюю сумму, сохраняя ключ.", "8 марта", "9 360 → 6 500", "Одна строка", "8 минут всего"], ["Сверка недели", "Суммы первых шести дней дают 3 300 ₽. Все семь ключей на месте.", "3 300 ₽", "Плюс 6 500 ₽", "7 дней", "9 800 ₽"], ["Повтор", "Та же поставка обработана ещё раз для проверки записи. Число строк и значения не меняются.", "3, 5, 8 марта", "Повторная запись", "7 ключей", "9 800 ₽"]];
   const experiment = ["Сколько чтений потребуется", "Поменяйте режим и допустимое число одновременных работ. В расчёте одно чтение занимает четыре минуты, дополнительных задержек нет.", ["Параметр", "Значение"], [["none · два места", [["Даты", "3 и 5 марта"], ["Чтений", "2"], ["Время", "4 мин"]], "Воскресенье не исправлено", "Добавлены только пропуски. Ошибка 8 марта требует отдельного решения."], ["failed · одно место", [["Даты", "3, 5, 8 марта"], ["Чтений", "3"], ["Время", "12 мин"]], "Три последовательных чтения", "Все нужные дни восстановлены ценой трёх последовательных обращений."], ["failed · два места", [["Даты", "3, 5, 8 марта"], ["Чтений", "3"], ["Время", "8 мин"]], "Две очереди работы", "Сначала пара, затем оставшийся день. В примере это самый быстрый вариант полного восстановления."], ["completed · два места", [["Даты", "2–8 марта"], ["Чтений", "7"], ["Время", "16 мин"]], "Четыре лишних чтения", "Повторили также четыре подтверждённых ответа. При изменении формулы такая работа могла бы понадобиться."]]];
-  const labels = ["На входе", "Действие", "На выходе"];
-  const lessonNum = "8.3";
   const parts = [{"n": "01", "name": "Журнал", "s": [0, 1]}, {"n": "02", "name": "Выбор", "s": [2, 3]}, {"n": "03", "name": "Нагрузка", "s": [4, 5]}, {"n": "04", "name": "Сверка", "s": [6, 7]}];
-// Состояние анимации рассчитывается из номера шага и времени плеера.
-function mount(root,api) {
-  let last=-1, nodes, wires, outcome;
-  const icons=[
-    'M5 5h22v21H5zM5 12h22M5 19h22M13 5v21',
-    'M5 9h20m-6-6 6 6-6 6M27 23H7m6 6-6-6 6-6',
-    'M6 5h20v22H6zM10 16l4 4 8-9'
-  ];
-  return {render(k,p) {
-    if(k!==last) {
-      last=k;
-      const frame=frames[k];
-      const rows=frame.slice(2,5).map((txt,j)=>
-        '<div class="flow-node"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" d="'+icons[j]+'"/></svg><div><small>'+labels[j]+'</small><b>'+escapeText(txt)+'</b></div></div>'
-      );
-      root.innerHTML='<div class="flow-board">'+rows.join('<div class="flow-wire"><span></span></div>')+
-        '<div class="flow-final">'+escapeText(frame[5])+'</div></div>';
-      nodes=root.querySelectorAll('.flow-node');
-      wires=root.querySelectorAll('.flow-wire span');
-      outcome=root.querySelector('.flow-final');
-      api.hud('ch',lessonNum); api.hud('seq',(k+1)+' / '+frames.length);
-    }
-    nodes.forEach((node,j)=>{
-      const t=Math.min(1,Math.max(0,(p-.28*j)*5));
-      node.style.setProperty('--alpha',.42+t*.58);
-      node.style.transform='translateY('+(1-t)*5+'px)';
-      node.classList.toggle('flow-active',p>=.28*j && (j===2||p<.28*(j+1)));
-    });
-    wires.forEach((wire,j)=>wire.style.transform='scaleY('+Math.min(1,Math.max(0,(p-.14-.28*j)*6))+')');
-    outcome.style.opacity=.16+.84*Math.min(1,Math.max(0,(p-.72)*5));
-  }};
+function mount(root) {
+  return window.deScene(root, frames, (k, f, {mint, gold, red, ink, dim, each, box, txt, badge, appear, track, mark}) => {
+    return txt(20,28,'Март',23,ink,187,'start')+
+      each(['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],(d,i)=>{
+        const x=38+i*54, gap=i===1||i===3, fail=i===6, hit=gap||fail;
+        const pending=k>0&&(gap&&k<4||fail&&k>=2&&k<5);
+        const c=pending?fail?red:gold:!k?dim:mint;
+        return txt(x,78,d,15,dim)+box(x-23,101,46,74,c,c+'15',8,pending?'4 3':'')+
+          txt(x,122,i+2,19,c)+(!k?'':appear(mark(x,153,!pending,c),i*.06))+
+          (hit&&k>=3?track('M'+x+' 178V218H198',c,i*.05):'');
+      })+(k>=3?badge(198,225,152,'3 запуска',k>=5?mint:gold):'');
+  }, [1,2]);
 }
 
 // Две независимо выбираемые поставки. Изменения выделяются только в соответствующих ячейках.
@@ -212,7 +191,7 @@ const workshop = {
   window.PAGE = {
     id:"de-8-3", short:"DE-08", title:"Как восстановить пропущенные дни", where:"модуль «Дата инженерия», тема 08 «Оркестрация в Airflow», страница 8.3",
     aiData:"В учебном журнале 2, 4, 6 и 7 марта завершены успешно. Их суммы равны 300, 500, 700 и 800 ₽. За 3 и 5 марта запусков нет. Расчёт за 8 марта остановился после записи предварительной суммы 9 360 ₽. Успешного подтверждения этого дня нет. Предварительное значение хранится в рабочей таблице, которая ещё не открыта читателям.",
-    scene: {parts, mount, info:"Догрузка прошлых дней", hud:[{id:'ch',label:'Урок'},{id:'seq',label:'Шаг'}],
+    scene: {parts, mount, info:"Догрузка прошлых дней",
       steps:frames.map(([title,body])=>({title,body:'<p>'+escapeText(body)+'</p>',dur:2500})),
       aiNote:"Со 2 по 8 марта в календаре магазина семь дней. В журнале Airflow вы нашли пять запусков. Одна из этих пяти работ закончилась ошибкой. Если создать только недостающие запуски, один день так и останется без проверенного результата."},
     widgets:{lab,sandbox}, questions, code:{"sample1": {"title": "Команды Bash", "lang": "bash", "code": "airflow backfill create --dag-id shop_week --from-date 2026-03-02T00:00:00+00:00 --to-date 2026-03-08T00:00:00+00:00 --reprocess-behavior failed --max-active-runs 2 --dry-run"}, "example": {"title": "Опыт на учебных данных · example.py", "badge": "проверено · Python 3.11", "lang": "python", "code": "import sqlite3\n\nexpected = {2:300, 3:400, 4:500, 5:600, 6:700, 7:800, 8:6500}\nstates = {2:\"success\", 4:\"success\", 6:\"success\", 7:\"success\", 8:\"failed\"}\npolicies = {\n    \"none\": {None},\n    \"failed\": {None, \"failed\"},\n    \"completed\": {None, \"failed\", \"success\"},\n}\nplans = {}\nfor name, allowed in policies.items():\n    days = [day for day in expected if states.get(day) in allowed]\n    plans[name] = days\n    print(name, days, \"minutes\", 4 * ((len(days) + 1) // 2))\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"create table daily(day int primary key, amount int not null)\")\ninitial = [(d, expected[d]) for d, s in states.items() if s == \"success\"]\ndb.executemany(\"insert into daily values (?,?)\", initial + [(8,9360)])\nassert plans[\"failed\"] == [3,5,8]\nfor _ in range(2):\n    with db:\n        db.executemany(\"\"\"\n            insert into daily values (?,?)\n            on conflict(day) do update set amount=excluded.amount\n        \"\"\", [(day, expected[day]) for day in plans[\"failed\"]])\n    rows = list(db.execute(\"select * from daily order by day\"))\n    assert rows == sorted(expected.items())\n    print(len(rows), sum(v for _, v in rows))", "out": "none [3, 5] minutes 4\nfailed [3, 5, 8] minutes 8\ncompleted [2, 3, 4, 5, 6, 7, 8] minutes 16\n7 9800\n7 9800"}}, glossary:{"word1": {"t": "Логическая дата", "en": "Logical date", "d": "Метка интервала запуска, по которой в примере выбирается день поставки."}, "word2": {"t": "Исторический пересчёт", "en": "Backfill", "d": "Явный запуск расчёта на заданном прошлом диапазоне."}, "word3": {"t": "Пул ресурсов", "en": "Pool", "d": "Общий набор мест для задач, доступ к которым требуется ограничить."}, "word4": {"t": "Ключ дня", "en": "Day key", "d": "Идентификатор единственной строки результата за день."}},
