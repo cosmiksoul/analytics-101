@@ -1759,12 +1759,12 @@
   "de-1-1": {
    "file": "de-1-1-order-history",
    "zip": "materials/de-1-1-order-history.zip",
-   "zipBytes": 38778,
+   "zipBytes": 38783,
    "files": [
     {
      "path": "materials/de-1-1-order-history/de-1-1-order-history.md",
      "name": "de-1-1-order-history.md",
-     "bytes": 26730,
+     "bytes": 26904,
      "about": "Текст урока, анимация по шагам, вопросы и глоссарий"
     },
     {
@@ -1803,7 +1803,7 @@
   "de-1-2": {
    "file": "de-1-2-first-load",
    "zip": "materials/de-1-2-first-load.zip",
-   "zipBytes": 13615,
+   "zipBytes": 13641,
    "files": [
     {
      "path": "materials/de-1-2-first-load/checks.py",
@@ -1814,7 +1814,7 @@
     {
      "path": "materials/de-1-2-first-load/de-1-2-first-load.md",
      "name": "de-1-2-first-load.md",
-     "bytes": 28349,
+     "bytes": 28397,
      "about": "Текст урока, анимация по шагам, вопросы и глоссарий"
     },
     {
@@ -1847,7 +1847,7 @@
   "de-2-1": {
    "file": "de-2-1-run-options",
    "zip": "materials/de-2-1-run-options.zip",
-   "zipBytes": 11149,
+   "zipBytes": 11132,
    "files": [
     {
      "path": "materials/de-2-1-run-options/daily.py",
@@ -1864,7 +1864,7 @@
     {
      "path": "materials/de-2-1-run-options/de-2-1-run-options.md",
      "name": "de-2-1-run-options.md",
-     "bytes": 24604,
+     "bytes": 24772,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -1891,12 +1891,12 @@
   "de-3-1": {
    "file": "de-3-1-receipt-lines",
    "zip": "materials/de-3-1-receipt-lines.zip",
-   "zipBytes": 10032,
+   "zipBytes": 10004,
    "files": [
     {
      "path": "materials/de-3-1-receipt-lines/de-3-1-receipt-lines.md",
      "name": "de-3-1-receipt-lines.md",
-     "bytes": 24872,
+     "bytes": 24905,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -1923,12 +1923,12 @@
   "de-6-1": {
    "file": "de-6-1-warehouse-layers",
    "zip": "materials/de-6-1-warehouse-layers.zip",
-   "zipBytes": 10789,
+   "zipBytes": 10831,
    "files": [
     {
      "path": "materials/de-6-1-warehouse-layers/de-6-1-warehouse-layers.md",
      "name": "de-6-1-warehouse-layers.md",
-     "bytes": 24693,
+     "bytes": 24839,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -1961,12 +1961,12 @@
   "de-10-1": {
    "file": "de-10-1-parquet",
    "zip": "materials/de-10-1-parquet.zip",
-   "zipBytes": 11519,
+   "zipBytes": 11514,
    "files": [
     {
      "path": "materials/de-10-1-parquet/de-10-1-parquet.md",
      "name": "de-10-1-parquet.md",
-     "bytes": 24408,
+     "bytes": 24478,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2005,7 +2005,7 @@
   "de-2-2": {
    "file": "de-2-2-git-review",
    "zip": "materials/de-2-2-git-review.zip",
-   "zipBytes": 10740,
+   "zipBytes": 10654,
    "files": [
     {
      "path": "materials/de-2-2-git-review/check.py",
@@ -2016,7 +2016,7 @@
     {
      "path": "materials/de-2-2-git-review/de-2-2-git-review.md",
      "name": "de-2-2-git-review.md",
-     "bytes": 22941,
+     "bytes": 22626,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2055,12 +2055,12 @@
   "de-2-3": {
    "file": "de-2-3-pytest-retry",
    "zip": "materials/de-2-3-pytest-retry.zip",
-   "zipBytes": 10996,
+   "zipBytes": 11023,
    "files": [
     {
      "path": "materials/de-2-3-pytest-retry/de-2-3-pytest-retry.md",
      "name": "de-2-3-pytest-retry.md",
-     "bytes": 24835,
+     "bytes": 24960,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2110,7 +2110,7 @@
     {
      "path": "materials/de-3-2-sale-price/de-3-2-sale-price.md",
      "name": "de-3-2-sale-price.md",
-     "bytes": 27446,
+     "bytes": 27472,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2143,12 +2143,12 @@
   "de-3-3": {
    "file": "de-3-3-adding-currency",
    "zip": "materials/de-3-3-adding-currency.zip",
-   "zipBytes": 11411,
+   "zipBytes": 11429,
    "files": [
     {
      "path": "materials/de-3-3-adding-currency/de-3-3-adding-currency.md",
      "name": "de-3-3-adding-currency.md",
-     "bytes": 25484,
+     "bytes": 25526,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2181,12 +2181,12 @@
   "de-3-4": {
    "file": "de-3-4-last-vase",
    "zip": "materials/de-3-4-last-vase.zip",
-   "zipBytes": 10994,
+   "zipBytes": 10961,
    "files": [
     {
      "path": "materials/de-3-4-last-vase/de-3-4-last-vase.md",
      "name": "de-3-4-last-vase.md",
-     "bytes": 25729,
+     "bytes": 25558,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2219,12 +2219,12 @@
   "de-3-5": {
    "file": "de-3-5-status-trigger",
    "zip": "materials/de-3-5-status-trigger.zip",
-   "zipBytes": 12050,
+   "zipBytes": 12021,
    "files": [
     {
      "path": "materials/de-3-5-status-trigger/de-3-5-status-trigger.md",
      "name": "de-3-5-status-trigger.md",
-     "bytes": 26335,
+     "bytes": 26221,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2263,12 +2263,12 @@
   "de-4-1": {
    "file": "de-4-1-buyer-index",
    "zip": "materials/de-4-1-buyer-index.zip",
-   "zipBytes": 12032,
+   "zipBytes": 12034,
    "files": [
     {
      "path": "materials/de-4-1-buyer-index/de-4-1-buyer-index.md",
      "name": "de-4-1-buyer-index.md",
-     "bytes": 25530,
+     "bytes": 25596,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2307,12 +2307,12 @@
   "de-6-2": {
    "file": "de-6-2-facts-dimensions",
    "zip": "materials/de-6-2-facts-dimensions.zip",
-   "zipBytes": 10128,
+   "zipBytes": 10157,
    "files": [
     {
      "path": "materials/de-6-2-facts-dimensions/de-6-2-facts-dimensions.md",
      "name": "de-6-2-facts-dimensions.md",
-     "bytes": 24345,
+     "bytes": 24525,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2339,12 +2339,12 @@
   "de-6-3": {
    "file": "de-6-3-product-history",
    "zip": "materials/de-6-3-product-history.zip",
-   "zipBytes": 10750,
+   "zipBytes": 10791,
    "files": [
     {
      "path": "materials/de-6-3-product-history/de-6-3-product-history.md",
      "name": "de-6-3-product-history.md",
-     "bytes": 25773,
+     "bytes": 26101,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2377,12 +2377,12 @@
   "de-6-4": {
    "file": "de-6-4-combine-sources",
    "zip": "materials/de-6-4-combine-sources.zip",
-   "zipBytes": 10174,
+   "zipBytes": 10130,
    "files": [
     {
      "path": "materials/de-6-4-combine-sources/de-6-4-combine-sources.md",
      "name": "de-6-4-combine-sources.md",
-     "bytes": 26421,
+     "bytes": 26474,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2409,12 +2409,12 @@
   "de-7-1": {
    "file": "de-7-1-dbt-graph",
    "zip": "materials/de-7-1-dbt-graph.zip",
-   "zipBytes": 11636,
+   "zipBytes": 11734,
    "files": [
     {
      "path": "materials/de-7-1-dbt-graph/de-7-1-dbt-graph.md",
      "name": "de-7-1-dbt-graph.md",
-     "bytes": 26447,
+     "bytes": 26946,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2453,12 +2453,12 @@
   "de-7-2": {
    "file": "de-7-2-dbt-data-tests",
    "zip": "materials/de-7-2-dbt-data-tests.zip",
-   "zipBytes": 11465,
+   "zipBytes": 11514,
    "files": [
     {
      "path": "materials/de-7-2-dbt-data-tests/de-7-2-dbt-data-tests.md",
      "name": "de-7-2-dbt-data-tests.md",
-     "bytes": 25013,
+     "bytes": 25082,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2497,12 +2497,12 @@
   "de-7-3": {
    "file": "de-7-3-rebuild-dates",
    "zip": "materials/de-7-3-rebuild-dates.zip",
-   "zipBytes": 11644,
+   "zipBytes": 11573,
    "files": [
     {
      "path": "materials/de-7-3-rebuild-dates/de-7-3-rebuild-dates.md",
      "name": "de-7-3-rebuild-dates.md",
-     "bytes": 24901,
+     "bytes": 24718,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2541,12 +2541,12 @@
   "de-10-2": {
    "file": "de-10-2-mergetree",
    "zip": "materials/de-10-2-mergetree.zip",
-   "zipBytes": 10767,
+   "zipBytes": 10799,
    "files": [
     {
      "path": "materials/de-10-2-mergetree/de-10-2-mergetree.md",
      "name": "de-10-2-mergetree.md",
-     "bytes": 25154,
+     "bytes": 25370,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2579,12 +2579,12 @@
   "de-10-3": {
    "file": "de-10-3-iceberg",
    "zip": "materials/de-10-3-iceberg.zip",
-   "zipBytes": 10970,
+   "zipBytes": 10941,
    "files": [
     {
      "path": "materials/de-10-3-iceberg/de-10-3-iceberg.md",
      "name": "de-10-3-iceberg.md",
-     "bytes": 25386,
+     "bytes": 25392,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2617,12 +2617,12 @@
   "de-10-4": {
    "file": "de-10-4-compaction",
    "zip": "materials/de-10-4-compaction.zip",
-   "zipBytes": 11140,
+   "zipBytes": 11144,
    "files": [
     {
      "path": "materials/de-10-4-compaction/de-10-4-compaction.md",
      "name": "de-10-4-compaction.md",
-     "bytes": 25146,
+     "bytes": 25243,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2655,12 +2655,12 @@
   "de-11-1": {
    "file": "de-11-1-stream-or-batch",
    "zip": "materials/de-11-1-stream-or-batch.zip",
-   "zipBytes": 9711,
+   "zipBytes": 9716,
    "files": [
     {
      "path": "materials/de-11-1-stream-or-batch/de-11-1-stream-or-batch.md",
      "name": "de-11-1-stream-or-batch.md",
-     "bytes": 25429,
+     "bytes": 25450,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2687,7 +2687,7 @@
   "de-11-2": {
    "file": "de-11-2-kafka-order",
    "zip": "materials/de-11-2-kafka-order.zip",
-   "zipBytes": 11111,
+   "zipBytes": 11160,
    "files": [
     {
      "path": "materials/de-11-2-kafka-order/broker.py",
@@ -2698,7 +2698,7 @@
     {
      "path": "materials/de-11-2-kafka-order/de-11-2-kafka-order.md",
      "name": "de-11-2-kafka-order.md",
-     "bytes": 26030,
+     "bytes": 26097,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2725,7 +2725,7 @@
   "de-2-4": {
    "file": "de-2-4-postgres-compose",
    "zip": "materials/de-2-4-postgres-compose.zip",
-   "zipBytes": 22723,
+   "zipBytes": 22740,
    "files": [
     {
      "path": "materials/de-2-4-postgres-compose/check.sql",
@@ -2742,7 +2742,7 @@
     {
      "path": "materials/de-2-4-postgres-compose/de-2-4-postgres-compose.md",
      "name": "de-2-4-postgres-compose.md",
-     "bytes": 24018,
+     "bytes": 24196,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2781,12 +2781,12 @@
   "de-4-2": {
    "file": "de-4-2-estimate-vs-actual",
    "zip": "materials/de-4-2-estimate-vs-actual.zip",
-   "zipBytes": 12707,
+   "zipBytes": 12645,
    "files": [
     {
      "path": "materials/de-4-2-estimate-vs-actual/de-4-2-estimate-vs-actual.md",
      "name": "de-4-2-estimate-vs-actual.md",
-     "bytes": 26190,
+     "bytes": 26061,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2825,12 +2825,12 @@
   "de-7-4": {
    "file": "de-7-4-dbt-release",
    "zip": "materials/de-7-4-dbt-release.zip",
-   "zipBytes": 11554,
+   "zipBytes": 11594,
    "files": [
     {
      "path": "materials/de-7-4-dbt-release/de-7-4-dbt-release.md",
      "name": "de-7-4-dbt-release.md",
-     "bytes": 25401,
+     "bytes": 25544,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2869,12 +2869,12 @@
   "de-11-3": {
    "file": "de-11-3-late-events",
    "zip": "materials/de-11-3-late-events.zip",
-   "zipBytes": 10524,
+   "zipBytes": 10500,
    "files": [
     {
      "path": "materials/de-11-3-late-events/de-11-3-late-events.md",
      "name": "de-11-3-late-events.md",
-     "bytes": 25354,
+     "bytes": 25438,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2901,12 +2901,12 @@
   "de-4-3": {
    "file": "de-4-3-quarterly-sales",
    "zip": "materials/de-4-3-quarterly-sales.zip",
-   "zipBytes": 12328,
+   "zipBytes": 12364,
    "files": [
     {
      "path": "materials/de-4-3-quarterly-sales/de-4-3-quarterly-sales.md",
      "name": "de-4-3-quarterly-sales.md",
-     "bytes": 25506,
+     "bytes": 25587,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2945,12 +2945,12 @@
   "de-4-4": {
    "file": "de-4-4-sqlalchemy-query-count",
    "zip": "materials/de-4-4-sqlalchemy-query-count.zip",
-   "zipBytes": 12561,
+   "zipBytes": 12591,
    "files": [
     {
      "path": "materials/de-4-4-sqlalchemy-query-count/de-4-4-sqlalchemy-query-count.md",
      "name": "de-4-4-sqlalchemy-query-count.md",
-     "bytes": 26806,
+     "bytes": 27066,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2989,12 +2989,12 @@
   "de-5-1": {
    "file": "de-5-1-snapshot-manifest",
    "zip": "materials/de-5-1-snapshot-manifest.zip",
-   "zipBytes": 12891,
+   "zipBytes": 12934,
    "files": [
     {
      "path": "materials/de-5-1-snapshot-manifest/de-5-1-snapshot-manifest.md",
      "name": "de-5-1-snapshot-manifest.md",
-     "bytes": 27805,
+     "bytes": 27852,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3051,7 +3051,7 @@
   "de-5-2": {
    "file": "de-5-2-resumable-api",
    "zip": "materials/de-5-2-resumable-api.zip",
-   "zipBytes": 13523,
+   "zipBytes": 13490,
    "files": [
     {
      "path": "materials/de-5-2-resumable-api/client.py",
@@ -3062,7 +3062,7 @@
     {
      "path": "materials/de-5-2-resumable-api/de-5-2-resumable-api.md",
      "name": "de-5-2-resumable-api.md",
-     "bytes": 26292,
+     "bytes": 26231,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3101,7 +3101,7 @@
   "de-8-1": {
    "file": "de-8-1-airflow-calendar",
    "zip": "materials/de-8-1-airflow-calendar.zip",
-   "zipBytes": 11245,
+   "zipBytes": 11208,
    "files": [
     {
      "path": "materials/de-8-1-airflow-calendar/calendar_dag.py",
@@ -3118,7 +3118,7 @@
     {
      "path": "materials/de-8-1-airflow-calendar/de-8-1-airflow-calendar.md",
      "name": "de-8-1-airflow-calendar.md",
-     "bytes": 25416,
+     "bytes": 25380,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3145,7 +3145,7 @@
   "de-8-2": {
    "file": "de-8-2-airflow-retries",
    "zip": "materials/de-8-2-airflow-retries.zip",
-   "zipBytes": 11467,
+   "zipBytes": 11442,
    "files": [
     {
      "path": "materials/de-8-2-airflow-retries/check_delivery.py",
@@ -3156,7 +3156,7 @@
     {
      "path": "materials/de-8-2-airflow-retries/de-8-2-airflow-retries.md",
      "name": "de-8-2-airflow-retries.md",
-     "bytes": 25476,
+     "bytes": 25425,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3189,12 +3189,12 @@
   "de-8-3": {
    "file": "de-8-3-airflow-backfill",
    "zip": "materials/de-8-3-airflow-backfill.zip",
-   "zipBytes": 10989,
+   "zipBytes": 10960,
    "files": [
     {
      "path": "materials/de-8-3-airflow-backfill/de-8-3-airflow-backfill.md",
      "name": "de-8-3-airflow-backfill.md",
-     "bytes": 26323,
+     "bytes": 26351,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3227,7 +3227,7 @@
   "de-8-4": {
    "file": "de-8-4-airflow-files",
    "zip": "materials/de-8-4-airflow-files.zip",
-   "zipBytes": 12074,
+   "zipBytes": 12017,
    "files": [
     {
      "path": "materials/de-8-4-airflow-files/check_parts.py",
@@ -3238,7 +3238,7 @@
     {
      "path": "materials/de-8-4-airflow-files/de-8-4-airflow-files.md",
      "name": "de-8-4-airflow-files.md",
-     "bytes": 26485,
+     "bytes": 26221,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3271,12 +3271,12 @@
   "de-8-5": {
    "file": "de-8-5-dagster-assets",
    "zip": "materials/de-8-5-dagster-assets.zip",
-   "zipBytes": 10820,
+   "zipBytes": 10721,
    "files": [
     {
      "path": "materials/de-8-5-dagster-assets/de-8-5-dagster-assets.md",
      "name": "de-8-5-dagster-assets.md",
-     "bytes": 25596,
+     "bytes": 25407,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3309,12 +3309,12 @@
   "de-11-4": {
    "file": "de-11-4-flink-state",
    "zip": "materials/de-11-4-flink-state.zip",
-   "zipBytes": 11683,
+   "zipBytes": 11705,
    "files": [
     {
      "path": "materials/de-11-4-flink-state/de-11-4-flink-state.md",
      "name": "de-11-4-flink-state.md",
-     "bytes": 26010,
+     "bytes": 26097,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3353,12 +3353,12 @@
   "de-12-1": {
    "file": "de-12-1-chunked-files",
    "zip": "materials/de-12-1-chunked-files.zip",
-   "zipBytes": 11205,
+   "zipBytes": 11173,
    "files": [
     {
      "path": "materials/de-12-1-chunked-files/de-12-1-chunked-files.md",
      "name": "de-12-1-chunked-files.md",
-     "bytes": 26097,
+     "bytes": 26040,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3391,12 +3391,12 @@
   "de-12-2": {
    "file": "de-12-2-spark-plan",
    "zip": "materials/de-12-2-spark-plan.zip",
-   "zipBytes": 12698,
+   "zipBytes": 12697,
    "files": [
     {
      "path": "materials/de-12-2-spark-plan/de-12-2-spark-plan.md",
      "name": "de-12-2-spark-plan.md",
-     "bytes": 26067,
+     "bytes": 26211,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3435,7 +3435,7 @@
   "de-13-1": {
    "file": "de-13-1-view-roles",
    "zip": "materials/de-13-1-view-roles.zip",
-   "zipBytes": 10733,
+   "zipBytes": 10789,
    "files": [
     {
      "path": "materials/de-13-1-view-roles/access.sql",
@@ -3446,7 +3446,7 @@
     {
      "path": "materials/de-13-1-view-roles/de-13-1-view-roles.md",
      "name": "de-13-1-view-roles.md",
-     "bytes": 24871,
+     "bytes": 25459,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3479,7 +3479,7 @@
   "de-13-2": {
    "file": "de-13-2-safe-logs",
    "zip": "materials/de-13-2-safe-logs.zip",
-   "zipBytes": 10491,
+   "zipBytes": 10400,
    "files": [
     {
      "path": "materials/de-13-2-safe-logs/audit.csv",
@@ -3490,7 +3490,7 @@
     {
      "path": "materials/de-13-2-safe-logs/de-13-2-safe-logs.md",
      "name": "de-13-2-safe-logs.md",
-     "bytes": 25479,
+     "bytes": 25290,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3517,7 +3517,7 @@
   "de-13-3": {
    "file": "de-13-3-retention",
    "zip": "materials/de-13-3-retention.zip",
-   "zipBytes": 10626,
+   "zipBytes": 10583,
    "files": [
     {
      "path": "materials/de-13-3-retention/control.md",
@@ -3534,7 +3534,7 @@
     {
      "path": "materials/de-13-3-retention/de-13-3-retention.md",
      "name": "de-13-3-retention.md",
-     "bytes": 25402,
+     "bytes": 25540,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3561,12 +3561,12 @@
   "de-13-4": {
    "file": "de-13-4-restore-drill",
    "zip": "materials/de-13-4-restore-drill.zip",
-   "zipBytes": 11770,
+   "zipBytes": 11721,
    "files": [
     {
      "path": "materials/de-13-4-restore-drill/de-13-4-restore-drill.md",
      "name": "de-13-4-restore-drill.md",
-     "bytes": 23189,
+     "bytes": 23060,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3611,12 +3611,12 @@
   "de-5-3": {
    "file": "de-5-3-incremental-load",
    "zip": "materials/de-5-3-incremental-load.zip",
-   "zipBytes": 11986,
+   "zipBytes": 12060,
    "files": [
     {
      "path": "materials/de-5-3-incremental-load/de-5-3-incremental-load.md",
      "name": "de-5-3-incremental-load.md",
-     "bytes": 27274,
+     "bytes": 27514,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3649,12 +3649,12 @@
   "de-12-3": {
    "file": "de-12-3-spark-skew",
    "zip": "materials/de-12-3-spark-skew.zip",
-   "zipBytes": 11802,
+   "zipBytes": 11724,
    "files": [
     {
      "path": "materials/de-12-3-spark-skew/de-12-3-spark-skew.md",
      "name": "de-12-3-spark-skew.md",
-     "bytes": 26400,
+     "bytes": 26243,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3693,7 +3693,7 @@
   "de-5-4": {
    "file": "de-5-4-change-log-delete",
    "zip": "materials/de-5-4-change-log-delete.zip",
-   "zipBytes": 12335,
+   "zipBytes": 12354,
    "files": [
     {
      "path": "materials/de-5-4-change-log-delete/current.json",
@@ -3704,7 +3704,7 @@
     {
      "path": "materials/de-5-4-change-log-delete/de-5-4-change-log-delete.md",
      "name": "de-5-4-change-log-delete.md",
-     "bytes": 28661,
+     "bytes": 28717,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3737,7 +3737,7 @@
   "de-5-5": {
    "file": "de-5-5-ssis-package",
    "zip": "materials/de-5-5-ssis-package.zip",
-   "zipBytes": 14358,
+   "zipBytes": 14322,
    "files": [
     {
      "path": "materials/de-5-5-ssis-package/audit.sql",
@@ -3748,7 +3748,7 @@
     {
      "path": "materials/de-5-5-ssis-package/de-5-5-ssis-package.md",
      "name": "de-5-5-ssis-package.md",
-     "bytes": 28668,
+     "bytes": 28567,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3793,12 +3793,12 @@
   "de-9-1": {
    "file": "de-9-1-delivery-slo",
    "zip": "materials/de-9-1-delivery-slo.zip",
-   "zipBytes": 11323,
+   "zipBytes": 11254,
    "files": [
     {
      "path": "materials/de-9-1-delivery-slo/de-9-1-delivery-slo.md",
      "name": "de-9-1-delivery-slo.md",
-     "bytes": 25733,
+     "bytes": 25400,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3837,7 +3837,7 @@
   "de-9-2": {
    "file": "de-9-2-supplier-contract",
    "zip": "materials/de-9-2-supplier-contract.zip",
-   "zipBytes": 13924,
+   "zipBytes": 13956,
    "files": [
     {
      "path": "materials/de-9-2-supplier-contract/contract.md",
@@ -3848,7 +3848,7 @@
     {
      "path": "materials/de-9-2-supplier-contract/de-9-2-supplier-contract.md",
      "name": "de-9-2-supplier-contract.md",
-     "bytes": 25832,
+     "bytes": 25886,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3899,12 +3899,12 @@
   "de-9-3": {
    "file": "de-9-3-openlineage-history",
    "zip": "materials/de-9-3-openlineage-history.zip",
-   "zipBytes": 11324,
+   "zipBytes": 11303,
    "files": [
     {
      "path": "materials/de-9-3-openlineage-history/de-9-3-openlineage-history.md",
      "name": "de-9-3-openlineage-history.md",
-     "bytes": 25556,
+     "bytes": 25532,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3937,12 +3937,12 @@
   "de-9-4": {
    "file": "de-9-4-report-recovery",
    "zip": "materials/de-9-4-report-recovery.zip",
-   "zipBytes": 11718,
+   "zipBytes": 11803,
    "files": [
     {
      "path": "materials/de-9-4-report-recovery/de-9-4-report-recovery.md",
      "name": "de-9-4-report-recovery.md",
-     "bytes": 26706,
+     "bytes": 27021,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3975,7 +3975,7 @@
   "de-12-4": {
    "file": "de-12-4-storage-models",
    "zip": "materials/de-12-4-storage-models.zip",
-   "zipBytes": 11515,
+   "zipBytes": 11476,
    "files": [
     {
      "path": "materials/de-12-4-storage-models/catalog.sql",
@@ -3986,7 +3986,7 @@
     {
      "path": "materials/de-12-4-storage-models/de-12-4-storage-models.md",
      "name": "de-12-4-storage-models.md",
-     "bytes": 26617,
+     "bytes": 26533,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4013,12 +4013,12 @@
   "de-14-1": {
    "file": "de-14-1-cloud-compute",
    "zip": "materials/de-14-1-cloud-compute.zip",
-   "zipBytes": 11984,
+   "zipBytes": 11966,
    "files": [
     {
      "path": "materials/de-14-1-cloud-compute/de-14-1-cloud-compute.md",
      "name": "de-14-1-cloud-compute.md",
-     "bytes": 26662,
+     "bytes": 26620,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4057,12 +4057,12 @@
   "de-14-2": {
    "file": "de-14-2-backfill-cost",
    "zip": "materials/de-14-2-backfill-cost.zip",
-   "zipBytes": 10451,
+   "zipBytes": 10436,
    "files": [
     {
      "path": "materials/de-14-2-backfill-cost/de-14-2-backfill-cost.md",
      "name": "de-14-2-backfill-cost.md",
-     "bytes": 24891,
+     "bytes": 25015,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4095,7 +4095,7 @@
   "de-14-3": {
    "file": "de-14-3-terraform-plan",
    "zip": "materials/de-14-3-terraform-plan.zip",
-   "zipBytes": 11926,
+   "zipBytes": 11869,
    "files": [
     {
      "path": "materials/de-14-3-terraform-plan/check.ps1",
@@ -4106,7 +4106,7 @@
     {
      "path": "materials/de-14-3-terraform-plan/de-14-3-terraform-plan.md",
      "name": "de-14-3-terraform-plan.md",
-     "bytes": 25244,
+     "bytes": 25121,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4145,7 +4145,7 @@
   "de-14-4": {
    "file": "de-14-4-cloud-routes",
    "zip": "materials/de-14-4-cloud-routes.zip",
-   "zipBytes": 12075,
+   "zipBytes": 12115,
    "files": [
     {
      "path": "materials/de-14-4-cloud-routes/bigquery.sql",
@@ -4156,7 +4156,7 @@
     {
      "path": "materials/de-14-4-cloud-routes/de-14-4-cloud-routes.md",
      "name": "de-14-4-cloud-routes.md",
-     "bytes": 26362,
+     "bytes": 26364,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4195,7 +4195,7 @@
   "de-15-1": {
    "file": "de-15-1-sales-contract",
    "zip": "materials/de-15-1-sales-contract.zip",
-   "zipBytes": 12816,
+   "zipBytes": 12821,
    "files": [
     {
      "path": "materials/de-15-1-sales-contract/contract.md",
@@ -4206,7 +4206,7 @@
     {
      "path": "materials/de-15-1-sales-contract/de-15-1-sales-contract.md",
      "name": "de-15-1-sales-contract.md",
-     "bytes": 23047,
+     "bytes": 23288,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4257,7 +4257,7 @@
   "de-15-2": {
    "file": "de-15-2-sales-delivery",
    "zip": "materials/de-15-2-sales-delivery.zip",
-   "zipBytes": 32752,
+   "zipBytes": 32796,
    "files": [
     {
      "path": "materials/de-15-2-sales-delivery/core.py",
@@ -4268,7 +4268,7 @@
     {
      "path": "materials/de-15-2-sales-delivery/de-15-2-sales-delivery.md",
      "name": "de-15-2-sales-delivery.md",
-     "bytes": 24620,
+     "bytes": 24881,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4343,7 +4343,7 @@
   "de-15-3": {
    "file": "de-15-3-sales-recovery",
    "zip": "materials/de-15-3-sales-recovery.zip",
-   "zipBytes": 34970,
+   "zipBytes": 35024,
    "files": [
     {
      "path": "materials/de-15-3-sales-recovery/acceptance.md",
@@ -4360,7 +4360,7 @@
     {
      "path": "materials/de-15-3-sales-recovery/de-15-3-sales-recovery.md",
      "name": "de-15-3-sales-recovery.md",
-     "bytes": 25274,
+     "bytes": 25750,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {

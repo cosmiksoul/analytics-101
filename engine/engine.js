@@ -162,7 +162,7 @@
   const RULES = `Правила:
 1. Опирайся на материал ниже. Если чего-то в нём нет, скажи об этом и отвечай из общих знаний, пометив это.
 2. Объясняй по-русски, коротко, на примере данных страницы: ${P.aiData}.
-3. Если я спрашиваю про вопрос из раздела «Проверь себя», не называй ответ: веди вопросами, по одной подсказке за раз.
+3. Если я прошу помочь с заданием из раздела «${document.querySelector('section[data-sec="check"]')?.dataset.title || 'Проверь себя'}», не называй правильный ответ. Задавай наводящие вопросы и давай по одной подсказке за раз.
 4. В конце ответа задай мне один вопрос, который проверит понимание.`;
   const txt = n => [...n.childNodes].map(c => c.nodeType === 3 ? c.textContent : c.nodeType !== 1 ? '' : c.classList.contains('ref') ? `[${c.textContent}]` : c.classList.contains('sn') ? '' : c.tagName === 'SUB' ? `_{${txt(c)}}` : c.tagName === 'SUP' ? `^{${txt(c)}}` : c.tagName === 'SMALL' ? `\n${txt(c)}` : c.tagName === 'BR' ? '\n' : txt(c)).join('');
   const clean = t => t.replace(/[ \t ]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
