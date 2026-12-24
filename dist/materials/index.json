@@ -4437,6 +4437,168 @@
     }
    ],
    "shared": []
+  },
+  "ml-1-1": {
+   "file": "ml-1-1-prediction-time",
+   "zip": "materials/ml-1-1-prediction-time.zip",
+   "zipBytes": 11828,
+   "files": [
+    {
+     "path": "materials/ml-1-1-prediction-time/events.csv",
+     "name": "events.csv",
+     "bytes": 146,
+     "about": "Когда сведения о заказе № 417 стали доступны"
+    },
+    {
+     "path": "materials/ml-1-1-prediction-time/example1.py",
+     "name": "example1.py",
+     "bytes": 337,
+     "about": "От выдачи до вручения"
+    },
+    {
+     "path": "materials/ml-1-1-prediction-time/example2.py",
+     "name": "example2.py",
+     "bytes": 249,
+     "about": "Что увидит приложение"
+    },
+    {
+     "path": "materials/ml-1-1-prediction-time/ml-1-1-prediction-time.md",
+     "name": "ml-1-1-prediction-time.md",
+     "bytes": 27612,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-1-1-prediction-time/next.csv",
+     "name": "next.csv",
+     "bytes": 146,
+     "about": "Новый заказ для самостоятельного отбора полей"
+    },
+    {
+     "path": "materials/ml-1-1-prediction-time/practice.md",
+     "name": "practice.md",
+     "bytes": 1025,
+     "about": "Задание на новых данных"
+    },
+    {
+     "path": "materials/ml-1-1-prediction-time/README.md",
+     "name": "README.md",
+     "bytes": 1370,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-1-1-prediction-time/solution.py",
+     "name": "solution.py",
+     "bytes": 597,
+     "about": "Решение с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ml-1-2": {
+   "file": "ml-1-2-delivery-model",
+   "zip": "materials/ml-1-2-delivery-model.zip",
+   "zipBytes": 11237,
+   "files": [
+    {
+     "path": "materials/ml-1-2-delivery-model/example1.py",
+     "name": "example1.py",
+     "bytes": 286,
+     "about": "Чему равны три медианы"
+    },
+    {
+     "path": "materials/ml-1-2-delivery-model/example2.py",
+     "name": "example2.py",
+     "bytes": 414,
+     "about": "Две ошибки на тех же поездках"
+    },
+    {
+     "path": "materials/ml-1-2-delivery-model/ml-1-2-delivery-model.md",
+     "name": "ml-1-2-delivery-model.md",
+     "bytes": 25444,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-1-2-delivery-model/practice.md",
+     "name": "practice.md",
+     "bytes": 998,
+     "about": "Задание на новых данных"
+    },
+    {
+     "path": "materials/ml-1-2-delivery-model/README.md",
+     "name": "README.md",
+     "bytes": 1283,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-1-2-delivery-model/solution.py",
+     "name": "solution.py",
+     "bytes": 836,
+     "about": "Решение с пояснением"
+    },
+    {
+     "path": "materials/ml-1-2-delivery-model/train.csv",
+     "name": "train.csv",
+     "bytes": 309,
+     "about": "Десять завершённых доставок для обучения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-1-3": {
+   "file": "ml-1-3-unseen-orders",
+   "zip": "materials/ml-1-3-unseen-orders.zip",
+   "zipBytes": 11899,
+   "files": [
+    {
+     "path": "materials/ml-1-3-unseen-orders/deliveries.csv",
+     "name": "deliveries.csv",
+     "bytes": 589,
+     "about": "Двадцать поездок в порядке отправления"
+    },
+    {
+     "path": "materials/ml-1-3-unseen-orders/example1.py",
+     "name": "example1.py",
+     "bytes": 390,
+     "about": "Два прогноза для одной смены"
+    },
+    {
+     "path": "materials/ml-1-3-unseen-orders/example2.py",
+     "name": "example2.py",
+     "bytes": 330,
+     "about": "Контрольный период"
+    },
+    {
+     "path": "materials/ml-1-3-unseen-orders/ml-1-3-unseen-orders.md",
+     "name": "ml-1-3-unseen-orders.md",
+     "bytes": 26157,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-1-3-unseen-orders/new.csv",
+     "name": "new.csv",
+     "bytes": 167,
+     "about": "Дополнительная смена для проверки двух условий"
+    },
+    {
+     "path": "materials/ml-1-3-unseen-orders/practice.md",
+     "name": "practice.md",
+     "bytes": 981,
+     "about": "Задание на новых данных"
+    },
+    {
+     "path": "materials/ml-1-3-unseen-orders/README.md",
+     "name": "README.md",
+     "bytes": 1380,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-1-3-unseen-orders/solution.py",
+     "name": "solution.py",
+     "bytes": 1009,
+     "about": "Решение с пояснением"
+    }
+   ],
+   "shared": []
   }
  },
  "data": {
