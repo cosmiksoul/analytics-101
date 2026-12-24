@@ -1,0 +1,15 @@
+{
+  "batch": "2026-03-08-v1",
+  "rows": 3,
+  "total": 9360,
+  "files": {
+    "part-1.csv": {
+      "rows": 2,
+      "sha256": "cf1d4c39bd6806dead4e4c5dd8b773c21d3a786d03bc4b4e2d8ca06c4460a0cc"
+    },
+    "part-2.csv": {
+      "rows": 1,
+      "sha256": "12ac3ce9aa7d8db62959ece979b93f822509b722fbbc0d26e9b28579518af060"
+    }
+  }
+}

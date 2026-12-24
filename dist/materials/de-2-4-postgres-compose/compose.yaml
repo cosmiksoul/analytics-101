@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: student
+      POSTGRES_DB: shop
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - shop_data:/var/lib/postgresql/data
+      - ./shop.sql:/docker-entrypoint-initdb.d/01-shop.sql:ro
+      - ./check.sql:/checks/check.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "student", "-d", "shop"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+volumes:
+  shop_data:
+secrets:
+  db_password:
+    file: ./db.pass

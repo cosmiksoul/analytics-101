@@ -1,0 +1,11 @@
+{
+  "batch": "test-empty",
+  "rows": 0,
+  "total": 0,
+  "files": {
+    "zero.csv": {
+      "rows": 0,
+      "sha256": "3fa405a98d6354bc32202f5a1c19d3549ec91cdf3bece570f4a05b2b4e52e07e"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Preserve the bytes used by the lesson manifests and downloadable archives.
+pages/de-*/materials/** -text whitespace=cr-at-eol
+dist/materials/de-*/** -text whitespace=cr-at-eol
+dist/materials/de-*.zip binary

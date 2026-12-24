@@ -1,0 +1,11 @@
+DuckDB 2.0.1
+file,query,file_bytes,groups,chunk_bytes,rows
+week.csv,all,126029,-,-,8192
+week.csv,two,126029,-,-,8192
+week.csv,week,126029,-,-,2048
+week.parquet,all,20931,4,19068,8192
+week.parquet,two,20931,4,3825,8192
+week.parquet,week,20931,1,1000,2048
+mix.parquet,all,17210,4,14049,8192
+mix.parquet,two,17210,4,3617,8192
+mix.parquet,week,17210,4,3617,2048

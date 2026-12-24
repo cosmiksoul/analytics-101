@@ -1,0 +1,62 @@
+PostgreSQL 16.16 · Windows x64 · временные таблицы · JIT выключен
+block_size = 8192
+temp_buffers = 8MB
+work_mem = 4MB
+random_page_cost = 4
+
+QUERY PLAN
+Aggregate  (cost=4297.02..4297.03 rows=1 width=8) (actual rows=1 loops=1)
+  Buffers: local hit=433 read=714 written=589
+  ->  Seq Scan on orders  (cost=0.00..4297.00 rows=7 width=4) (actual rows=7 loops=1)
+        Filter: ((day >= '2026-03-08'::date) AND (day < '2026-03-15'::date) AND (buyer = 108))
+        Rows Removed by Filter: 179993
+        Buffers: local hit=433 read=714 written=589
+Planning:
+  Buffers: shared hit=24 read=4, local hit=1
+
+QUERY PLAN
+Aggregate  (cost=4479.32..4479.33 rows=1 width=8) (actual rows=1 loops=1)
+  Buffers: local hit=177 read=970 written=433
+  ->  Seq Scan on orders  (cost=0.00..4297.00 rows=72928 width=4) (actual rows=72000 loops=1)
+        Filter: ((day >= '2026-01-01'::date) AND (day < '2026-06-30'::date) AND (buyer = 7))
+        Rows Removed by Filter: 108000
+        Buffers: local hit=177 read=970 written=433
+
+QUERY PLAN
+Aggregate  (cost=31.01..31.02 rows=1 width=8) (actual rows=1 loops=1)
+  Buffers: local hit=7 read=3
+  ->  Bitmap Heap Scan on orders  (cost=4.51..30.99 rows=7 width=4) (actual rows=7 loops=1)
+        Recheck Cond: ((buyer = 108) AND (day >= '2026-03-08'::date) AND (day < '2026-03-15'::date))
+        Heap Blocks: exact=7
+        Buffers: local hit=7 read=3
+        ->  Bitmap Index Scan on by_client_day  (cost=0.00..4.51 rows=7 width=0) (actual rows=7 loops=1)
+              Index Cond: ((buyer = 108) AND (day >= '2026-03-08'::date) AND (day < '2026-03-15'::date))
+              Buffers: local read=3
+Planning:
+  Buffers: shared hit=18, local read=1
+
+QUERY PLAN
+Aggregate  (cost=4119.81..4119.82 rows=1 width=8) (actual rows=1 loops=1)
+  Buffers: local hit=2 read=1208
+  ->  Bitmap Heap Scan on orders  (cost=1514.25..3937.49 rows=72928 width=4) (actual rows=72000 loops=1)
+        Recheck Cond: ((buyer = 7) AND (day >= '2026-01-01'::date) AND (day < '2026-06-30'::date))
+        Heap Blocks: exact=1147
+        Buffers: local hit=2 read=1208
+        ->  Bitmap Index Scan on by_client_day  (cost=0.00..1496.02 rows=72928 width=0) (actual rows=72000 loops=1)
+              Index Cond: ((buyer = 7) AND (day >= '2026-01-01'::date) AND (day < '2026-06-30'::date))
+              Buffers: local hit=2 read=61
+
+QUERY PLAN
+Aggregate  (cost=163.23..163.24 rows=1 width=8) (actual rows=1 loops=1)
+  Buffers: local hit=7 read=16
+  ->  Index Scan using by_day_client on reversed  (cost=0.42..163.22 rows=7 width=4) (actual rows=7 loops=1)
+        Index Cond: ((day >= '2026-03-08'::date) AND (day < '2026-03-15'::date) AND (buyer = 108))
+        Buffers: local hit=7 read=16
+Planning:
+  Buffers: shared hit=11, local read=1
+
+sum
+21580
+
+sum
+224640000

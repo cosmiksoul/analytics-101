@@ -1,0 +1,40 @@
+Spark 4.0.3
+top [Row(code=0, count=32), Row(code=1, count=1), Row(code=2, count=1)]
+rows by partition [14, 39, 6, 5]
+--- sort
+== Physical Plan ==
+*(5) Project [id#0L, code#1L, zone#4]
++- *(5) SortMergeJoin [code#1L], [code#3L], LeftOuter
+   :- *(2) Sort [code#1L ASC NULLS FIRST], false, 0
+   :  +- Exchange hashpartitioning(code#1L, 4), ENSURE_REQUIREMENTS, [plan_id=91]
+   :     +- *(1) Project [id#0L, if (((id#0L % 2) = 0)) 0 else ((id#0L + 1) div 2) AS code#1L]
+   :        +- *(1) Range (0, 64, step=1, splits=4)
+   +- *(4) Sort [code#3L ASC NULLS FIRST], false, 0
+      +- Exchange hashpartitioning(code#3L, 4), ENSURE_REQUIREMENTS, [plan_id=97]
+         +- *(3) Project [id#2L AS code#3L, concat(zone-, cast(id#2L as string)) AS zone#4]
+            +- *(3) Range (0, 33, step=1, splits=2)
+
+
+rows 64
+metric Exchange shuffleRecordsWritten 64
+metric Exchange dataSize 1536
+metric Exchange shuffleBytesWritten 1423
+metric Exchange shuffleRecordsWritten 33
+metric Exchange dataSize 1056
+metric Exchange shuffleBytesWritten 951
+--- broadcast
+== Physical Plan ==
+*(2) Project [id#0L, code#1L, zone#4]
++- *(2) BroadcastHashJoin [code#1L], [code#3L], LeftOuter, BuildRight, false
+   :- *(2) Project [id#0L, if (((id#0L % 2) = 0)) 0 else ((id#0L + 1) div 2) AS code#1L]
+   :  +- *(2) Range (0, 64, step=1, splits=4)
+   +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=144]
+      +- *(1) Project [id#2L AS code#3L, concat(zone-, cast(id#2L as string)) AS zone#4]
+         +- *(1) Range (0, 33, step=1, splits=2)
+
+
+rows 64
+metric BroadcastExchange dataSize 1048840
+SUCCESS: The process with PID 20868 (child process of PID 16144) has been terminated.
+SUCCESS: The process with PID 16144 (child process of PID 14656) has been terminated.
+SUCCESS: The process with PID 14656 (child process of PID 4540) has been terminated.

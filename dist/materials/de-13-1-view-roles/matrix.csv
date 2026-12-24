@@ -1,0 +1,4 @@
+role,schema_usage,source_select,source_insert,daily_select
+de13_owner,yes,yes,yes,yes
+de13_loader,yes,no,yes,no
+de13_reader,yes,no,no,yes

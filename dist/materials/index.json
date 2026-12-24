@@ -1755,6 +1755,2688 @@
    "shared": [
     "events"
    ]
+  },
+  "de-1-1": {
+   "file": "de-1-1-order-history",
+   "zip": "materials/de-1-1-order-history.zip",
+   "zipBytes": 38778,
+   "files": [
+    {
+     "path": "materials/de-1-1-order-history/de-1-1-order-history.md",
+     "name": "de-1-1-order-history.md",
+     "bytes": 26730,
+     "about": "Текст урока, анимация по шагам, вопросы и глоссарий"
+    },
+    {
+     "path": "materials/de-1-1-order-history/history.sql",
+     "name": "history.sql",
+     "bytes": 1194,
+     "about": "Запросы для самостоятельного запуска в SQLite"
+    },
+    {
+     "path": "materials/de-1-1-order-history/practice.md",
+     "name": "practice.md",
+     "bytes": 2359,
+     "about": "Упражнение на заказах от 6 марта и разбор"
+    },
+    {
+     "path": "materials/de-1-1-order-history/README.md",
+     "name": "README.md",
+     "bytes": 1458,
+     "about": ""
+    },
+    {
+     "path": "materials/de-1-1-order-history/report.py",
+     "name": "report.py",
+     "bytes": 519,
+     "about": "Три запроса из статьи с выводом в терминал"
+    },
+    {
+     "path": "materials/de-1-1-order-history/shop.sqlite",
+     "name": "shop.sqlite",
+     "bytes": 94208,
+     "about": "Учебная база магазина из темы DA 03, включая таблицы заказов и журнал статусов"
+    }
+   ],
+   "shared": []
+  },
+  "de-1-2": {
+   "file": "de-1-2-first-load",
+   "zip": "materials/de-1-2-first-load.zip",
+   "zipBytes": 13615,
+   "files": [
+    {
+     "path": "materials/de-1-2-first-load/checks.py",
+     "name": "checks.py",
+     "bytes": 2609,
+     "about": "Независимые проверки пропуска, дубля, неверной суммы и повторной доставки"
+    },
+    {
+     "path": "materials/de-1-2-first-load/de-1-2-first-load.md",
+     "name": "de-1-2-first-load.md",
+     "bytes": 28349,
+     "about": "Текст урока, анимация по шагам, вопросы и глоссарий"
+    },
+    {
+     "path": "materials/de-1-2-first-load/load.py",
+     "name": "load.py",
+     "bytes": 2034,
+     "about": "Полный скрипт проверки, записи и повторной загрузки"
+    },
+    {
+     "path": "materials/de-1-2-first-load/orders.csv",
+     "name": "orders.csv",
+     "bytes": 74,
+     "about": "Состояние заказов от 8 марта на начало 12 марта"
+    },
+    {
+     "path": "materials/de-1-2-first-load/practice.md",
+     "name": "practice.md",
+     "bytes": 2051,
+     "about": "Два задания, ответы и пример ошибки, которую пропускает реестр"
+    },
+    {
+     "path": "materials/de-1-2-first-load/README.md",
+     "name": "README.md",
+     "bytes": 1537,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-2-1": {
+   "file": "de-2-1-run-options",
+   "zip": "materials/de-2-1-run-options.zip",
+   "zipBytes": 11149,
+   "files": [
+    {
+     "path": "materials/de-2-1-run-options/daily.py",
+     "name": "daily.py",
+     "bytes": 805,
+     "about": "Чтение и расчёт за один день"
+    },
+    {
+     "path": "materials/de-2-1-run-options/days.csv",
+     "name": "days.csv",
+     "bytes": 338,
+     "about": "Заказы за два дня на начало 12 марта"
+    },
+    {
+     "path": "materials/de-2-1-run-options/de-2-1-run-options.md",
+     "name": "de-2-1-run-options.md",
+     "bytes": 24604,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-2-1-run-options/example.py",
+     "name": "example.py",
+     "bytes": 1216,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-2-1-run-options/practice.md",
+     "name": "practice.md",
+     "bytes": 872,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-2-1-run-options/README.md",
+     "name": "README.md",
+     "bytes": 1360,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-3-1": {
+   "file": "de-3-1-receipt-lines",
+   "zip": "materials/de-3-1-receipt-lines.zip",
+   "zipBytes": 10032,
+   "files": [
+    {
+     "path": "materials/de-3-1-receipt-lines/de-3-1-receipt-lines.md",
+     "name": "de-3-1-receipt-lines.md",
+     "bytes": 24872,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-3-1-receipt-lines/example.py",
+     "name": "example.py",
+     "bytes": 1263,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-3-1-receipt-lines/practice.md",
+     "name": "practice.md",
+     "bytes": 863,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-3-1-receipt-lines/README.md",
+     "name": "README.md",
+     "bytes": 1197,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-6-1": {
+   "file": "de-6-1-warehouse-layers",
+   "zip": "materials/de-6-1-warehouse-layers.zip",
+   "zipBytes": 10789,
+   "files": [
+    {
+     "path": "materials/de-6-1-warehouse-layers/de-6-1-warehouse-layers.md",
+     "name": "de-6-1-warehouse-layers.md",
+     "bytes": 24693,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-6-1-warehouse-layers/example.py",
+     "name": "example.py",
+     "bytes": 1408,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-6-1-warehouse-layers/layers.sql",
+     "name": "layers.sql",
+     "bytes": 1034,
+     "about": "Схемы и расчёт для отдельной базы PostgreSQL 17"
+    },
+    {
+     "path": "materials/de-6-1-warehouse-layers/practice.md",
+     "name": "practice.md",
+     "bytes": 725,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-6-1-warehouse-layers/README.md",
+     "name": "README.md",
+     "bytes": 1304,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-10-1": {
+   "file": "de-10-1-parquet",
+   "zip": "materials/de-10-1-parquet.zip",
+   "zipBytes": 11519,
+   "files": [
+    {
+     "path": "materials/de-10-1-parquet/de-10-1-parquet.md",
+     "name": "de-10-1-parquet.md",
+     "bytes": 24408,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-10-1-parquet/example.py",
+     "name": "example.py",
+     "bytes": 966,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-10-1-parquet/measure.py",
+     "name": "measure.py",
+     "bytes": 2393,
+     "about": "Создаёт файлы в DuckDB 2.0.1, проверяет результаты и выводит планы по ключу --plans."
+    },
+    {
+     "path": "materials/de-10-1-parquet/measurements.csv",
+     "name": "measurements.csv",
+     "bytes": 369,
+     "about": "Измерения для трёх файлов и трёх вариантов запроса."
+    },
+    {
+     "path": "materials/de-10-1-parquet/practice.md",
+     "name": "practice.md",
+     "bytes": 811,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-10-1-parquet/README.md",
+     "name": "README.md",
+     "bytes": 1478,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-2-2": {
+   "file": "de-2-2-git-review",
+   "zip": "materials/de-2-2-git-review.zip",
+   "zipBytes": 10740,
+   "files": [
+    {
+     "path": "materials/de-2-2-git-review/check.py",
+     "name": "check.py",
+     "bytes": 102,
+     "about": "Проверка для ручного опыта после создания sales.py"
+    },
+    {
+     "path": "materials/de-2-2-git-review/de-2-2-git-review.md",
+     "name": "de-2-2-git-review.md",
+     "bytes": 22941,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-2-2-git-review/example.py",
+     "name": "example.py",
+     "bytes": 372,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-2-2-git-review/git_lab.py",
+     "name": "git_lab.py",
+     "bytes": 2026,
+     "about": "Автономный опыт с веткой, индексом и обратным коммитом"
+    },
+    {
+     "path": "materials/de-2-2-git-review/practice.md",
+     "name": "practice.md",
+     "bytes": 761,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-2-2-git-review/README.md",
+     "name": "README.md",
+     "bytes": 1510,
+     "about": ""
+    },
+    {
+     "path": "materials/de-2-2-git-review/review.md",
+     "name": "review.md",
+     "bytes": 754,
+     "about": "Описание изменения для коллеги"
+    }
+   ],
+   "shared": []
+  },
+  "de-2-3": {
+   "file": "de-2-3-pytest-retry",
+   "zip": "materials/de-2-3-pytest-retry.zip",
+   "zipBytes": 10996,
+   "files": [
+    {
+     "path": "materials/de-2-3-pytest-retry/de-2-3-pytest-retry.md",
+     "name": "de-2-3-pytest-retry.md",
+     "bytes": 24835,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-2-3-pytest-retry/example.py",
+     "name": "example.py",
+     "bytes": 584,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-2-3-pytest-retry/loader.py",
+     "name": "loader.py",
+     "bytes": 720,
+     "about": "Функция расчёта и запись полного дня"
+    },
+    {
+     "path": "materials/de-2-3-pytest-retry/practice.md",
+     "name": "practice.md",
+     "bytes": 624,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-2-3-pytest-retry/README.md",
+     "name": "README.md",
+     "bytes": 1458,
+     "about": ""
+    },
+    {
+     "path": "materials/de-2-3-pytest-retry/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 15,
+     "about": "Версия pytest для упражнения"
+    },
+    {
+     "path": "materials/de-2-3-pytest-retry/test_loader.py",
+     "name": "test_loader.py",
+     "bytes": 1545,
+     "about": "Восемь тестовых случаев для pytest"
+    }
+   ],
+   "shared": []
+  },
+  "de-3-2": {
+   "file": "de-3-2-sale-price",
+   "zip": "materials/de-3-2-sale-price.zip",
+   "zipBytes": 11515,
+   "files": [
+    {
+     "path": "materials/de-3-2-sale-price/de-3-2-sale-price.md",
+     "name": "de-3-2-sale-price.md",
+     "bytes": 27446,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-3-2-sale-price/example.py",
+     "name": "example.py",
+     "bytes": 1166,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-3-2-sale-price/practice.md",
+     "name": "practice.md",
+     "bytes": 1014,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-3-2-sale-price/README.md",
+     "name": "README.md",
+     "bytes": 1310,
+     "about": ""
+    },
+    {
+     "path": "materials/de-3-2-sale-price/schema.sql",
+     "name": "schema.sql",
+     "bytes": 874,
+     "about": "Схема заказов, позиций и каталога с двумя покупками"
+    }
+   ],
+   "shared": []
+  },
+  "de-3-3": {
+   "file": "de-3-3-adding-currency",
+   "zip": "materials/de-3-3-adding-currency.zip",
+   "zipBytes": 11411,
+   "files": [
+    {
+     "path": "materials/de-3-3-adding-currency/de-3-3-adding-currency.md",
+     "name": "de-3-3-adding-currency.md",
+     "bytes": 25484,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-3-3-adding-currency/example.py",
+     "name": "example.py",
+     "bytes": 1595,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-3-3-adding-currency/migration.sql",
+     "name": "migration.sql",
+     "bytes": 1256,
+     "about": "Три версии временной таблицы в PostgreSQL 16"
+    },
+    {
+     "path": "materials/de-3-3-adding-currency/practice.md",
+     "name": "practice.md",
+     "bytes": 913,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-3-3-adding-currency/README.md",
+     "name": "README.md",
+     "bytes": 1299,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-3-4": {
+   "file": "de-3-4-last-vase",
+   "zip": "materials/de-3-4-last-vase.zip",
+   "zipBytes": 10994,
+   "files": [
+    {
+     "path": "materials/de-3-4-last-vase/de-3-4-last-vase.md",
+     "name": "de-3-4-last-vase.md",
+     "bytes": 25729,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-3-4-last-vase/example.py",
+     "name": "example.py",
+     "bytes": 1143,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-3-4-last-vase/practice.md",
+     "name": "practice.md",
+     "bytes": 926,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-3-4-last-vase/README.md",
+     "name": "README.md",
+     "bytes": 1344,
+     "about": ""
+    },
+    {
+     "path": "materials/de-3-4-last-vase/sessions.sql",
+     "name": "sessions.sql",
+     "bytes": 1595,
+     "about": "Восемь шагов для двух подключений к отдельной учебной базе PostgreSQL"
+    }
+   ],
+   "shared": []
+  },
+  "de-3-5": {
+   "file": "de-3-5-status-trigger",
+   "zip": "materials/de-3-5-status-trigger.zip",
+   "zipBytes": 12050,
+   "files": [
+    {
+     "path": "materials/de-3-5-status-trigger/de-3-5-status-trigger.md",
+     "name": "de-3-5-status-trigger.md",
+     "bytes": 26335,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-3-5-status-trigger/example.py",
+     "name": "example.py",
+     "bytes": 1269,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-3-5-status-trigger/log.sql",
+     "name": "log.sql",
+     "bytes": 1235,
+     "about": "Функция, триггер и проверка отказа в PostgreSQL"
+    },
+    {
+     "path": "materials/de-3-5-status-trigger/practice.md",
+     "name": "practice.md",
+     "bytes": 997,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-3-5-status-trigger/README.md",
+     "name": "README.md",
+     "bytes": 1395,
+     "about": ""
+    },
+    {
+     "path": "materials/de-3-5-status-trigger/try-catch.sql",
+     "name": "try-catch.sql",
+     "bytes": 976,
+     "about": "Пример обработки ошибки для SQL Server на T-SQL"
+    }
+   ],
+   "shared": []
+  },
+  "de-4-1": {
+   "file": "de-4-1-buyer-index",
+   "zip": "materials/de-4-1-buyer-index.zip",
+   "zipBytes": 12032,
+   "files": [
+    {
+     "path": "materials/de-4-1-buyer-index/de-4-1-buyer-index.md",
+     "name": "de-4-1-buyer-index.md",
+     "bytes": 25530,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-4-1-buyer-index/example.py",
+     "name": "example.py",
+     "bytes": 1124,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-4-1-buyer-index/plan.sql",
+     "name": "plan.sql",
+     "bytes": 1960,
+     "about": "Генератор 180 000 заказов и пять планов для PostgreSQL"
+    },
+    {
+     "path": "materials/de-4-1-buyer-index/plan.txt",
+     "name": "plan.txt",
+     "bytes": 2853,
+     "about": "Измерения на PostgreSQL 16.16 и суммы двух выборок"
+    },
+    {
+     "path": "materials/de-4-1-buyer-index/practice.md",
+     "name": "practice.md",
+     "bytes": 860,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-4-1-buyer-index/README.md",
+     "name": "README.md",
+     "bytes": 1405,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-6-2": {
+   "file": "de-6-2-facts-dimensions",
+   "zip": "materials/de-6-2-facts-dimensions.zip",
+   "zipBytes": 10128,
+   "files": [
+    {
+     "path": "materials/de-6-2-facts-dimensions/de-6-2-facts-dimensions.md",
+     "name": "de-6-2-facts-dimensions.md",
+     "bytes": 24345,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-6-2-facts-dimensions/example.py",
+     "name": "example.py",
+     "bytes": 1769,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-6-2-facts-dimensions/practice.md",
+     "name": "practice.md",
+     "bytes": 671,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-6-2-facts-dimensions/README.md",
+     "name": "README.md",
+     "bytes": 1208,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-6-3": {
+   "file": "de-6-3-product-history",
+   "zip": "materials/de-6-3-product-history.zip",
+   "zipBytes": 10750,
+   "files": [
+    {
+     "path": "materials/de-6-3-product-history/de-6-3-product-history.md",
+     "name": "de-6-3-product-history.md",
+     "bytes": 25773,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-6-3-product-history/example.py",
+     "name": "example.py",
+     "bytes": 1431,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-6-3-product-history/periods.sql",
+     "name": "periods.sql",
+     "bytes": 401,
+     "about": "Полуоткрытые диапазоны PostgreSQL 17"
+    },
+    {
+     "path": "materials/de-6-3-product-history/practice.md",
+     "name": "practice.md",
+     "bytes": 582,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-6-3-product-history/README.md",
+     "name": "README.md",
+     "bytes": 1287,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-6-4": {
+   "file": "de-6-4-combine-sources",
+   "zip": "materials/de-6-4-combine-sources.zip",
+   "zipBytes": 10174,
+   "files": [
+    {
+     "path": "materials/de-6-4-combine-sources/de-6-4-combine-sources.md",
+     "name": "de-6-4-combine-sources.md",
+     "bytes": 26421,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-6-4-combine-sources/example.py",
+     "name": "example.py",
+     "bytes": 1945,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-6-4-combine-sources/practice.md",
+     "name": "practice.md",
+     "bytes": 731,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-6-4-combine-sources/README.md",
+     "name": "README.md",
+     "bytes": 1216,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-7-1": {
+   "file": "de-7-1-dbt-graph",
+   "zip": "materials/de-7-1-dbt-graph.zip",
+   "zipBytes": 11636,
+   "files": [
+    {
+     "path": "materials/de-7-1-dbt-graph/de-7-1-dbt-graph.md",
+     "name": "de-7-1-dbt-graph.md",
+     "bytes": 26447,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-7-1-dbt-graph/example.py",
+     "name": "example.py",
+     "bytes": 1065,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-7-1-dbt-graph/practice.md",
+     "name": "practice.md",
+     "bytes": 640,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-7-1-dbt-graph/project.py",
+     "name": "project.py",
+     "bytes": 2796,
+     "about": "Создаёт папку shop_71 с проектом dbt и учебными данными"
+    },
+    {
+     "path": "materials/de-7-1-dbt-graph/README.md",
+     "name": "README.md",
+     "bytes": 1395,
+     "about": ""
+    },
+    {
+     "path": "materials/de-7-1-dbt-graph/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 54,
+     "about": "Проверенные версии для Python 3.11"
+    }
+   ],
+   "shared": []
+  },
+  "de-7-2": {
+   "file": "de-7-2-dbt-data-tests",
+   "zip": "materials/de-7-2-dbt-data-tests.zip",
+   "zipBytes": 11465,
+   "files": [
+    {
+     "path": "materials/de-7-2-dbt-data-tests/de-7-2-dbt-data-tests.md",
+     "name": "de-7-2-dbt-data-tests.md",
+     "bytes": 25013,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-7-2-dbt-data-tests/example.py",
+     "name": "example.py",
+     "bytes": 1088,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-7-2-dbt-data-tests/practice.md",
+     "name": "practice.md",
+     "bytes": 683,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-7-2-dbt-data-tests/project.py",
+     "name": "project.py",
+     "bytes": 2789,
+     "about": "Создаёт папку shop_72 с проектом dbt и учебными данными"
+    },
+    {
+     "path": "materials/de-7-2-dbt-data-tests/README.md",
+     "name": "README.md",
+     "bytes": 1398,
+     "about": ""
+    },
+    {
+     "path": "materials/de-7-2-dbt-data-tests/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 54,
+     "about": "Проверенные версии для Python 3.11"
+    }
+   ],
+   "shared": []
+  },
+  "de-7-3": {
+   "file": "de-7-3-rebuild-dates",
+   "zip": "materials/de-7-3-rebuild-dates.zip",
+   "zipBytes": 11644,
+   "files": [
+    {
+     "path": "materials/de-7-3-rebuild-dates/de-7-3-rebuild-dates.md",
+     "name": "de-7-3-rebuild-dates.md",
+     "bytes": 24901,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-7-3-rebuild-dates/example.py",
+     "name": "example.py",
+     "bytes": 1133,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-7-3-rebuild-dates/practice.md",
+     "name": "practice.md",
+     "bytes": 642,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-7-3-rebuild-dates/project.py",
+     "name": "project.py",
+     "bytes": 3334,
+     "about": "Создаёт папку shop_73 с проектом dbt и учебными данными"
+    },
+    {
+     "path": "materials/de-7-3-rebuild-dates/README.md",
+     "name": "README.md",
+     "bytes": 1418,
+     "about": ""
+    },
+    {
+     "path": "materials/de-7-3-rebuild-dates/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 54,
+     "about": "Проверенные версии для Python 3.11"
+    }
+   ],
+   "shared": []
+  },
+  "de-10-2": {
+   "file": "de-10-2-mergetree",
+   "zip": "materials/de-10-2-mergetree.zip",
+   "zipBytes": 10767,
+   "files": [
+    {
+     "path": "materials/de-10-2-mergetree/de-10-2-mergetree.md",
+     "name": "de-10-2-mergetree.md",
+     "bytes": 25154,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-10-2-mergetree/example.py",
+     "name": "example.py",
+     "bytes": 1048,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-10-2-mergetree/orders.sql",
+     "name": "orders.sql",
+     "bytes": 1642,
+     "about": "Две таблицы MergeTree для отдельной базы, четыре плана и проверка счётчиков чтения."
+    },
+    {
+     "path": "materials/de-10-2-mergetree/practice.md",
+     "name": "practice.md",
+     "bytes": 800,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-10-2-mergetree/README.md",
+     "name": "README.md",
+     "bytes": 1369,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-10-3": {
+   "file": "de-10-3-iceberg",
+   "zip": "materials/de-10-3-iceberg.zip",
+   "zipBytes": 10970,
+   "files": [
+    {
+     "path": "materials/de-10-3-iceberg/de-10-3-iceberg.md",
+     "name": "de-10-3-iceberg.md",
+     "bytes": 25386,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-10-3-iceberg/example.py",
+     "name": "example.py",
+     "bytes": 918,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-10-3-iceberg/practice.md",
+     "name": "practice.md",
+     "bytes": 804,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-10-3-iceberg/README.md",
+     "name": "README.md",
+     "bytes": 1406,
+     "about": ""
+    },
+    {
+     "path": "materials/de-10-3-iceberg/versions.py",
+     "name": "versions.py",
+     "bytes": 1711,
+     "about": "Создаёт временную таблицу PyIceberg, исправляет день, переименовывает столбец и читает два снимка."
+    }
+   ],
+   "shared": []
+  },
+  "de-10-4": {
+   "file": "de-10-4-compaction",
+   "zip": "materials/de-10-4-compaction.zip",
+   "zipBytes": 11140,
+   "files": [
+    {
+     "path": "materials/de-10-4-compaction/de-10-4-compaction.md",
+     "name": "de-10-4-compaction.md",
+     "bytes": 25146,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-10-4-compaction/example.py",
+     "name": "example.py",
+     "bytes": 1199,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-10-4-compaction/practice.md",
+     "name": "practice.md",
+     "bytes": 809,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-10-4-compaction/README.md",
+     "name": "README.md",
+     "bytes": 1390,
+     "about": ""
+    },
+    {
+     "path": "materials/de-10-4-compaction/repack.py",
+     "name": "repack.py",
+     "bytes": 1653,
+     "about": "Объединяет шесть файлов во временной таблице PyIceberg и заново читает прежний снимок."
+    }
+   ],
+   "shared": []
+  },
+  "de-11-1": {
+   "file": "de-11-1-stream-or-batch",
+   "zip": "materials/de-11-1-stream-or-batch.zip",
+   "zipBytes": 9711,
+   "files": [
+    {
+     "path": "materials/de-11-1-stream-or-batch/de-11-1-stream-or-batch.md",
+     "name": "de-11-1-stream-or-batch.md",
+     "bytes": 25429,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-11-1-stream-or-batch/example.py",
+     "name": "example.py",
+     "bytes": 953,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-11-1-stream-or-batch/practice.md",
+     "name": "practice.md",
+     "bytes": 688,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-11-1-stream-or-batch/README.md",
+     "name": "README.md",
+     "bytes": 1209,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-11-2": {
+   "file": "de-11-2-kafka-order",
+   "zip": "materials/de-11-2-kafka-order.zip",
+   "zipBytes": 11111,
+   "files": [
+    {
+     "path": "materials/de-11-2-kafka-order/broker.py",
+     "name": "broker.py",
+     "bytes": 2151,
+     "about": "Отправка событий с ключом заказа в новую локальную тему и чтение двумя независимыми группами."
+    },
+    {
+     "path": "materials/de-11-2-kafka-order/de-11-2-kafka-order.md",
+     "name": "de-11-2-kafka-order.md",
+     "bytes": 26030,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-11-2-kafka-order/example.py",
+     "name": "example.py",
+     "bytes": 1176,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-11-2-kafka-order/practice.md",
+     "name": "practice.md",
+     "bytes": 811,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-11-2-kafka-order/README.md",
+     "name": "README.md",
+     "bytes": 1391,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-2-4": {
+   "file": "de-2-4-postgres-compose",
+   "zip": "materials/de-2-4-postgres-compose.zip",
+   "zipBytes": 22723,
+   "files": [
+    {
+     "path": "materials/de-2-4-postgres-compose/check.sql",
+     "name": "check.sql",
+     "bytes": 100,
+     "about": "Контроль числа заказов и событий"
+    },
+    {
+     "path": "materials/de-2-4-postgres-compose/compose.yaml",
+     "name": "compose.yaml",
+     "bytes": 621,
+     "about": "PostgreSQL 16 с томом и проверкой готовности"
+    },
+    {
+     "path": "materials/de-2-4-postgres-compose/de-2-4-postgres-compose.md",
+     "name": "de-2-4-postgres-compose.md",
+     "bytes": 24018,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-2-4-postgres-compose/example.py",
+     "name": "example.py",
+     "bytes": 393,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-2-4-postgres-compose/make_password.py",
+     "name": "make_password.py",
+     "bytes": 316,
+     "about": "Однократное создание пароля в локальном файле"
+    },
+    {
+     "path": "materials/de-2-4-postgres-compose/practice.md",
+     "name": "practice.md",
+     "bytes": 753,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-2-4-postgres-compose/README.md",
+     "name": "README.md",
+     "bytes": 1565,
+     "about": ""
+    },
+    {
+     "path": "materials/de-2-4-postgres-compose/shop.sql",
+     "name": "shop.sql",
+     "bytes": 62212,
+     "about": "Схема и данные для пустой базы"
+    }
+   ],
+   "shared": []
+  },
+  "de-4-2": {
+   "file": "de-4-2-estimate-vs-actual",
+   "zip": "materials/de-4-2-estimate-vs-actual.zip",
+   "zipBytes": 12707,
+   "files": [
+    {
+     "path": "materials/de-4-2-estimate-vs-actual/de-4-2-estimate-vs-actual.md",
+     "name": "de-4-2-estimate-vs-actual.md",
+     "bytes": 26190,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-4-2-estimate-vs-actual/example.py",
+     "name": "example.py",
+     "bytes": 1171,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-4-2-estimate-vs-actual/plan.sql",
+     "name": "plan.sql",
+     "bytes": 1667,
+     "about": "Генератор заказов, загрузка и два запроса PostgreSQL"
+    },
+    {
+     "path": "materials/de-4-2-estimate-vs-actual/plan.txt",
+     "name": "plan.txt",
+     "bytes": 2384,
+     "about": "Планы до и после ANALYZE с реальными счётчиками"
+    },
+    {
+     "path": "materials/de-4-2-estimate-vs-actual/practice.md",
+     "name": "practice.md",
+     "bytes": 930,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-4-2-estimate-vs-actual/README.md",
+     "name": "README.md",
+     "bytes": 1411,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-7-4": {
+   "file": "de-7-4-dbt-release",
+   "zip": "materials/de-7-4-dbt-release.zip",
+   "zipBytes": 11554,
+   "files": [
+    {
+     "path": "materials/de-7-4-dbt-release/de-7-4-dbt-release.md",
+     "name": "de-7-4-dbt-release.md",
+     "bytes": 25401,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-7-4-dbt-release/example.py",
+     "name": "example.py",
+     "bytes": 887,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-7-4-dbt-release/practice.md",
+     "name": "practice.md",
+     "bytes": 740,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-7-4-dbt-release/project.py",
+     "name": "project.py",
+     "bytes": 3641,
+     "about": "Создаёт папку shop_74 с проектом dbt и учебными данными"
+    },
+    {
+     "path": "materials/de-7-4-dbt-release/README.md",
+     "name": "README.md",
+     "bytes": 1406,
+     "about": ""
+    },
+    {
+     "path": "materials/de-7-4-dbt-release/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 69,
+     "about": "Проверенные версии для Python 3.11"
+    }
+   ],
+   "shared": []
+  },
+  "de-11-3": {
+   "file": "de-11-3-late-events",
+   "zip": "materials/de-11-3-late-events.zip",
+   "zipBytes": 10524,
+   "files": [
+    {
+     "path": "materials/de-11-3-late-events/de-11-3-late-events.md",
+     "name": "de-11-3-late-events.md",
+     "bytes": 25354,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-11-3-late-events/example.py",
+     "name": "example.py",
+     "bytes": 1839,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-11-3-late-events/practice.md",
+     "name": "practice.md",
+     "bytes": 661,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-11-3-late-events/README.md",
+     "name": "README.md",
+     "bytes": 1207,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-4-3": {
+   "file": "de-4-3-quarterly-sales",
+   "zip": "materials/de-4-3-quarterly-sales.zip",
+   "zipBytes": 12328,
+   "files": [
+    {
+     "path": "materials/de-4-3-quarterly-sales/de-4-3-quarterly-sales.md",
+     "name": "de-4-3-quarterly-sales.md",
+     "bytes": 25506,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-4-3-quarterly-sales/example.py",
+     "name": "example.py",
+     "bytes": 1203,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-4-3-quarterly-sales/plan.sql",
+     "name": "plan.sql",
+     "bytes": 2250,
+     "about": "Два раздела и пересборка одного дня в PostgreSQL"
+    },
+    {
+     "path": "materials/de-4-3-quarterly-sales/plan.txt",
+     "name": "plan.txt",
+     "bytes": 2048,
+     "about": "Измеренные планы трёх вариантов чтения и одного исправления"
+    },
+    {
+     "path": "materials/de-4-3-quarterly-sales/practice.md",
+     "name": "practice.md",
+     "bytes": 987,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-4-3-quarterly-sales/README.md",
+     "name": "README.md",
+     "bytes": 1432,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-4-4": {
+   "file": "de-4-4-sqlalchemy-query-count",
+   "zip": "materials/de-4-4-sqlalchemy-query-count.zip",
+   "zipBytes": 12561,
+   "files": [
+    {
+     "path": "materials/de-4-4-sqlalchemy-query-count/de-4-4-sqlalchemy-query-count.md",
+     "name": "de-4-4-sqlalchemy-query-count.md",
+     "bytes": 26806,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-4-4-sqlalchemy-query-count/example.py",
+     "name": "example.py",
+     "bytes": 1608,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-4-4-sqlalchemy-query-count/orm-log.txt",
+     "name": "orm-log.txt",
+     "bytes": 978,
+     "about": "Журнал SQL и измеренные количества обращений"
+    },
+    {
+     "path": "materials/de-4-4-sqlalchemy-query-count/orm.py",
+     "name": "orm.py",
+     "bytes": 2101,
+     "about": "Три способа получить число покупок через SQLAlchemy 2.0"
+    },
+    {
+     "path": "materials/de-4-4-sqlalchemy-query-count/practice.md",
+     "name": "practice.md",
+     "bytes": 1023,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-4-4-sqlalchemy-query-count/README.md",
+     "name": "README.md",
+     "bytes": 1411,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-5-1": {
+   "file": "de-5-1-snapshot-manifest",
+   "zip": "materials/de-5-1-snapshot-manifest.zip",
+   "zipBytes": 12891,
+   "files": [
+    {
+     "path": "materials/de-5-1-snapshot-manifest/de-5-1-snapshot-manifest.md",
+     "name": "de-5-1-snapshot-manifest.md",
+     "bytes": 27805,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-5-1-snapshot-manifest/example.py",
+     "name": "example.py",
+     "bytes": 2492,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-5-1-snapshot-manifest/manifest.json",
+     "name": "manifest.json",
+     "bytes": 345,
+     "about": "Состав первой поставки и контрольные итоги"
+    },
+    {
+     "path": "materials/de-5-1-snapshot-manifest/part-1.csv",
+     "name": "part-1.csv",
+     "bytes": 77,
+     "about": "Заказы 1017 и 1068 с общей подписью товаров внутри чека"
+    },
+    {
+     "path": "materials/de-5-1-snapshot-manifest/part-2.csv",
+     "name": "part-2.csv",
+     "bytes": 34,
+     "about": "Заказ 1082"
+    },
+    {
+     "path": "materials/de-5-1-snapshot-manifest/practice.md",
+     "name": "practice.md",
+     "bytes": 1165,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-5-1-snapshot-manifest/README.md",
+     "name": "README.md",
+     "bytes": 1638,
+     "about": ""
+    },
+    {
+     "path": "materials/de-5-1-snapshot-manifest/zero.csv",
+     "name": "zero.csv",
+     "bytes": 15,
+     "about": "Пустая поставка с обязательным заголовком"
+    },
+    {
+     "path": "materials/de-5-1-snapshot-manifest/zero.json",
+     "name": "zero.json",
+     "bytes": 206,
+     "about": "Отдельный перечень для пустого дня"
+    }
+   ],
+   "shared": []
+  },
+  "de-5-2": {
+   "file": "de-5-2-resumable-api",
+   "zip": "materials/de-5-2-resumable-api.zip",
+   "zipBytes": 13523,
+   "files": [
+    {
+     "path": "materials/de-5-2-resumable-api/client.py",
+     "name": "client.py",
+     "bytes": 2188,
+     "about": "Общий клиент, контрольная точка и повторы"
+    },
+    {
+     "path": "materials/de-5-2-resumable-api/de-5-2-resumable-api.md",
+     "name": "de-5-2-resumable-api.md",
+     "bytes": 26292,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-5-2-resumable-api/example.py",
+     "name": "example.py",
+     "bytes": 1367,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-5-2-resumable-api/failures.py",
+     "name": "failures.py",
+     "bytes": 1000,
+     "about": "Проверки отказов и отмены неудачной порции"
+    },
+    {
+     "path": "materials/de-5-2-resumable-api/http-demo.py",
+     "name": "http-demo.py",
+     "bytes": 2010,
+     "about": "Локальный HTTP-сервер и клиент с реальной паузой"
+    },
+    {
+     "path": "materials/de-5-2-resumable-api/practice.md",
+     "name": "practice.md",
+     "bytes": 925,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-5-2-resumable-api/README.md",
+     "name": "README.md",
+     "bytes": 1521,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-8-1": {
+   "file": "de-8-1-airflow-calendar",
+   "zip": "materials/de-8-1-airflow-calendar.zip",
+   "zipBytes": 11245,
+   "files": [
+    {
+     "path": "materials/de-8-1-airflow-calendar/calendar_dag.py",
+     "name": "calendar_dag.py",
+     "bytes": 1084,
+     "about": "Граф TaskFlow с явным расписанием Airflow 3.1.5"
+    },
+    {
+     "path": "materials/de-8-1-airflow-calendar/check_dag.py",
+     "name": "check_dag.py",
+     "bytes": 900,
+     "about": "Проверка зависимостей, фактического интервала и отбора"
+    },
+    {
+     "path": "materials/de-8-1-airflow-calendar/de-8-1-airflow-calendar.md",
+     "name": "de-8-1-airflow-calendar.md",
+     "bytes": 25416,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-8-1-airflow-calendar/example.py",
+     "name": "example.py",
+     "bytes": 785,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-8-1-airflow-calendar/practice.md",
+     "name": "practice.md",
+     "bytes": 751,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-8-1-airflow-calendar/README.md",
+     "name": "README.md",
+     "bytes": 1435,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-8-2": {
+   "file": "de-8-2-airflow-retries",
+   "zip": "materials/de-8-2-airflow-retries.zip",
+   "zipBytes": 11467,
+   "files": [
+    {
+     "path": "materials/de-8-2-airflow-retries/check_delivery.py",
+     "name": "check_delivery.py",
+     "bytes": 1048,
+     "about": "Проверка графа и чтения учебных файлов во временной папке"
+    },
+    {
+     "path": "materials/de-8-2-airflow-retries/de-8-2-airflow-retries.md",
+     "name": "de-8-2-airflow-retries.md",
+     "bytes": 25476,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-8-2-airflow-retries/delivery_dag.py",
+     "name": "delivery_dag.py",
+     "bytes": 2063,
+     "about": "Подключение, передача ссылки и ветвление в Airflow 3.1.5"
+    },
+    {
+     "path": "materials/de-8-2-airflow-retries/example.py",
+     "name": "example.py",
+     "bytes": 738,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-8-2-airflow-retries/practice.md",
+     "name": "practice.md",
+     "bytes": 842,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-8-2-airflow-retries/README.md",
+     "name": "README.md",
+     "bytes": 1467,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-8-3": {
+   "file": "de-8-3-airflow-backfill",
+   "zip": "materials/de-8-3-airflow-backfill.zip",
+   "zipBytes": 10989,
+   "files": [
+    {
+     "path": "materials/de-8-3-airflow-backfill/de-8-3-airflow-backfill.md",
+     "name": "de-8-3-airflow-backfill.md",
+     "bytes": 26323,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-8-3-airflow-backfill/example.py",
+     "name": "example.py",
+     "bytes": 1140,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-8-3-airflow-backfill/practice.md",
+     "name": "practice.md",
+     "bytes": 674,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-8-3-airflow-backfill/README.md",
+     "name": "README.md",
+     "bytes": 1327,
+     "about": ""
+    },
+    {
+     "path": "materials/de-8-3-airflow-backfill/week_dag.py",
+     "name": "week_dag.py",
+     "bytes": 777,
+     "about": "Календарное расписание для учебного DAG на Airflow 3.1.5"
+    }
+   ],
+   "shared": []
+  },
+  "de-8-4": {
+   "file": "de-8-4-airflow-files",
+   "zip": "materials/de-8-4-airflow-files.zip",
+   "zipBytes": 12074,
+   "files": [
+    {
+     "path": "materials/de-8-4-airflow-files/check_parts.py",
+     "name": "check_parts.py",
+     "bytes": 1541,
+     "about": "Проверка отсутствия чтения при импорте и публикации во временной папке"
+    },
+    {
+     "path": "materials/de-8-4-airflow-files/de-8-4-airflow-files.md",
+     "name": "de-8-4-airflow-files.md",
+     "bytes": 26485,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-8-4-airflow-files/example.py",
+     "name": "example.py",
+     "bytes": 609,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-8-4-airflow-files/parts_dag.py",
+     "name": "parts_dag.py",
+     "bytes": 2397,
+     "about": "Граф обработки файлов и потребитель события Airflow 3.1.5"
+    },
+    {
+     "path": "materials/de-8-4-airflow-files/practice.md",
+     "name": "practice.md",
+     "bytes": 903,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-8-4-airflow-files/README.md",
+     "name": "README.md",
+     "bytes": 1494,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-8-5": {
+   "file": "de-8-5-dagster-assets",
+   "zip": "materials/de-8-5-dagster-assets.zip",
+   "zipBytes": 10820,
+   "files": [
+    {
+     "path": "materials/de-8-5-dagster-assets/de-8-5-dagster-assets.md",
+     "name": "de-8-5-dagster-assets.md",
+     "bytes": 25596,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-8-5-dagster-assets/example.py",
+     "name": "example.py",
+     "bytes": 782,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-8-5-dagster-assets/practice.md",
+     "name": "practice.md",
+     "bytes": 590,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-8-5-dagster-assets/README.md",
+     "name": "README.md",
+     "bytes": 1330,
+     "about": ""
+    },
+    {
+     "path": "materials/de-8-5-dagster-assets/shop_assets.py",
+     "name": "shop_assets.py",
+     "bytes": 1629,
+     "about": "Материализация раздела и проверка суммы в Dagster 1.12.6"
+    }
+   ],
+   "shared": []
+  },
+  "de-11-4": {
+   "file": "de-11-4-flink-state",
+   "zip": "materials/de-11-4-flink-state.zip",
+   "zipBytes": 11683,
+   "files": [
+    {
+     "path": "materials/de-11-4-flink-state/de-11-4-flink-state.md",
+     "name": "de-11-4-flink-state.md",
+     "bytes": 26010,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-11-4-flink-state/example.py",
+     "name": "example.py",
+     "bytes": 985,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-11-4-flink-state/practice.md",
+     "name": "practice.md",
+     "bytes": 645,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-11-4-flink-state/README.md",
+     "name": "README.md",
+     "bytes": 1482,
+     "about": ""
+    },
+    {
+     "path": "materials/de-11-4-flink-state/Recovery.java",
+     "name": "Recovery.java",
+     "bytes": 3519,
+     "about": "Оконная сумма в Apache Flink с разовым сбоем и сверкой двух магазинов после перезапуска."
+    },
+    {
+     "path": "materials/de-11-4-flink-state/recovery.txt",
+     "name": "recovery.txt",
+     "bytes": 175,
+     "about": "Протокол локального запуска Flink 2.1.1 под Java 17."
+    }
+   ],
+   "shared": []
+  },
+  "de-12-1": {
+   "file": "de-12-1-chunked-files",
+   "zip": "materials/de-12-1-chunked-files.zip",
+   "zipBytes": 11205,
+   "files": [
+    {
+     "path": "materials/de-12-1-chunked-files/de-12-1-chunked-files.md",
+     "name": "de-12-1-chunked-files.md",
+     "bytes": 26097,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-12-1-chunked-files/example.py",
+     "name": "example.py",
+     "bytes": 1658,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-12-1-chunked-files/generate.py",
+     "name": "generate.py",
+     "bytes": 1292,
+     "about": "Создаёт временный CSV с 10 000 чеков и сравнивает два размера порций с измерением памяти Python."
+    },
+    {
+     "path": "materials/de-12-1-chunked-files/practice.md",
+     "name": "practice.md",
+     "bytes": 698,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-12-1-chunked-files/README.md",
+     "name": "README.md",
+     "bytes": 1396,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-12-2": {
+   "file": "de-12-2-spark-plan",
+   "zip": "materials/de-12-2-spark-plan.zip",
+   "zipBytes": 12698,
+   "files": [
+    {
+     "path": "materials/de-12-2-spark-plan/de-12-2-spark-plan.md",
+     "name": "de-12-2-spark-plan.md",
+     "bytes": 26067,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-12-2-spark-plan/example.py",
+     "name": "example.py",
+     "bytes": 842,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-12-2-spark-plan/plans.py",
+     "name": "plans.py",
+     "bytes": 2589,
+     "about": "Выполняет три запроса PySpark, проверяет строки через DuckDB и выводит показатели обмена."
+    },
+    {
+     "path": "materials/de-12-2-spark-plan/plans.txt",
+     "name": "plans.txt",
+     "bytes": 5729,
+     "about": "Фактические планы и счётчики локального запуска Spark 4.0.3."
+    },
+    {
+     "path": "materials/de-12-2-spark-plan/practice.md",
+     "name": "practice.md",
+     "bytes": 784,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-12-2-spark-plan/README.md",
+     "name": "README.md",
+     "bytes": 1482,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-13-1": {
+   "file": "de-13-1-view-roles",
+   "zip": "materials/de-13-1-view-roles.zip",
+   "zipBytes": 10733,
+   "files": [
+    {
+     "path": "materials/de-13-1-view-roles/access.sql",
+     "name": "access.sql",
+     "bytes": 2001,
+     "about": "Проверки PostgreSQL в транзакции с откатом"
+    },
+    {
+     "path": "materials/de-13-1-view-roles/de-13-1-view-roles.md",
+     "name": "de-13-1-view-roles.md",
+     "bytes": 24871,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-13-1-view-roles/example.py",
+     "name": "example.py",
+     "bytes": 395,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-13-1-view-roles/matrix.csv",
+     "name": "matrix.csv",
+     "bytes": 139,
+     "about": "Ожидаемые права после исправления"
+    },
+    {
+     "path": "materials/de-13-1-view-roles/practice.md",
+     "name": "practice.md",
+     "bytes": 788,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-13-1-view-roles/README.md",
+     "name": "README.md",
+     "bytes": 1379,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-13-2": {
+   "file": "de-13-2-safe-logs",
+   "zip": "materials/de-13-2-safe-logs.zip",
+   "zipBytes": 10491,
+   "files": [
+    {
+     "path": "materials/de-13-2-safe-logs/audit.csv",
+     "name": "audit.csv",
+     "bytes": 636,
+     "about": "Получатели и проверки четырёх копий"
+    },
+    {
+     "path": "materials/de-13-2-safe-logs/de-13-2-safe-logs.md",
+     "name": "de-13-2-safe-logs.md",
+     "bytes": 25479,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-13-2-safe-logs/example.py",
+     "name": "example.py",
+     "bytes": 908,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-13-2-safe-logs/practice.md",
+     "name": "practice.md",
+     "bytes": 799,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-13-2-safe-logs/README.md",
+     "name": "README.md",
+     "bytes": 1317,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-13-3": {
+   "file": "de-13-3-retention",
+   "zip": "materials/de-13-3-retention.zip",
+   "zipBytes": 10626,
+   "files": [
+    {
+     "path": "materials/de-13-3-retention/control.md",
+     "name": "control.md",
+     "bytes": 620,
+     "about": "Лист проверки владельца копии"
+    },
+    {
+     "path": "materials/de-13-3-retention/copies.csv",
+     "name": "copies.csv",
+     "bytes": 249,
+     "about": "Реестр учебных копий с датами по UTC"
+    },
+    {
+     "path": "materials/de-13-3-retention/de-13-3-retention.md",
+     "name": "de-13-3-retention.md",
+     "bytes": 25402,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-13-3-retention/example.py",
+     "name": "example.py",
+     "bytes": 726,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-13-3-retention/practice.md",
+     "name": "practice.md",
+     "bytes": 876,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-13-3-retention/README.md",
+     "name": "README.md",
+     "bytes": 1373,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-13-4": {
+   "file": "de-13-4-restore-drill",
+   "zip": "materials/de-13-4-restore-drill.zip",
+   "zipBytes": 11770,
+   "files": [
+    {
+     "path": "materials/de-13-4-restore-drill/de-13-4-restore-drill.md",
+     "name": "de-13-4-restore-drill.md",
+     "bytes": 23189,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-13-4-restore-drill/example.py",
+     "name": "example.py",
+     "bytes": 288,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-13-4-restore-drill/practice.md",
+     "name": "practice.md",
+     "bytes": 835,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-13-4-restore-drill/README.md",
+     "name": "README.md",
+     "bytes": 1498,
+     "about": ""
+    },
+    {
+     "path": "materials/de-13-4-restore-drill/report.md",
+     "name": "report.md",
+     "bytes": 838,
+     "about": "Форма акта повторной проверки"
+    },
+    {
+     "path": "materials/de-13-4-restore-drill/restore_lab.py",
+     "name": "restore_lab.py",
+     "bytes": 2963,
+     "about": "Опыт с PostgreSQL 16 на одноразовом экземпляре"
+    },
+    {
+     "path": "materials/de-13-4-restore-drill/result.json",
+     "name": "result.json",
+     "bytes": 456,
+     "about": "Фактические замеры локального восстановления"
+    }
+   ],
+   "shared": []
+  },
+  "de-5-3": {
+   "file": "de-5-3-incremental-load",
+   "zip": "materials/de-5-3-incremental-load.zip",
+   "zipBytes": 11986,
+   "files": [
+    {
+     "path": "materials/de-5-3-incremental-load/de-5-3-incremental-load.md",
+     "name": "de-5-3-incremental-load.md",
+     "bytes": 27274,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-5-3-incremental-load/example.py",
+     "name": "example.py",
+     "bytes": 2068,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-5-3-incremental-load/practice.md",
+     "name": "practice.md",
+     "bytes": 867,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-5-3-incremental-load/read.sql",
+     "name": "read.sql",
+     "bytes": 1535,
+     "about": "Чтение по паре полей и повторный захват окна в PostgreSQL 16"
+    },
+    {
+     "path": "materials/de-5-3-incremental-load/README.md",
+     "name": "README.md",
+     "bytes": 1339,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-12-3": {
+   "file": "de-12-3-spark-skew",
+   "zip": "materials/de-12-3-spark-skew.zip",
+   "zipBytes": 11802,
+   "files": [
+    {
+     "path": "materials/de-12-3-spark-skew/de-12-3-spark-skew.md",
+     "name": "de-12-3-spark-skew.md",
+     "bytes": 26400,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-12-3-spark-skew/example.py",
+     "name": "example.py",
+     "bytes": 620,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-12-3-spark-skew/join.py",
+     "name": "join.py",
+     "bytes": 2070,
+     "about": "Профиль ключей, два плана соединения и сверка всех строк в локальном PySpark."
+    },
+    {
+     "path": "materials/de-12-3-spark-skew/join.txt",
+     "name": "join.txt",
+     "bytes": 1905,
+     "about": "Измерения Spark 4.0.3 с распределением записей и показателями обмена."
+    },
+    {
+     "path": "materials/de-12-3-spark-skew/practice.md",
+     "name": "practice.md",
+     "bytes": 693,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-12-3-spark-skew/README.md",
+     "name": "README.md",
+     "bytes": 1505,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-5-4": {
+   "file": "de-5-4-change-log-delete",
+   "zip": "materials/de-5-4-change-log-delete.zip",
+   "zipBytes": 12335,
+   "files": [
+    {
+     "path": "materials/de-5-4-change-log-delete/current.json",
+     "name": "current.json",
+     "bytes": 96,
+     "about": "Состояние источника для итоговой сверки"
+    },
+    {
+     "path": "materials/de-5-4-change-log-delete/de-5-4-change-log-delete.md",
+     "name": "de-5-4-change-log-delete.md",
+     "bytes": 28661,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-5-4-change-log-delete/events.jsonl",
+     "name": "events.jsonl",
+     "bytes": 873,
+     "about": "Сокращённые события Debezium и метаданные учебной доставки"
+    },
+    {
+     "path": "materials/de-5-4-change-log-delete/example.py",
+     "name": "example.py",
+     "bytes": 2494,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-5-4-change-log-delete/practice.md",
+     "name": "practice.md",
+     "bytes": 949,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-5-4-change-log-delete/README.md",
+     "name": "README.md",
+     "bytes": 1432,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-5-5": {
+   "file": "de-5-5-ssis-package",
+   "zip": "materials/de-5-5-ssis-package.zip",
+   "zipBytes": 14358,
+   "files": [
+    {
+     "path": "materials/de-5-5-ssis-package/audit.sql",
+     "name": "audit.sql",
+     "bytes": 1575,
+     "about": "Проверка двух приёмников и расчёт BatchOK на T-SQL"
+    },
+    {
+     "path": "materials/de-5-5-ssis-package/de-5-5-ssis-package.md",
+     "name": "de-5-5-ssis-package.md",
+     "bytes": 28668,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-5-5-ssis-package/example.py",
+     "name": "example.py",
+     "bytes": 1658,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-5-5-ssis-package/incoming.csv",
+     "name": "incoming.csv",
+     "bytes": 57,
+     "about": "Три заказа с опечаткой в последней сумме"
+    },
+    {
+     "path": "materials/de-5-5-ssis-package/package-map.json",
+     "name": "package-map.json",
+     "bytes": 601,
+     "about": "Карта учебного пакета и условие приёма поставки"
+    },
+    {
+     "path": "materials/de-5-5-ssis-package/practice.md",
+     "name": "practice.md",
+     "bytes": 941,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-5-5-ssis-package/README.md",
+     "name": "README.md",
+     "bytes": 1599,
+     "about": ""
+    },
+    {
+     "path": "materials/de-5-5-ssis-package/runbook.md",
+     "name": "runbook.md",
+     "bytes": 3138,
+     "about": "Инструкция для дежурного специалиста"
+    }
+   ],
+   "shared": []
+  },
+  "de-9-1": {
+   "file": "de-9-1-delivery-slo",
+   "zip": "materials/de-9-1-delivery-slo.zip",
+   "zipBytes": 11323,
+   "files": [
+    {
+     "path": "materials/de-9-1-delivery-slo/de-9-1-delivery-slo.md",
+     "name": "de-9-1-delivery-slo.md",
+     "bytes": 25733,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-9-1-delivery-slo/example.py",
+     "name": "example.py",
+     "bytes": 1116,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-9-1-delivery-slo/practice.md",
+     "name": "practice.md",
+     "bytes": 586,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-9-1-delivery-slo/project.py",
+     "name": "project.py",
+     "bytes": 1626,
+     "about": "Создаёт папку shop_91 с проектом dbt и учебными данными"
+    },
+    {
+     "path": "materials/de-9-1-delivery-slo/README.md",
+     "name": "README.md",
+     "bytes": 1415,
+     "about": ""
+    },
+    {
+     "path": "materials/de-9-1-delivery-slo/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 54,
+     "about": "Проверенные версии для Python 3.11"
+    }
+   ],
+   "shared": []
+  },
+  "de-9-2": {
+   "file": "de-9-2-supplier-contract",
+   "zip": "materials/de-9-2-supplier-contract.zip",
+   "zipBytes": 13924,
+   "files": [
+    {
+     "path": "materials/de-9-2-supplier-contract/contract.md",
+     "name": "contract.md",
+     "bytes": 3103,
+     "about": "Договорённости и правила перехода"
+    },
+    {
+     "path": "materials/de-9-2-supplier-contract/de-9-2-supplier-contract.md",
+     "name": "de-9-2-supplier-contract.md",
+     "bytes": 25832,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-9-2-supplier-contract/example.py",
+     "name": "example.py",
+     "bytes": 1208,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-9-2-supplier-contract/practice.md",
+     "name": "practice.md",
+     "bytes": 618,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-9-2-supplier-contract/project.py",
+     "name": "project.py",
+     "bytes": 2689,
+     "about": "Создаёт папку shop_92 с проектом dbt и учебными данными"
+    },
+    {
+     "path": "materials/de-9-2-supplier-contract/README.md",
+     "name": "README.md",
+     "bytes": 1672,
+     "about": ""
+    },
+    {
+     "path": "materials/de-9-2-supplier-contract/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 54,
+     "about": "Проверенные версии для Python 3.11"
+    },
+    {
+     "path": "materials/de-9-2-supplier-contract/v1.schema.json",
+     "name": "v1.schema.json",
+     "bytes": 555,
+     "about": "Входная схема одной записи, версия 1"
+    },
+    {
+     "path": "materials/de-9-2-supplier-contract/v2.schema.json",
+     "name": "v2.schema.json",
+     "bytes": 556,
+     "about": "Входная схема одной записи, версия 2"
+    }
+   ],
+   "shared": []
+  },
+  "de-9-3": {
+   "file": "de-9-3-openlineage-history",
+   "zip": "materials/de-9-3-openlineage-history.zip",
+   "zipBytes": 11324,
+   "files": [
+    {
+     "path": "materials/de-9-3-openlineage-history/de-9-3-openlineage-history.md",
+     "name": "de-9-3-openlineage-history.md",
+     "bytes": 25556,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-9-3-openlineage-history/example.py",
+     "name": "example.py",
+     "bytes": 1218,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-9-3-openlineage-history/lineage_events.py",
+     "name": "lineage_events.py",
+     "bytes": 1496,
+     "about": "Локальный генератор 14 событий RunEvent по OpenLineage 2-0-2"
+    },
+    {
+     "path": "materials/de-9-3-openlineage-history/practice.md",
+     "name": "practice.md",
+     "bytes": 957,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-9-3-openlineage-history/README.md",
+     "name": "README.md",
+     "bytes": 1327,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-9-4": {
+   "file": "de-9-4-report-recovery",
+   "zip": "materials/de-9-4-report-recovery.zip",
+   "zipBytes": 11718,
+   "files": [
+    {
+     "path": "materials/de-9-4-report-recovery/de-9-4-report-recovery.md",
+     "name": "de-9-4-report-recovery.md",
+     "bytes": 26706,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-9-4-report-recovery/example.py",
+     "name": "example.py",
+     "bytes": 1981,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-9-4-report-recovery/practice.md",
+     "name": "practice.md",
+     "bytes": 927,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-9-4-report-recovery/README.md",
+     "name": "README.md",
+     "bytes": 1353,
+     "about": ""
+    },
+    {
+     "path": "materials/de-9-4-report-recovery/release.sql",
+     "name": "release.sql",
+     "bytes": 1266,
+     "about": "Учебная роль, представление и обратимое переключение в PostgreSQL 17"
+    }
+   ],
+   "shared": []
+  },
+  "de-12-4": {
+   "file": "de-12-4-storage-models",
+   "zip": "materials/de-12-4-storage-models.zip",
+   "zipBytes": 11515,
+   "files": [
+    {
+     "path": "materials/de-12-4-storage-models/catalog.sql",
+     "name": "catalog.sql",
+     "bytes": 1011,
+     "about": "Временные таблицы PostgreSQL с JSONB, индексами и рекурсивным запросом к связям товаров."
+    },
+    {
+     "path": "materials/de-12-4-storage-models/de-12-4-storage-models.md",
+     "name": "de-12-4-storage-models.md",
+     "bytes": 26617,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-12-4-storage-models/example.py",
+     "name": "example.py",
+     "bytes": 1386,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-12-4-storage-models/practice.md",
+     "name": "practice.md",
+     "bytes": 784,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-12-4-storage-models/README.md",
+     "name": "README.md",
+     "bytes": 1375,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-14-1": {
+   "file": "de-14-1-cloud-compute",
+   "zip": "materials/de-14-1-cloud-compute.zip",
+   "zipBytes": 11984,
+   "files": [
+    {
+     "path": "materials/de-14-1-cloud-compute/de-14-1-cloud-compute.md",
+     "name": "de-14-1-cloud-compute.md",
+     "bytes": 26662,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-14-1-cloud-compute/example.py",
+     "name": "example.py",
+     "bytes": 1371,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-14-1-cloud-compute/practice.md",
+     "name": "practice.md",
+     "bytes": 893,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-14-1-cloud-compute/README.md",
+     "name": "README.md",
+     "bytes": 1519,
+     "about": ""
+    },
+    {
+     "path": "materials/de-14-1-cloud-compute/resources.json",
+     "name": "resources.json",
+     "bytes": 310,
+     "about": "Учебная схема объекта, прав чтения и времени жизни ресурсов."
+    },
+    {
+     "path": "materials/de-14-1-cloud-compute/s3_demo.py",
+     "name": "s3_demo.py",
+     "bytes": 887,
+     "about": "Локальная проверка put_object и get_object через Boto3 и Moto с блокировкой сетевых соединений."
+    }
+   ],
+   "shared": []
+  },
+  "de-14-2": {
+   "file": "de-14-2-backfill-cost",
+   "zip": "materials/de-14-2-backfill-cost.zip",
+   "zipBytes": 10451,
+   "files": [
+    {
+     "path": "materials/de-14-2-backfill-cost/de-14-2-backfill-cost.md",
+     "name": "de-14-2-backfill-cost.md",
+     "bytes": 24891,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-14-2-backfill-cost/example.py",
+     "name": "example.py",
+     "bytes": 1118,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-14-2-backfill-cost/limit.json",
+     "name": "limit.json",
+     "bytes": 251,
+     "about": "Образец конфигурации запроса BigQuery для предварительной оценки и ограничения объёма."
+    },
+    {
+     "path": "materials/de-14-2-backfill-cost/practice.md",
+     "name": "practice.md",
+     "bytes": 737,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-14-2-backfill-cost/README.md",
+     "name": "README.md",
+     "bytes": 1388,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-14-3": {
+   "file": "de-14-3-terraform-plan",
+   "zip": "materials/de-14-3-terraform-plan.zip",
+   "zipBytes": 11926,
+   "files": [
+    {
+     "path": "materials/de-14-3-terraform-plan/check.ps1",
+     "name": "check.ps1",
+     "bytes": 627,
+     "about": "Проверка форматирования, инициализации, конфигурации и плана в PowerShell без применения."
+    },
+    {
+     "path": "materials/de-14-3-terraform-plan/de-14-3-terraform-plan.md",
+     "name": "de-14-3-terraform-plan.md",
+     "bytes": 25244,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-14-3-terraform-plan/example.py",
+     "name": "example.py",
+     "bytes": 622,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-14-3-terraform-plan/main.tf",
+     "name": "main.tf",
+     "bytes": 510,
+     "about": "Конфигурация одного учебного файла и проверка значения переменной edition."
+    },
+    {
+     "path": "materials/de-14-3-terraform-plan/plans.txt",
+     "name": "plans.txt",
+     "bytes": 4883,
+     "about": "Четыре текстовых плана Terraform 1.13.5 с провайдером hashicorp/local 2.5.3."
+    },
+    {
+     "path": "materials/de-14-3-terraform-plan/practice.md",
+     "name": "practice.md",
+     "bytes": 875,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-14-3-terraform-plan/README.md",
+     "name": "README.md",
+     "bytes": 1646,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-14-4": {
+   "file": "de-14-4-cloud-routes",
+   "zip": "materials/de-14-4-cloud-routes.zip",
+   "zipBytes": 12075,
+   "files": [
+    {
+     "path": "materials/de-14-4-cloud-routes/bigquery.sql",
+     "name": "bigquery.sql",
+     "bytes": 186,
+     "about": "Расчёт той же строки через IF в GoogleSQL с выбранным набором данных."
+    },
+    {
+     "path": "materials/de-14-4-cloud-routes/de-14-4-cloud-routes.md",
+     "name": "de-14-4-cloud-routes.md",
+     "bytes": 26362,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-14-4-cloud-routes/example.py",
+     "name": "example.py",
+     "bytes": 1543,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-14-4-cloud-routes/practice.md",
+     "name": "practice.md",
+     "bytes": 871,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-14-4-cloud-routes/README.md",
+     "name": "README.md",
+     "bytes": 1658,
+     "about": ""
+    },
+    {
+     "path": "materials/de-14-4-cloud-routes/redshift.sql",
+     "name": "redshift.sql",
+     "bytes": 204,
+     "about": "Расчёт витрины через CASE для временной таблицы Redshift."
+    },
+    {
+     "path": "materials/de-14-4-cloud-routes/routes.json",
+     "name": "routes.json",
+     "bytes": 526,
+     "about": "Два учебных описания поставки с местом хранения, правами, временем и условными расходами."
+    }
+   ],
+   "shared": []
+  },
+  "de-15-1": {
+   "file": "de-15-1-sales-contract",
+   "zip": "materials/de-15-1-sales-contract.zip",
+   "zipBytes": 12816,
+   "files": [
+    {
+     "path": "materials/de-15-1-sales-contract/contract.md",
+     "name": "contract.md",
+     "bytes": 2385,
+     "about": "Карточка показателя"
+    },
+    {
+     "path": "materials/de-15-1-sales-contract/de-15-1-sales-contract.md",
+     "name": "de-15-1-sales-contract.md",
+     "bytes": 23047,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-15-1-sales-contract/events-12.csv",
+     "name": "events-12.csv",
+     "bytes": 1245,
+     "about": "История на начало 12 марта"
+    },
+    {
+     "path": "materials/de-15-1-sales-contract/example.py",
+     "name": "example.py",
+     "bytes": 1334,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-15-1-sales-contract/expected.csv",
+     "name": "expected.csv",
+     "bytes": 239,
+     "about": "Девять контрольных строк для трёх срезов"
+    },
+    {
+     "path": "materials/de-15-1-sales-contract/orders.csv",
+     "name": "orders.csv",
+     "bytes": 354,
+     "about": "Шестнадцать заказов магазина"
+    },
+    {
+     "path": "materials/de-15-1-sales-contract/practice.md",
+     "name": "practice.md",
+     "bytes": 614,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-15-1-sales-contract/README.md",
+     "name": "README.md",
+     "bytes": 1603,
+     "about": ""
+    },
+    {
+     "path": "materials/de-15-1-sales-contract/reference.sql",
+     "name": "reference.sql",
+     "bytes": 583,
+     "about": "Независимый SQL-эталон с заданной границей"
+    }
+   ],
+   "shared": []
+  },
+  "de-15-2": {
+   "file": "de-15-2-sales-delivery",
+   "zip": "materials/de-15-2-sales-delivery.zip",
+   "zipBytes": 32752,
+   "files": [
+    {
+     "path": "materials/de-15-2-sales-delivery/core.py",
+     "name": "core.py",
+     "bytes": 3526,
+     "about": "Проверка поставки и запись в SQLite"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/de-15-2-sales-delivery.md",
+     "name": "de-15-2-sales-delivery.md",
+     "bytes": 24620,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/events-09.csv",
+     "name": "events-09.csv",
+     "bytes": 1145,
+     "about": "Срез истории на начало 9 марта"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/events-10.csv",
+     "name": "events-10.csv",
+     "bytes": 1210,
+     "about": "Срез истории на начало 10 марта"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/events-12.csv",
+     "name": "events-12.csv",
+     "bytes": 1245,
+     "about": "Срез истории на начало 12 марта"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/example.py",
+     "name": "example.py",
+     "bytes": 473,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/expected.csv",
+     "name": "expected.csv",
+     "bytes": 239,
+     "about": "Эталон всех дней"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/incident.csv",
+     "name": "incident.csv",
+     "bytes": 1245,
+     "about": "Повреждённая поставка для разбора"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/manifest.csv",
+     "name": "manifest.csv",
+     "bytes": 3104,
+     "about": "Контрольные пары номера и времени по срезам"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/orders.csv",
+     "name": "orders.csv",
+     "bytes": 354,
+     "about": "Реестр заказов с суммами"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/practice.md",
+     "name": "practice.md",
+     "bytes": 740,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/project.zip",
+     "name": "project.zip",
+     "bytes": 19854,
+     "about": "Полный проект с README, SQL, dbt, Airflow, тестами и протоколом"
+    },
+    {
+     "path": "materials/de-15-2-sales-delivery/README.md",
+     "name": "README.md",
+     "bytes": 1936,
+     "about": ""
+    }
+   ],
+   "shared": []
+  },
+  "de-15-3": {
+   "file": "de-15-3-sales-recovery",
+   "zip": "materials/de-15-3-sales-recovery.zip",
+   "zipBytes": 34970,
+   "files": [
+    {
+     "path": "materials/de-15-3-sales-recovery/acceptance.md",
+     "name": "acceptance.md",
+     "bytes": 1849,
+     "about": "Критерии защиты и пример сообщения"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/core.py",
+     "name": "core.py",
+     "bytes": 3526,
+     "about": "Проверка поставки и запись в SQLite"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/de-15-3-sales-recovery.md",
+     "name": "de-15-3-sales-recovery.md",
+     "bytes": 25274,
+     "about": "Урок с кодом, вопросами и глоссарием в Markdown"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/events-09.csv",
+     "name": "events-09.csv",
+     "bytes": 1145,
+     "about": "Срез истории на начало 9 марта"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/events-10.csv",
+     "name": "events-10.csv",
+     "bytes": 1210,
+     "about": "Срез истории на начало 10 марта"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/events-12.csv",
+     "name": "events-12.csv",
+     "bytes": 1245,
+     "about": "Срез истории на начало 12 марта"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/example.py",
+     "name": "example.py",
+     "bytes": 1176,
+     "about": "Исполняемый пример из урока с проверкой результата"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/expected.csv",
+     "name": "expected.csv",
+     "bytes": 239,
+     "about": "Эталон всех дней"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/incident.csv",
+     "name": "incident.csv",
+     "bytes": 1245,
+     "about": "Повреждённая поставка для разбора"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/incident.md",
+     "name": "incident.md",
+     "bytes": 997,
+     "about": "Бланк разбора инцидента"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/manifest.csv",
+     "name": "manifest.csv",
+     "bytes": 3104,
+     "about": "Контрольные пары номера и времени по срезам"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/orders.csv",
+     "name": "orders.csv",
+     "bytes": 354,
+     "about": "Реестр заказов с суммами"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/practice.md",
+     "name": "practice.md",
+     "bytes": 1014,
+     "about": "Задание для самостоятельной работы и решение"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/project.zip",
+     "name": "project.zip",
+     "bytes": 19854,
+     "about": "Полный проект с README, SQL, dbt, Airflow, тестами и протоколом"
+    },
+    {
+     "path": "materials/de-15-3-sales-recovery/README.md",
+     "name": "README.md",
+     "bytes": 2094,
+     "about": ""
+    }
+   ],
+   "shared": []
   }
  },
  "data": {

@@ -1,0 +1,20 @@
+{
+  "AWS": {
+    "source": "eu-west-1",
+    "warehouse": "eu-west-1",
+    "can_read": true,
+    "minutes": {"S3": 4, "Glue": 9, "Redshift COPY": 5, "SQL and checks": 4},
+    "units_per_run": 10,
+    "units_per_day": 0,
+    "query": "redshift.sql"
+  },
+  "Google": {
+    "source": "europe-west1",
+    "warehouse": "europe-west1",
+    "can_read": true,
+    "minutes": {"Cloud Storage": 4, "Airflow": 2, "BigQuery load": 5, "SQL and checks": 6},
+    "units_per_run": 7,
+    "units_per_day": 21,
+    "query": "bigquery.sql"
+  }
+}

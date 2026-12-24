@@ -1,0 +1,103 @@
+Spark 4.0.3 DuckDB 2.0.1
+--- filter-first
+== Parsed Logical Plan ==
+'Aggregate ['shop], ['shop, 'sum('amount) AS total#5]
++- Project [shop#1L, amount#3L]
+   +- Filter (d#2L <= cast(3 as bigint))
+      +- Project [(id#0L % cast(2 as bigint)) AS shop#1L, ((id#0L % cast(4 as bigint)) + cast(1 as bigint)) AS d#2L, (cast(10 as bigint) * (id#0L + cast(1 as bigint))) AS amount#3L, concat(note, cast(id#0L as string)) AS note#4]
+         +- Range (0, 12, step=1, splits=Some(3))
+
+== Analyzed Logical Plan ==
+shop: bigint, total: bigint
+Aggregate [shop#1L], [shop#1L, sum(amount#3L) AS total#5L]
++- Project [shop#1L, amount#3L]
+   +- Filter (d#2L <= cast(3 as bigint))
+      +- Project [(id#0L % cast(2 as bigint)) AS shop#1L, ((id#0L % cast(4 as bigint)) + cast(1 as bigint)) AS d#2L, (cast(10 as bigint) * (id#0L + cast(1 as bigint))) AS amount#3L, concat(note, cast(id#0L as string)) AS note#4]
+         +- Range (0, 12, step=1, splits=Some(3))
+
+== Optimized Logical Plan ==
+Aggregate [shop#1L], [shop#1L, sum(amount#3L) AS total#5L]
++- Project [(id#0L % 2) AS shop#1L, ((id#0L + 1) * 10) AS amount#3L]
+   +- Filter (((id#0L % 4) + 1) <= 3)
+      +- Range (0, 12, step=1, splits=Some(3))
+
+== Physical Plan ==
+*(2) HashAggregate(keys=[shop#1L], functions=[sum(amount#3L)], output=[shop#1L, total#5L])
++- Exchange hashpartitioning(shop#1L, 2), ENSURE_REQUIREMENTS, [plan_id=21]
+   +- *(1) HashAggregate(keys=[shop#1L], functions=[partial_sum(amount#3L)], output=[shop#1L, sum#10L])
+      +- *(1) Project [(id#0L % 2) AS shop#1L, ((id#0L + 1) * 10) AS amount#3L]
+         +- *(1) Filter (((id#0L % 4) + 1) <= 3)
+            +- *(1) Range (0, 12, step=1, splits=3)
+
+result [(0, 360), (1, 180)]
+metric shuffleRecordsWritten 6
+metric shuffleBytesWritten 210
+--- project-first
+== Parsed Logical Plan ==
+'Aggregate ['shop], ['shop, 'sum('amount) AS total#13]
++- Filter (d#2L <= cast(3 as bigint))
+   +- Project [amount#3L, shop#1L, d#2L]
+      +- Project [(id#0L % cast(2 as bigint)) AS shop#1L, ((id#0L % cast(4 as bigint)) + cast(1 as bigint)) AS d#2L, (cast(10 as bigint) * (id#0L + cast(1 as bigint))) AS amount#3L, concat(note, cast(id#0L as string)) AS note#4]
+         +- Range (0, 12, step=1, splits=Some(3))
+
+== Analyzed Logical Plan ==
+shop: bigint, total: bigint
+Aggregate [shop#1L], [shop#1L, sum(amount#3L) AS total#13L]
++- Filter (d#2L <= cast(3 as bigint))
+   +- Project [amount#3L, shop#1L, d#2L]
+      +- Project [(id#0L % cast(2 as bigint)) AS shop#1L, ((id#0L % cast(4 as bigint)) + cast(1 as bigint)) AS d#2L, (cast(10 as bigint) * (id#0L + cast(1 as bigint))) AS amount#3L, concat(note, cast(id#0L as string)) AS note#4]
+         +- Range (0, 12, step=1, splits=Some(3))
+
+== Optimized Logical Plan ==
+Aggregate [shop#1L], [shop#1L, sum(amount#3L) AS total#13L]
++- Project [((id#0L + 1) * 10) AS amount#3L, (id#0L % 2) AS shop#1L]
+   +- Filter (((id#0L % 4) + 1) <= 3)
+      +- Range (0, 12, step=1, splits=Some(3))
+
+== Physical Plan ==
+*(2) HashAggregate(keys=[shop#1L], functions=[sum(amount#3L)], output=[shop#1L, total#13L])
++- Exchange hashpartitioning(shop#1L, 2), ENSURE_REQUIREMENTS, [plan_id=97]
+   +- *(1) HashAggregate(keys=[shop#1L], functions=[partial_sum(amount#3L)], output=[shop#1L, sum#19L])
+      +- *(1) Project [((id#0L + 1) * 10) AS amount#3L, (id#0L % 2) AS shop#1L]
+         +- *(1) Filter (((id#0L % 4) + 1) <= 3)
+            +- *(1) Range (0, 12, step=1, splits=3)
+
+result [(0, 360), (1, 180)]
+metric shuffleRecordsWritten 6
+metric shuffleBytesWritten 210
+--- daily
+== Parsed Logical Plan ==
+'Aggregate ['shop, 'd], ['shop, 'd, 'sum('amount) AS total#22]
++- Filter (d#2L <= cast(3 as bigint))
+   +- Project [amount#3L, shop#1L, d#2L]
+      +- Project [(id#0L % cast(2 as bigint)) AS shop#1L, ((id#0L % cast(4 as bigint)) + cast(1 as bigint)) AS d#2L, (cast(10 as bigint) * (id#0L + cast(1 as bigint))) AS amount#3L, concat(note, cast(id#0L as string)) AS note#4]
+         +- Range (0, 12, step=1, splits=Some(3))
+
+== Analyzed Logical Plan ==
+shop: bigint, d: bigint, total: bigint
+Aggregate [shop#1L, d#2L], [shop#1L, d#2L, sum(amount#3L) AS total#22L]
++- Filter (d#2L <= cast(3 as bigint))
+   +- Project [amount#3L, shop#1L, d#2L]
+      +- Project [(id#0L % cast(2 as bigint)) AS shop#1L, ((id#0L % cast(4 as bigint)) + cast(1 as bigint)) AS d#2L, (cast(10 as bigint) * (id#0L + cast(1 as bigint))) AS amount#3L, concat(note, cast(id#0L as string)) AS note#4]
+         +- Range (0, 12, step=1, splits=Some(3))
+
+== Optimized Logical Plan ==
+Aggregate [shop#1L, d#2L], [shop#1L, d#2L, sum(amount#3L) AS total#22L]
++- Project [((id#0L + 1) * 10) AS amount#3L, (id#0L % 2) AS shop#1L, ((id#0L % 4) + 1) AS d#2L]
+   +- Filter (((id#0L % 4) + 1) <= 3)
+      +- Range (0, 12, step=1, splits=Some(3))
+
+== Physical Plan ==
+*(2) HashAggregate(keys=[shop#1L, d#2L], functions=[sum(amount#3L)], output=[shop#1L, d#2L, total#22L])
++- Exchange hashpartitioning(shop#1L, d#2L, 2), ENSURE_REQUIREMENTS, [plan_id=173]
+   +- *(1) HashAggregate(keys=[shop#1L, d#2L], functions=[partial_sum(amount#3L)], output=[shop#1L, d#2L, sum#28L])
+      +- *(1) Project [((id#0L + 1) * 10) AS amount#3L, (id#0L % 2) AS shop#1L, ((id#0L % 4) + 1) AS d#2L]
+         +- *(1) Filter (((id#0L % 4) + 1) <= 3)
+            +- *(1) Range (0, 12, step=1, splits=3)
+
+result [(0, 1, 150), (0, 3, 210), (1, 2, 180)]
+metric shuffleRecordsWritten 9
+metric shuffleBytesWritten 282
+SUCCESS: The process with PID 29332 (child process of PID 28312) has been terminated.
+SUCCESS: The process with PID 28312 (child process of PID 6664) has been terminated.
+SUCCESS: The process with PID 6664 (child process of PID 22228) has been terminated.

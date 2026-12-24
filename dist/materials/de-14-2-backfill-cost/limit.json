@@ -1,0 +1,10 @@
+{
+  "configuration": {
+    "dryRun": true,
+    "query": {
+      "query": "SELECT SUM(paid_rub) FROM `example-project.demo.orders` WHERE sale_day = DATE '2026-03-08'",
+      "useLegacySql": false,
+      "maximumBytesBilled": "107374182400"
+    }
+  }
+}

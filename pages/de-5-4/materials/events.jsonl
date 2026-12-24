@@ -1,0 +1,6 @@
+{"partition":0,"offset":0,"key":{"id":1017},"value":{"payload":{"before":null,"after":{"id":1017,"status":"paid"},"source":{"table":"orders","lsn":300},"op":"r"}}}
+{"partition":0,"offset":1,"key":{"id":1068},"value":{"payload":{"before":null,"after":{"id":1068,"status":"created"},"source":{"table":"orders","lsn":300},"op":"r"}}}
+{"partition":0,"offset":2,"key":{"id":1082},"value":{"payload":{"before":null,"after":{"id":1082,"status":"paid"},"source":{"table":"orders","lsn":340},"op":"c"}}}
+{"partition":0,"offset":3,"key":{"id":1068},"value":{"payload":{"before":{"id":1068},"after":{"id":1068,"status":"paid"},"source":{"table":"orders","lsn":380},"op":"u"}}}
+{"partition":0,"offset":4,"key":{"id":1017},"value":{"payload":{"before":{"id":1017},"after":null,"source":{"table":"orders","lsn":420},"op":"d"}}}
+{"partition":0,"offset":5,"key":{"id":1017},"value":null}

@@ -1,0 +1,47 @@
+PostgreSQL 16.16 · Windows x64 · временные таблицы · JIT выключен
+block_size = 8192
+temp_buffers = 8MB
+work_mem = 4MB
+random_page_cost = 4
+
+QUERY PLAN
+Aggregate  (cost=3168.46..3168.47 rows=1 width=8) (actual rows=1 loops=1)
+  Buffers: local hit=299408 read=2104
+  ->  Nested Loop  (cost=6.56..3167.27 rows=474 width=4) (actual rows=120360 loops=1)
+        Buffers: local hit=299408 read=2104
+        ->  Bitmap Heap Scan on orders o  (cost=6.14..641.05 rows=238 width=4) (actual rows=60180 loops=1)
+              Recheck Cond: (buyer = 108)
+              Heap Blocks: exact=563
+              Buffers: local read=612
+              ->  Bitmap Index Scan on ordered_by_client  (cost=0.00..6.08 rows=238 width=0) (actual rows=60180 loops=1)
+                    Index Cond: (buyer = 108)
+                    Buffers: local read=49
+        ->  Index Scan using line_ref on lines l  (cost=0.42..10.59 rows=2 width=8) (actual rows=2 loops=60180)
+              Index Cond: (order_id = o.id)
+              Buffers: local hit=299408 read=1492
+Planning:
+  Buffers: shared hit=23, local hit=1 read=12
+
+QUERY PLAN
+Aggregate  (cost=12675.21..12675.22 rows=1 width=8) (actual rows=1 loops=1)
+  Buffers: local hit=449 read=2787
+  ->  Hash Join  (cost=3693.05..12377.08 rows=119252 width=4) (actual rows=120360 loops=1)
+        Hash Cond: (l.order_id = o.id)
+        Buffers: local hit=449 read=2787
+        ->  Seq Scan on lines l  (cost=0.00..7424.00 rows=480000 width=8) (actual rows=480000 loops=1)
+              Buffers: local hit=1 read=2623
+        ->  Hash  (cost=2945.05..2945.05 rows=59840 width=4) (actual rows=60180 loops=1)
+              Buckets: 65536  Batches: 1  Memory Usage: 2628kB
+              Buffers: local hit=448 read=164
+              ->  Bitmap Heap Scan on orders o  (cost=668.05..2945.05 rows=59840 width=4) (actual rows=60180 loops=1)
+                    Recheck Cond: (buyer = 108)
+                    Heap Blocks: exact=563
+                    Buffers: local hit=448 read=164
+                    ->  Bitmap Index Scan on ordered_by_client  (cost=0.00..653.09 rows=59840 width=0) (actual rows=60180 loops=1)
+                          Index Cond: (buyer = 108)
+                          Buffers: local read=49
+Planning:
+  Buffers: shared hit=22, local hit=7 read=11
+
+count | sum
+120360 | 122961600

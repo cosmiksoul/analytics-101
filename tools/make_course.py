@@ -6,15 +6,15 @@
 программы не нужны: build.py и tools/build_site.py читают только engine/course.json.
 
 python3 tools/make_course.py [путь к папке с программами]
+python3 tools/make_course.py .. --only de   # сохранить остальные блоки из course.json
 """
+import argparse
 import html
 import json
 import re
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KIT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent
 BLOCKS = [("da", "Дата аналитика", "дата аналитики", "04 Программа — Дата аналитика.md"),
           ("bi", "BI", "BI", "06 Программа — BI.md"),
           ("de", "Дата инженерия", "дата инженерии", "07 Программа — Дата инженерия.md"),
@@ -61,26 +61,42 @@ LEADS = {
 
 
 def program(block_file):
-    t = (KIT / block_file).read_text(encoding="utf-8")
+    t = block_file.read_text(encoding="utf-8")
     heads = list(re.finditer(r"^## (\d\d) · (.*?)(?: \((.*)\))?$", t, re.M))
     topics = []
     for i, m in enumerate(heads):
         body = t[m.end(): heads[i + 1].start() if i + 1 < len(heads) else len(t)]
         pages = []
-        for p in re.finditer(r"^\*\*Страница (\d+)\.(\d+) · (.*?)\*\*", body, re.M):
+        for p in re.finditer(r"^\*\*Страница (\d+)\.(\d+) · (.*?)\*\*( · Факультатив)?", body, re.M):
             title = p.group(3).replace("★ ", "").replace("★", "").strip()
             light = "(лёгкая)" in title
             title = title.replace("(лёгкая)", "").strip()
             pages.append({"num": f"{int(p.group(1))}.{int(p.group(2))}", "plan": title, "light": light})
+            if p.group(4):
+                pages[-1]["optional"] = True
         topics.append({"n": m.group(1), "name": m.group(2).replace("★ ", "").replace("★", "").strip(), "pages": pages})
-    return topics
+        if lead := re.search(r"^\*\*Для читателя\.\*\* (.+)$", body, re.M):
+            topics[-1]["lead"] = lead[1]
+    intro = re.search(r"^\*\*О модуле\.\*\* (.+)$", t, re.M)
+    return topics, intro[1] if intro else None
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("kit", type=Path, nargs="?", default=ROOT.parent)
+    parser.add_argument("--only", choices=[b[0] for b in BLOCKS])
+    args = parser.parse_args()
+    target = ROOT / "engine" / "course.json"
     metas = {p.name: json.loads((p / "meta.json").read_text(encoding="utf-8")) for p in (ROOT / "pages").iterdir() if (p / "meta.json").exists()}
     course = {"title": "Аналитика 101", "lead": COURSE_LEAD, "storageKey": "a101-done", "repo": REPO, "boosty": BOOSTY, "blocks": []}
+    if args.only:
+        course = json.loads(target.read_text(encoding="utf-8"))
     for key, name, gen, prog in BLOCKS:
-        topics = program(prog)
+        if args.only and args.only != key:
+            continue
+        topics, intro = program(args.kit / prog)
+        if not topics or any(not t["pages"] for t in topics):
+            raise SystemExit(f"{prog}: проверьте заголовки тем и страниц")
         ready = 0
         for tp in topics:
             if f"{key}-{tp['n']}" in LEADS:
@@ -96,11 +112,15 @@ def main():
                     pg["minutes"] = int(m.group(1)) if m else None
                     ready += 1
         block = {"key": key, "name": name, "gen": gen, "ready": ready > 0, "pagesReady": ready}
-        if key in BLOCK_LEADS:
-            block["lead"] = BLOCK_LEADS[key]
+        if intro or key in BLOCK_LEADS:
+            block["lead"] = intro or BLOCK_LEADS[key]
         block["topics"] = topics
-        course["blocks"].append(block)
-    (ROOT / "engine" / "course.json").write_text(json.dumps(course, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        if args.only:
+            idx = next(i for i, old in enumerate(course["blocks"]) if old["key"] == key)
+            course["blocks"][idx] = block
+        else:
+            course["blocks"].append(block)
+    target.write_text(json.dumps(course, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for b in course["blocks"]:
         n = sum(len(t["pages"]) for t in b["topics"])
         print(f"{b['key']}: тем {len(b['topics'])}, страниц в программе {n}, готово {b['pagesReady']}")

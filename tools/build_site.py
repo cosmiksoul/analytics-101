@@ -123,17 +123,17 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
             f'<script>window.A101 = {a101};</script>\n<script>\n{js}</script>\n</body>\n</html>\n')
 
 
-NB_READY = ('к каждой теме — блокнот в NotebookLM.', 'к каждой теме готовится блокнот в NotebookLM.')
+NB_READY = ('к каждой теме — блокнот в NotebookLM.', 'для части тем доступны блокноты в NotebookLM.')
 
 
 def notebooks_ready():
     notebooks = json.loads((ROOT / 'engine' / 'notebooks.json').read_text(encoding='utf-8'))
-    keys = [f'{b["key"]}-{t["n"]}' for b in COURSE['blocks'] if b['ready'] for t in b['topics']]
+    keys = [f'{b["key"]}-{t["n"]}' for b in COURSE['blocks'] if b['ready'] for t in b['topics'] if topic_pages(t)]
     return all((notebooks.get(k) or {}).get('url', '').strip() for k in keys)
 
 
 def course_lead():
-    """Лид главной: пока у готового модуля не все блокноты NotebookLM со ссылками, про блокноты сказано «готовится»."""
+    """Лид главной учитывает, что блокноты могут быть готовы лишь для части тем."""
     lead = COURSE['lead']
     if NB_READY[0] not in lead:
         raise SystemExit('engine/course.json: в лиде нет фразы про блокноты — поправьте NB_READY в tools/build_site.py')
@@ -156,11 +156,11 @@ STEPS = [
     ('Потрогать', 'Задача из практики аналитика и вопрос на предсказание перед интерактивом: что получится? Потом параметры '
                   'можно менять руками и сверять догадку с результатом. Дальше — нюансы и ограничения метода.',
      ['02 Задача', '03 Метод', 'Интерактив', 'Нюансы', 'Ограничения']),
-    ('Повторить в коде', 'Python и SQL с настоящим выводом, как в ноутбуке: таблицы, числа и графики. Тот же код, ноутбуки '
-                         'и данные приложены к странице, у тем 03–11 есть общий учебный набор.',
+    ('Повторить в коде', 'Python и SQL с настоящим выводом, как в ноутбуке: таблицы, числа и графики. В материалах можно скачать исходный код '
+                         'и данные для самостоятельной работы.',
      ['Код', 'Материалы']),
     ('Проверить и обсудить', 'Пять-семь вопросов, у каждого ответа есть разбор; ответы сохраняются в браузере. Что осталось '
-                             'непонятным — глоссарий, кнопка «Обсудить с ИИ» с готовым промптом по разделу и блокнот NotebookLM по теме.',
+                             'непонятным, можно уточнить в глоссарии или через кнопку «Обсудить с ИИ».',
      ['Проверь себя', 'Глоссарий', 'Обсудить с ИИ']),
 ]
 SAMPLE_PAGE = 'da-3-2'
@@ -172,7 +172,7 @@ def principles(n_pages):
     support = (f'<a class="btn ghost small" href="{esc(boosty)}" target="_blank" rel="noopener">Поддержать на Boosty</a>' if boosty
                else '<span class="badge">Boosty · ссылка появится позже</span>')
     nb = ('к каждой теме есть блокнот NotebookLM, где ИИ отвечает по тексту курса' if notebooks_ready()
-          else 'к каждой теме готовится блокнот NotebookLM, где ИИ будет отвечать по тексту курса')
+          else 'для части тем уже есть блокноты NotebookLM, где ИИ отвечает по тексту курса')
     cards = [
         ('Бесплатно и без пейвола',
          'Весь курс открыт: автор не продаёт к нему доступ и не собирается закрывать страницы за подписку. '
@@ -183,9 +183,9 @@ def principles(n_pages):
          f'Кнопка «Обсудить с ИИ» копирует промпт с текстом раздела для Claude, ChatGPT или Gemini, а {nb}.',
          ''),
         ('Написан вместе с ИИ',
-         'Большую часть текста, сцен и кода сгенерировал ИИ по методике автора, автор вычитал и проверил результат. '
-         'Ошибки всё же возможны: выделите фрагмент на странице и нажмите «Предложить исправление» — заявка с цитатой '
-         'уйдёт в репозиторий курса.',
+         'Большую часть текста, сцен и кода сгенерировал ИИ по методике автора, а примеры и расчёты прошли проверку. '
+         'Чтобы сообщить об ошибке, выделите фрагмент на странице и нажмите «Предложить исправление». Форму с цитатой '
+         'можно отправить через GitHub.',
          f'<a class="btn ghost small" href="{esc(COURSE["repo"])}" target="_blank" rel="noopener">Репозиторий на GitHub</a>'),
         ('Одна страница — одна идея',
          f'Все {count(n_pages, PAGES)} собраны по одному плану: идею показывают сценой, дают потрогать в интерактиве, '
@@ -242,9 +242,15 @@ def mod_cards():
 
 
 def index_html():
-    da = next(b for b in COURSE['blocks'] if b['ready'])
-    pages, total = block_stats(da)
+    ready = [b for b in COURSE['blocks'] if b['ready']]
+    da = next(b for b in ready if b['key'] == 'da')
+    published = [t for b in ready for t in b['topics'] if topic_pages(t)]
+    pages = [p for t in published for p in topic_pages(t)]
+    total = sum(p.get('minutes') or 0 for p in pages)
     first = pages[0]
+    module_links = ''.join(
+        f'<a class="btn ghost" href="course.html#{b["key"]}">{esc(b["name"])}</a>' for b in ready
+    )
     ids = ' '.join(p['id'] for p in pages)
     mins = [p['minutes'] for p in pages if p.get('minutes')]
     hours = round(total / 60)
@@ -252,8 +258,8 @@ def index_html():
             f'  <h1>{esc(COURSE["title"])}</h1>\n  <p class="lead">{esc(typo(course_lead()))}</p>\n'
             f'  <div class="acts"><a class="btn accent" href="{first["file"]}.html">Начать с первой страницы</a>'
             f'<a class="btn ghost" id="resume" hidden></a>'
-            f'<a class="btn ghost" href="course.html#{da["key"]}">Оглавление модуля</a></div>\n'
-            f'  <div class="facts"><span class="pill">{count(len(pages), PAGES)}</span><span class="pill">{count(len(da["topics"]), TOPICS)}</span>'
+            f'{module_links}</div>\n'
+            f'  <div class="facts"><span class="pill">{count(len(pages), PAGES)}</span><span class="pill">{count(len(published), TOPICS)}</span>'
             f'<span class="pill">≈{NB}{hours}{NB}ч чтения</span><span class="pill">без регистрации</span>'
             f'<span class="pill prog" data-pages="{ids}" data-fmt="пройдено {{n}} из {{t}}" data-hide-zero hidden></span></div>\n</section>')
 
@@ -280,8 +286,8 @@ def index_html():
               f'    <a class="btn ghost small" href="{sp["file"]}.html">Открыть страницу →</a>\n  </div>\n'
               f'  {join_demo(sp)}\n  </div>\n</section>')
 
-    modules = (f'<section class="mods">\n  <p class="eyebrow">Модули курса</p>\n'
-               f'  <h2 class="sec-h">Пять модулей, первый готов целиком</h2>\n'
+    modules = (f'<section class="mods">\n  <p class="eyebrow">Программа</p>\n'
+               f'  <h2 class="sec-h">Модули курса и доступные уроки</h2>\n'
                f'  <div class="mods-grid">\n{mod_cards()}\n  </div>\n</section>')
 
     rows = []
@@ -300,8 +306,8 @@ def index_html():
               + f'  <ol class="topic-list">\n' + '\n'.join(rows) + '\n  </ol>\n</section>')
 
     how = ('<section class="how">\n  <p class="eyebrow">Как читать курс</p>\n  <div class="how-grid">\n'
-           f'    <div><b>По порядку или с нужной темы</b><p>{esc(typo("Темы идут от инструментов к статистике, графикам, метрикам и экспериментам. Если Python, pandas и SQL уже знакомы, начинайте с темы 04."))}</p></div>\n'
-           f'    <div><b>{min(mins)}–{max(mins)} минут на страницу</b><p>{esc(typo(f"Каждая страница рассчитана на одну сессию чтения, весь модуль — около {hours} часов. Время указано у каждой страницы в оглавлении."))}</p></div>\n'
+           f'    <div><b>По порядку или с нужной темы</b><p>{esc(typo("В «Дата аналитике» вы освоите Python и SQL и научитесь проверять гипотезы. Если уже умеете писать запросы и скрипты, в «Дата инженерии» можно сразу собрать первую витрину."))}</p></div>\n'
+           f'    <div><b>{min(mins)}–{max(mins)} минут на страницу</b><p>{esc(typo(f"Все доступные уроки можно прочитать примерно за {hours} ч. Время на практику и установку программ стоит заложить отдельно."))}</p></div>\n'
            f'    <div><b>Прогресс в браузере</b><p>{esc(typo("Отметки «пройдено» и ответы на вопросы хранятся в этом браузере. Регистрации нет, поэтому и переноса на другое устройство тоже нет."))}</p></div>\n'
            f'  </div>\n  <div class="acts"><a class="btn accent" href="course.html#{da["key"]}">В оглавление</a></div>\n</section>')
 
@@ -309,7 +315,7 @@ def index_html():
     main = '\n'.join([hero, why, features, how, sample, modules, topics, foot])
     nav = f'<a class="btn ghost small" href="course.html">Оглавление</a><a class="btn accent small" href="{first["file"]}.html">Начать</a>'
     desc = ('Бесплатный интерактивный курс по анализу данных. От Python и SQL до статистики, продуктовых метрик '
-            'и A/B-тестов. Уроки с анимациями, кодом и вопросами с разбором.')
+            'и A/B-тестов. Дата инженерия от первой загрузки до проверки и восстановления витрин.')
     return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', desc, main, nav=nav, cls='home', share_path='')
 
 
@@ -322,19 +328,34 @@ def course_html():
         k = b['key']
         if b['ready']:
             pages, total = block_stats(b)
+            planned = sum(len(t['pages']) for t in b['topics'])
+            partial = len(pages) < planned
+            timing = duration(total) if partial else f'≈{NB}{round(total / 60)}{NB}ч чтения'
+            coverage = f'Доступно {len(pages)} из {planned}. ' if partial else ''
             ids = ' '.join(p['id'] for p in pages)
             toc, cards = [], []
             for t in b['topics']:
                 tp = topic_pages(t)
                 tids = ' '.join(p['id'] for p in tp)
                 tmin = sum(p.get('minutes') or 0 for p in tp)
+                if not tp:
+                    toc.append(f'      <li><a href="#{k}-{t["n"]}"><b class="n">{t["n"]}</b><span>{esc(t["name"])}</span></a></li>')
+                    planned_rows = ''.join(
+                        f'<li>{esc(p["num"])} · {esc(p["plan"])}{" · на выбор" if p.get("optional") else ""}</li>'
+                        for p in t['pages'])
+                    cards.append(
+                        f'    <section class="topic" id="t-{k}-{t["n"]}">\n'
+                        f'      <h2><span class="sn">{t["n"]}</span>{esc(t["name"])}</h2>\n'
+                        f'      <p class="tmeta">В работе</p><p class="tlead">{esc(typo(t.get("lead", "")))}</p>\n'
+                        f'      <ul class="note">{planned_rows}</ul>\n    </section>')
+                    continue
                 toc.append(f'      <li><a href="#{k}-{t["n"]}"><b class="n">{t["n"]}</b><span>{esc(t["name"])}</span>'
                            f'<small class="tc" data-pages="{tids}" data-fmt="{{n}}/{{t}}"></small></a></li>')
                 rows = []
                 for p in tp:
                     rows.append(
                         f'        <li class="lesson"><input type="checkbox" data-page="{p["id"]}" aria-label="Пройдено: {p["num"]} {esc(p["title"])}">'
-                        f'<span class="pn">{p["num"]}</span><div class="lb"><a class="lt" href="{p["file"]}.html">{esc(p["title"])}</a>'
+                        f'<span class="pn">{p["num"]}</span><div class="lb"><a class="lt" href="{p["file"]}.html">{esc(p["title"])}</a>{" · на выбор" if p.get("optional") else ""}'
                         f'<p class="li"><span>Идея:</span> {esc(typo(idea_of(p["id"])))}</p>'
                         f'<p class="lp">{esc(typo(lead_of(p["id"])))}</p></div>'
                         f'<span class="pm">{duration(p["minutes"]) if p.get("minutes") else ""}</span>'
@@ -355,9 +376,9 @@ def course_html():
                 f'  <p class="eyebrow">{esc(COURSE["title"])} · <b>Оглавление модуля</b></p>\n  <h1>{esc(b["name"])}</h1>\n'
                 + (f'  <p class="lead">{esc(typo(b["lead"]))}</p>\n' if b.get('lead') else '')
                 + f'  <div class="meta-row"><span class="pill">{count(len(b["topics"]), TOPICS)}</span><span class="pill">{count(len(pages), PAGES)}</span>'
-                f'<span class="pill">≈{NB}{round(total / 60)}{NB}ч чтения</span>'
+                f'<span class="pill">{timing}</span>'
                 f'<span class="pill prog" data-pages="{ids}" data-fmt="пройдено {{n}} из {{t}}">пройдено 0 из {len(pages)}</span></div>\n'
-                f'  <p class="note">Заголовок темы ведёт на её первую страницу. Отметки «пройдено» хранятся только в этом браузере.</p>\n'
+                f'  <p class="note">{coverage}Заголовок готовой темы ведёт на её первую страницу. Отметки «пройдено» хранятся только в этом браузере.</p>\n'
                 + '\n'.join(cards) + '\n</section>')
         else:
             toc = '\n'.join(f'      <li><span><b class="n">{t["n"]}</b>{esc(t["name"])}</span></li>' for t in b['topics'])

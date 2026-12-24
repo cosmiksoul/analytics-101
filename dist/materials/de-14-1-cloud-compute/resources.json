@@ -1,0 +1,9 @@
+{
+  "bucket": "de-training-sales",
+  "key": "raw/day=2026-03-08/cut=2026-03-10/batch-01.csv",
+  "day": "2026-03-08",
+  "cut": "2026-03-10",
+  "worker": {"lifetime": "one_run", "read": ["raw/"], "write": ["mart"]},
+  "analyst": {"read": ["mart"]},
+  "mart": {"key": ["day", "cut"], "lifetime": "independent"}
+}

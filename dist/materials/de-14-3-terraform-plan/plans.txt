@@ -1,0 +1,105 @@
+=== init ===
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.receipt will be created
+  + resource "local_file" "receipt" {
+      + content              = <<-EOT
+            shop=17
+            day=2026-03-08
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0600"
+      + filename             = "./de-demo-v1.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: onlydemo
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "onlydemo"
+
+=== v1 ===
+local_file.receipt: Refreshing state... [id=3b40fb1777ffeda13393fbcfebdfeebe6440f304]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+=== edition=v2 ===
+local_file.receipt: Refreshing state... [id=3b40fb1777ffeda13393fbcfebdfeebe6440f304]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # local_file.receipt must be replaced
+-/+ resource "local_file" "receipt" {
+      ~ content_base64sha256 = "qpqPWxgIL5H3fNcSb34oQSpSSY3qzbNAjsVGTtZH6+Y=" -> (known after apply)
+      ~ content_base64sha512 = "pGWYaRBi9TPDXhd4on11xCs1GAhwCX/zoqCYNGBXrS0gJy51suPJmZwkxxlD8WMVSpq8mg9OHq/Ngi1Ey9F0vw==" -> (known after apply)
+      ~ content_md5          = "2bcdea0e383f8ab3face3e43b5095694" -> (known after apply)
+      ~ content_sha1         = "3b40fb1777ffeda13393fbcfebdfeebe6440f304" -> (known after apply)
+      ~ content_sha256       = "aa9a8f5b18082f91f77cd7126f7e28412a52498deacdb3408ec5464ed647ebe6" -> (known after apply)
+      ~ content_sha512       = "a46598691062f533c35e1778a27d75c42b35180870097ff3a2a098346057ad2d20272e75b2e3c9999c24c71943f163154a9abc9a0f4e1eafcd822d44cbd174bf" -> (known after apply)
+      ~ filename             = "./de-demo-v1.txt" -> "./de-demo-v2.txt" # forces replacement
+      ~ id                   = "3b40fb1777ffeda13393fbcfebdfeebe6440f304" -> (known after apply)
+        # (3 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+
+=== edited v1 ===
+local_file.receipt: Refreshing state... [id=3b40fb1777ffeda13393fbcfebdfeebe6440f304]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.receipt will be created
+  + resource "local_file" "receipt" {
+      + content              = <<-EOT
+            shop=17
+            day=2026-03-08
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0600"
+      + filename             = "./de-demo-v1.txt"
+      + id                   = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

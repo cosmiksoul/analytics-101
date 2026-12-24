@@ -1,0 +1,27 @@
+{
+  "name": "SalesImport",
+  "format": "Учебная карта для чтения, не исполняемый пакет SSIS",
+  "input": "incoming.csv",
+  "control": {
+    "rows": 3,
+    "total": 9360
+  },
+  "control_flow": [
+    "PrepareBatch",
+    "ImportOrders",
+    "CheckBatch",
+    "Publish"
+  ],
+  "data_flow": [
+    "Flat File Source",
+    "Data Conversion",
+    "OLE DB Destination"
+  ],
+  "field": "amount_text",
+  "input_type": "DT_WSTR",
+  "output": "amount_int",
+  "type": "DT_I4",
+  "error_route": "Redirect Row",
+  "rejects": "RejectedOrders",
+  "gate": "Success AND BatchOK"
+}

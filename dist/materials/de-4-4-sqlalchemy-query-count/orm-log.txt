@@ -1,0 +1,13 @@
+Клиентов: 1 Запросов: 2 2 1
+lazy [(1, 2), (2, 1), (3, 0)]
+SELECT customers.id FROM customers WHERE customers.id <= ? ORDER BY customers.id
+SELECT orders.id AS orders_id, orders.buyer AS orders_buyer FROM orders WHERE ? = orders.buyer
+SELECT orders.id AS orders_id, orders.buyer AS orders_buyer FROM orders WHERE ? = orders.buyer
+SELECT orders.id AS orders_id, orders.buyer AS orders_buyer FROM orders WHERE ? = orders.buyer
+batch [(1, 2), (2, 1), (3, 0)]
+SELECT customers.id FROM customers WHERE customers.id <= ? ORDER BY customers.id
+SELECT orders.buyer AS orders_buyer, orders.id AS orders_id FROM orders WHERE orders.buyer IN (?, ?, ?)
+group [(1, 2), (2, 1), (3, 0)]
+SELECT customers.id, count(orders.id) AS count_1 FROM customers LEFT OUTER JOIN orders ON customers.id = orders.buyer WHERE customers.id <= ? GROUP BY customers.id ORDER BY customers.id
+Клиентов: 3 Запросов: 4 2 1
+Клиентов: 501 Запросов: 502 3 1

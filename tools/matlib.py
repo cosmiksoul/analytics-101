@@ -383,6 +383,8 @@ class Mat:
         """README.md папки материалов: что лежит и как запускать."""
         num = self.id.split("-", 1)[1].replace("-", ".")
         title = json.loads((self.pdir / "meta.json").read_text("utf-8"))["title"]
+        course = json.loads((ROOT / "engine" / "course.json").read_text("utf-8"))
+        block = next(b["name"] for b in course["blocks"] if b["key"] == self.id.split("-", 1)[0])
         rows = []
         for name, desc in self.listed:
             if self._shared(name):
@@ -393,7 +395,7 @@ class Mat:
             elif (self.out / name).exists():
                 rows.append(f"| `{name}` | {desc} |")
         text = (f"# Материалы страницы {num} «{title}»\n\n"
-                "Аналитика 101 · блок «Дата аналитика».\n\n"
+                f"Аналитика 101 · блок «{block}».\n\n"
                 "| файл | что это |\n|---|---|\n" + "\n".join(rows) + "\n\n"
                 + (self._how_shared() if self.shared else
                    "Как запускать: скрипты — командой `python имя_файла.py` из этой папки, "
