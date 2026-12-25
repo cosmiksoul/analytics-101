@@ -9,6 +9,8 @@
         <div class="scene" id="scene" aria-label="Чтение заказов из CSV. Скрипт останавливается из-за кодировки одной строки. После добавления обработчика он пропускает эту строку и создаёт отчёт по остальным заказам."></div>
         <p class="scene-hint">Переключайте шаги кнопками под анимацией или стрелками ← и&nbsp;→ на клавиатуре.</p>
 
+        <div class="callout first-reading"><p><b>Для первого отчёта.</b> Откройте файл, найдите строку с ошибкой и сохраните её номер. В конце проверьте, сколько строк обработано и сколько пропущено. Первые два <a href="#code">примера кода</a> позволяют сделать это без классов.</p></div>
+
         <h3 class="sub-h">Как открыть и&nbsp;закрыть файл</h3>
         <p>Функция <code>open</code> возвращает файловый объект. Второй аргумент задаёт режим работы. В&nbsp;режиме <code>"r"</code> файл открыт для чтения. В&nbsp;режиме <code>"w"</code> Python создаёт файл или очищает существующий при открытии. Режим <code>"a"</code> позволяет дописать данные в&nbsp;конец. Буква <code>b</code> включает <span class="term" tabindex="0" data-g="binmode">двоичный режим</span>. При чтении такого файла мы получаем байты и&nbsp;сами выбираем, как их декодировать<a class="ref" href="#src-1" data-ref="src-1">1</a>.</p>
         <p>Запись <code>with open(path) as f:</code> позволяет работать с&nbsp;файлом внутри блока с&nbsp;отступом. Здесь файловый объект служит <span class="term" tabindex="0" data-g="ctxman">контекстным менеджером</span>. При выходе из блока он закроет файл, в&nbsp;том числе если во время чтения возникнет ошибка<a class="ref" href="#src-1" data-ref="src-1">1</a>.</p>
@@ -46,13 +48,20 @@
         <div class="check" data-q="q1"></div>
         <div class="block wide" data-w="catch"></div>
 
+        <p><b>Перед отправкой отчёта.</b> Объясните коллеге, какие заказы не попали в расчёт и почему. Если сумма пропущенного заказа неизвестна, в письме стоит назвать полученный итог предварительным.</p>
+
+        <details class="deeper">
+          <summary>По желанию <span>Как ввести собственное исключение</span></summary>
         <h3 class="sub-h">Свои исключения</h3>
         <p>Команда <span class="term" tabindex="0" data-g="raise">raise</span> позволяет сообщить об ошибке, которую обнаружил сам скрипт. Например, для отчёта можно задать допустимое число пропущенных строк. Если таких строк больше, вызывающий код должен узнать, почему отчёт не сформирован.</p>
         <p>Введём для этого <span class="term" tabindex="0" data-g="customexc">собственное исключение</span> <code>ReportError</code>. Определим класс <code>class ReportError(Exception)</code>. Для прикладных исключений документация Python рекомендует базовый класс <code>Exception</code><a class="ref" href="#src-7" data-ref="src-7">7</a>. В&nbsp;вызывающем коде можно написать <code>except ReportError</code> и&nbsp;обработать именно отказ при формировании отчёта.</p>
+        </details>
       </section>
 
       <section data-sec="classes" data-title="Классы">
         <h2 id="classes"><span class="sn">04</span>Что хранит экземпляр класса</h2>
+        <details class="deeper">
+          <summary>По желанию <span>Как объединить данные и методы в классе</span></summary>
         <p>Пока путь к&nbsp;файлу, заказы и&nbsp;номера пропущенных строк хранятся в&nbsp;трёх переменных. Опишем <span class="term" tabindex="0" data-g="cls">класс</span> <code>Report</code>, чтобы у&nbsp;каждой выгрузки был свой отчёт с&nbsp;этими данными и&nbsp;методами для расчёта показателей<a class="ref" href="#src-8" data-ref="src-8">8</a>.</p>
         <p>Отчёт за март и&nbsp;отчёт за апрель будут двумя экземплярами <code>Report</code>. Каждый хранит свой список заказов, но метод расчёта среднего чека у&nbsp;них общий. В&nbsp;Python и&nbsp;у&nbsp;самого класса могут быть атрибуты. В&nbsp;нашем примере путь и&nbsp;заказы конкретной выгрузки сохраняются в&nbsp;экземпляре<a class="ref" href="#src-9" data-ref="src-9">9</a>.</p>
         <div class="tbl">
@@ -73,6 +82,7 @@
 
         <h3 class="sub-h">Как описать запись журнала с&nbsp;помощью dataclass</h3>
         <p>Для каждой ошибки сохраним номер строки, тип исключения и&nbsp;исходные байты. Чтобы создать класс такой записи, достаточно перечислить поля и&nbsp;их типы и&nbsp;добавить декоратор <span class="term" tabindex="0" data-g="dataclass">@dataclass</span>. По умолчанию он создаст <code>__init__</code>, представление записи для вывода и&nbsp;метод сравнения записей одного класса по значениям полей<a class="ref" href="#src-11" data-ref="src-11">11</a>.</p>
+        </details>
       </section>
 
       <section data-sec="nuances" data-title="Нюансы">
@@ -84,6 +94,8 @@
 
       <section data-sec="limits" data-title="Ограничения">
         <h2 id="limits"><span class="sn">06</span>Какие задачи уже можно решить с&nbsp;помощью классов</h2>
+        <details class="deeper">
+          <summary>По желанию <span>Что ещё можно описать с помощью классов</span></summary>
         <p>В&nbsp;этом уроке мы создаём экземпляры одного класса, обращаемся к&nbsp;их атрибутам и&nbsp;вызываем методы. Более сложные способы организации классов предусмотрены программой главы 13 блока «Дата инженерия».</p>
         <div class="tbl">
           <table>
@@ -95,6 +107,7 @@
             </tbody>
           </table>
         </div>
+        </details>
       </section>
 
       <section data-sec="code" data-title="Код">
@@ -104,10 +117,13 @@
         <div class="block wide" data-code="crash"></div>
         <p>Теперь перехватим исключение при декодировании. Номер пропущенной строки попадёт в&nbsp;список <code>bad</code>, а&nbsp;в&nbsp;расчёт войдут 1&nbsp;199 прочитанных заказов. В&nbsp;конце скрипт выводит значение <code>f.closed</code>, чтобы проверить, закрыт ли файл после выхода из <code>with</code>.</p>
         <div class="block wide" data-code="count"></div>
+        <details class="deeper">
+          <summary>По желанию <span>Отчёт и журнал ошибок с помощью классов</span></summary>
         <p>Метод класса <code>Report.from_csv</code> читает файл тем же способом. Если число пропущенных строк превышает <code>max_bad</code>, он выдаёт <code>ReportError</code>. Во втором вызове с&nbsp;<code>max_bad=0</code> достаточно одной такой строки, чтобы отчёт не был сформирован.</p>
         <div class="block wide" data-code="report"></div>
         <p>Сохраним сведения об ошибке в&nbsp;экземпляре <code>LogLine</code> и&nbsp;запишем его поля в&nbsp;<code>errors.log</code>. Режим <code>"w"</code> при каждом запуске создаёт файл журнала или очищает существующий. При записи явно укажем UTF-8.</p>
         <div class="block wide" data-code="logline"></div>
+        </details>
       </section>
 
       <section data-sec="check" data-title="Проверь себя">

@@ -9,6 +9,8 @@
         <div class="scene" id="scene" aria-label="Анимация: как собрать таблицу заказов из CSV, базы PostgreSQL и API"></div>
         <p class="scene-hint">Переходите между шагами кнопками или стрелками ← и&nbsp;→ на&nbsp;клавиатуре.</p>
 
+        <div class="callout first-reading"><p><b>С чего начать.</b> Прочитайте CSV и загрузите заказы из базы. Проверьте число строк и номера заказов. Если номер <code>0017</code> превратился в <code>17</code>, одного совпадения сумм для сверки мало.</p></div>
+
         <h3 class="sub-h">Как описать формат CSV</h3>
         <p>В&nbsp;CSV значения записаны текстом, а&nbsp;границы полей обозначает разделитель. Чтобы правильно прочитать файл, нужно знать его кодировку, разделитель и&nbsp;форматы чисел и&nbsp;дат. В&nbsp;<code>read_csv</code> для этого есть несколько аргументов<a class="ref" href="#src-1" data-ref="src-1">1</a><a class="ref" href="#src-2" data-ref="src-2">2</a><a class="ref" href="#src-17" data-ref="src-17">17</a>.</p>
         <ul>
@@ -32,6 +34,8 @@
         <p>Если подставить введённый пользователем текст в&nbsp;запрос через f-строку, он может изменить условие отбора. Это <span class="term" tabindex="0" data-g="injection">SQL-инъекция</span>. Передавайте даты через параметры, чтобы сохранить структуру SQL-запроса<a class="ref" href="#src-8" data-ref="src-8">8</a>.</p>
         <p>Проверьте типы столбцов после чтения. В&nbsp;учебной базе SQLite даты хранятся текстом. Чтобы получить столбец с&nbsp;датами, передайте в&nbsp;<code>read_sql</code> аргумент <code>parse_dates</code>. Числовой тип для суммы можно задать через <code>dtype</code><a class="ref" href="#src-5" data-ref="src-5">5</a>.</p>
 
+        <details class="deeper">
+          <summary>По желанию <span>Как получать данные через API и сохранять их в Parquet</span></summary>
         <h3 class="sub-h">Как загрузить все страницы API</h3>
         <p>Клиент отправляет HTTP-запрос по&nbsp;адресу вроде <code>/v1/orders?page=1</code>. Сервер возвращает <span class="term" tabindex="0" data-g="status">код ответа</span> и&nbsp;обычно передаёт данные в&nbsp;формате JSON. Код&nbsp;200 означает, что запрос выполнен, 401&nbsp;— что серверу нужны действительные учётные данные, 404&nbsp;— что ресурс не&nbsp;найден. При превышении лимита запросов сервер может вернуть 429. Коды от&nbsp;500 до&nbsp;599 означают ошибки сервера. В&nbsp;<code>requests.get</code> можно задать адрес, параметры <code>params</code>, заголовки <code>headers</code> и&nbsp;<code>timeout</code>. Последний ограничивает время ожидания соединения и&nbsp;паузы между порциями данных<a class="ref" href="#src-9" data-ref="src-9">9</a>.</p>
         <p>Заголовки содержат служебные сведения о&nbsp;запросе. В&nbsp;этом примере клиент берёт ключ из&nbsp;<span class="term" tabindex="0" data-g="envvar">переменной окружения</span> и&nbsp;передаёт его в&nbsp;заголовке <code>Authorization</code>.</p>
@@ -41,6 +45,7 @@
 
         <h3 class="sub-h">Как сохранить типы данных в&nbsp;Parquet</h3>
         <p>В&nbsp;CSV даты и&nbsp;числа записываются текстом. При следующем чтении придётся снова указать их формат или довериться автоматическому определению типов. <span class="term" tabindex="0" data-g="parquet">Parquet</span> хранит значения по&nbsp;столбцам и&nbsp;записывает их имена и&nbsp;типы в&nbsp;схему<a class="ref" href="#src-13" data-ref="src-13">13</a>. В&nbsp;нашем примере <code>to_parquet</code> и&nbsp;<code>read_parquet</code> используют библиотеку pyarrow<a class="ref" href="#src-14" data-ref="src-14">14</a>, и&nbsp;после чтения столбец дат сохраняет свой тип.</p>
+        </details>
       </section>
 
       <section data-sec="task" data-title="Задача">
@@ -102,10 +107,15 @@
         <div class="block wide" data-code="csv"></div>
         <p>Второй модуль читает заказы из&nbsp;базы. В&nbsp;материалах есть файл SQLite с&nbsp;таблицей <code>orders</code>, поэтому устанавливать сервер базы данных не&nbsp;нужно. Обратите внимание, как функция <code>read_site</code> передаёт даты в&nbsp;запрос.</p>
         <div class="block wide" data-code="db"></div>
+
+        <p>Сверьте число заказов и типы полей с описанием каждого источника. Проследите путь одного номера от исходной записи до отчёта. Если на этом пути пропали ведущие нули, найдите шаг, на котором это случилось.</p>
+        <details class="deeper">
+          <summary>По желанию <span>Примеры загрузки через API и записи в Parquet</span></summary>
         <p>Третий модуль загружает заказы из&nbsp;приложения. Учебный сервер на&nbsp;<code>http.server</code><a class="ref" href="#src-16" data-ref="src-16">16</a> запускается на&nbsp;вашем компьютере. В&nbsp;нём десять заказов, которые он выдаёт страницами до&nbsp;четырёх записей. Для доступа нужен учебный ключ из&nbsp;переменной окружения. В&nbsp;конце примера клиент дважды подряд запрашивает первую страницу, чтобы показать обработку ответа&nbsp;429.</p>
         <div class="block wide" data-code="api"></div>
         <p>Скрипт добавляет к&nbsp;семи общим столбцам восьмой, <code>source</code>, чтобы сохранить источник каждого заказа. Затем <code>pd.concat</code> объединяет три таблицы. Результат записывается в&nbsp;Parquet и&nbsp;CSV, чтобы можно было сравнить типы после чтения.</p>
         <div class="block wide" data-code="parquet"></div>
+        </details>
       </section>
 
       <section data-sec="check" data-title="Проверь себя">

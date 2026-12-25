@@ -3,7 +3,7 @@
   "da-1-1": {
    "file": "da-1-1-jupyter-kernel",
    "zip": "materials/da-1-1-jupyter-kernel.zip",
-   "zipBytes": 13543,
+   "zipBytes": 14632,
    "files": [
     {
      "path": "materials/da-1-1-jupyter-kernel/LICENSE.txt",
@@ -14,13 +14,13 @@
     {
      "path": "materials/da-1-1-jupyter-kernel/README.md",
      "name": "README.md",
-     "bytes": 1367,
+     "bytes": 1380,
      "about": ""
     },
     {
      "path": "materials/da-1-1-jupyter-kernel/da-1-1-jupyter-kernel.md",
      "name": "da-1-1-jupyter-kernel.md",
-     "bytes": 32314,
+     "bytes": 35771,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -47,7 +47,7 @@
   "da-1-2": {
    "file": "da-1-2-types-collections",
    "zip": "materials/da-1-2-types-collections.zip",
-   "zipBytes": 29302,
+   "zipBytes": 29623,
    "files": [
     {
      "path": "materials/da-1-2-types-collections/LICENSE.txt",
@@ -64,7 +64,7 @@
     {
      "path": "materials/da-1-2-types-collections/da-1-2-types-collections.md",
      "name": "da-1-2-types-collections.md",
-     "bytes": 44117,
+     "bytes": 45013,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -103,7 +103,7 @@
   "da-1-3": {
    "file": "da-1-3-loops-functions",
    "zip": "materials/da-1-3-loops-functions.zip",
-   "zipBytes": 44371,
+   "zipBytes": 44792,
    "files": [
     {
      "path": "materials/da-1-3-loops-functions/LICENSE.txt",
@@ -120,7 +120,7 @@
     {
      "path": "materials/da-1-3-loops-functions/da-1-3-loops-functions.md",
      "name": "da-1-3-loops-functions.md",
-     "bytes": 48380,
+     "bytes": 49738,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -201,7 +201,7 @@
   "da-1-4": {
    "file": "da-1-4-files-exceptions",
    "zip": "materials/da-1-4-files-exceptions.zip",
-   "zipBytes": 28099,
+   "zipBytes": 28546,
    "files": [
     {
      "path": "materials/da-1-4-files-exceptions/LICENSE.txt",
@@ -218,7 +218,7 @@
     {
      "path": "materials/da-1-4-files-exceptions/da-1-4-files-exceptions.md",
      "name": "da-1-4-files-exceptions.md",
-     "bytes": 44859,
+     "bytes": 46310,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -561,7 +561,7 @@
   "da-11-5": {
    "file": "da-11-5-cuped-sequential",
    "zip": "materials/da-11-5-cuped-sequential.zip",
-   "zipBytes": 26574,
+   "zipBytes": 27427,
    "files": [
     {
      "path": "materials/da-11-5-cuped-sequential/LICENSE.txt",
@@ -590,7 +590,7 @@
     {
      "path": "materials/da-11-5-cuped-sequential/da-11-5-cuped-sequential.md",
      "name": "da-11-5-cuped-sequential.md",
-     "bytes": 50098,
+     "bytes": 53047,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в Markdown"
     },
     {
@@ -613,7 +613,7 @@
   "da-2-1": {
    "file": "da-2-1-dataframe-inside",
    "zip": "materials/da-2-1-dataframe-inside.zip",
-   "zipBytes": 844490,
+   "zipBytes": 844835,
    "files": [
     {
      "path": "materials/da-2-1-dataframe-inside/LICENSE.txt",
@@ -630,7 +630,7 @@
     {
      "path": "materials/da-2-1-dataframe-inside/da-2-1-dataframe-inside.md",
      "name": "da-2-1-dataframe-inside.md",
-     "bytes": 49604,
+     "bytes": 50524,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в Markdown"
     },
     {
@@ -663,7 +663,7 @@
   "da-2-2": {
    "file": "da-2-2-loading",
    "zip": "materials/da-2-2-loading.zip",
-   "zipBytes": 34609,
+   "zipBytes": 35060,
    "files": [
     {
      "path": "materials/da-2-2-loading/LICENSE.txt",
@@ -686,7 +686,7 @@
     {
      "path": "materials/da-2-2-loading/da-2-2-loading.md",
      "name": "da-2-2-loading.md",
-     "bytes": 48775,
+     "bytes": 50019,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -811,7 +811,7 @@
   "da-2-4": {
    "file": "da-2-4-groupby-pivot-merge",
    "zip": "materials/da-2-4-groupby-pivot-merge.zip",
-   "zipBytes": 63511,
+   "zipBytes": 66588,
    "files": [
     {
      "path": "materials/da-2-4-groupby-pivot-merge/LICENSE.txt",
@@ -822,13 +822,13 @@
     {
      "path": "materials/da-2-4-groupby-pivot-merge/README.md",
      "name": "README.md",
-     "bytes": 1486,
+     "bytes": 1772,
      "about": ""
     },
     {
      "path": "materials/da-2-4-groupby-pivot-merge/da-2-4-groupby-pivot-merge.md",
      "name": "da-2-4-groupby-pivot-merge.md",
-     "bytes": 44916,
+     "bytes": 46281,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -854,6 +854,18 @@
      "name": "data/orders.csv",
      "bytes": 1937,
      "about": "Учебная выгрузка: 32 заказа за январь–март 2026"
+    },
+    {
+     "path": "materials/da-2-4-groupby-pivot-merge/managers_march.csv",
+     "name": "managers_march.csv",
+     "bytes": 194,
+     "about": "Мартовская копия справочника отдела продаж для самостоятельной сверки"
+    },
+    {
+     "path": "materials/da-2-4-groupby-pivot-merge/practice.md",
+     "name": "practice.md",
+     "bytes": 5714,
+     "about": "Самостоятельная работа 1. Сверка отчётов. Задание и разбор"
     },
     {
      "path": "materials/da-2-4-groupby-pivot-merge/report.ipynb",
@@ -1069,7 +1081,7 @@
   "da-3-5": {
    "file": "da-3-5-window-functions",
    "zip": "materials/da-3-5-window-functions.zip",
-   "zipBytes": 19782,
+   "zipBytes": 20092,
    "files": [
     {
      "path": "materials/da-3-5-window-functions/LICENSE.txt",
@@ -1086,7 +1098,7 @@
     {
      "path": "materials/da-3-5-window-functions/da-3-5-window-functions.md",
      "name": "da-3-5-window-functions.md",
-     "bytes": 48068,
+     "bytes": 48947,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1488,7 +1500,7 @@
   "da-6-4": {
    "file": "da-6-4-which-test",
    "zip": "materials/da-6-4-which-test.zip",
-   "zipBytes": 24128,
+   "zipBytes": 24615,
    "files": [
     {
      "path": "materials/da-6-4-which-test/LICENSE.txt",
@@ -1505,7 +1517,7 @@
     {
      "path": "materials/da-6-4-which-test/da-6-4-which-test.md",
      "name": "da-6-4-which-test.md",
-     "bytes": 53409,
+     "bytes": 54999,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1771,7 +1783,7 @@
   "da-8-3": {
    "file": "da-8-3-plotly",
    "zip": "materials/da-8-3-plotly.zip",
-   "zipBytes": 37867,
+   "zipBytes": 38218,
    "files": [
     {
      "path": "materials/da-8-3-plotly/LICENSE.txt",
@@ -1788,7 +1800,7 @@
     {
      "path": "materials/da-8-3-plotly/da-8-3-plotly.md",
      "name": "da-8-3-plotly.md",
-     "bytes": 46546,
+     "bytes": 47439,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в Markdown"
     },
     {
@@ -1805,7 +1817,7 @@
   "da-8-4": {
    "file": "da-8-4-chart-argument",
    "zip": "materials/da-8-4-chart-argument.zip",
-   "zipBytes": 192193,
+   "zipBytes": 195296,
    "files": [
     {
      "path": "materials/da-8-4-chart-argument/LICENSE.txt",
@@ -1816,7 +1828,7 @@
     {
      "path": "materials/da-8-4-chart-argument/README.md",
      "name": "README.md",
-     "bytes": 1554,
+     "bytes": 1815,
      "about": ""
     },
     {
@@ -1828,8 +1840,20 @@
     {
      "path": "materials/da-8-4-chart-argument/da-8-4-chart-argument.md",
      "name": "da-8-4-chart-argument.md",
-     "bytes": 43131,
+     "bytes": 44470,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
+    },
+    {
+     "path": "materials/da-8-4-chart-argument/practice.md",
+     "name": "practice.md",
+     "bytes": 5836,
+     "about": "Самостоятельная работа 2. Письмо управляющему. Задание и разбор"
+    },
+    {
+     "path": "materials/da-8-4-chart-argument/receipts.csv",
+     "name": "receipts.csv",
+     "bytes": 97,
+     "about": "Три чека за смену, платежи и суммы в отчёте управляющего"
     },
     {
      "path": "materials/da-8-4-chart-argument/textbook.mplstyle",
@@ -1971,7 +1995,7 @@
   "da-9-4": {
    "file": "da-9-4-metric-tree",
    "zip": "materials/da-9-4-metric-tree.zip",
-   "zipBytes": 21624,
+   "zipBytes": 25718,
    "files": [
     {
      "path": "materials/da-9-4-metric-tree/LICENSE.txt",
@@ -1982,7 +2006,7 @@
     {
      "path": "materials/da-9-4-metric-tree/README.md",
      "name": "README.md",
-     "bytes": 1811,
+     "bytes": 2103,
      "about": ""
     },
     {
@@ -1994,7 +2018,7 @@
     {
      "path": "materials/da-9-4-metric-tree/da-9-4-metric-tree.md",
      "name": "da-9-4-metric-tree.md",
-     "bytes": 45741,
+     "bytes": 47207,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -2008,6 +2032,18 @@
      "name": "metric_card_template.md",
      "bytes": 1807,
      "about": "Шаблон карточки метрики для своих метрик"
+    },
+    {
+     "path": "materials/da-9-4-metric-tree/practice.md",
+     "name": "practice.md",
+     "bytes": 8052,
+     "about": "Самостоятельная работа 3. Решение по работе оплаты. Задание и разбор"
+    },
+    {
+     "path": "materials/da-9-4-metric-tree/weekly_sales.csv",
+     "name": "weekly_sales.csv",
+     "bytes": 517,
+     "about": "Продажи и попытки оплаты за три недели по магазину и по платформам"
     }
    ],
    "shared": [

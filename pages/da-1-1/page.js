@@ -165,15 +165,45 @@
     };
   }
 
+  // Суммы сверяются здесь же. Черновик ответа не сохраняется.
+  function buildReceipt(form) {
+    const [before, after] = form.querySelectorAll('input');
+    const result = form.querySelector('output');
+    const amount = input => {
+      const value = input.value.trim().replace(/\s*₽$/, '');
+      if (!/^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[.,]\d{1,2})?$/.test(value)) return null;
+      return Number(value.replace(/\s/g, '').replace(',', '.'));
+    };
+    form.addEventListener('input', () => { result.textContent = ''; });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const first = amount(before), second = amount(after);
+      if (first === null || second === null) {
+        result.textContent = 'Введите обе суммы в рублях. Пробелы между тысячами можно оставить.';
+        (first === null ? before : after).focus();
+      } else if (first === 6066 && second === 6740) {
+        result.textContent = 'Обе суммы верны. Для встречи менеджеру нужна первая. Теперь объясните ему разницу.';
+      } else if (first === 6740 && second === 6066) {
+        result.textContent = 'Проверьте порядок. В какой выгрузке скидку уже учли?';
+      } else if (first === 674) {
+        result.textContent = 'В первом поле вы указали размер скидки. Сколько денег осталось после её вычета?';
+      } else if (second !== 6740) {
+        result.textContent = 'Начните со второго поля. Покупатели уже заплатили суммы, указанные в чеках. Сложите все пять.';
+      } else {
+        result.textContent = 'Сумма по чекам верна. В первом случае покупатели заплатили 90% от суммы пяти заказов.';
+      }
+    });
+  }
+
   /* ===================== Данные страницы ===================== */
   window.PAGE = {
     id: 'da-1-1',
     short: 'DA-01',
-    title: 'Среда: Jupyter, Colab и состояние ядра',
+    title: 'Первый отчёт. Jupyter, Colab и состояние ядра',
     where: 'блок «Дата аналитика», тема 01 «Python для анализа», страница 1.1',
     aiData: 'В ноутбуке из анимации выручку по пяти заказам считают со скидкой 10%. В интерактивном примере отдельная ячейка добавляет заказ на 990 ₽.',
     scene,
-    widgets: { order: buildOrder },
+    widgets: { receipt: buildReceipt, order: buildOrder },
     code: {
       first: { title: 'Версии Python и библиотек', badge: 'проверено: Python 3.13', lang: 'python',
         code: `# Сохраним в выводе версии Python, NumPy и pandas

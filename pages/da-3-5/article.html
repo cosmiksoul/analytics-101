@@ -9,6 +9,8 @@
         <div class="scene" id="scene" aria-label="Анимация: как посчитать сумму покупок и дату предыдущего заказа для каждого из четырёх клиентов"></div>
         <p class="scene-hint">Переключайте шаги кнопками под анимацией или клавишами ← и&nbsp;→.</p>
 
+        <div class="callout first-reading"><p><b>Первая проверка.</b> Выберите заказы одного покупателя и пронумеруйте их по дате вручную. Если даты совпали, решите, по какому полю упорядочить покупки внутри дня. Сравните результат с запросом.</p></div>
+
         <h3 class="sub-h">Как задать окно</h3>
         <p>После имени функции и&nbsp;её аргументов указывают OVER. В&nbsp;скобках можно задать секцию, порядок строк и&nbsp;границы рамки<a class="ref" href="#src-2" data-ref="src-2">2</a>.</p>
         <div class="formula"><span class="f">функция(…) OVER (PARTITION BY … ORDER BY … рамка)</span><small>секция · порядок внутри секции · какие строки секции брать для&nbsp;текущей</small></div>
@@ -42,6 +44,8 @@
         <h3 class="sub-h">Последняя запись по&nbsp;ключу</h3>
         <p>В&nbsp;журнале статусов у&nbsp;заказа бывает несколько записей, для отчёта нужна последняя. Один из&nbsp;способов <span class="term" tabindex="0" data-g="dedup">дедупликации</span> — пронумеровать записи каждого заказа от&nbsp;поздних к&nbsp;ранним и&nbsp;оставить номер&nbsp;1. В&nbsp;PostgreSQL фильтр по&nbsp;этому номеру помещают во&nbsp;внешний запрос<a class="ref" href="#src-1" data-ref="src-1">1</a>. Если время двух событий может совпасть, понадобится дополнительное правило выбора, например больший уникальный номер события.</p>
 
+        <details class="deeper">
+          <summary>По желанию <span>Аналоги оконных функций в pandas</span></summary>
         <h3 class="sub-h">Те же расчёты в pandas</h3>
         <p>В&nbsp;pandas выручку по&nbsp;стране можно добавить к&nbsp;каждому заказу с&nbsp;помощью <code>transform</code> (пример в&nbsp;уроке 2.4). Для других оконных расчётов тоже есть похожие операции<a class="ref" href="#src-10" data-ref="src-10">10</a>. Чтобы результаты совпали, проверьте порядок строк, границы окна и&nbsp;число наблюдений, необходимое для первого результата.</p>
         <div class="tbl da35-tbl da35-code">
@@ -58,6 +62,7 @@
           </table>
         </div>
         <p>Перед <code>shift</code> или <code>cumsum</code> в&nbsp;pandas отсортируйте строки внутри группы. В&nbsp;SQL порядок для оконной функции задаётся в&nbsp;OVER. Отдельный ORDER BY в&nbsp;конце запроса определяет, в&nbsp;каком порядке строки увидит читатель.</p>
+        </details>
       </section>
 
       <section data-sec="task" data-title="Задача">
@@ -112,8 +117,11 @@
         <div class="block wide" data-code="top3"></div>
         <p>Четвёртый пример выбирает для каждого заказа последнюю запись журнала и&nbsp;сверяет её с&nbsp;<code>orders.status</code>. Выражение <code>BOOL_OR(status = 'paid') OVER (PARTITION BY order_id)</code> отдельно показывает, была&nbsp;ли оплата хотя&nbsp;бы в&nbsp;одной записи истории этого заказа.</p>
         <div class="block wide" data-code="lastver"></div>
+        <details class="deeper">
+          <summary>По желанию <span>Как отобрать строки после расчёта окна в DuckDB</span></summary>
         <p>В&nbsp;DuckDB можно отбирать строки по&nbsp;результату оконной функции прямо в&nbsp;<span class="term" tabindex="0" data-g="qualify">QUALIFY</span><a class="ref" href="#src-9" data-ref="src-9">9</a>. PostgreSQL&nbsp;16 эту конструкцию не&nbsp;поддерживает. В&nbsp;следующем примере один и&nbsp;тот&nbsp;же запрос передаётся обеим системам.</p>
         <div class="block wide" data-code="qualify"></div>
+        </details>
         <p>Последовательный разбор аналитических функций — у&nbsp;Болье<a class="ref" href="#src-8" data-ref="src-8">8</a>.</p>
       </section>
 

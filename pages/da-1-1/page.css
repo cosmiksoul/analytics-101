@@ -74,3 +74,14 @@
 .nb-call { position: absolute; right: -6px; top: -11px; z-index: 2; background: #141b2b; border: 1px solid var(--s-acc); color: var(--s-ink); font: 500 11.5px/1.2 var(--ui); padding: 4px 8px; border-radius: 7px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); animation: nbIn .35s ease; white-space: nowrap; }
 .nb-cell.err .nb-call { border-color: #f2756a; }
 @container (max-width: 760px) { .nb-call { right: 4px; font-size: 10.5px; } }
+
+/* Вводное занятие */
+.brief-sums ol { display: flex; flex-wrap: wrap; list-style: none; gap: 6px; padding: 0; }
+.article .brief-sums li { margin: 0; background: var(--sunk); border-radius: 6px; padding: 8px 13px; font: 500 15px/1.5 var(--mono); }
+.brief-reply { margin-bottom: 20px; border-block: 1px solid var(--line); }
+.brief-reply summary { font: 600 16px/1.45 var(--ui); padding: 14px 0; cursor: pointer; color: var(--accent); }
+.brief-calc { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; font: 500 15px/1.5 var(--ui); padding: 4px 0 16px; }
+.brief-calc label { flex: 1 1 185px; min-width: 0; }
+.brief-calc input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: 16px/1.4 var(--mono); }
+.brief-calc output { flex-basis: 100%; color: var(--ink-2); }
+.brief-calc output:empty { margin-top: -12px; }
