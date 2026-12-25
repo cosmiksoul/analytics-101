@@ -1,0 +1,83 @@
+<p class="eyebrow">BI · Тема 08 · <b>Фильтры и&nbsp;переходы</b></p>
+<h1>Доля от&nbsp;чего</h1>
+<p class="lead">До&nbsp;выбора чая на&nbsp;Севере его доля составляла 37,5%. После выбора на&nbsp;том же месте появилось 100%. В&nbsp;кассе за&nbsp;это время ничего не&nbsp;произошло.</p>
+<div class="meta-row"><span class="pill">≈ 21&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Что именно приняли за&nbsp;сто процентов</h2>
+<p>Управляющий Севера хочет узнать, какую часть денег принёс чай. Он выбирает чай, чтобы убрать с&nbsp;экрана кофе. Автор отчёта предусмотрел другую задачу. Его диаграмма делит между видимыми категориями всё, что осталось на&nbsp;экране. Теперь там одна категория, ей и&nbsp;достались все сто процентов.</p>
+<div class="scene" id="scene" aria-label="Доля от чего"></div>
+<p class="scene-hint">Удерживайте в&nbsp;уме сумму 1&nbsp;500&nbsp;₽. Найдите три разных целых, с&nbsp;которыми её сравнивают.</p>
+<p>Запишите дробь словами до&nbsp;первого щелчка. В&nbsp;верхней строке окажется <span class="term" tabindex="0" data-g="t1">числитель</span>, сумма чеков за&nbsp;чай на&nbsp;Севере. В&nbsp;нижней&nbsp;— <span class="term" tabindex="0" data-g="t2">знаменатель</span>, например все чеки Севера за&nbsp;те же дни. Чтобы решить, чему равна доля, нужно отдельно определить, как каждый выбор действует на&nbsp;обе строки.</p>
+<p>Здесь мы измеряем долю денег. Её легко спутать с&nbsp;долей заказов. Три покупки чая из&nbsp;пяти дают 60% по&nbsp;числу чеков. Стоимость этих чеков разная, поэтому в&nbsp;деньгах ответ может сильно отличаться.</p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Восстановим кассу по&nbsp;двум точкам</h2>
+<p>Вернёмся к&nbsp;условным восьми заказам апрельской ярмарки. Всего два торговых дня, 16 и&nbsp;17 апреля. Учтены оплаченные заказы на&nbsp;начало 18 апреля по&nbsp;Минску. Каждый заказ полностью относится либо к&nbsp;чаю, либо к&nbsp;кофе. Для&nbsp;удобства запишем составляющие сумм.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Точка</th><th>Чай, ₽</th><th>Кофе, ₽</th><th>Всего, ₽</th></tr>
+<tr><td>Север</td><td>600 + 400 + 500</td><td>1&nbsp;000 + 1&nbsp;500</td><td>4&nbsp;000</td></tr>
+<tr><td>Юг</td><td>1&nbsp;000 + 500</td><td>500</td><td>2&nbsp;000</td></tr>
+<tr><td>Сеть</td><td>3&nbsp;000</td><td>3&nbsp;000</td><td>6&nbsp;000</td></tr>
+</table></div>
+<p>Обе точки продали чая на&nbsp;1&nbsp;500&nbsp;₽ каждая. На&nbsp;Севере это 1&nbsp;500 / 4&nbsp;000 = 37,5%, на&nbsp;Юге 1&nbsp;500 / 2&nbsp;000 = 75%. Чтобы получить долю чая в&nbsp;сети, сложите суммы по&nbsp;товару и&nbsp;отдельно общие продажи. Получится 3&nbsp;000 / 6&nbsp;000 = 50%. Простое среднее процентов дало бы 56,25%. Оно придаёт одинаковый вес магазину с&nbsp;четырьмя тысячами и&nbsp;магазину с&nbsp;двумя. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Снимите одно условие</h2>
+<p>Пусть в&nbsp;строку числителя всегда попадает выбранный товар выбранной точки. Для&nbsp;нижней строки сохраним период и&nbsp;правило оплаты. Вариант «Видимое» сохранит также товар и&nbsp;точку. «Магазин» вернёт в&nbsp;расчёт вторую категорию. «Сеть» дополнительно включит соседний магазин. Так меняется <span class="term" tabindex="0" data-g="t3">контекст расчёта</span> одной части дроби. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>Переведите базу на&nbsp;«Магазин» и&nbsp;смените Север на&nbsp;Юг. Доля вырастет на&nbsp;37,5 <span class="term" tabindex="0" data-g="t4">процентных пункта</span> при&nbsp;той же сумме чая. Выберите теперь «Сеть». Вклад каждого магазина в&nbsp;общие продажи сети за&nbsp;счёт чая одинаков, ровно четверть. Нельзя объяснить разницу между 75% и&nbsp;25% падением спроса. Обе величины описывают один набор покупок.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Что можно сложить до&nbsp;ста</h2>
+<p>Проверим подписи на&nbsp;двух категориях сразу. Если основание одно и&nbsp;категории вместе покрывают его целиком, сумма долей равна 100%. При&nbsp;основании «Сеть» на&nbsp;странице Севера вы показываете только часть целого. Незаполненное место должно иметь объяснение.</p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>Вклад Севера через чай равен 25%, через кофе&nbsp;— примерно 41,67%. До&nbsp;ста остаётся примерно 33,33%, то есть 2&nbsp;000&nbsp;₽ Юга. Укажите остаток отдельной строкой или напишите над&nbsp;рисунком «Вклад двух категорий Севера во&nbsp;все продажи сети». Привычная подпись «Состав продаж Севера» здесь обещала бы полное распределение денег одного магазина. <a class="ref" href="#src-3" data-ref="src-3">3</a></p>
+<p>При&nbsp;сравнении округляйте доли в&nbsp;самом конце. Одну треть и&nbsp;две трети удобно узнавать по&nbsp;дробям. У&nbsp;трёх равных частей округление до&nbsp;десятых даст по&nbsp;33,3% и&nbsp;сумму 99,9%. Прежде чем искать пропущенный товар, вернитесь к&nbsp;рублям.</p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Когда основание исчезло</h2>
+<p>Представьте день без единой оплаты на&nbsp;Юге. Вклад чая Юга в&nbsp;продажи работающей сети равен нулю. Но&nbsp;долю чая среди продаж самого Юга в&nbsp;этот день вычислить нельзя. Делить пришлось бы ноль на&nbsp;ноль. Оставьте пояснение «В&nbsp;магазине нет оплаченных заказов». При&nbsp;неизвестном статусе поставки понадобится другая подпись.</p>
+<p>Проверьте также, какие условия сохранятся при&nbsp;смене периода. Если при&nbsp;выборе одного дня снизу остались оба, получится доля в&nbsp;сумме за&nbsp;ярмарку. Она пригодится для&nbsp;оценки вклада дня, но&nbsp;уже не&nbsp;опишет состав дневных продаж. Слово «все» без указания периода этой тонкости не&nbsp;передаёт.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Как проверить все три дроби</h2>
+<p>В&nbsp;<code class="bi-mono">orders.csv</code> найдите столбец <code class="bi-mono">amount</code> со&nbsp;стоимостью в&nbsp;рублях. Отметьте сначала все строки, затем один магазин, затем покупки чая в&nbsp;нём. Сложите каждую группу отдельно. В&nbsp;программе один и&nbsp;тот же числитель проходит по&nbsp;трём основаниям.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Условие <code class="bi-mono">if base</code> защищает от&nbsp;деления на&nbsp;ноль. Здесь все суммы положительны. Если бы среди операций были ещё и&nbsp;возвраты со&nbsp;знаком минус, нулевой итог мог бы получиться при&nbsp;наличии покупок. Тогда пришлось бы уточнить смысл доли ещё до&nbsp;расчёта.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Выберите кофе на&nbsp;Юге. Подготовьте две карточки для&nbsp;доли в&nbsp;магазине и&nbsp;вклада в&nbsp;сеть. Напишите подписи, в&nbsp;которых при&nbsp;смене магазина и&nbsp;категории достаточно заменить их названия. Проверьте числа для&nbsp;Севера.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>«Юг · кофе в&nbsp;продажах магазина за&nbsp;16–17 апреля»&nbsp;— 500 из&nbsp;2&nbsp;000&nbsp;₽, или 25%. «Юг · кофе в&nbsp;продажах всей сети за&nbsp;16–17 апреля»&nbsp;— 500 из&nbsp;6&nbsp;000&nbsp;₽, или 8,33%. Для&nbsp;Севера получим 2&nbsp;500 из&nbsp;4&nbsp;000&nbsp;₽ и&nbsp;из&nbsp;6&nbsp;000&nbsp;₽, то есть 62,5% и&nbsp;41,67%.</div><pre><code>Юг
+Точка 500 / 2000 25,00%
+Сеть 500 / 6000 8,33%
+Север
+Точка 2500 / 4000 62,50%
+Сеть 2500 / 6000 41,67%</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Фильтры и&nbsp;переходы» <span class="nlm-state"></span> К&nbsp;разговору с&nbsp;ИИ можно приложить текст урока в&nbsp;формате Markdown.</p>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/" target="_blank" rel="noopener">Kimball Group. Additive, Semi-Additive, and Non-Additive Facts</a>. Почему для&nbsp;расчёта общей доли нужны её исходные составляющие</li>
+<li id="src-2"><a href="https://learn.microsoft.com/en-us/dax/removefilters-function-dax" target="_blank" rel="noopener">Microsoft Learn. Снятие условий при расчёте доли</a>. Как убрать отбор по&nbsp;определённому столбцу или таблице в&nbsp;одном расчёте</li>
+<li id="src-3"><a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-building-and-managing-dashboards/" target="_blank" rel="noopener">UK Analysis Function. Создание и сопровождение дашбордов</a>. Выбор формата, работа с&nbsp;читателями и&nbsp;проверка отчёта</li>
+</ol></section>

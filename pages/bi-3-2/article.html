@@ -1,0 +1,86 @@
+<p class="eyebrow">BI · Тема 03 · <b>От&nbsp;вопроса к&nbsp;графику</b></p>
+<h1>Как показать изменение во&nbsp;времени</h1>
+<p class="lead">В&nbsp;четверг «Река» была закрыта. В&nbsp;пятницу магазин открылся, но&nbsp;его складской файл не&nbsp;пришёл. Что поставить на&nbsp;графике в&nbsp;эти два дня?</p>
+<div class="meta-row"><span class="pill">≈ 20&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Часы у&nbsp;двух чисел идут по-разному</h2>
+<p>Вечером вторника на&nbsp;полке и&nbsp;в&nbsp;подсобке вместе лежало 65 коробок с&nbsp;настольной игрой. В&nbsp;среду продали семь коробок. Как поставить эти числа на&nbsp;одной неделе, чтобы читатель понял, какое из&nbsp;них можно сложить с&nbsp;соседним днём?</p>
+<div class="scene" id="scene" aria-label="Как показать изменение во времени"></div>
+<p class="scene-hint">Следите за&nbsp;расстоянием между четвергом и&nbsp;субботой. Сколько суток разделяет два замера остатка, даже если на&nbsp;листе они стоят рядом?</p>
+<p>Продолжим работу с&nbsp;условной майской выгрузкой «Реки». Возьмём новый лист складского учёта по&nbsp;одной игре за&nbsp;11–17 мая. У&nbsp;него свой график поставки. Кассовый отчёт о&nbsp;продажах всех товаров в&nbsp;рублях из&nbsp;предыдущего урока пришёл целиком. Здесь нас интересуют только коробки, а&nbsp;за&nbsp;пятницу в&nbsp;складской ведомости пробел.</p>
+<p><span class="term" tabindex="0" data-g="t1">Запас</span> измеряют на&nbsp;определённый момент. Мы считаем все оставшиеся коробки на&nbsp;конец дня. <span class="term" tabindex="0" data-g="t2">Поток</span> измеряют за&nbsp;промежуток. В&nbsp;столбец продаж попадают коробки, проданные с&nbsp;начала суток до&nbsp;начала следующих. Дни не&nbsp;перекрываются. Можно сложить продажи понедельника и&nbsp;вторника. Если так же сложить остатки, одна и&nbsp;та же коробка может попасть в&nbsp;сумму дважды. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Календарь длиннее файла</h2>
+<p>Поставим в&nbsp;таблицу все семь дат. Управляющий подтвердил, что в&nbsp;четверг магазин был закрыт для&nbsp;покупателей. Дежурный всё равно передал остаток, продаж не&nbsp;было. К&nbsp;пятнице в&nbsp;расписании вопросов нет, но&nbsp;файл отсутствует. Сведений о&nbsp;продажах и&nbsp;замере у&nbsp;нас пока нет.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Май</th><th>Состояние</th><th>Продано за&nbsp;день</th><th>Остаток к&nbsp;ночи</th></tr>
+<tr><td>11, пн</td><td>Открыт</td><td>4</td><td>70</td></tr>
+<tr><td>12, вт</td><td>Открыт</td><td>5</td><td>65</td></tr>
+<tr><td>13, ср</td><td>Открыт</td><td>7</td><td>58</td></tr>
+<tr><td>14, чт</td><td>Закрыт</td><td>0</td><td>58</td></tr>
+<tr><td>15, пт</td><td>Ждём файл</td><td>—</td><td>—</td></tr>
+<tr><td>16, сб</td><td>Открыт</td><td>6</td><td>46</td></tr>
+<tr><td>17, вс</td><td>Открыт</td><td>5</td><td>41</td></tr>
+</table></div>
+<p><span class="term" tabindex="0" data-g="t3">Временной ряд</span> получится, если выбрать один из&nbsp;числовых столбцов и&nbsp;двигаться от&nbsp;понедельника к&nbsp;воскресенью. Оставим одинаковую ширину каждому дню. Даже без измерения пятница занимает сутки. На&nbsp;графике ей тоже достанется место.</p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Где можно провести отрезок</h2>
+<p>Для&nbsp;продаж поставим по&nbsp;столбцу над&nbsp;каждым днём. Его высота покажет сумму за&nbsp;полные сутки. Для&nbsp;остатков отметим отдельные замеры точками и&nbsp;соединим соседние известные даты. Такая линия помогает проследить общий ход запаса. Внутри дня коробки могли поступать и&nbsp;уходить партиями, и&nbsp;точное время этих событий линия не&nbsp;показывает. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>В&nbsp;режиме перечня между 58 в&nbsp;четверг и&nbsp;46 в&nbsp;субботу остался один шаг. Похоже, будто за&nbsp;сутки запас снизился на&nbsp;12 коробок. По&nbsp;календарю пройдены двое суток. Среднее изменение за&nbsp;этот отрезок составляет минус шесть коробок в&nbsp;сутки. Это расчёт по&nbsp;краям, он не&nbsp;восстанавливает каждый из&nbsp;двух дней.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Что можно узнать из&nbsp;остатков</h2>
+<p>Известно, что в&nbsp;субботу продали шесть коробок. Предположим для&nbsp;начала, что за&nbsp;оба дня не&nbsp;было поставок, списаний и&nbsp;возвратов. Тогда пятничные продажи составили бы ещё шесть. Теперь допустите, что в&nbsp;пятницу привезли пять коробок. До&nbsp;того же субботнего остатка можно прийти, продав в&nbsp;пятницу уже одиннадцать.</p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>Оба варианта сходятся с&nbsp;известными замерами. В&nbsp;опыте можно даже сохранять одинаковый пятничный остаток при&nbsp;разных продажах. <span class="term" tabindex="0" data-g="t4">Пропуск</span> остаётся пропуском, пока нет сведений о&nbsp;движении товара. Вычисленный по&nbsp;догадке объём можно показывать как сценарий, снабдив его явной пометкой.</p>
+<h3 class="sub-h">Сколько известно за&nbsp;неделю</h3>
+<p>Сложим только переданные продажи. Получаем 27 коробок за&nbsp;шесть дней с&nbsp;данными, включая закрытый четверг. На&nbsp;рисунке для&nbsp;четверга нужен подписанный ноль, для&nbsp;пятницы оставьте пустую позицию с&nbsp;пояснением «нет файла». Короткая строка «27 коробок за&nbsp;неделю» потеряла бы условие о&nbsp;полноте. <a class="ref" href="#src-3" data-ref="src-3">3</a></p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Когда линия обещает лишнее</h2>
+<p>Если вопрос касается момента, когда запас оказался ниже 50 коробок, в&nbsp;исходном ряду первый такой известный замер пришёлся на&nbsp;субботу. Возможно, фактически границу прошли ещё в&nbsp;пятницу. Сказать, в&nbsp;котором часу нужно было пополнить полку, по&nbsp;вечерним замерам невозможно.</p>
+<p>Иногда в&nbsp;отчёте оставляют только рабочие дни. При&nbsp;таком решении подпишите ось как последовательность рабочих дней. Убирать из&nbsp;неё открытую пятницу из-за пропуска файла опасно. Следующая точка сдвинется на&nbsp;место той, которую ещё ждут. График начнёт меняться при&nbsp;каждой доставке старого файла.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Проверка на&nbsp;семи датах</h2>
+<p>В&nbsp;<code class="bi-mono">stock.csv</code> у&nbsp;каждого дня есть номер <code class="bi-mono">day</code>, состояние <code class="bi-mono">status</code>, количество продаж <code class="bi-mono">sold</code> и&nbsp;вечерний запас <code class="bi-mono">stock</code>. Пустая ячейка означает отсутствие данных. Программа сначала отбирает строки с&nbsp;известными продажами, затем находит расстояние в&nbsp;днях между замерами по&nbsp;краям разрыва.</p>
+<div class="block wide" data-code="demo"></div>
+<p>В&nbsp;таблице ноль записан символом <code class="bi-mono">0</code>. При&nbsp;проверке на&nbsp;пустую строку этот символ остаётся среди известных данных. Если сначала превратить всё в&nbsp;числа, а&nbsp;затем отбросить нули, из&nbsp;подсчёта дней исчезнет и&nbsp;четверг.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Пришёл пятничный файл. Приняли пять коробок, продали одиннадцать, других движений не&nbsp;было. Подпишите на&nbsp;эскизе четыре позиции за&nbsp;четверг и&nbsp;пятницу, восстановите недельную сумму продаж и&nbsp;проверьте остаток субботы.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>Для&nbsp;четверга оставьте 0 продаж и&nbsp;58 коробок в&nbsp;запасе. Для&nbsp;пятницы поставьте столбец 11 и&nbsp;точку 52. Теперь можно соединить три соседних замера 58, 52 и&nbsp;46. За&nbsp;семь дней продали 38 коробок. После шести субботних продаж осталось 46.</div><pre><code>Четверг 0 58
+Пятница 11 52
+Продано за неделю 38
+Суббота 46</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «От&nbsp;вопроса к&nbsp;графику» <span class="nlm-state"></span> К&nbsp;разговору с&nbsp;ИИ можно приложить текст урока в&nbsp;формате Markdown.</p>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/periodic-snapshot-fact-table/" target="_blank" rel="noopener">Kimball Group. Periodic Snapshot Fact Tables</a>. Как определить, что именно описывает строка периодического снимка</li>
+<li id="src-2"><a href="https://clauswilke.com/dataviz/time-series.html" target="_blank" rel="noopener">Клаус Вильке. Временные ряды</a>. Порядок наблюдений и&nbsp;линии между измерениями</li>
+<li id="src-3"><a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework" target="_blank" rel="noopener">Government Data Quality Framework</a>. Полнота, согласованность и&nbsp;своевременность данных</li>
+</ol></section>

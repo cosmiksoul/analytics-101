@@ -1,0 +1,80 @@
+<p class="eyebrow">BI · Тема 11 · <b>Жизнь отчёта после публикации</b> · На выбор</p>
+<h1>Как настроить уведомление</h1>
+<p class="lead">За&nbsp;смену дежурный получил пять сообщений об&nbsp;отменах. Три пришли по&nbsp;одному случаю. Выясним, что потеряем, если заставим отчёт немного подождать.</p>
+<div class="meta-row"><span class="pill">≈ 24&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Три просьбы проверить один склад</h2>
+<p>В&nbsp;одиннадцать часов дежурный увидел сообщение о&nbsp;частых отменах. Открыл список, нашёл несколько заказов без товара и&nbsp;позвонил на&nbsp;склад. В&nbsp;полдень, пока кладовщик пересчитывал остатки, пришло то же сообщение. Ещё через час снова. К&nbsp;пятнадцати часам дежурный привык смахивать эти уведомления. И&nbsp;пропустил новую проблему, уже на&nbsp;другом складе.</p>
+<div class="scene" id="scene" aria-label="Как настроить уведомление"></div>
+<p class="scene-hint">Сопоставьте часы отправки с&nbsp;журналом дежурного. В&nbsp;нём отмечены два случая, когда действительно пришлось вмешаться.</p>
+<p>У&nbsp;него была понятная задача. Он должен проверить отменённые заказы, найти общий склад и&nbsp;связаться с&nbsp;кладовщиком. Имеет смысл заранее договориться, кто подхватит проверку, если смена уже закончилась, и&nbsp;где останется запись об&nbsp;открытом случае. Иначе даже очень точный сигнал будет некому принять. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Почему первая точка выше всех</h2>
+<p>Возьмём новый учебный день. На&nbsp;каждой отметке получаем итоги за&nbsp;предыдущий час. Из&nbsp;заказов, созданных за&nbsp;это время, считаем долю тех, которые уже отменены к&nbsp;концу часа. Для&nbsp;краткости в&nbsp;таблице приведены только самые интересные моменты. В&nbsp;приложении есть все девять наблюдений.</p>
+<div class="tbl bi-data"><table>
+<tr><th>К&nbsp;часу</th><th>Отмены</th><th>Заказы</th><th>Доля</th></tr>
+<tr><td>09</td><td>1</td><td>2</td><td>50%</td></tr>
+<tr><td>11</td><td>6</td><td>25</td><td>24%</td></tr>
+<tr><td>12</td><td>5</td><td>25</td><td>20%</td></tr>
+<tr><td>13</td><td>4</td><td>25</td><td>16%</td></tr>
+<tr><td>15</td><td>4</td><td>25</td><td>16%</td></tr>
+<tr><td>17</td><td>5</td><td>20</td><td>25% пока</td></tr>
+</table></div>
+<p>В&nbsp;девять утра всего два заказа. Любая отмена меняет долю сразу на&nbsp;пятьдесят процентных пунктов. В&nbsp;семнадцать другая проблема. Файл ещё дополняют. Даже двадцать строк не&nbsp;означают, что час можно сравнивать с&nbsp;остальными. В&nbsp;этом примере мы пропускаем незакрытый час и&nbsp;отдельно сообщаем о&nbsp;задержке тому, кто отвечает за&nbsp;поставку. <a class="ref" href="#src-3" data-ref="src-3">3</a></p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Кого разбудит правило</h2>
+<p>Пусть <span class="term" tabindex="0" data-g="t1">порог срабатывания</span> равен 15%. Само равенство тоже считается. Независимо от&nbsp;наших расчётов дежурный записал два подтверждённых случая, с&nbsp;11 до&nbsp;13&nbsp;часов включительно и&nbsp;в&nbsp;15&nbsp;часов. Остальные закрытые часы он проверил и&nbsp;проблем со&nbsp;складами не&nbsp;нашёл. Получается редкая возможность испытать правило задним числом.</p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>В&nbsp;первом опыте отчёт отправляет сообщение каждый раз, когда условие выполнено. При&nbsp;минимуме в&nbsp;один заказ получим пять писем. Первое даёт <span class="term" tabindex="0" data-g="t3">ложный сигнал</span>. Три следующих относятся к&nbsp;одному сбою, последнее указывает на&nbsp;второй. Из&nbsp;пяти уведомлений лишь два впервые сообщают о&nbsp;подтверждённой проблеме.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Когда полезно подождать</h2>
+<p>Добавим ещё одно требование. Теперь нужна <span class="term" tabindex="0" data-g="t2">выдержка</span> в&nbsp;два закрытых часа подряд. Она избавляет от&nbsp;утреннего всплеска и&nbsp;сдвигает первый полезный сигнал с&nbsp;одиннадцати на&nbsp;полдень. Какова цена такого решения для&nbsp;второго склада? <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>Короткий случай в&nbsp;пятнадцать часов ускользает. Есть и&nbsp;другой способ уменьшить поток писем. Сообщить о&nbsp;первой точке и&nbsp;ждать, пока выполнится <span class="term" tabindex="0" data-g="t4">условие восстановления</span>. Если достаточно упасть ниже 15%, в&nbsp;четырнадцать часов случай закроется при&nbsp;12%. Если требовать меньше 10%, то дежурный пропустит второй склад даже при&nbsp;мгновенной отправке.</p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Как выбирать между двумя потерями</h2>
+<p>При&nbsp;минимуме в&nbsp;десять заказов и&nbsp;быстром восстановлении одно сообщение на&nbsp;случай даёт здесь ровно два полезных сигнала. В&nbsp;небольшом ночном филиале десять заказов за&nbsp;час могут не&nbsp;набраться никогда. Прежде чем переносить правило, посмотрите, какую часть ночи там вообще удастся проверить. Иногда полезнее считать за&nbsp;несколько часов или сообщать о&nbsp;конкретной дорогой отмене отдельно.</p>
+<p>Для&nbsp;спорной настройки проследите за&nbsp;каждым пропуском. Придётся ли покупателю ждать до&nbsp;завтра? Сколько времени уходит у&nbsp;дежурного на&nbsp;один звонок? Мы наблюдали всего одну смену. Её хватит для&nbsp;разбора поведения правила, но&nbsp;для&nbsp;выбора на&nbsp;будущее нужны другие дни с&nbsp;независимым журналом.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Проверим отправку по&nbsp;порядку</h2>
+<p>В&nbsp;учебном файле часы уже отсортированы. После отправки программа помечает случай открытым. Пропущенный час сам по&nbsp;себе ничего не&nbsp;говорит об&nbsp;устранении проблемы, поэтому он не&nbsp;снимает эту отметку.</p>
+<div class="block wide" data-code="demo"></div>
+<p>В&nbsp;полном отчёте отметку пришлось бы сохранять между запусками отдельно для&nbsp;каждого наблюдаемого объекта. Иначе после перезапуска система ещё раз разошлёт письмо по&nbsp;уже открытому случаю.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Задайте восстановление ниже 10%, остальные условия оставьте как в&nbsp;программе. В&nbsp;какой час отчёт снова будет готов к&nbsp;отправке? Успеет ли он сообщить о&nbsp;втором случае? Назовите адресата, первое действие и&nbsp;решение для&nbsp;17&nbsp;часов.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>Первая отправка в&nbsp;11. В&nbsp;14&nbsp;часов 12% ещё не&nbsp;закрывают случай. Сигнала в&nbsp;15 не&nbsp;будет, восстановление наступит в&nbsp;16&nbsp;часов при&nbsp;8%. Дежурный по&nbsp;заказам должен сверить отмены по&nbsp;складам. В&nbsp;17&nbsp;часов дождёмся завершения поставки, о&nbsp;задержке предупредим владельца данных.</div><pre><code>Сигнал в 11
+Снова готов к отправке в 16</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Жизнь отчёта после публикации» <span class="nlm-state"></span> К&nbsp;разговору с&nbsp;ИИ можно приложить текст урока в&nbsp;формате Markdown.</p>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener">Google SRE. Monitoring Distributed Systems</a>. Как отличить сигнал для&nbsp;дежурного от&nbsp;фонового шума</li>
+<li id="src-2"><a href="https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/" target="_blank" rel="noopener">Prometheus. Alerting rules</a>. Как выдержка перед сигналом отделяет короткий всплеск от&nbsp;устойчивого изменения</li>
+<li id="src-3"><a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework" target="_blank" rel="noopener">Government Data Quality Framework</a>. Полнота, согласованность и&nbsp;своевременность данных</li>
+</ol></section>

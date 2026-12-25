@@ -1,0 +1,85 @@
+<p class="eyebrow">BI · Тема 08 · <b>Фильтры и&nbsp;переходы</b></p>
+<h1>От&nbsp;месяца к&nbsp;заказу и&nbsp;обратно</h1>
+<p class="lead">На&nbsp;графике за&nbsp;день у&nbsp;Севера 2&nbsp;000&nbsp;₽. В&nbsp;списке заказов под&nbsp;ним 3&nbsp;000&nbsp;₽. Проверьте, какие условия получил список и&nbsp;как вернуться к&nbsp;исходному сравнению.</p>
+<div class="meta-row"><span class="pill">≈ 20&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Два разных действия под&nbsp;одним столбцом</h2>
+<p>Управляющий раскрывает апрель и&nbsp;видит два дня ярмарки. Нажимает на&nbsp;второй день и&nbsp;получает таблицу с&nbsp;номерами заказов. В&nbsp;первый раз он поменял размер групп на&nbsp;графике. Во&nbsp;второй раз открыл другую страницу. Проверки понадобятся на&nbsp;обоих шагах.</p>
+<div class="scene" id="scene" aria-label="От месяца к заказу и обратно"></div>
+<p class="scene-hint">В&nbsp;двух соседних днях на&nbsp;Севере одинаковая сумма. На&nbsp;каком шаге можно убедиться, что открыли нужный день?</p>
+<p>Когда у&nbsp;каждой даты есть свой месяц, а&nbsp;у&nbsp;каждого месяца свой год, получается календарная <span class="term" tabindex="0" data-g="t1">иерархия</span>. По&nbsp;ней удобно спускаться от&nbsp;общего итога к&nbsp;дням. Заранее договоримся о&nbsp;дате. В&nbsp;нашем отчёте это день оформления заказа по&nbsp;минскому времени. Дата оплаты могла бы отправить тот же заказ в&nbsp;другую группу. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+<p>При&nbsp;открытии отдельного списка работает <span class="term" tabindex="0" data-g="t2">детализация</span>. Получатель должен узнать, на&nbsp;какой точке графика вы остановились. Одного числа для&nbsp;этого мало. Обычно передают дату, магазин и&nbsp;остальные действующие условия. Нужен также обратный путь. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Что именно раскрывает апрель</h2>
+<p>Работаем с&nbsp;условными данными ярмарки за&nbsp;апрель 2026 года. Её торговые точки работали только 16 и&nbsp;17 апреля. Учтены все оплаченные на&nbsp;начало 18 апреля заказы этой ярмарки. Надпись «Апрель» относится к&nbsp;её полному месячному итогу. О&nbsp;продажах других подразделений за&nbsp;месяц по&nbsp;нему судить нельзя.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Дата</th><th>Магазин</th><th>Номера и&nbsp;стоимость в&nbsp;рублях</th><th>Всего, ₽</th></tr>
+<tr><td>16 апреля</td><td>Север</td><td>81&nbsp;— 600, 82&nbsp;— 400, 83&nbsp;— 1&nbsp;000</td><td>2&nbsp;000</td></tr>
+<tr><td>17 апреля</td><td>Север</td><td>84&nbsp;— 500, 85&nbsp;— 1&nbsp;500</td><td>2&nbsp;000</td></tr>
+<tr><td>16 апреля</td><td>Юг</td><td>86&nbsp;— 1&nbsp;000</td><td>1&nbsp;000</td></tr>
+<tr><td>17 апреля</td><td>Юг</td><td>87&nbsp;— 500, 88&nbsp;— 500</td><td>1&nbsp;000</td></tr>
+</table></div>
+<p>Для&nbsp;начала запишите <span class="term" tabindex="0" data-g="t3">состояние отчёта</span>. Выбран Север, открыт апрель, показаны дни, подсвечено 17 апреля. На&nbsp;листе рядом с&nbsp;суммой 2&nbsp;000&nbsp;₽ оставьте место для&nbsp;количества строк и&nbsp;их номеров. Эта запись понадобится после возврата.</p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Что получил список</h2>
+<p>На&nbsp;первом уровне Север показывает 4&nbsp;000&nbsp;₽. Раскройте месяц и&nbsp;сложите суммы двух дней. Затем перейдите к&nbsp;заказам второго дня. В&nbsp;опыте можно нарочно потерять одно из&nbsp;условий при&nbsp;открытии списка. Проверяйте каждую ступень относительно той, откуда пришли.</p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>При&nbsp;потере магазина к&nbsp;№&nbsp;84 и&nbsp;85 добавятся №&nbsp;87 и&nbsp;88. Вместе они дают лишнюю тысячу. При&nbsp;потере дня среди северных заказов окажутся ещё три чека на&nbsp;2&nbsp;000&nbsp;₽. Так видно, к&nbsp;какой настройке вернуться. Простое вычитание разницы из&nbsp;суммы внизу оставило бы в&nbsp;таблице чужие строки.</p>
+<p>Попробуйте вместо потери условия передать соседнюю дату. <span class="term" tabindex="0" data-g="t4">Контрольная сумма</span> будет верна. Вы увидите три строки вместо двух. Даже совпадение количества ещё не&nbsp;доказывало бы правильность списка, поэтому проверьте дату и&nbsp;сами номера.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Ссылка должна вести к&nbsp;тому же вопросу</h2>
+<p>Представьте условную ссылку <code class="bi-mono">?store=S&amp;day=17&amp;back=days</code>. В&nbsp;нашем примере буква S означает Север, Y означает Юг. Последнее поле просит вернуть сравнение дней. Версия и&nbsp;месяц у&nbsp;учебного отчёта единственные. В&nbsp;рабочей ссылке с&nbsp;несколькими периодами сохраните полную дату и&nbsp;способ узнать версию данных.</p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>Выберите адрес для&nbsp;Юга. Нажмите «Запомнить вариант» до&nbsp;возврата к&nbsp;дням. Вернитесь к&nbsp;сравнению и&nbsp;сопоставьте его с&nbsp;сохранённым списком. В&nbsp;конце нажмите «Вернуть настройки» и&nbsp;убедитесь, что снова открылись те же номера. Проверьте заголовок, выделенный день и&nbsp;сумму соседнего дня. Если возврат открыл обзор сети, придётся заново искать прежнее место. Дайте коллеге запись маршрута и&nbsp;попросите назвать номер первого заказа. Так можно проверить весь путь без объяснений автора. <a class="ref" href="#src-3" data-ref="src-3">3</a></p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Когда старый адрес даёт новое число</h2>
+<p>Вспомните отчёты, куда после закрытия дня приходят отмены. Ссылка с&nbsp;датой оформления и&nbsp;магазином может исправно восстанавливать выбор и&nbsp;каждый раз показывать свежие суммы. Для&nbsp;разговора о&nbsp;прошлой версии приложите сохранённый срез или ссылку на&nbsp;неё. Укажите, когда сделан расчёт.</p>
+<p>Наконец, дневные продажи в&nbsp;рублях здесь складываются, потому что заказ попадает ровно в&nbsp;один день. Для&nbsp;покупателей это уже неверно. Один человек мог зайти в&nbsp;оба дня. Чтобы проверить уникальных покупателей месяца, понадобятся их различимые идентификаторы за&nbsp;весь период. Номера заказов эту проверку не&nbsp;заменят.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Проверка на&nbsp;бумаге и&nbsp;в&nbsp;файле</h2>
+<p>В&nbsp;<code class="bi-mono">orders.csv</code> дни записаны числами 16 и&nbsp;17. Выберите магазин, сгруппируйте строки по&nbsp;дням, затем отдельно отметьте заказы для&nbsp;открытия. В&nbsp;коде список для&nbsp;перехода строится из&nbsp;всей таблицы. Это позволяет воспроизвести ошибку передачи одного условия.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Сравните строку с&nbsp;ожидаемыми номерами и&nbsp;строку с&nbsp;открытыми. Если оба списка заранее упорядочить по&nbsp;номеру, перестановка строк на&nbsp;экране не&nbsp;повлияет на&nbsp;проверку. Если заказ по&nbsp;ошибке появится дважды, лишний номер сохранится в&nbsp;списке и&nbsp;проверка его заметит.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Воспроизведите ссылку ?store=Y&amp;day=16&amp;back=days во&nbsp;втором опыте. Назовите сумму, номера и&nbsp;сумму соседнего дня после возврата. Передайте 17 апреля по&nbsp;ошибке в&nbsp;первом опыте. Чем докажете подмену?</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>Для&nbsp;Юга 16 апреля попадёт только №&nbsp;86 на&nbsp;1&nbsp;000&nbsp;₽. После возврата выделен первый день, за&nbsp;17 апреля тоже на&nbsp;1&nbsp;000&nbsp;₽. При&nbsp;ошибке вместо №&nbsp;86 появятся №&nbsp;87 и&nbsp;88, по&nbsp;500&nbsp;₽ каждый. Сумма не&nbsp;выдаст подмену.</div><pre><code>Апрель 2000
+16 1000
+17 1000
+Ждём [&#x27;86&#x27;] 1000
+Открыто [&#x27;86&#x27;] 1000
+Номера совпали True
+Подмена [&#x27;87&#x27;, &#x27;88&#x27;] 1000</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Фильтры и&nbsp;переходы» <span class="nlm-state"></span> К&nbsp;разговору с&nbsp;ИИ можно приложить текст урока в&nbsp;формате Markdown.</p>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/" target="_blank" rel="noopener">Kimball Group. Dimensional Modeling Techniques</a>. О&nbsp;фактах, измерениях, детализации и&nbsp;связях между таблицами</li>
+<li id="src-2"><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough" target="_blank" rel="noopener">Microsoft Learn. Переход к подробностям</a>. Различие между сменой уровня на&nbsp;графике и&nbsp;переходом на&nbsp;страницу с&nbsp;переданными условиями</li>
+<li id="src-3"><a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-building-and-managing-dashboards/" target="_blank" rel="noopener">UK Analysis Function. Создание и сопровождение дашбордов</a>. Выбор формата, работа с&nbsp;читателями и&nbsp;проверка отчёта</li>
+</ol></section>

@@ -1,0 +1,80 @@
+<p class="eyebrow">BI · Тема 12 · <b>Итоговый проект. Утро управляющего</b></p>
+<h1>Как собрать и&nbsp;проверить экран</h1>
+<p class="lead">Вчера сеть потеряла две тысячи рублей к&nbsp;прошлому воскресенью. Откройте «Парк», проверьте три заказа и&nbsp;вернитесь к&nbsp;общему итогу. Справится ли с&nbsp;этим коллега без подсказки?</p>
+<div class="meta-row"><span class="pill">≈ 33&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива и&nbsp;проект</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Два раза по&nbsp;минус две тысячи</h2>
+<p>Управляющий долго смотрит на&nbsp;экран. Нажал на&nbsp;«Парк», а&nbsp;цифра со&nbsp;знаком минус осталась прежней. Сработала кнопка или нет? На&nbsp;наших данных легко пропустить такую ошибку при&nbsp;проверке. Попробуем сделать выбор заметным и&nbsp;заодно выяснить, почему одинаковые числа оказались верны.</p>
+<div class="scene" id="scene" aria-label="Как собрать и проверить экран"></div>
+<p class="scene-hint">Вклад «Парка» и&nbsp;изменение по&nbsp;всей сети совпали. Посмотрите, по&nbsp;какому признаку вы различите два состояния отчёта.</p>
+<p>Откройте условия, которые сохранили в&nbsp;первой части. Для&nbsp;общей проверки используем заказы по&nbsp;дню оформления на&nbsp;25 мая, 07:30. Сравниваем два воскресенья, 24 и&nbsp;17 мая. Отменённые и&nbsp;неоплаченные покупки остаются в&nbsp;списке заказов, в&nbsp;сумму попадают только действующие оплаты.</p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Сначала соберём бумажный образец</h2>
+<p>Сложите суммы по&nbsp;каждому магазину и&nbsp;впишите их в&nbsp;две колонки. Вычтите левое число из&nbsp;правого. Так получим <span class="term" tabindex="0" data-g="t1">вклад филиала</span> в&nbsp;общее изменение. При&nbsp;таком расчёте каждую покупку относим ровно к&nbsp;одному филиалу.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Филиал</th><th>17 мая, ₽</th><th>24 мая, ₽</th><th>Изменение, ₽</th></tr>
+<tr><td>Парк</td><td>5&nbsp;000</td><td>3&nbsp;000</td><td>−2&nbsp;000</td></tr>
+<tr><td>Река</td><td>4&nbsp;000</td><td>3&nbsp;500</td><td>−500</td></tr>
+<tr><td>Сад</td><td>3&nbsp;000</td><td>3&nbsp;500</td><td>+500</td></tr>
+<tr><td>Сеть</td><td>12&nbsp;000</td><td>10&nbsp;000</td><td>−2&nbsp;000</td></tr>
+</table></div>
+<p>У&nbsp;«Реки» снижение на&nbsp;пятьсот рублей, у&nbsp;«Сада» такой же рост. Два изменения погасили друг друга. Если на&nbsp;экране оставить лишь итог и&nbsp;крупнейшее снижение, у&nbsp;управляющего сложится впечатление, что в&nbsp;остальных магазинах всё осталось по-прежнему.</p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>У&nbsp;каждой части экрана своя задача</h2>
+<p>Для&nbsp;первого звонка годятся полосы отклонений с&nbsp;общим нулём. Поставим рядом суммы со&nbsp;знаком, чтобы направление можно было прочесть и&nbsp;без цвета. Бухгалтеру, который проверяет обе исходные колонки, будет удобнее таблица. Ниже вы сможете сохранить отчёт в&nbsp;любом из&nbsp;этих двух видов. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>Закрепите заголовок выбранного магазина рядом с&nbsp;суммой. Под&nbsp;ним оставьте сравнение всех трёх филиалов, чтобы читатель мог сразу перейти к&nbsp;соседу. Вот где проходит <span class="term" tabindex="0" data-g="t2">область фильтра</span>. Верхняя часть и&nbsp;список заказов относятся к&nbsp;выбору, нижнее сравнение всегда относится ко&nbsp;всей сети. Расскажите об&nbsp;этом прямо на&nbsp;экране.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Проверим знаменатель вручную</h2>
+<p>В&nbsp;«Парке» оформлены три заказа. Действующие оплаты есть у&nbsp;№&nbsp;241 и&nbsp;№&nbsp;242. Отменённый №&nbsp;243 остаётся третьим заказом в&nbsp;знаменателе. Для&nbsp;«Реки» оба заказа оплачены, у&nbsp;«Сада» оплачен один из&nbsp;двух. Сетевая доля получается из&nbsp;пяти оплат и&nbsp;семи заказов. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>Если числитель отфильтровался по&nbsp;«Парку», а&nbsp;знаменатель остался сетевым, вы увидите две седьмых. Это доля всех заказов сети, которую составляют действующие оплаты «Парка». У&nbsp;этой величины есть смысл, только управляющий спрашивал, какая часть заказов самого магазина оплачена. Для&nbsp;ответа нужны две трети.</p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Отдадим отчёт другому человеку</h2>
+<p>Подготовьте <span class="term" tabindex="0" data-g="t3">сценарий проверки</span> до&nbsp;разговора. Выберите для&nbsp;начала человека, который ещё не&nbsp;видел ваши расчёты. Дайте ему время освоиться и&nbsp;не&nbsp;поправляйте сразу, если он начнёт с&nbsp;другого места. Попросите коллегу назвать сумму продаж сети за&nbsp;24 мая. Затем пусть узнает долю оплат в&nbsp;«Парке» и&nbsp;найдёт номер отменённого заказа. Наконец, попросите вернуть на&nbsp;экран всю сеть. Следите за&nbsp;тем, какой итог он назовёт после возврата. В&nbsp;файле <code class="bi-mono">acceptance.csv</code> есть место для&nbsp;наблюдений.</p>
+<p>Проведите ещё один проход на&nbsp;узком экране. Если пришлось прокручивать страницу, чтобы вспомнить выбранный магазин, запишите место, где потерялся контекст. Сверьте, можно ли получить точное число с&nbsp;клавиатуры. Подпись и&nbsp;список заказов помогают тем, кому трудно различать длину полос или пользоваться мышью. <a class="ref" href="#src-3" data-ref="src-3">3</a></p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Сверим экран с&nbsp;исходными строками</h2>
+<p>Вместо повторения формулы из&nbsp;карточки программа выводит номера действующих оплат, количество всех заказов и&nbsp;сумму. Пройдите четыре состояния, начиная со&nbsp;всей сети. Измените представление в&nbsp;конструкторе под&nbsp;примером и&nbsp;повторите проверку.</p>
+<div class="block wide" data-code="demo"></div>
+<p>По&nbsp;кнопке «Скачать отчёт» вы получите самостоятельную страницу с&nbsp;выбранным оформлением и&nbsp;вашей запиской. При&nbsp;открытии она снова показывает сеть. Проверьте уже сохранённую копию. Именно эту версию увидит коллега.</p>
+<div class="block wide" data-w="project"></div>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Соберите экран, сохраните его и&nbsp;проверьте на&nbsp;трёх вопросах из&nbsp;урока. Для&nbsp;дополнительного испытания выберите «Сад». Какие номера и&nbsp;суммы вы ожидаете за&nbsp;оба воскресенья? Что обязательно изменится после возврата к&nbsp;сети?</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>Проверочные ответы для&nbsp;коллеги&nbsp;— 10&nbsp;000&nbsp;₽, две трети и&nbsp;№&nbsp;243. У&nbsp;«Сада» 17 мая одна покупка №&nbsp;175 на&nbsp;3&nbsp;000&nbsp;₽. За&nbsp;24-е №&nbsp;246 даёт 3&nbsp;500&nbsp;₽, №&nbsp;247 ждёт оплаты. Доля 1 из&nbsp;2. При&nbsp;возврате должны восстановиться название сети, 10&nbsp;000&nbsp;₽, снижение 2&nbsp;000&nbsp;₽ и&nbsp;5 из&nbsp;7. Если скрыть долю, на&nbsp;второй вопрос придётся отвечать по&nbsp;списку заказов.</div><pre><code>17 Сад [&#x27;175&#x27;] 3000 1 из 1
+24 Сад [&#x27;246&#x27;, &#x27;247&#x27;] 3500 1 из 2
+24 Сеть [&#x27;241&#x27;, &#x27;242&#x27;, &#x27;243&#x27;, &#x27;244&#x27;, &#x27;245&#x27;, &#x27;246&#x27;, &#x27;247&#x27;] 10000 5 из 7</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Итоговый проект. Утро управляющего» <span class="nlm-state"></span> К&nbsp;разговору с&nbsp;ИИ можно приложить текст урока в&nbsp;формате Markdown.</p>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-building-and-managing-dashboards/" target="_blank" rel="noopener">UK Analysis Function. Создание и сопровождение дашбордов</a>. Выбор формата, работа с&nbsp;читателями и&nbsp;проверка отчёта</li>
+<li id="src-2"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/" target="_blank" rel="noopener">Kimball Group. Additive, Semi-Additive, and Non-Additive Facts</a>. Почему для&nbsp;расчёта общей доли нужны её исходные составляющие</li>
+<li id="src-3"><a href="https://www.w3.org/WAI/tutorials/images/complex/" target="_blank" rel="noopener">W3C. Сложные изображения</a>. Как передать содержание диаграммы в&nbsp;тексте или таблице</li>
+</ol></section>

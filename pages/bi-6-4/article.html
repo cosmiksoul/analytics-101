@@ -1,0 +1,88 @@
+<p class="eyebrow">BI · Тема 06 · <b>Как устроены данные отчёта</b> · На выбор</p>
+<h1>Как поделить заказ между категориями</h1>
+<p class="lead">Отделу книг засчитали два чека, отделу посуды тоже два. У&nbsp;кассира всего три. Разберитесь, когда все правы, а&nbsp;когда директор рискует дважды учесть 1&nbsp;200&nbsp;₽.</p>
+<div class="meta-row"><span class="pill">≈ 26&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Три покупки и&nbsp;четыре встречи</h2>
+<p>На&nbsp;встрече директор спрашивает, в&nbsp;скольких чеках были книги. Заказ №&nbsp;701 подходит для&nbsp;ответа, даже если покупатель взял ещё и&nbsp;кружку. Через минуту тот же вопрос задают отделу посуды. Кто теперь имеет право включить этот чек в&nbsp;список?</p>
+<div class="scene" id="scene" aria-label="Как поделить заказ между категориями"></div>
+<p class="scene-hint">Найдите единственный чек, в&nbsp;котором встретились две категории. Следите за&nbsp;ним при&nbsp;смене правила распределения.</p>
+<p>Вернёмся к&nbsp;условным покупкам учебного магазина 15 и&nbsp;16 мая 2026 года. Каталог товаров исправен. В&nbsp;№&nbsp;701 две книжные позиции на&nbsp;600 и&nbsp;200&nbsp;₽ и&nbsp;одна кружка за&nbsp;400&nbsp;₽. В&nbsp;№&nbsp;702 только посуда на&nbsp;800&nbsp;₽. В&nbsp;№&nbsp;703 только книги на&nbsp;600&nbsp;₽.</p>
+<p>Один заказ может содержать несколько категорий. Одна категория встречается во&nbsp;многих заказах. Такую ситуацию описывает <span class="term" tabindex="0" data-g="t1">связь «многие ко&nbsp;многим»</span>. Для&nbsp;ответа отделам удобно выписать пары «заказ и&nbsp;категория». Если в&nbsp;одном чеке две книжные позиции, объедините их перед записью. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Списки, которые пересекаются</h2>
+<p>Получилась <span class="term" tabindex="0" data-g="t2">таблица связей</span>. Справа для&nbsp;проверки добавим стоимость товаров каждой категории и&nbsp;итог заказа. Обратите внимание, где повторяется одно и&nbsp;то же число.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Заказ</th><th>Категория</th><th>Товары, ₽</th><th>Весь чек, ₽</th></tr>
+<tr><td>701</td><td>Книги</td><td>800</td><td>1&nbsp;200</td></tr>
+<tr><td>701</td><td>Посуда</td><td>400</td><td>1&nbsp;200</td></tr>
+<tr><td>702</td><td>Посуда</td><td>800</td><td>800</td></tr>
+<tr><td>703</td><td>Книги</td><td>600</td><td>600</td></tr>
+</table></div>
+<p>У&nbsp;книг два разных номера, 701 и&nbsp;703. У&nbsp;посуды тоже два, 701 и&nbsp;702. Для&nbsp;ответа по&nbsp;всему магазину нужно объединить списки и&nbsp;убрать повтор 701. Останется три уникальных номера. Сумма двух счётчиков равна четырём. Она сообщает, сколько пар мы записали, а&nbsp;по&nbsp;числу покупателей и&nbsp;чеков вывод из&nbsp;неё делать рано.</p>
+<p>С&nbsp;рублями похожая ловушка. У&nbsp;всех чеков, в&nbsp;которых были книги, общая стоимость 1&nbsp;800&nbsp;₽. У&nbsp;чеков с&nbsp;посудой 2&nbsp;000&nbsp;₽. Эти величины помогают описать корзины с&nbsp;определённым товаром. Если сложить их, получится 3&nbsp;800&nbsp;₽, хотя касса подтвердила 2&nbsp;600&nbsp;₽. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Три способа отнести деньги к&nbsp;отделу</h2>
+<p>Когда нужны продажи самих книг, возьмите стоимость книжных позиций. Вместе они дают 800 + 600 = 1&nbsp;400&nbsp;₽. Посуда принесла 400 + 800 = 1&nbsp;200&nbsp;₽. Здесь каждую позицию ровно один раз отнесли к&nbsp;своему отделу.</p>
+<p>А&nbsp;если директор придумал общее вознаграждение за&nbsp;обслуживание смешанных корзин? Для&nbsp;него можно договориться делить вклад чека на&nbsp;равные части по&nbsp;числу разных категорий. У&nbsp;№&nbsp;701 <span class="term" tabindex="0" data-g="t3">вес</span> каждой группы равен половине. По&nbsp;600&nbsp;₽ из&nbsp;этого чека пойдут в&nbsp;расчёт каждого отдела. <a class="ref" href="#src-3" data-ref="src-3">3</a></p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>В&nbsp;режиме поровну сумма по&nbsp;сети сходится, но&nbsp;у&nbsp;книг окажется 1&nbsp;200&nbsp;₽, у&nbsp;посуды 1&nbsp;400&nbsp;₽. По&nbsp;стоимости позиций соотношение обратное. Одной проверки общего итога мало. В&nbsp;названии столбца придётся указать, показаны ли продажи товаров или расчётная доля чека.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Кому достанется последняя копейка</h2>
+<p>Добавим к&nbsp;прежней корзине №&nbsp;701 отдельное условие для&nbsp;опыта. Предположим, до&nbsp;оплаты магазин дал скидку 100,01&nbsp;₽ на&nbsp;весь чек. Скидку надо отнести к&nbsp;отделам пропорционально стоимости товаров. В&nbsp;исходных майских продажах этой скидки не&nbsp;было.</p>
+<p>На&nbsp;книги приходится 800 из&nbsp;1&nbsp;200&nbsp;₽, то есть две трети. На&nbsp;посуду одна треть. Считаем в&nbsp;копейках. Умножим 10&nbsp;001 на&nbsp;две трети и&nbsp;одну треть. Получится 6&nbsp;667 и&nbsp;треть копейки для&nbsp;книг, 3&nbsp;333 и&nbsp;две трети для&nbsp;посуды. Сначала возьмём только целые части. Они в&nbsp;сумме дают 10&nbsp;000.</p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p><span class="term" tabindex="0" data-g="t5">Остаток</span> в&nbsp;одну копейку отдадим категории с&nbsp;большей отброшенной дробью. У&nbsp;посуды две трети больше одной трети. Получится 66,67&nbsp;₽ книгам и&nbsp;33,34&nbsp;₽ посуде. После скидки покупатель заплатит 733,33&nbsp;₽ за&nbsp;книги и&nbsp;366,66&nbsp;₽ за&nbsp;посуду. Вместе это 1&nbsp;099,99&nbsp;₽.</p>
+<p>Если дроби равны, в&nbsp;нашем примере первой получает копейку категория с&nbsp;меньшим порядковым номером. Книги идут первыми. Такое <span class="term" tabindex="0" data-g="t4">распределение</span> воспроизводимо, даже если две строки перепишут в&nbsp;другой последовательности. Для&nbsp;этого сохраните порядок категорий отдельно.</p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Когда деление не&nbsp;подходит</h2>
+<p>Если купон действует только на&nbsp;книги, кружка в&nbsp;основании для&nbsp;деления лишняя. Если подарком стала бесплатная доставка, её стоимость может вообще не&nbsp;относиться к&nbsp;товарам. До&nbsp;расчёта выпишите, на&nbsp;что распространяется скидка, и&nbsp;кто согласовал правило. Иначе аккуратность до&nbsp;копейки даст обманчивое чувство точности.</p>
+<p>У&nbsp;пустого чека или набора бесплатных образцов общая стоимость равна нулю. Пропорции по&nbsp;стоимости тогда не&nbsp;определены. Такой чек стоит вынести в&nbsp;отдельную проверку. А&nbsp;для&nbsp;ответа «сколько заказов содержало образцы» достаточно самого списка пар.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Проверим сумму в&nbsp;целых копейках</h2>
+<p>В&nbsp;<code class="bi-mono">basket.csv</code> лежат четыре пары и&nbsp;стоимость товаров в&nbsp;рублях. Отберём №&nbsp;701, найдём общую стоимость и&nbsp;разделим сумму скидки. Функция <code class="bi-mono">divmod</code> одновременно возвращает целое частное и&nbsp;остаток от&nbsp;деления двух целых чисел.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Знаменатель у&nbsp;обеих дробей один. Поэтому для&nbsp;выбора большей дробной части достаточно сравнить остатки от&nbsp;деления. В&nbsp;конце программа проверяет, что отдала ровно столько копеек, сколько было в&nbsp;купоне.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Замените скидку на&nbsp;100&nbsp;₽ и&nbsp;сохраните правило пропорционально стоимости. Какому отделу достанется последняя копейка? Запишите стоимость обеих категорий после скидки и&nbsp;проверьте общую сумму. Отдельно укажите число чеков, в&nbsp;которых одновременно были книги и&nbsp;посуда.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>Получаем 6&nbsp;666 и&nbsp;две трети копейки у&nbsp;книг, 3&nbsp;333 и&nbsp;треть у&nbsp;посуды. Дополнительная копейка полагается книгам. Скидки составят 66,67 и&nbsp;33,33&nbsp;₽. К&nbsp;оплате останется 733,33 и&nbsp;366,67&nbsp;₽, всего 1&nbsp;100&nbsp;₽. Обе категории есть в&nbsp;одном заказе №&nbsp;701.</div><pre><code>Книги скидка в копейках 6667
+Посуда скидка в копейках 3333
+Всего копеек 10000
+Книги после скидки, коп. 73333
+Посуда после скидки, коп. 36667
+К оплате, коп. 110000
+Чеков с обеими категориями 1</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Как устроены данные отчёта» <span class="nlm-state"></span> К&nbsp;разговору с&nbsp;ИИ можно приложить текст урока в&nbsp;формате Markdown.</p>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/multivalued-dimension-bridge-table/" target="_blank" rel="noopener">Kimball Group. Multivalued Dimensions and Bridge Tables</a>. Как представить несколько связанных значений через отдельный список пар</li>
+<li id="src-2"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/" target="_blank" rel="noopener">Kimball Group. Additive, Semi-Additive, and Non-Additive Facts</a>. Почему для&nbsp;расчёта общей доли нужны её исходные составляющие</li>
+<li id="src-3"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/allocated-fact/" target="_blank" rel="noopener">Kimball Group. Allocated Facts</a>. Зачем согласовывать правило распределения сумм чека между его частями</li>
+</ol></section>

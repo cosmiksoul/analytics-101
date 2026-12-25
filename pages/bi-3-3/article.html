@@ -1,0 +1,79 @@
+<p class="eyebrow">BI · Тема 03 · <b>От&nbsp;вопроса к&nbsp;графику</b></p>
+<h1>Как меняется состав продаж</h1>
+<p class="lead">Сайт принёс магазину четверть недельных продаж. Неделю назад была только пятая часть. Хватит ли этой новости для&nbsp;письма об&nbsp;успехе нового канала?</p>
+<div class="meta-row"><span class="pill">≈ 20&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Продавать меньше и&nbsp;занимать больше</h2>
+<p>На&nbsp;сайте «Реки» за&nbsp;неделю оформили заказов на&nbsp;15 тысяч рублей. Это на&nbsp;тысячу меньше, чем неделей раньше. Но&nbsp;теперь сайт занимает четверть продаж. Чтобы объяснить обе новости, посмотрим, что за&nbsp;эти дни происходило с&nbsp;остальным магазином.</p>
+<div class="scene" id="scene" aria-label="Как меняется состав продаж"></div>
+<p class="scene-hint">Сверьте длину первого участка каждой полосы до&nbsp;перехода к&nbsp;процентам и&nbsp;после. В&nbsp;какой момент исчезает разница в&nbsp;общей сумме?</p>
+<p>В&nbsp;условной майской выгрузке уже были продажи «Реки» за&nbsp;11–17 мая. Добавим второй недельный отчёт за&nbsp;18–24 мая и&nbsp;разбивку обеих недель по&nbsp;месту оформления. В&nbsp;каждом отчёте статус заказа проверили на&nbsp;начало следующего понедельника. Периоды равны по&nbsp;длине, все три канала сдали данные.</p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Где проходит граница между каналами</h2>
+<p>Условимся записывать всю сумму заказа туда, где его оформили. Если покупатель выбрал игру на&nbsp;сайте и&nbsp;забрал её в&nbsp;магазине, всю покупку отнесём к&nbsp;сайту. Сотрудник пункта выдачи может учесть визит в&nbsp;своём отчёте о&nbsp;нагрузке, но&nbsp;повторять эту сумму среди продаж за&nbsp;прилавком нельзя.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Май</th><th>За&nbsp;прилавком</th><th>Сайт</th><th>Телефон</th><th>Все каналы, тыс. ₽</th></tr>
+<tr><td>11–17</td><td>40</td><td>16</td><td>24</td><td>80</td></tr>
+<tr><td>18–24</td><td>24</td><td>15</td><td>21</td><td>60</td></tr>
+</table></div>
+<p>Все суммы в&nbsp;таблице приведены в&nbsp;тысячах рублей. Так выглядит <span class="term" tabindex="0" data-g="t1">состав продаж</span> по&nbsp;каналам. Перед расчётом проверьте, получается ли из&nbsp;частей сумма недели. Для&nbsp;первой строки это 40 + 16 + 24 = 80, для&nbsp;второй 24 + 15 + 21 = 60. Сверка первой строки с&nbsp;ведомостью по&nbsp;магазинам даёт те же 80 тысяч у&nbsp;«Реки».</p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Что заставляет долю расти</h2>
+<p>Для&nbsp;сайта <span class="term" tabindex="0" data-g="t2">числитель</span> равен 16 тысячам в&nbsp;первую неделю и&nbsp;15 во&nbsp;вторую. <span class="term" tabindex="0" data-g="t3">Знаменатель</span> сократился с&nbsp;80 до&nbsp;60 тысяч. Получаем 16 / 80 = 20% и&nbsp;15 / 60 = 25%. Изменение доли равно пяти процентным пунктам. За&nbsp;это же время продажи самого сайта снизились на&nbsp;1 / 16, то есть на&nbsp;6,25%.</p>
+<p>Поставьте на&nbsp;рисунке рядом две составные полосы. Сначала отложите суммы в&nbsp;тысячах рублей. Потом каждую полосу растяните до&nbsp;одинаковой полной длины. Такое <span class="term" tabindex="0" data-g="t4">нормирование</span> сохранит доли, но&nbsp;сотрёт разницу между общими суммами. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>Для&nbsp;проверки оставьте сайту 16 тысяч в&nbsp;обе недели. Уменьшите общую сумму второй недели до&nbsp;64 тысяч. Сайт теперь даёт ровно четверть. Прибавка к&nbsp;доле такая же, как в&nbsp;исходном отчёте, хотя в&nbsp;этом сценарии сумма сайта вообще не&nbsp;изменилась. Доля растёт, если объём остальных каналов снижается достаточно быстро.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Почему середину сравнивать труднее</h2>
+<p>Разложим первую полосу в&nbsp;порядке «прилавок, сайт, телефон». Начало участка сайта придётся на&nbsp;40, конец на&nbsp;56. У&nbsp;второй полосы он начнётся на&nbsp;24 и&nbsp;закончится на&nbsp;39. По&nbsp;двум правым границам легко ошибиться на&nbsp;целых 16 тысяч. В&nbsp;их сдвиг вошло ещё и&nbsp;сокращение продаж за&nbsp;прилавком.</p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>Поставьте сайт первым. Начала участков совпадут в&nbsp;нуле, останется сравнить 16 с&nbsp;15. Если в&nbsp;отчёте нужны различия сразу по&nbsp;всем каналам, подготовьте для&nbsp;каждого свою пару полос. Тогда у&nbsp;каждого сравнения будет общее начало. Названия недель и&nbsp;единицы стоит оставить на&nbsp;каждом рисунке.</p>
+<h3 class="sub-h">Как подписать пару эскизов</h3>
+<p>Для&nbsp;руководителя сделайте два небольших рисунка рядом. На&nbsp;первом покажите сайт в&nbsp;тысячах рублей, на&nbsp;втором его долю среди всех каналов. Подпишите обе общие суммы. Теперь фраза «Доля сайта выросла с&nbsp;20 до&nbsp;25% при&nbsp;снижении продаж сайта с&nbsp;16 до&nbsp;15 тысяч рублей» проверяется по&nbsp;месту.</p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Какую долю поставить в&nbsp;итог</h2>
+<p>За&nbsp;две недели сайт принёс 31 тысячу из&nbsp;140. Это примерно 22,14%. Если взять среднее двух недельных процентов, получим 22,5%. В&nbsp;этом расчёте обеим неделям дали одинаковый вес. В&nbsp;общей выручке первая неделя занимает 80 из&nbsp;140 тысяч, поэтому её доля сайта должна влиять сильнее. Для&nbsp;объединённого результата сложите отдельно числители и&nbsp;отдельно знаменатели. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+<p>Если за&nbsp;какую-то неделю нет ни одной продажи, долю сайта в&nbsp;ней не&nbsp;определяют. Ноль на&nbsp;месте доли означал бы, что другие каналы продали хотя бы что-то, а&nbsp;сайту ничего не&nbsp;досталось. Проверить эту разницу можно только по&nbsp;исходным суммам.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Проверка частей перед делением</h2>
+<p>В&nbsp;<code class="bi-mono">channels.csv</code> есть сумма прилавка <code class="bi-mono">counter</code>, сайта <code class="bi-mono">web</code>, телефона <code class="bi-mono">phone</code> и&nbsp;контрольный итог <code class="bi-mono">total</code>. Единица всех четырёх столбцов&nbsp;— тысяча рублей. Программа проверяет сложение, печатает долю для&nbsp;каждой недели и&nbsp;пересчитывает её за&nbsp;весь период.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Проверка суммы помогает заметить случайную ошибку в&nbsp;одном столбце. Если один заказ перенести с&nbsp;сайта на&nbsp;телефон, общий итог всё равно сойдётся. Для&nbsp;проверки границы между каналами нужно вернуться к&nbsp;способу оформления конкретного заказа.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">В&nbsp;новом сценарии за&nbsp;вторую неделю сайт дал 12 тысяч из&nbsp;48. Первую неделю оставьте прежней. Подготовьте два эскиза рядом с&nbsp;общей подписью о&nbsp;направлении изменений. Пересчитайте долю сайта за&nbsp;обе недели.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>На&nbsp;первом эскизе продажи сайта падают с&nbsp;16 до&nbsp;12 тысяч, на&nbsp;втором доля растёт с&nbsp;20 до&nbsp;25%. В&nbsp;подписи укажите, что весь магазин сократил продажи с&nbsp;80 до&nbsp;48 тысяч. Итог сайта за&nbsp;две недели равен 28 / 128, или 21,875%.</div><pre><code>Сайт, тыс. ₽ 16 12
+Доля, % 20.0 25.0
+Обе недели, % 21.875</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «От&nbsp;вопроса к&nbsp;графику» <span class="nlm-state"></span> К&nbsp;разговору с&nbsp;ИИ можно приложить текст урока в&nbsp;формате Markdown.</p>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://clauswilke.com/dataviz/visualizing-proportions.html" target="_blank" rel="noopener">Клаус Вильке. Отображение пропорций</a>. Доли целого и&nbsp;сравнение состава на&nbsp;нескольких отрезках времени</li>
+<li id="src-2"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/" target="_blank" rel="noopener">Kimball Group. Additive, Semi-Additive, and Non-Additive Facts</a>. Почему для&nbsp;расчёта общей доли нужны её исходные составляющие</li>
+</ol></section>
