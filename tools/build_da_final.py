@@ -9,6 +9,7 @@ import zipfile
 
 from build_materials import ROOT, DIST, build, matlib
 from da_final_data import make
+from material_license import add_license
 
 
 def main():
@@ -25,6 +26,7 @@ def main():
         subprocess.run(['node', 'tools/export_md.js', (DIST.parent / 'standalone' / (stem + '.html')).as_posix(),
                         str(folder / (stem + '.md'))], cwd=ROOT, check=True)
         listed = dict(matlib._page(pid, 'materials'))
+        add_license(folder)
         files = []
         archive = DIST / (stem + '.zip')
         with zipfile.ZipFile(archive, 'w') as bundle:

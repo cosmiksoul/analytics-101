@@ -19,7 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from build import FAVICON, FAVICON_TAG, FONTS, SHARE_IMAGE, esc, share_meta, module_links  # noqa: E402
+from build import (CREDIT, LICENSE_FOOTER, LICENSE_LINK, SITE_URL, FAVICON, FAVICON_TAG,  # noqa: E402
+                   FONTS, SHARE_IMAGE, esc, share_meta, module_links)
 
 from tools.course_labs import build_labs, lab_catalog, lab_nav  # noqa: E402
 from tools.module_guides import collect, guide_body, search_input  # noqa: E402
@@ -109,6 +110,11 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     css = (ROOT / 'engine' / 'base.css').read_text(encoding='utf-8') + '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
     data = {'storageKey': COURSE['storageKey']}
+    if cls == 'license':
+        data = {'url': SITE_URL, 'lessons': {p['id']: [p['title'], p['file']]
+                                            for b in COURSE['blocks'] for p in ready_pages(b)}}
+        css += '\n' + (ROOT / 'engine' / 'license.css').read_text(encoding='utf-8')
+        js = (ROOT / 'engine' / 'license.js').read_text(encoding='utf-8')
     if study_data is not None:
         data.update(study_data)
         css += '\n' + (ROOT / 'engine' / 'study.css').read_text(encoding='utf-8')
@@ -137,6 +143,8 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
             if side is not None else '')
     top = (f'<header class="top"><div class="top-in">{menu}<a class="brand" href="index.html">{esc(COURSE["title"])}</a>'
            f'<span class="crumbs" id="crumbs">{esc(crumbs)}</span><span class="spacer"></span>{nav}</div></header>\n')
+    if cls in ('course', 'personal') or study_data is not None:
+        main += '\n' + LICENSE_FOOTER
     if side is not None:
         body = (top + f'<div class="shell {cls}">\n<nav class="side" id="side" aria-label="Оглавление">\n{side}\n</nav>\n'
                 f'<main class="main" id="top">\n<article class="article">\n{main}\n</article>\n</main>\n</div>\n'
@@ -431,7 +439,7 @@ def index_html(vocabulary):
            f'    <div><b>Как сохранить прогресс</b><p>{esc(typo("Без входа прогресс хранится в браузере. Чтобы продолжить на другом устройстве, войдите в «Моё обучение» или перенесите файл через «Прогресс». Заметки и ответы можно перенести только файлом."))}</p></div>\n'
            f'  </div>\n</section>')
 
-    foot = (f'<footer class="foot"><span>{esc(COURSE["title"])}</span><a href="course.html">Оглавление курса</a></footer>')
+    foot = (f'<footer class="foot"><span>{CREDIT}</span>{LICENSE_LINK}<a href="course.html">Оглавление курса</a></footer>')
     transfer = (ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8')
     main = '\n'.join([hero, program(vocabulary), why, features, how, sample, foot, transfer])
     nav = '<nav class="home-nav" aria-label="На главной"><a class="to-program" href="#program">Программа</a><a class="to-about" href="#about">О курсе</a><a href="personal.html" class="to-personal">Моё обучение</a><button type="button" class="btn ghost small" data-transfer aria-label="Перенести прогресс">Прогресс</button></nav>'
@@ -547,11 +555,15 @@ def main():
         for kind, title, entries in [('glossary', 'Глоссарий', terms), ('links', 'Ссылки и литература', links)]:
             filename = f'{key}-{kind}.html'
             label = f'{title} · {name}'
-            content = guide_body(block, name, kind, entries, module_links(key, kind))
+            content = guide_body(block, name, kind, entries, module_links(key, kind), CREDIT, LICENSE_LINK)
             built[filename] = page(f'{label} · {COURSE["title"]}', label, content,
                                    nav='<a class="btn ghost small" href="index.html#program">Программа курса</a>',
                                    cls=f'guide {kind}-guide', share_path=filename)
     built['index.html'] = index_html(vocabulary)
+    built['license.html'] = page('Лицензия · Аналитика 101', 'Условия использования учебных материалов и кода курса.',
+                                 (ROOT / 'engine' / 'license.html').read_text(encoding='utf-8'),
+                                 nav='<a class="back" href="index.html#program">Программа курса</a>',
+                                 cls='license', share_path='license.html')
     built['personal.html'] = page('Моё обучение · Аналитика 101', 'Мой маршрут, самопроверка и заметки.',
                                   (ROOT / 'engine' / 'personal.html').read_text(encoding='utf-8'),
                                   nav='<a class="back" href="index.html#program">Программа курса</a>',
@@ -561,7 +573,7 @@ def main():
     if missing:
         raise SystemExit(f'Нет собранных страниц ({len(missing)}): {", ".join(missing[:5])}… — сначала python3 build.py --all')
     lab_head = FAVICON_TAG + FONTS + '<style>' + (ROOT / 'engine/base.css').read_text(encoding='utf8') + '</style>'
-    labs = build_labs(COURSE, lab_head, share_meta)
+    labs = build_labs(COURSE, lab_head, share_meta, LICENSE_FOOTER)
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
@@ -571,6 +583,8 @@ def main():
         (DIST / 'standalone' / name).write_text(text, encoding='utf-8')
     (SITE / '.nojekyll').write_text('', encoding='utf-8')
     for folder in (SITE, DIST / 'standalone'):
+        shutil.copyfile(ROOT / 'LICENSE', folder / 'LICENSE.txt')
+        shutil.copytree(ROOT / 'LICENSES', folder / 'LICENSES', dirs_exist_ok=True)
         for name, text in labs.items():
             (folder / name).write_text(decorate(name, text) if folder == SITE else text, encoding='utf-8')
     print('Практикум и карта знаний: ' + ', '.join(labs))
@@ -585,7 +599,8 @@ def main():
             raise SystemExit('Нет dist/materials/ — материалы собираются tools/build_materials.py')
         shutil.copytree(DIST / 'materials', SITE / 'materials', ignore=shutil.ignore_patterns('index.json'))
     size = sum(p.stat().st_size for p in SITE.rglob('*') if p.is_file())
-    print(f'site/: главная, оглавление, справочников {len(built)-4}, кабинет, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
+    guides = sum(name.endswith(('-glossary.html', '-links.html')) for name in built)
+    print(f'site/: главная, оглавление, справочников {guides}, кабинет, лицензия, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
           f'{size / 1048576:.1f} МБ')
 
 

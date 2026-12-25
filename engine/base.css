@@ -466,3 +466,10 @@ pre.code { margin: 0; padding: 14px 16px; background: var(--sunk); font: 13.5px/
 :where(.term,.sources li):target { scroll-margin-block-start: 20vh; }
 .more-guide a { display: inline-flex; align-items: center; min-height: 44px; font: 550 15px/1.35 var(--ui); text-decoration: none; }
 .more-guide a:hover { text-decoration: underline; }
+
+/* Условия использования доступны и без JavaScript. */
+.rights { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; max-width: 700px; margin: 36px auto 0; color: var(--muted); font: 500 13px/1.5 var(--ui); }
+.rights-link { display: inline-block; padding-block: 6px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+.rights-link:hover, .rights-link:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+.wrap > .rights { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; max-width: none; }
+.lab-wrap > .rights { padding-bottom: 36px; max-width: none; }

@@ -14,6 +14,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True          # сценарии страниц импортируются: не оставлять __pycache__ в исходниках
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matlib  # noqa: E402
+from material_license import add_license  # noqa: E402
 
 ROOT = matlib.ROOT
 DIST = matlib.DIST
@@ -44,6 +45,7 @@ def index():
         if not out.is_dir():
             continue
         listed = dict(matlib._page(pdir.name, "materials"))
+        add_license(out)
         files = []
         for p in sorted(out.rglob("*")):
             if not p.is_file():

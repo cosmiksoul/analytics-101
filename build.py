@@ -28,6 +28,9 @@ RELATED = LessonLinks(COURSE)
 LESSON_PAGES, CONTEXTS = lesson_context.read_contexts(COURSE)
 MAT_INDEX = ROOT / 'dist' / 'materials' / 'index.json'
 SITE_URL = 'https://cosmiksoul.github.io/analytics-101/'
+CREDIT = '© 2026 Kanstantsin Hupalau'
+LICENSE_LINK = '<a class="rights-link" rel="license" href="license.html">Лицензия</a>'
+LICENSE_FOOTER = f'<footer class="rights"><span>{CREDIT}</span>{LICENSE_LINK}</footer>'
 SHARE_IMAGE = ROOT / 'engine' / 'share-preview.png'
 FAVICON = ROOT / 'engine' / 'favicon.ico'
 FAVICON_TAG = f'<link rel="icon" href="{SITE_URL}{FAVICON.name}" sizes="16x16 32x32 48x48">\n'
@@ -174,6 +177,7 @@ def build(pid):
                  .replace('{{TOC_ANCHOR}}', f'{block["key"]}-{topic["n"]}').replace('{{NLM_ITEM}}', nlm_item)
                  .replace('{{MODULE_LINKS}}', module_links(block['key']))
                  .replace('{{LAB_RELATED}}', lesson_labs(pid))
+                 .replace('{{LICENSE_FOOTER}}', LICENSE_FOOTER.replace('license.html', f'license.html?lesson={pid}'))
                  .replace('{{TOC}}', '\n'.join(toc)).replace('{{ARTICLE}}', article))
     css = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('base.css', 'extra.css', 'journal.css'))
     css += '\n' + (ROOT / 'engine' / 'lesson-context.css').read_text(encoding='utf-8')
@@ -207,7 +211,7 @@ def build(pid):
             'studyPaths': STUDY_LINKS.get(pid, {}),
             'prev': brief(ready[pos - 1]) if pos > 0 else None, 'next': brief(ready[pos + 1]) if pos + 1 < len(ready) else None,
             # «Предложить исправление»: репозиторий для issue и версия сборки (хеш коммита в CI, local — у себя)
-            'repo': COURSE.get('repo', ''), 'build': (os.environ.get('GITHUB_SHA') or '')[:7] or 'local'}
+            'source': SITE_URL + meta['file'] + '.html', 'repo': COURSE.get('repo', ''), 'build': (os.environ.get('GITHUB_SHA') or '')[:7] or 'local'}
     name = meta['file']
     title = f'{meta["title"]} · {COURSE["title"]}'
     desc = meta['description']

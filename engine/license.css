@@ -1,0 +1,36 @@
+body:has(.license) .top-in, .wrap.license { max-width: 846px; margin-inline: auto; padding-inline: 28px; }
+.license { overflow-wrap: anywhere; }
+.license-intro { padding: clamp(32px, 5vw, 58px) 0 34px; }
+.license h1 { font: 700 clamp(38px, 5vw, 56px)/1.08 var(--ui); letter-spacing: -.036em; margin: 0 0 16px; }
+.license-intro p { margin: 0 0 20px; font: 400 clamp(17px, 2.2vw, 20px)/1.6 var(--read); text-wrap: pretty; }
+.license-byline { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; color: var(--ink-2); }
+.license a { text-underline-offset: .2em; }
+.license-section { border-top: 1px solid var(--line); padding-block: 34px; }
+.license-heading { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px 12px; align-items: center; color: var(--accent); }
+.license h2 { margin: 0; color: var(--ink); font: 650 clamp(22px, 3.2vw, 28px)/1.2 var(--ui); letter-spacing: -.02em; }
+.license-heading a { padding: 8px 11px; font: 600 14px/1.3 var(--mono); background: var(--accent-soft); border-radius: 6px; justify-self: start; text-decoration: none; }
+.license-heading a:hover, .license-heading a:focus-visible { text-decoration: underline; }
+.license-section > p { font: 400 17px/1.65 var(--ui); color: var(--ink-2); margin: 16px 0 0; text-wrap: pretty; }
+.license .citation { border-left: 3px solid var(--accent); padding: 16px 22px 20px; background: var(--surface); margin-top: 24px; }
+.citation-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.citation-head h3 { font: 600 18px/1.35 var(--ui); margin: 0; }
+#credit { margin: 12px 0 0; font: 400 15px/1.75 var(--ui); }
+#copyCredit[hidden] { display: none; }
+#copyStatus { font-size: 14px; color: var(--ink-2); }
+#copyStatus.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.license .legal-text { display: inline-block; font: 500 15px/1.5 var(--ui); margin-top: 18px; }
+.license .foot { margin-top: 0; }
+.license .foot a { color: var(--ink-2); }
+.license .foot a:hover { color: var(--accent); }
+@media (max-width: 600px) {
+  body:has(.license) .top-in, .wrap.license { padding-inline: 16px; }
+  body:has(.license) .back { font-size: 13px; text-align: right; }
+  body:has(.license) .top-in { gap: 6px; }
+  .license-section { padding-block: 26px; }
+  .license-heading { grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
+  .license-heading a { grid-column: 2; font-size: 13px; }
+  .license-section > p { font-size: 16px; }
+  .license .citation { padding: 14px 14px 18px; }
+  #credit { font-size: 14px; }
+  .license .foot { flex-direction: column; gap: 18px; }
+}

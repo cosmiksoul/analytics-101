@@ -3,8 +3,14 @@
   "da-1-1": {
    "file": "da-1-1-jupyter-kernel",
    "zip": "materials/da-1-1-jupyter-kernel.zip",
-   "zipBytes": 11531,
+   "zipBytes": 13556,
    "files": [
+    {
+     "path": "materials/da-1-1-jupyter-kernel/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-1-1-jupyter-kernel/README.md",
      "name": "README.md",
@@ -41,8 +47,14 @@
   "da-1-2": {
    "file": "da-1-2-types-collections",
    "zip": "materials/da-1-2-types-collections.zip",
-   "zipBytes": 27360,
+   "zipBytes": 29391,
    "files": [
+    {
+     "path": "materials/da-1-2-types-collections/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-1-2-types-collections/README.md",
      "name": "README.md",
@@ -91,8 +103,14 @@
   "da-1-3": {
    "file": "da-1-3-loops-functions",
    "zip": "materials/da-1-3-loops-functions.zip",
-   "zipBytes": 42377,
+   "zipBytes": 44404,
    "files": [
+    {
+     "path": "materials/da-1-3-loops-functions/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-1-3-loops-functions/README.md",
      "name": "README.md",
@@ -183,8 +201,14 @@
   "da-1-4": {
    "file": "da-1-4-files-exceptions",
    "zip": "materials/da-1-4-files-exceptions.zip",
-   "zipBytes": 26098,
+   "zipBytes": 28127,
    "files": [
+    {
+     "path": "materials/da-1-4-files-exceptions/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-1-4-files-exceptions/README.md",
      "name": "README.md",
@@ -239,8 +263,14 @@
   "da-10-1": {
    "file": "da-10-1-cac-arpu-margin",
    "zip": "materials/da-10-1-cac-arpu-margin.zip",
-   "zipBytes": 19136,
+   "zipBytes": 21165,
    "files": [
+    {
+     "path": "materials/da-10-1-cac-arpu-margin/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-10-1-cac-arpu-margin/README.md",
      "name": "README.md",
@@ -279,8 +309,14 @@
   "da-10-2": {
    "file": "da-10-2-ltv-retention",
    "zip": "materials/da-10-2-ltv-retention.zip",
-   "zipBytes": 83042,
+   "zipBytes": 85067,
    "files": [
+    {
+     "path": "materials/da-10-2-ltv-retention/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-10-2-ltv-retention/README.md",
      "name": "README.md",
@@ -313,8 +349,14 @@
   "da-10-3": {
    "file": "da-10-3-cohort-payback",
    "zip": "materials/da-10-3-cohort-payback.zip",
-   "zipBytes": 29750,
+   "zipBytes": 31777,
    "files": [
+    {
+     "path": "materials/da-10-3-cohort-payback/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-10-3-cohort-payback/README.md",
      "name": "README.md",
@@ -347,8 +389,14 @@
   "da-11-1": {
    "file": "da-11-1-why-experiment",
    "zip": "materials/da-11-1-why-experiment.zip",
-   "zipBytes": 21815,
+   "zipBytes": 23842,
    "files": [
+    {
+     "path": "materials/da-11-1-why-experiment/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-11-1-why-experiment/README.md",
      "name": "README.md",
@@ -387,8 +435,14 @@
   "da-11-2": {
    "file": "da-11-2-test-design",
    "zip": "materials/da-11-2-test-design.zip",
-   "zipBytes": 22300,
+   "zipBytes": 24321,
    "files": [
+    {
+     "path": "materials/da-11-2-test-design/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-11-2-test-design/README.md",
      "name": "README.md",
@@ -421,8 +475,14 @@
   "da-11-3": {
    "file": "da-11-3-analysis",
    "zip": "materials/da-11-3-analysis.zip",
-   "zipBytes": 24107,
+   "zipBytes": 26122,
    "files": [
+    {
+     "path": "materials/da-11-3-analysis/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-11-3-analysis/README.md",
      "name": "README.md",
@@ -461,8 +521,14 @@
   "da-11-4": {
    "file": "da-11-4-pitfalls",
    "zip": "materials/da-11-4-pitfalls.zip",
-   "zipBytes": 30947,
+   "zipBytes": 32962,
    "files": [
+    {
+     "path": "materials/da-11-4-pitfalls/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-11-4-pitfalls/README.md",
      "name": "README.md",
@@ -495,8 +561,14 @@
   "da-11-5": {
    "file": "da-11-5-cuped-sequential",
    "zip": "materials/da-11-5-cuped-sequential.zip",
-   "zipBytes": 24526,
+   "zipBytes": 26557,
    "files": [
+    {
+     "path": "materials/da-11-5-cuped-sequential/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-11-5-cuped-sequential/README.md",
      "name": "README.md",
@@ -541,8 +613,14 @@
   "da-2-1": {
    "file": "da-2-1-dataframe-inside",
    "zip": "materials/da-2-1-dataframe-inside.zip",
-   "zipBytes": 842501,
+   "zipBytes": 844530,
    "files": [
+    {
+     "path": "materials/da-2-1-dataframe-inside/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-2-1-dataframe-inside/README.md",
      "name": "README.md",
@@ -585,8 +663,14 @@
   "da-2-2": {
    "file": "da-2-2-loading",
    "zip": "materials/da-2-2-loading.zip",
-   "zipBytes": 32635,
+   "zipBytes": 34646,
    "files": [
+    {
+     "path": "materials/da-2-2-loading/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-2-2-loading/README.md",
      "name": "README.md",
@@ -671,8 +755,14 @@
   "da-2-3": {
    "file": "da-2-3-cleaning",
    "zip": "materials/da-2-3-cleaning.zip",
-   "zipBytes": 30104,
+   "zipBytes": 32117,
    "files": [
+    {
+     "path": "materials/da-2-3-cleaning/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-2-3-cleaning/README.md",
      "name": "README.md",
@@ -721,8 +811,14 @@
   "da-2-4": {
    "file": "da-2-4-groupby-pivot-merge",
    "zip": "materials/da-2-4-groupby-pivot-merge.zip",
-   "zipBytes": 61485,
+   "zipBytes": 63520,
    "files": [
+    {
+     "path": "materials/da-2-4-groupby-pivot-merge/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-2-4-groupby-pivot-merge/README.md",
      "name": "README.md",
@@ -771,8 +867,14 @@
   "da-3-1": {
    "file": "da-3-1-select-order",
    "zip": "materials/da-3-1-select-order.zip",
-   "zipBytes": 16474,
+   "zipBytes": 18495,
    "files": [
+    {
+     "path": "materials/da-3-1-select-order/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-3-1-select-order/README.md",
      "name": "README.md",
@@ -829,8 +931,14 @@
   "da-3-2": {
    "file": "da-3-2-join",
    "zip": "materials/da-3-2-join.zip",
-   "zipBytes": 19579,
+   "zipBytes": 21584,
    "files": [
+    {
+     "path": "materials/da-3-2-join/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-3-2-join/README.md",
      "name": "README.md",
@@ -869,8 +977,14 @@
   "da-3-3": {
    "file": "da-3-3-aggregates",
    "zip": "materials/da-3-3-aggregates.zip",
-   "zipBytes": 15767,
+   "zipBytes": 17784,
    "files": [
+    {
+     "path": "materials/da-3-3-aggregates/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-3-3-aggregates/README.md",
      "name": "README.md",
@@ -909,8 +1023,14 @@
   "da-3-4": {
    "file": "da-3-4-cte-null-types",
    "zip": "materials/da-3-4-cte-null-types.zip",
-   "zipBytes": 17652,
+   "zipBytes": 19677,
    "files": [
+    {
+     "path": "materials/da-3-4-cte-null-types/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-3-4-cte-null-types/README.md",
      "name": "README.md",
@@ -949,8 +1069,14 @@
   "da-3-5": {
    "file": "da-3-5-window-functions",
    "zip": "materials/da-3-5-window-functions.zip",
-   "zipBytes": 17764,
+   "zipBytes": 19793,
    "files": [
+    {
+     "path": "materials/da-3-5-window-functions/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-3-5-window-functions/README.md",
      "name": "README.md",
@@ -989,8 +1115,14 @@
   "da-4-1": {
    "file": "da-4-1-vectors-numpy",
    "zip": "materials/da-4-1-vectors-numpy.zip",
-   "zipBytes": 33825,
+   "zipBytes": 35848,
    "files": [
+    {
+     "path": "materials/da-4-1-vectors-numpy/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-4-1-vectors-numpy/README.md",
      "name": "README.md",
@@ -1030,8 +1162,14 @@
   "da-4-2": {
    "file": "da-4-2-matrix-transforms",
    "zip": "materials/da-4-2-matrix-transforms.zip",
-   "zipBytes": 24388,
+   "zipBytes": 26419,
    "files": [
+    {
+     "path": "materials/da-4-2-matrix-transforms/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-4-2-matrix-transforms/README.md",
      "name": "README.md",
@@ -1064,8 +1202,14 @@
   "da-4-3": {
    "file": "da-4-3-derivative-gradient",
    "zip": "materials/da-4-3-derivative-gradient.zip",
-   "zipBytes": 19365,
+   "zipBytes": 21400,
    "files": [
+    {
+     "path": "materials/da-4-3-derivative-gradient/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-4-3-derivative-gradient/README.md",
      "name": "README.md",
@@ -1104,8 +1248,14 @@
   "da-5-1": {
    "file": "da-5-1-conditional-bayes",
    "zip": "materials/da-5-1-conditional-bayes.zip",
-   "zipBytes": 20997,
+   "zipBytes": 23028,
    "files": [
+    {
+     "path": "materials/da-5-1-conditional-bayes/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-5-1-conditional-bayes/README.md",
      "name": "README.md",
@@ -1138,8 +1288,14 @@
   "da-5-2": {
    "file": "da-5-2-distributions",
    "zip": "materials/da-5-2-distributions.zip",
-   "zipBytes": 18382,
+   "zipBytes": 20405,
    "files": [
+    {
+     "path": "materials/da-5-2-distributions/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-5-2-distributions/README.md",
      "name": "README.md",
@@ -1172,8 +1328,14 @@
   "da-5-3": {
    "file": "da-5-3-lln-clt",
    "zip": "materials/da-5-3-lln-clt.zip",
-   "zipBytes": 19198,
+   "zipBytes": 21209,
    "files": [
+    {
+     "path": "materials/da-5-3-lln-clt/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-5-3-lln-clt/README.md",
      "name": "README.md",
@@ -1206,8 +1368,14 @@
   "da-6-1": {
    "file": "da-6-1-sampling-bias",
    "zip": "materials/da-6-1-sampling-bias.zip",
-   "zipBytes": 21625,
+   "zipBytes": 23648,
    "files": [
+    {
+     "path": "materials/da-6-1-sampling-bias/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-6-1-sampling-bias/README.md",
      "name": "README.md",
@@ -1240,8 +1408,14 @@
   "da-6-2": {
    "file": "da-6-2-intervals-bootstrap",
    "zip": "materials/da-6-2-intervals-bootstrap.zip",
-   "zipBytes": 22585,
+   "zipBytes": 24620,
    "files": [
+    {
+     "path": "materials/da-6-2-intervals-bootstrap/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-6-2-intervals-bootstrap/README.md",
      "name": "README.md",
@@ -1274,8 +1448,14 @@
   "da-6-3": {
    "file": "da-6-3-p-value",
    "zip": "materials/da-6-3-p-value.zip",
-   "zipBytes": 19037,
+   "zipBytes": 21048,
    "files": [
+    {
+     "path": "materials/da-6-3-p-value/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-6-3-p-value/README.md",
      "name": "README.md",
@@ -1308,8 +1488,14 @@
   "da-6-4": {
    "file": "da-6-4-which-test",
    "zip": "materials/da-6-4-which-test.zip",
-   "zipBytes": 22116,
+   "zipBytes": 24133,
    "files": [
+    {
+     "path": "materials/da-6-4-which-test/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-6-4-which-test/README.md",
      "name": "README.md",
@@ -1343,8 +1529,14 @@
   "da-6-5": {
    "file": "da-6-5-correlation-causation",
    "zip": "materials/da-6-5-correlation-causation.zip",
-   "zipBytes": 29981,
+   "zipBytes": 32020,
    "files": [
+    {
+     "path": "materials/da-6-5-correlation-causation/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-6-5-correlation-causation/README.md",
      "name": "README.md",
@@ -1378,8 +1570,14 @@
   "da-7-1": {
    "file": "da-7-1-first-look",
    "zip": "materials/da-7-1-first-look.zip",
-   "zipBytes": 39940,
+   "zipBytes": 41957,
    "files": [
+    {
+     "path": "materials/da-7-1-first-look/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-7-1-first-look/README.md",
      "name": "README.md",
@@ -1418,8 +1616,14 @@
   "da-7-2": {
    "file": "da-7-2-distributions-outliers",
    "zip": "materials/da-7-2-distributions-outliers.zip",
-   "zipBytes": 24582,
+   "zipBytes": 26623,
    "files": [
+    {
+     "path": "materials/da-7-2-distributions-outliers/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-7-2-distributions-outliers/README.md",
      "name": "README.md",
@@ -1452,8 +1656,14 @@
   "da-7-3": {
    "file": "da-7-3-relationships",
    "zip": "materials/da-7-3-relationships.zip",
-   "zipBytes": 23922,
+   "zipBytes": 25945,
    "files": [
+    {
+     "path": "materials/da-7-3-relationships/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-7-3-relationships/README.md",
      "name": "README.md",
@@ -1486,8 +1696,14 @@
   "da-8-1": {
    "file": "da-8-1-matplotlib-anatomy",
    "zip": "materials/da-8-1-matplotlib-anatomy.zip",
-   "zipBytes": 444395,
+   "zipBytes": 446428,
    "files": [
+    {
+     "path": "materials/da-8-1-matplotlib-anatomy/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-8-1-matplotlib-anatomy/README.md",
      "name": "README.md",
@@ -1515,8 +1731,14 @@
   "da-8-2": {
    "file": "da-8-2-chart-types",
    "zip": "materials/da-8-2-chart-types.zip",
-   "zipBytes": 132559,
+   "zipBytes": 134578,
    "files": [
+    {
+     "path": "materials/da-8-2-chart-types/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-8-2-chart-types/README.md",
      "name": "README.md",
@@ -1549,8 +1771,14 @@
   "da-8-3": {
    "file": "da-8-3-plotly",
    "zip": "materials/da-8-3-plotly.zip",
-   "zipBytes": 35930,
+   "zipBytes": 37939,
    "files": [
+    {
+     "path": "materials/da-8-3-plotly/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-8-3-plotly/README.md",
      "name": "README.md",
@@ -1577,8 +1805,14 @@
   "da-8-4": {
    "file": "da-8-4-chart-argument",
    "zip": "materials/da-8-4-chart-argument.zip",
-   "zipBytes": 190232,
+   "zipBytes": 192257,
    "files": [
+    {
+     "path": "materials/da-8-4-chart-argument/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-8-4-chart-argument/README.md",
      "name": "README.md",
@@ -1611,8 +1845,14 @@
   "da-9-1": {
    "file": "da-9-1-event-model",
    "zip": "materials/da-9-1-event-model.zip",
-   "zipBytes": 21816,
+   "zipBytes": 23835,
    "files": [
+    {
+     "path": "materials/da-9-1-event-model/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-9-1-event-model/README.md",
      "name": "README.md",
@@ -1651,8 +1891,14 @@
   "da-9-2": {
    "file": "da-9-2-funnels",
    "zip": "materials/da-9-2-funnels.zip",
-   "zipBytes": 43829,
+   "zipBytes": 45840,
    "files": [
+    {
+     "path": "materials/da-9-2-funnels/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-9-2-funnels/README.md",
      "name": "README.md",
@@ -1685,8 +1931,14 @@
   "da-9-3": {
    "file": "da-9-3-retention-cohorts",
    "zip": "materials/da-9-3-retention-cohorts.zip",
-   "zipBytes": 32928,
+   "zipBytes": 34959,
    "files": [
+    {
+     "path": "materials/da-9-3-retention-cohorts/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-9-3-retention-cohorts/README.md",
      "name": "README.md",
@@ -1719,8 +1971,14 @@
   "da-9-4": {
    "file": "da-9-4-metric-tree",
    "zip": "materials/da-9-4-metric-tree.zip",
-   "zipBytes": 19606,
+   "zipBytes": 21625,
    "files": [
+    {
+     "path": "materials/da-9-4-metric-tree/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-9-4-metric-tree/README.md",
      "name": "README.md",
@@ -1759,8 +2017,14 @@
   "de-1-1": {
    "file": "de-1-1-order-history",
    "zip": "materials/de-1-1-order-history.zip",
-   "zipBytes": 38927,
+   "zipBytes": 40950,
    "files": [
+    {
+     "path": "materials/de-1-1-order-history/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-1-1-order-history/de-1-1-order-history.md",
      "name": "de-1-1-order-history.md",
@@ -1803,8 +2067,14 @@
   "de-1-2": {
    "file": "de-1-2-first-load",
    "zip": "materials/de-1-2-first-load.zip",
-   "zipBytes": 13827,
+   "zipBytes": 15844,
    "files": [
+    {
+     "path": "materials/de-1-2-first-load/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-1-2-first-load/checks.py",
      "name": "checks.py",
@@ -1847,8 +2117,14 @@
   "de-2-1": {
    "file": "de-2-1-run-options",
    "zip": "materials/de-2-1-run-options.zip",
-   "zipBytes": 11307,
+   "zipBytes": 13326,
    "files": [
+    {
+     "path": "materials/de-2-1-run-options/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-2-1-run-options/daily.py",
      "name": "daily.py",
@@ -1891,8 +2167,14 @@
   "de-3-1": {
    "file": "de-3-1-receipt-lines",
    "zip": "materials/de-3-1-receipt-lines.zip",
-   "zipBytes": 10165,
+   "zipBytes": 12188,
    "files": [
+    {
+     "path": "materials/de-3-1-receipt-lines/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-3-1-receipt-lines/de-3-1-receipt-lines.md",
      "name": "de-3-1-receipt-lines.md",
@@ -1923,8 +2205,14 @@
   "de-6-1": {
    "file": "de-6-1-warehouse-layers",
    "zip": "materials/de-6-1-warehouse-layers.zip",
-   "zipBytes": 11029,
+   "zipBytes": 13058,
    "files": [
+    {
+     "path": "materials/de-6-1-warehouse-layers/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-6-1-warehouse-layers/de-6-1-warehouse-layers.md",
      "name": "de-6-1-warehouse-layers.md",
@@ -1961,8 +2249,14 @@
   "de-10-1": {
    "file": "de-10-1-parquet",
    "zip": "materials/de-10-1-parquet.zip",
-   "zipBytes": 11662,
+   "zipBytes": 13675,
    "files": [
+    {
+     "path": "materials/de-10-1-parquet/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-10-1-parquet/de-10-1-parquet.md",
      "name": "de-10-1-parquet.md",
@@ -2005,8 +2299,14 @@
   "de-2-2": {
    "file": "de-2-2-git-review",
    "zip": "materials/de-2-2-git-review.zip",
-   "zipBytes": 10793,
+   "zipBytes": 12810,
    "files": [
+    {
+     "path": "materials/de-2-2-git-review/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-2-2-git-review/check.py",
      "name": "check.py",
@@ -2055,8 +2355,14 @@
   "de-2-3": {
    "file": "de-2-3-pytest-retry",
    "zip": "materials/de-2-3-pytest-retry.zip",
-   "zipBytes": 11199,
+   "zipBytes": 13220,
    "files": [
+    {
+     "path": "materials/de-2-3-pytest-retry/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-2-3-pytest-retry/de-2-3-pytest-retry.md",
      "name": "de-2-3-pytest-retry.md",
@@ -2105,8 +2411,14 @@
   "de-3-2": {
    "file": "de-3-2-sale-price",
    "zip": "materials/de-3-2-sale-price.zip",
-   "zipBytes": 11659,
+   "zipBytes": 13676,
    "files": [
+    {
+     "path": "materials/de-3-2-sale-price/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-3-2-sale-price/de-3-2-sale-price.md",
      "name": "de-3-2-sale-price.md",
@@ -2143,8 +2455,14 @@
   "de-3-3": {
    "file": "de-3-3-adding-currency",
    "zip": "materials/de-3-3-adding-currency.zip",
-   "zipBytes": 11592,
+   "zipBytes": 13619,
    "files": [
+    {
+     "path": "materials/de-3-3-adding-currency/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-3-3-adding-currency/de-3-3-adding-currency.md",
      "name": "de-3-3-adding-currency.md",
@@ -2181,8 +2499,14 @@
   "de-3-4": {
    "file": "de-3-4-last-vase",
    "zip": "materials/de-3-4-last-vase.zip",
-   "zipBytes": 11110,
+   "zipBytes": 13125,
    "files": [
+    {
+     "path": "materials/de-3-4-last-vase/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-3-4-last-vase/de-3-4-last-vase.md",
      "name": "de-3-4-last-vase.md",
@@ -2219,8 +2543,14 @@
   "de-3-5": {
    "file": "de-3-5-status-trigger",
    "zip": "materials/de-3-5-status-trigger.zip",
-   "zipBytes": 12197,
+   "zipBytes": 14222,
    "files": [
+    {
+     "path": "materials/de-3-5-status-trigger/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-3-5-status-trigger/de-3-5-status-trigger.md",
      "name": "de-3-5-status-trigger.md",
@@ -2263,8 +2593,14 @@
   "de-4-1": {
    "file": "de-4-1-buyer-index",
    "zip": "materials/de-4-1-buyer-index.zip",
-   "zipBytes": 12202,
+   "zipBytes": 14221,
    "files": [
+    {
+     "path": "materials/de-4-1-buyer-index/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-4-1-buyer-index/de-4-1-buyer-index.md",
      "name": "de-4-1-buyer-index.md",
@@ -2307,8 +2643,14 @@
   "de-6-2": {
    "file": "de-6-2-facts-dimensions",
    "zip": "materials/de-6-2-facts-dimensions.zip",
-   "zipBytes": 10332,
+   "zipBytes": 12361,
    "files": [
+    {
+     "path": "materials/de-6-2-facts-dimensions/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-6-2-facts-dimensions/de-6-2-facts-dimensions.md",
      "name": "de-6-2-facts-dimensions.md",
@@ -2339,8 +2681,14 @@
   "de-6-3": {
    "file": "de-6-3-product-history",
    "zip": "materials/de-6-3-product-history.zip",
-   "zipBytes": 10991,
+   "zipBytes": 13018,
    "files": [
+    {
+     "path": "materials/de-6-3-product-history/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-6-3-product-history/de-6-3-product-history.md",
      "name": "de-6-3-product-history.md",
@@ -2377,8 +2725,14 @@
   "de-6-4": {
    "file": "de-6-4-combine-sources",
    "zip": "materials/de-6-4-combine-sources.zip",
-   "zipBytes": 10322,
+   "zipBytes": 12349,
    "files": [
+    {
+     "path": "materials/de-6-4-combine-sources/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-6-4-combine-sources/de-6-4-combine-sources.md",
      "name": "de-6-4-combine-sources.md",
@@ -2409,8 +2763,14 @@
   "de-7-1": {
    "file": "de-7-1-dbt-graph",
    "zip": "materials/de-7-1-dbt-graph.zip",
-   "zipBytes": 11935,
+   "zipBytes": 13950,
    "files": [
+    {
+     "path": "materials/de-7-1-dbt-graph/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-7-1-dbt-graph/de-7-1-dbt-graph.md",
      "name": "de-7-1-dbt-graph.md",
@@ -2453,8 +2813,14 @@
   "de-7-2": {
    "file": "de-7-2-dbt-data-tests",
    "zip": "materials/de-7-2-dbt-data-tests.zip",
-   "zipBytes": 11691,
+   "zipBytes": 13716,
    "files": [
+    {
+     "path": "materials/de-7-2-dbt-data-tests/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-7-2-dbt-data-tests/de-7-2-dbt-data-tests.md",
      "name": "de-7-2-dbt-data-tests.md",
@@ -2497,8 +2863,14 @@
   "de-7-3": {
    "file": "de-7-3-rebuild-dates",
    "zip": "materials/de-7-3-rebuild-dates.zip",
-   "zipBytes": 11755,
+   "zipBytes": 13778,
    "files": [
+    {
+     "path": "materials/de-7-3-rebuild-dates/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-7-3-rebuild-dates/de-7-3-rebuild-dates.md",
      "name": "de-7-3-rebuild-dates.md",
@@ -2541,8 +2913,14 @@
   "de-10-2": {
    "file": "de-10-2-mergetree",
    "zip": "materials/de-10-2-mergetree.zip",
-   "zipBytes": 10974,
+   "zipBytes": 12991,
    "files": [
+    {
+     "path": "materials/de-10-2-mergetree/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-10-2-mergetree/de-10-2-mergetree.md",
      "name": "de-10-2-mergetree.md",
@@ -2579,8 +2957,14 @@
   "de-10-3": {
    "file": "de-10-3-iceberg",
    "zip": "materials/de-10-3-iceberg.zip",
-   "zipBytes": 11169,
+   "zipBytes": 13182,
    "files": [
+    {
+     "path": "materials/de-10-3-iceberg/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-10-3-iceberg/de-10-3-iceberg.md",
      "name": "de-10-3-iceberg.md",
@@ -2617,8 +3001,14 @@
   "de-10-4": {
    "file": "de-10-4-compaction",
    "zip": "materials/de-10-4-compaction.zip",
-   "zipBytes": 11322,
+   "zipBytes": 13341,
    "files": [
+    {
+     "path": "materials/de-10-4-compaction/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-10-4-compaction/de-10-4-compaction.md",
      "name": "de-10-4-compaction.md",
@@ -2655,8 +3045,14 @@
   "de-11-1": {
    "file": "de-11-1-stream-or-batch",
    "zip": "materials/de-11-1-stream-or-batch.zip",
-   "zipBytes": 9866,
+   "zipBytes": 11895,
    "files": [
+    {
+     "path": "materials/de-11-1-stream-or-batch/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-11-1-stream-or-batch/de-11-1-stream-or-batch.md",
      "name": "de-11-1-stream-or-batch.md",
@@ -2687,8 +3083,14 @@
   "de-11-2": {
    "file": "de-11-2-kafka-order",
    "zip": "materials/de-11-2-kafka-order.zip",
-   "zipBytes": 11317,
+   "zipBytes": 13338,
    "files": [
+    {
+     "path": "materials/de-11-2-kafka-order/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-11-2-kafka-order/broker.py",
      "name": "broker.py",
@@ -2725,8 +3127,14 @@
   "de-2-4": {
    "file": "de-2-4-postgres-compose",
    "zip": "materials/de-2-4-postgres-compose.zip",
-   "zipBytes": 22928,
+   "zipBytes": 24957,
    "files": [
+    {
+     "path": "materials/de-2-4-postgres-compose/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-2-4-postgres-compose/check.sql",
      "name": "check.sql",
@@ -2781,8 +3189,14 @@
   "de-4-2": {
    "file": "de-4-2-estimate-vs-actual",
    "zip": "materials/de-4-2-estimate-vs-actual.zip",
-   "zipBytes": 12803,
+   "zipBytes": 14836,
    "files": [
+    {
+     "path": "materials/de-4-2-estimate-vs-actual/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-4-2-estimate-vs-actual/de-4-2-estimate-vs-actual.md",
      "name": "de-4-2-estimate-vs-actual.md",
@@ -2825,8 +3239,14 @@
   "de-7-4": {
    "file": "de-7-4-dbt-release",
    "zip": "materials/de-7-4-dbt-release.zip",
-   "zipBytes": 11801,
+   "zipBytes": 13820,
    "files": [
+    {
+     "path": "materials/de-7-4-dbt-release/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-7-4-dbt-release/de-7-4-dbt-release.md",
      "name": "de-7-4-dbt-release.md",
@@ -2869,8 +3289,14 @@
   "de-11-3": {
    "file": "de-11-3-late-events",
    "zip": "materials/de-11-3-late-events.zip",
-   "zipBytes": 10691,
+   "zipBytes": 12712,
    "files": [
+    {
+     "path": "materials/de-11-3-late-events/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-11-3-late-events/de-11-3-late-events.md",
      "name": "de-11-3-late-events.md",
@@ -2901,8 +3327,14 @@
   "de-4-3": {
    "file": "de-4-3-quarterly-sales",
    "zip": "materials/de-4-3-quarterly-sales.zip",
-   "zipBytes": 12565,
+   "zipBytes": 14592,
    "files": [
+    {
+     "path": "materials/de-4-3-quarterly-sales/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-4-3-quarterly-sales/de-4-3-quarterly-sales.md",
      "name": "de-4-3-quarterly-sales.md",
@@ -2945,8 +3377,14 @@
   "de-4-4": {
    "file": "de-4-4-sqlalchemy-query-count",
    "zip": "materials/de-4-4-sqlalchemy-query-count.zip",
-   "zipBytes": 12775,
+   "zipBytes": 14816,
    "files": [
+    {
+     "path": "materials/de-4-4-sqlalchemy-query-count/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-4-4-sqlalchemy-query-count/de-4-4-sqlalchemy-query-count.md",
      "name": "de-4-4-sqlalchemy-query-count.md",
@@ -2989,8 +3427,14 @@
   "de-5-1": {
    "file": "de-5-1-snapshot-manifest",
    "zip": "materials/de-5-1-snapshot-manifest.zip",
-   "zipBytes": 13111,
+   "zipBytes": 15142,
    "files": [
+    {
+     "path": "materials/de-5-1-snapshot-manifest/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-5-1-snapshot-manifest/de-5-1-snapshot-manifest.md",
      "name": "de-5-1-snapshot-manifest.md",
@@ -3051,8 +3495,14 @@
   "de-5-2": {
    "file": "de-5-2-resumable-api",
    "zip": "materials/de-5-2-resumable-api.zip",
-   "zipBytes": 13678,
+   "zipBytes": 15701,
    "files": [
+    {
+     "path": "materials/de-5-2-resumable-api/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-5-2-resumable-api/client.py",
      "name": "client.py",
@@ -3101,8 +3551,14 @@
   "de-8-1": {
    "file": "de-8-1-airflow-calendar",
    "zip": "materials/de-8-1-airflow-calendar.zip",
-   "zipBytes": 11397,
+   "zipBytes": 13426,
    "files": [
+    {
+     "path": "materials/de-8-1-airflow-calendar/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-8-1-airflow-calendar/calendar_dag.py",
      "name": "calendar_dag.py",
@@ -3145,8 +3601,14 @@
   "de-8-2": {
    "file": "de-8-2-airflow-retries",
    "zip": "materials/de-8-2-airflow-retries.zip",
-   "zipBytes": 11607,
+   "zipBytes": 13634,
    "files": [
+    {
+     "path": "materials/de-8-2-airflow-retries/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-8-2-airflow-retries/check_delivery.py",
      "name": "check_delivery.py",
@@ -3189,8 +3651,14 @@
   "de-8-3": {
    "file": "de-8-3-airflow-backfill",
    "zip": "materials/de-8-3-airflow-backfill.zip",
-   "zipBytes": 11158,
+   "zipBytes": 13187,
    "files": [
+    {
+     "path": "materials/de-8-3-airflow-backfill/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-8-3-airflow-backfill/de-8-3-airflow-backfill.md",
      "name": "de-8-3-airflow-backfill.md",
@@ -3227,8 +3695,14 @@
   "de-8-4": {
    "file": "de-8-4-airflow-files",
    "zip": "materials/de-8-4-airflow-files.zip",
-   "zipBytes": 12180,
+   "zipBytes": 14203,
    "files": [
+    {
+     "path": "materials/de-8-4-airflow-files/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-8-4-airflow-files/check_parts.py",
      "name": "check_parts.py",
@@ -3271,8 +3745,14 @@
   "de-8-5": {
    "file": "de-8-5-dagster-assets",
    "zip": "materials/de-8-5-dagster-assets.zip",
-   "zipBytes": 10906,
+   "zipBytes": 12931,
    "files": [
+    {
+     "path": "materials/de-8-5-dagster-assets/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-8-5-dagster-assets/de-8-5-dagster-assets.md",
      "name": "de-8-5-dagster-assets.md",
@@ -3309,8 +3789,14 @@
   "de-11-4": {
    "file": "de-11-4-flink-state",
    "zip": "materials/de-11-4-flink-state.zip",
-   "zipBytes": 11899,
+   "zipBytes": 13920,
    "files": [
+    {
+     "path": "materials/de-11-4-flink-state/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-11-4-flink-state/de-11-4-flink-state.md",
      "name": "de-11-4-flink-state.md",
@@ -3353,8 +3839,14 @@
   "de-12-1": {
    "file": "de-12-1-chunked-files",
    "zip": "materials/de-12-1-chunked-files.zip",
-   "zipBytes": 11341,
+   "zipBytes": 13366,
    "files": [
+    {
+     "path": "materials/de-12-1-chunked-files/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-12-1-chunked-files/de-12-1-chunked-files.md",
      "name": "de-12-1-chunked-files.md",
@@ -3391,8 +3883,14 @@
   "de-12-2": {
    "file": "de-12-2-spark-plan",
    "zip": "materials/de-12-2-spark-plan.zip",
-   "zipBytes": 12894,
+   "zipBytes": 14913,
    "files": [
+    {
+     "path": "materials/de-12-2-spark-plan/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-12-2-spark-plan/de-12-2-spark-plan.md",
      "name": "de-12-2-spark-plan.md",
@@ -3435,8 +3933,14 @@
   "de-13-1": {
    "file": "de-13-1-view-roles",
    "zip": "materials/de-13-1-view-roles.zip",
-   "zipBytes": 10972,
+   "zipBytes": 12991,
    "files": [
+    {
+     "path": "materials/de-13-1-view-roles/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-13-1-view-roles/access.sql",
      "name": "access.sql",
@@ -3479,8 +3983,14 @@
   "de-13-2": {
    "file": "de-13-2-safe-logs",
    "zip": "materials/de-13-2-safe-logs.zip",
-   "zipBytes": 10577,
+   "zipBytes": 12594,
    "files": [
+    {
+     "path": "materials/de-13-2-safe-logs/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-13-2-safe-logs/audit.csv",
      "name": "audit.csv",
@@ -3517,8 +4027,14 @@
   "de-13-3": {
    "file": "de-13-3-retention",
    "zip": "materials/de-13-3-retention.zip",
-   "zipBytes": 10801,
+   "zipBytes": 12818,
    "files": [
+    {
+     "path": "materials/de-13-3-retention/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-13-3-retention/control.md",
      "name": "control.md",
@@ -3561,8 +4077,14 @@
   "de-13-4": {
    "file": "de-13-4-restore-drill",
    "zip": "materials/de-13-4-restore-drill.zip",
-   "zipBytes": 11905,
+   "zipBytes": 13930,
    "files": [
+    {
+     "path": "materials/de-13-4-restore-drill/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-13-4-restore-drill/de-13-4-restore-drill.md",
      "name": "de-13-4-restore-drill.md",
@@ -3611,8 +4133,14 @@
   "de-5-3": {
    "file": "de-5-3-incremental-load",
    "zip": "materials/de-5-3-incremental-load.zip",
-   "zipBytes": 12234,
+   "zipBytes": 14263,
    "files": [
+    {
+     "path": "materials/de-5-3-incremental-load/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-5-3-incremental-load/de-5-3-incremental-load.md",
      "name": "de-5-3-incremental-load.md",
@@ -3649,8 +4177,14 @@
   "de-12-3": {
    "file": "de-12-3-spark-skew",
    "zip": "materials/de-12-3-spark-skew.zip",
-   "zipBytes": 11902,
+   "zipBytes": 13921,
    "files": [
+    {
+     "path": "materials/de-12-3-spark-skew/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-12-3-spark-skew/de-12-3-spark-skew.md",
      "name": "de-12-3-spark-skew.md",
@@ -3693,8 +4227,14 @@
   "de-5-4": {
    "file": "de-5-4-change-log-delete",
    "zip": "materials/de-5-4-change-log-delete.zip",
-   "zipBytes": 12542,
+   "zipBytes": 14573,
    "files": [
+    {
+     "path": "materials/de-5-4-change-log-delete/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-5-4-change-log-delete/current.json",
      "name": "current.json",
@@ -3737,8 +4277,14 @@
   "de-5-5": {
    "file": "de-5-5-ssis-package",
    "zip": "materials/de-5-5-ssis-package.zip",
-   "zipBytes": 14545,
+   "zipBytes": 16566,
    "files": [
+    {
+     "path": "materials/de-5-5-ssis-package/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-5-5-ssis-package/audit.sql",
      "name": "audit.sql",
@@ -3793,8 +4339,14 @@
   "de-9-1": {
    "file": "de-9-1-delivery-slo",
    "zip": "materials/de-9-1-delivery-slo.zip",
-   "zipBytes": 11463,
+   "zipBytes": 13484,
    "files": [
+    {
+     "path": "materials/de-9-1-delivery-slo/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-9-1-delivery-slo/de-9-1-delivery-slo.md",
      "name": "de-9-1-delivery-slo.md",
@@ -3837,8 +4389,14 @@
   "de-9-2": {
    "file": "de-9-2-supplier-contract",
    "zip": "materials/de-9-2-supplier-contract.zip",
-   "zipBytes": 14140,
+   "zipBytes": 16171,
    "files": [
+    {
+     "path": "materials/de-9-2-supplier-contract/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-9-2-supplier-contract/contract.md",
      "name": "contract.md",
@@ -3899,8 +4457,14 @@
   "de-9-3": {
    "file": "de-9-3-openlineage-history",
    "zip": "materials/de-9-3-openlineage-history.zip",
-   "zipBytes": 11485,
+   "zipBytes": 13520,
    "files": [
+    {
+     "path": "materials/de-9-3-openlineage-history/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-9-3-openlineage-history/de-9-3-openlineage-history.md",
      "name": "de-9-3-openlineage-history.md",
@@ -3937,8 +4501,14 @@
   "de-9-4": {
    "file": "de-9-4-report-recovery",
    "zip": "materials/de-9-4-report-recovery.zip",
-   "zipBytes": 11969,
+   "zipBytes": 13996,
    "files": [
+    {
+     "path": "materials/de-9-4-report-recovery/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-9-4-report-recovery/de-9-4-report-recovery.md",
      "name": "de-9-4-report-recovery.md",
@@ -3975,8 +4545,14 @@
   "de-12-4": {
    "file": "de-12-4-storage-models",
    "zip": "materials/de-12-4-storage-models.zip",
-   "zipBytes": 11663,
+   "zipBytes": 13690,
    "files": [
+    {
+     "path": "materials/de-12-4-storage-models/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-12-4-storage-models/catalog.sql",
      "name": "catalog.sql",
@@ -4013,8 +4589,14 @@
   "de-14-1": {
    "file": "de-14-1-cloud-compute",
    "zip": "materials/de-14-1-cloud-compute.zip",
-   "zipBytes": 12141,
+   "zipBytes": 14166,
    "files": [
+    {
+     "path": "materials/de-14-1-cloud-compute/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-14-1-cloud-compute/de-14-1-cloud-compute.md",
      "name": "de-14-1-cloud-compute.md",
@@ -4057,8 +4639,14 @@
   "de-14-2": {
    "file": "de-14-2-backfill-cost",
    "zip": "materials/de-14-2-backfill-cost.zip",
-   "zipBytes": 10635,
+   "zipBytes": 12660,
    "files": [
+    {
+     "path": "materials/de-14-2-backfill-cost/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-14-2-backfill-cost/de-14-2-backfill-cost.md",
      "name": "de-14-2-backfill-cost.md",
@@ -4095,8 +4683,14 @@
   "de-14-3": {
    "file": "de-14-3-terraform-plan",
    "zip": "materials/de-14-3-terraform-plan.zip",
-   "zipBytes": 12039,
+   "zipBytes": 14066,
    "files": [
+    {
+     "path": "materials/de-14-3-terraform-plan/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-14-3-terraform-plan/check.ps1",
      "name": "check.ps1",
@@ -4145,8 +4739,14 @@
   "de-14-4": {
    "file": "de-14-4-cloud-routes",
    "zip": "materials/de-14-4-cloud-routes.zip",
-   "zipBytes": 12275,
+   "zipBytes": 14298,
    "files": [
+    {
+     "path": "materials/de-14-4-cloud-routes/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-14-4-cloud-routes/bigquery.sql",
      "name": "bigquery.sql",
@@ -4195,8 +4795,14 @@
   "de-15-1": {
    "file": "de-15-1-sales-contract",
    "zip": "materials/de-15-1-sales-contract.zip",
-   "zipBytes": 12981,
+   "zipBytes": 15008,
    "files": [
+    {
+     "path": "materials/de-15-1-sales-contract/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-15-1-sales-contract/contract.md",
      "name": "contract.md",
@@ -4257,8 +4863,14 @@
   "de-15-2": {
    "file": "de-15-2-sales-delivery",
    "zip": "materials/de-15-2-sales-delivery.zip",
-   "zipBytes": 32991,
+   "zipBytes": 36978,
    "files": [
+    {
+     "path": "materials/de-15-2-sales-delivery/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-15-2-sales-delivery/core.py",
      "name": "core.py",
@@ -4328,7 +4940,7 @@
     {
      "path": "materials/de-15-2-sales-delivery/project.zip",
      "name": "project.zip",
-     "bytes": 19854,
+     "bytes": 21861,
      "about": "Полный проект с README, SQL, dbt, Airflow, тестами и протоколом"
     },
     {
@@ -4343,8 +4955,14 @@
   "de-15-3": {
    "file": "de-15-3-sales-recovery",
    "zip": "materials/de-15-3-sales-recovery.zip",
-   "zipBytes": 35226,
+   "zipBytes": 39213,
    "files": [
+    {
+     "path": "materials/de-15-3-sales-recovery/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/de-15-3-sales-recovery/acceptance.md",
      "name": "acceptance.md",
@@ -4426,7 +5044,7 @@
     {
      "path": "materials/de-15-3-sales-recovery/project.zip",
      "name": "project.zip",
-     "bytes": 19854,
+     "bytes": 21861,
      "about": "Полный проект с README, SQL, dbt, Airflow, тестами и протоколом"
     },
     {
@@ -4441,8 +5059,14 @@
   "ml-1-1": {
    "file": "ml-1-1-prediction-time",
    "zip": "materials/ml-1-1-prediction-time.zip",
-   "zipBytes": 11966,
+   "zipBytes": 13993,
    "files": [
+    {
+     "path": "materials/ml-1-1-prediction-time/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-1-1-prediction-time/events.csv",
      "name": "events.csv",
@@ -4497,8 +5121,14 @@
   "ml-1-2": {
    "file": "ml-1-2-delivery-model",
    "zip": "materials/ml-1-2-delivery-model.zip",
-   "zipBytes": 11477,
+   "zipBytes": 13502,
    "files": [
+    {
+     "path": "materials/ml-1-2-delivery-model/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-1-2-delivery-model/example1.py",
      "name": "example1.py",
@@ -4547,8 +5177,14 @@
   "ml-1-3": {
    "file": "ml-1-3-unseen-orders",
    "zip": "materials/ml-1-3-unseen-orders.zip",
-   "zipBytes": 12089,
+   "zipBytes": 14112,
    "files": [
+    {
+     "path": "materials/ml-1-3-unseen-orders/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-1-3-unseen-orders/deliveries.csv",
      "name": "deliveries.csv",
@@ -4603,8 +5239,14 @@
   "ml-2-1": {
    "file": "ml-2-1-one-attempt",
    "zip": "materials/ml-2-1-one-attempt.zip",
-   "zipBytes": 10891,
+   "zipBytes": 12910,
    "files": [
+    {
+     "path": "materials/ml-2-1-one-attempt/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-2-1-one-attempt/answer.md",
      "name": "answer.md",
@@ -4665,8 +5307,14 @@
   "ml-2-2": {
    "file": "ml-2-2-history-at-dispatch",
    "zip": "materials/ml-2-2-history-at-dispatch.zip",
-   "zipBytes": 10242,
+   "zipBytes": 12277,
    "files": [
+    {
+     "path": "materials/ml-2-2-history-at-dispatch/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-2-2-history-at-dispatch/answer.md",
      "name": "answer.md",
@@ -4715,8 +5363,14 @@
   "ml-2-3": {
    "file": "ml-2-3-split-by-deployment",
    "zip": "materials/ml-2-3-split-by-deployment.zip",
-   "zipBytes": 10509,
+   "zipBytes": 12544,
    "files": [
+    {
+     "path": "materials/ml-2-3-split-by-deployment/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-2-3-split-by-deployment/answer.md",
      "name": "answer.md",
@@ -4765,8 +5419,14 @@
   "ml-2-4": {
    "file": "ml-2-4-fit-the-pipeline",
    "zip": "materials/ml-2-4-fit-the-pipeline.zip",
-   "zipBytes": 11103,
+   "zipBytes": 13132,
    "files": [
+    {
+     "path": "materials/ml-2-4-fit-the-pipeline/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-2-4-fit-the-pipeline/answer.md",
      "name": "answer.md",
@@ -4821,8 +5481,14 @@
   "ml-3-1": {
    "file": "ml-3-1-minutes-per-kilometre",
    "zip": "materials/ml-3-1-minutes-per-kilometre.zip",
-   "zipBytes": 10084,
+   "zipBytes": 12123,
    "files": [
+    {
+     "path": "materials/ml-3-1-minutes-per-kilometre/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-3-1-minutes-per-kilometre/answer.md",
      "name": "answer.md",
@@ -4877,8 +5543,14 @@
   "ml-5-1": {
    "file": "ml-5-1-first-split",
    "zip": "materials/ml-5-1-first-split.zip",
-   "zipBytes": 10240,
+   "zipBytes": 12259,
    "files": [
+    {
+     "path": "materials/ml-5-1-first-split/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-5-1-first-split/answer.md",
      "name": "answer.md",
@@ -4933,8 +5605,14 @@
   "ml-5-2": {
    "file": "ml-5-2-forest-votes",
    "zip": "materials/ml-5-2-forest-votes.zip",
-   "zipBytes": 14037,
+   "zipBytes": 16058,
    "files": [
+    {
+     "path": "materials/ml-5-2-forest-votes/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-5-2-forest-votes/answer.md",
      "name": "answer.md",
@@ -4995,8 +5673,14 @@
   "ml-5-3": {
    "file": "ml-5-3-residual-trees",
    "zip": "materials/ml-5-3-residual-trees.zip",
-   "zipBytes": 10727,
+   "zipBytes": 12752,
    "files": [
+    {
+     "path": "materials/ml-5-3-residual-trees/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-5-3-residual-trees/answer.md",
      "name": "answer.md",
@@ -5051,8 +5735,14 @@
   "ml-6-1": {
    "file": "ml-6-1-district-errors",
    "zip": "materials/ml-6-1-district-errors.zip",
-   "zipBytes": 10476,
+   "zipBytes": 12503,
    "files": [
+    {
+     "path": "materials/ml-6-1-district-errors/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-6-1-district-errors/answer.md",
      "name": "answer.md",
@@ -5107,8 +5797,14 @@
   "ml-6-2": {
    "file": "ml-6-2-paired-bootstrap",
    "zip": "materials/ml-6-2-paired-bootstrap.zip",
-   "zipBytes": 10595,
+   "zipBytes": 12624,
    "files": [
+    {
+     "path": "materials/ml-6-2-paired-bootstrap/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-6-2-paired-bootstrap/answer.md",
      "name": "answer.md",
@@ -5163,8 +5859,14 @@
   "ml-6-3": {
    "file": "ml-6-3-feature-effects",
    "zip": "materials/ml-6-3-feature-effects.zip",
-   "zipBytes": 10263,
+   "zipBytes": 12290,
    "files": [
+    {
+     "path": "materials/ml-6-3-feature-effects/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-6-3-feature-effects/answer.md",
      "name": "answer.md",
@@ -5219,8 +5921,14 @@
   "ml-6-4": {
    "file": "ml-6-4-delivery-window",
    "zip": "materials/ml-6-4-delivery-window.zip",
-   "zipBytes": 10509,
+   "zipBytes": 12536,
    "files": [
+    {
+     "path": "materials/ml-6-4-delivery-window/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-6-4-delivery-window/answer.md",
      "name": "answer.md",
@@ -5275,8 +5983,14 @@
   "ml-7-1": {
    "file": "ml-7-1-kmeans-zones",
    "zip": "materials/ml-7-1-kmeans-zones.zip",
-   "zipBytes": 10044,
+   "zipBytes": 12065,
    "files": [
+    {
+     "path": "materials/ml-7-1-kmeans-zones/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-7-1-kmeans-zones/answer.md",
      "name": "answer.md",
@@ -5331,8 +6045,14 @@
   "ml-7-2": {
    "file": "ml-7-2-roads-dbscan",
    "zip": "materials/ml-7-2-roads-dbscan.zip",
-   "zipBytes": 10004,
+   "zipBytes": 12025,
    "files": [
+    {
+     "path": "materials/ml-7-2-roads-dbscan/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-7-2-roads-dbscan/answer.md",
      "name": "answer.md",
@@ -5387,8 +6107,14 @@
   "ml-10-1": {
    "file": "ml-10-1-relay-neurons",
    "zip": "materials/ml-10-1-relay-neurons.zip",
-   "zipBytes": 9943,
+   "zipBytes": 11968,
    "files": [
+    {
+     "path": "materials/ml-10-1-relay-neurons/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-10-1-relay-neurons/answer.md",
      "name": "answer.md",
@@ -5443,8 +6169,14 @@
   "ml-10-2": {
    "file": "ml-10-2-backward-step",
    "zip": "materials/ml-10-2-backward-step.zip",
-   "zipBytes": 10247,
+   "zipBytes": 12272,
    "files": [
+    {
+     "path": "materials/ml-10-2-backward-step/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-10-2-backward-step/answer.md",
      "name": "answer.md",
@@ -5499,8 +6231,14 @@
   "ml-10-3": {
    "file": "ml-10-3-batch-loop",
    "zip": "materials/ml-10-3-batch-loop.zip",
-   "zipBytes": 10950,
+   "zipBytes": 12969,
    "files": [
+    {
+     "path": "materials/ml-10-3-batch-loop/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-10-3-batch-loop/answer.md",
      "name": "answer.md",
@@ -5561,8 +6299,14 @@
   "ml-10-4": {
    "file": "ml-10-4-restore-network",
    "zip": "materials/ml-10-4-restore-network.zip",
-   "zipBytes": 11771,
+   "zipBytes": 13800,
    "files": [
+    {
+     "path": "materials/ml-10-4-restore-network/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-10-4-restore-network/answer.md",
      "name": "answer.md",
@@ -5623,8 +6367,14 @@
   "ml-10-5": {
    "file": "ml-10-5-reuse-features",
    "zip": "materials/ml-10-5-reuse-features.zip",
-   "zipBytes": 11264,
+   "zipBytes": 13291,
    "files": [
+    {
+     "path": "materials/ml-10-5-reuse-features/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-10-5-reuse-features/answer.md",
      "name": "answer.md",
@@ -5685,8 +6435,14 @@
   "ml-3-2": {
    "file": "ml-3-2-cost-of-a-minute",
    "zip": "materials/ml-3-2-cost-of-a-minute.zip",
-   "zipBytes": 10359,
+   "zipBytes": 12388,
    "files": [
+    {
+     "path": "materials/ml-3-2-cost-of-a-minute/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-3-2-cost-of-a-minute/answer.md",
      "name": "answer.md",
@@ -5735,8 +6491,14 @@
   "ml-3-3": {
    "file": "ml-3-3-gradient-steps",
    "zip": "materials/ml-3-3-gradient-steps.zip",
-   "zipBytes": 10545,
+   "zipBytes": 12570,
    "files": [
+    {
+     "path": "materials/ml-3-3-gradient-steps/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-3-3-gradient-steps/answer.md",
      "name": "answer.md",
@@ -5791,8 +6553,14 @@
   "ml-3-4": {
    "file": "ml-3-4-complexity-and-penalties",
    "zip": "materials/ml-3-4-complexity-and-penalties.zip",
-   "zipBytes": 11812,
+   "zipBytes": 13857,
    "files": [
+    {
+     "path": "materials/ml-3-4-complexity-and-penalties/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-3-4-complexity-and-penalties/answer.md",
      "name": "answer.md",
@@ -5847,8 +6615,14 @@
   "ml-5-4": {
    "file": "ml-5-4-districts",
    "zip": "materials/ml-5-4-districts.zip",
-   "zipBytes": 14592,
+   "zipBytes": 16607,
    "files": [
+    {
+     "path": "materials/ml-5-4-districts/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-5-4-districts/answer.md",
      "name": "answer.md",
@@ -5909,8 +6683,14 @@
   "ml-5-5": {
    "file": "ml-5-5-selection",
    "zip": "materials/ml-5-5-selection.zip",
-   "zipBytes": 15724,
+   "zipBytes": 17739,
    "files": [
+    {
+     "path": "materials/ml-5-5-selection/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-5-5-selection/answer.md",
      "name": "answer.md",
@@ -5983,8 +6763,14 @@
   "ml-7-3": {
    "file": "ml-7-3-anomaly-queue",
    "zip": "materials/ml-7-3-anomaly-queue.zip",
-   "zipBytes": 11471,
+   "zipBytes": 13494,
    "files": [
+    {
+     "path": "materials/ml-7-3-anomaly-queue/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-7-3-anomaly-queue/answer.md",
      "name": "answer.md",
@@ -6051,8 +6837,14 @@
   "ml-7-4": {
    "file": "ml-7-4-projection-neighbours",
    "zip": "materials/ml-7-4-projection-neighbours.zip",
-   "zipBytes": 14996,
+   "zipBytes": 17035,
    "files": [
+    {
+     "path": "materials/ml-7-4-projection-neighbours/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-7-4-projection-neighbours/answer.md",
      "name": "answer.md",
@@ -6149,8 +6941,14 @@
   "ml-11-1": {
    "file": "ml-11-1-ticket-vocabulary",
    "zip": "materials/ml-11-1-ticket-vocabulary.zip",
-   "zipBytes": 11529,
+   "zipBytes": 13562,
    "files": [
+    {
+     "path": "materials/ml-11-1-ticket-vocabulary/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-11-1-ticket-vocabulary/answer.md",
      "name": "answer.md",
@@ -6205,8 +7003,14 @@
   "ml-11-2": {
    "file": "ml-11-2-role-vectors",
    "zip": "materials/ml-11-2-role-vectors.zip",
-   "zipBytes": 10364,
+   "zipBytes": 12387,
    "files": [
+    {
+     "path": "materials/ml-11-2-role-vectors/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-11-2-role-vectors/answer.md",
      "name": "answer.md",
@@ -6261,8 +7065,14 @@
   "ml-11-3": {
    "file": "ml-11-3-long-memory",
    "zip": "materials/ml-11-3-long-memory.zip",
-   "zipBytes": 11042,
+   "zipBytes": 13063,
    "files": [
+    {
+     "path": "materials/ml-11-3-long-memory/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-11-3-long-memory/answer.md",
      "name": "answer.md",
@@ -6323,8 +7133,14 @@
   "ml-11-4": {
    "file": "ml-11-4-attention-row",
    "zip": "materials/ml-11-4-attention-row.zip",
-   "zipBytes": 10401,
+   "zipBytes": 12426,
    "files": [
+    {
+     "path": "materials/ml-11-4-attention-row/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-11-4-attention-row/answer.md",
      "name": "answer.md",
@@ -6379,8 +7195,14 @@
   "ml-3-5": {
    "file": "ml-3-5-support-vectors",
    "zip": "materials/ml-3-5-support-vectors.zip",
-   "zipBytes": 10908,
+   "zipBytes": 12935,
    "files": [
+    {
+     "path": "materials/ml-3-5-support-vectors/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-3-5-support-vectors/answer.md",
      "name": "answer.md",
@@ -6435,8 +7257,14 @@
   "ml-4-1": {
    "file": "ml-4-1-probability-of-delay",
    "zip": "materials/ml-4-1-probability-of-delay.zip",
-   "zipBytes": 10470,
+   "zipBytes": 12507,
    "files": [
+    {
+     "path": "materials/ml-4-1-probability-of-delay/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-4-1-probability-of-delay/answer.md",
      "name": "answer.md",
@@ -6491,8 +7319,14 @@
   "ml-8-1": {
    "file": "ml-8-1-hourly-demand",
    "zip": "materials/ml-8-1-hourly-demand.zip",
-   "zipBytes": 11300,
+   "zipBytes": 13323,
    "files": [
+    {
+     "path": "materials/ml-8-1-hourly-demand/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-8-1-hourly-demand/answer.md",
      "name": "answer.md",
@@ -6547,8 +7381,14 @@
   "ml-8-2": {
    "file": "ml-8-2-smoothing-demand",
    "zip": "materials/ml-8-2-smoothing-demand.zip",
-   "zipBytes": 10183,
+   "zipBytes": 12212,
    "files": [
+    {
+     "path": "materials/ml-8-2-smoothing-demand/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-8-2-smoothing-demand/answer.md",
      "name": "answer.md",
@@ -6597,8 +7437,14 @@
   "ml-8-3": {
    "file": "ml-8-3-schedule-features",
    "zip": "materials/ml-8-3-schedule-features.zip",
-   "zipBytes": 11516,
+   "zipBytes": 13547,
    "files": [
+    {
+     "path": "materials/ml-8-3-schedule-features/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-8-3-schedule-features/answer.md",
      "name": "answer.md",
@@ -6653,8 +7499,14 @@
   "ml-11-5": {
    "file": "ml-11-5-ticket-encoder",
    "zip": "materials/ml-11-5-ticket-encoder.zip",
-   "zipBytes": 12767,
+   "zipBytes": 14794,
    "files": [
+    {
+     "path": "materials/ml-11-5-ticket-encoder/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-11-5-ticket-encoder/answer.md",
      "name": "answer.md",
@@ -6727,8 +7579,14 @@
   "ml-14-1": {
    "file": "ml-14-1-repeat-run",
    "zip": "materials/ml-14-1-repeat-run.zip",
-   "zipBytes": 11230,
+   "zipBytes": 13249,
    "files": [
+    {
+     "path": "materials/ml-14-1-repeat-run/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-14-1-repeat-run/a.csv",
      "name": "a.csv",
@@ -6795,8 +7653,14 @@
   "ml-4-2": {
    "file": "ml-4-2-which-delays-were-missed",
    "zip": "materials/ml-4-2-which-delays-were-missed.zip",
-   "zipBytes": 11381,
+   "zipBytes": 13426,
    "files": [
+    {
+     "path": "materials/ml-4-2-which-delays-were-missed/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-4-2-which-delays-were-missed/alerts.csv",
      "name": "alerts.csv",
@@ -6851,8 +7715,14 @@
   "ml-8-4": {
    "file": "ml-8-4-rolling-shifts",
    "zip": "materials/ml-8-4-rolling-shifts.zip",
-   "zipBytes": 10603,
+   "zipBytes": 12628,
    "files": [
+    {
+     "path": "materials/ml-8-4-rolling-shifts/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-8-4-rolling-shifts/answer.md",
      "name": "answer.md",
@@ -6907,8 +7777,14 @@
   "ml-9-1": {
    "file": "ml-9-1-missing-interactions",
    "zip": "materials/ml-9-1-missing-interactions.zip",
-   "zipBytes": 10957,
+   "zipBytes": 12994,
    "files": [
+    {
+     "path": "materials/ml-9-1-missing-interactions/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-9-1-missing-interactions/answer.md",
      "name": "answer.md",
@@ -6969,8 +7845,14 @@
   "ml-12-1": {
    "file": "ml-12-1-fold-filter",
    "zip": "materials/ml-12-1-fold-filter.zip",
-   "zipBytes": 10459,
+   "zipBytes": 12480,
    "files": [
+    {
+     "path": "materials/ml-12-1-fold-filter/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-12-1-fold-filter/answer.md",
      "name": "answer.md",
@@ -7025,8 +7907,14 @@
   "ml-12-2": {
    "file": "ml-12-2-parcel-split",
    "zip": "materials/ml-12-2-parcel-split.zip",
-   "zipBytes": 11766,
+   "zipBytes": 13789,
    "files": [
+    {
+     "path": "materials/ml-12-2-parcel-split/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-12-2-parcel-split/answer.md",
      "name": "answer.md",
@@ -7087,8 +7975,14 @@
   "ml-14-2": {
    "file": "ml-14-2-serving",
    "zip": "materials/ml-14-2-serving.zip",
-   "zipBytes": 11418,
+   "zipBytes": 13431,
    "files": [
+    {
+     "path": "materials/ml-14-2-serving/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-14-2-serving/answer.md",
      "name": "answer.md",
@@ -7149,8 +8043,14 @@
   "ml-14-3": {
    "file": "ml-14-3-delayed-monitoring",
    "zip": "materials/ml-14-3-delayed-monitoring.zip",
-   "zipBytes": 10737,
+   "zipBytes": 12772,
    "files": [
+    {
+     "path": "materials/ml-14-3-delayed-monitoring/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-14-3-delayed-monitoring/answer.md",
      "name": "answer.md",
@@ -7205,8 +8105,14 @@
   "ml-4-3": {
    "file": "ml-4-3-call-queue",
    "zip": "materials/ml-4-3-call-queue.zip",
-   "zipBytes": 10643,
+   "zipBytes": 12660,
    "files": [
+    {
+     "path": "materials/ml-4-3-call-queue/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-4-3-call-queue/answer.md",
      "name": "answer.md",
@@ -7255,8 +8161,14 @@
   "ml-4-4": {
    "file": "ml-4-4-reliability-of-risk",
    "zip": "materials/ml-4-4-reliability-of-risk.zip",
-   "zipBytes": 10954,
+   "zipBytes": 12989,
    "files": [
+    {
+     "path": "materials/ml-4-4-reliability-of-risk/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-4-4-reliability-of-risk/answer.md",
      "name": "answer.md",
@@ -7311,8 +8223,14 @@
   "ml-9-2": {
    "file": "ml-9-2-item-candidates",
    "zip": "materials/ml-9-2-item-candidates.zip",
-   "zipBytes": 10852,
+   "zipBytes": 12879,
    "files": [
+    {
+     "path": "materials/ml-9-2-item-candidates/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-9-2-item-candidates/answer.md",
      "name": "answer.md",
@@ -7373,8 +8291,14 @@
   "ml-9-3": {
    "file": "ml-9-3-latent-ranking",
    "zip": "materials/ml-9-3-latent-ranking.zip",
-   "zipBytes": 10640,
+   "zipBytes": 12665,
    "files": [
+    {
+     "path": "materials/ml-9-3-latent-ranking/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-9-3-latent-ranking/answer.md",
      "name": "answer.md",
@@ -7429,8 +8353,14 @@
   "ml-12-3": {
    "file": "ml-12-3-defect-overlap",
    "zip": "materials/ml-12-3-defect-overlap.zip",
-   "zipBytes": 10432,
+   "zipBytes": 12459,
    "files": [
+    {
+     "path": "materials/ml-12-3-defect-overlap/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-12-3-defect-overlap/answer.md",
      "name": "answer.md",
@@ -7491,8 +8421,14 @@
   "ml-12-4": {
    "file": "ml-12-4-conveyor-frames",
    "zip": "materials/ml-12-4-conveyor-frames.zip",
-   "zipBytes": 10164,
+   "zipBytes": 12193,
    "files": [
+    {
+     "path": "materials/ml-12-4-conveyor-frames/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-12-4-conveyor-frames/answer.md",
      "name": "answer.md",
@@ -7547,8 +8483,14 @@
   "ml-13-1": {
    "file": "ml-13-1-window-spectrum",
    "zip": "materials/ml-13-1-window-spectrum.zip",
-   "zipBytes": 10732,
+   "zipBytes": 12761,
    "files": [
+    {
+     "path": "materials/ml-13-1-window-spectrum/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-13-1-window-spectrum/answer.md",
      "name": "answer.md",
@@ -7603,8 +8545,14 @@
   "ml-14-4": {
    "file": "ml-14-4-launch-test",
    "zip": "materials/ml-14-4-launch-test.zip",
-   "zipBytes": 10260,
+   "zipBytes": 12281,
    "files": [
+    {
+     "path": "materials/ml-14-4-launch-test/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-14-4-launch-test/answer.md",
      "name": "answer.md",
@@ -7653,8 +8601,14 @@
   "ml-4-5": {
    "file": "ml-4-5-rare-delays",
    "zip": "materials/ml-4-5-rare-delays.zip",
-   "zipBytes": 12726,
+   "zipBytes": 14745,
    "files": [
+    {
+     "path": "materials/ml-4-5-rare-delays/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-4-5-rare-delays/answer.md",
      "name": "answer.md",
@@ -7709,8 +8663,14 @@
   "ml-9-4": {
    "file": "ml-9-4-shelf-ranking-metrics",
    "zip": "materials/ml-9-4-shelf-ranking-metrics.zip",
-   "zipBytes": 11078,
+   "zipBytes": 13117,
    "files": [
+    {
+     "path": "materials/ml-9-4-shelf-ranking-metrics/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-9-4-shelf-ranking-metrics/answer.md",
      "name": "answer.md",
@@ -7759,8 +8719,14 @@
   "ml-13-2": {
    "file": "ml-13-2-device-split",
    "zip": "materials/ml-13-2-device-split.zip",
-   "zipBytes": 10949,
+   "zipBytes": 12972,
    "files": [
+    {
+     "path": "materials/ml-13-2-device-split/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-13-2-device-split/answer.md",
      "name": "answer.md",
@@ -7821,8 +8787,14 @@
   "ml-13-3": {
    "file": "ml-13-3-order-transcript",
    "zip": "materials/ml-13-3-order-transcript.zip",
-   "zipBytes": 11509,
+   "zipBytes": 13540,
    "files": [
+    {
+     "path": "materials/ml-13-3-order-transcript/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-13-3-order-transcript/answer.md",
      "name": "answer.md",
@@ -7877,8 +8849,14 @@
   "ml-14-5": {
    "file": "ml-14-5-serving-budget",
    "zip": "materials/ml-14-5-serving-budget.zip",
-   "zipBytes": 10827,
+   "zipBytes": 12854,
    "files": [
+    {
+     "path": "materials/ml-14-5-serving-budget/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-14-5-serving-budget/answer.md",
      "name": "answer.md",
@@ -7933,8 +8911,14 @@
   "ml-14-6": {
    "file": "ml-14-6-rollback",
    "zip": "materials/ml-14-6-rollback.zip",
-   "zipBytes": 11639,
+   "zipBytes": 13654,
    "files": [
+    {
+     "path": "materials/ml-14-6-rollback/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-14-6-rollback/answer.md",
      "name": "answer.md",
@@ -8001,8 +8985,14 @@
   "ml-15-1": {
    "file": "ml-15-1-project-contract",
    "zip": "materials/ml-15-1-project-contract.zip",
-   "zipBytes": 15473,
+   "zipBytes": 17504,
    "files": [
+    {
+     "path": "materials/ml-15-1-project-contract/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-15-1-project-contract/answer.md",
      "name": "answer.md",
@@ -8069,8 +9059,14 @@
   "ml-15-2": {
    "file": "ml-15-2-project-defense",
    "zip": "materials/ml-15-2-project-defense.zip",
-   "zipBytes": 20297,
+   "zipBytes": 22326,
    "files": [
+    {
+     "path": "materials/ml-15-2-project-defense/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-15-2-project-defense/answer.md",
      "name": "answer.md",
@@ -8179,8 +9175,14 @@
   "ml-15-3": {
    "file": "ml-15-3-project-failure",
    "zip": "materials/ml-15-3-project-failure.zip",
-   "zipBytes": 15039,
+   "zipBytes": 17068,
    "files": [
+    {
+     "path": "materials/ml-15-3-project-failure/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ml-15-3-project-failure/answer.md",
      "name": "answer.md",
@@ -8259,8 +9261,14 @@
   "bi-1-1": {
    "file": "bi-1-1-sales-snapshot",
    "zip": "materials/bi-1-1-sales-snapshot.zip",
-   "zipBytes": 9715,
+   "zipBytes": 11740,
    "files": [
+    {
+     "path": "materials/bi-1-1-sales-snapshot/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-1-1-sales-snapshot/bi-1-1-sales-snapshot.md",
      "name": "bi-1-1-sales-snapshot.md",
@@ -8315,8 +9323,14 @@
   "bi-1-2": {
    "file": "bi-1-2-sales-changes",
    "zip": "materials/bi-1-2-sales-changes.zip",
-   "zipBytes": 9739,
+   "zipBytes": 11762,
    "files": [
+    {
+     "path": "materials/bi-1-2-sales-changes/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-1-2-sales-changes/bi-1-2-sales-changes.md",
      "name": "bi-1-2-sales-changes.md",
@@ -8365,8 +9379,14 @@
   "bi-1-3": {
    "file": "bi-1-3-paid-share",
    "zip": "materials/bi-1-3-paid-share.zip",
-   "zipBytes": 9223,
+   "zipBytes": 11240,
    "files": [
+    {
+     "path": "materials/bi-1-3-paid-share/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-1-3-paid-share/bi-1-3-paid-share.md",
      "name": "bi-1-3-paid-share.md",
@@ -8415,8 +9435,14 @@
   "bi-2-1": {
    "file": "bi-2-1-position-length-area",
    "zip": "materials/bi-2-1-position-length-area.zip",
-   "zipBytes": 7890,
+   "zipBytes": 9927,
    "files": [
+    {
+     "path": "materials/bi-2-1-position-length-area/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-2-1-position-length-area/bi-2-1-position-length-area.md",
      "name": "bi-2-1-position-length-area.md",
@@ -8459,8 +9485,14 @@
   "bi-2-2": {
    "file": "bi-2-2-axis-baseline",
    "zip": "materials/bi-2-2-axis-baseline.zip",
-   "zipBytes": 7518,
+   "zipBytes": 9541,
    "files": [
+    {
+     "path": "materials/bi-2-2-axis-baseline/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-2-2-axis-baseline/bi-2-2-axis-baseline.md",
      "name": "bi-2-2-axis-baseline.md",
@@ -8503,8 +9535,14 @@
   "bi-2-3": {
    "file": "bi-2-3-sorting-and-spacing",
    "zip": "materials/bi-2-3-sorting-and-spacing.zip",
-   "zipBytes": 8133,
+   "zipBytes": 10168,
    "files": [
+    {
+     "path": "materials/bi-2-3-sorting-and-spacing/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-2-3-sorting-and-spacing/bi-2-3-sorting-and-spacing.md",
      "name": "bi-2-3-sorting-and-spacing.md",
@@ -8553,8 +9591,14 @@
   "bi-2-4": {
    "file": "bi-2-4-color-and-labels",
    "zip": "materials/bi-2-4-color-and-labels.zip",
-   "zipBytes": 7736,
+   "zipBytes": 9765,
    "files": [
+    {
+     "path": "materials/bi-2-4-color-and-labels/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-2-4-color-and-labels/bi-2-4-color-and-labels.md",
      "name": "bi-2-4-color-and-labels.md",
@@ -8597,8 +9641,14 @@
   "bi-5-1": {
    "file": "bi-5-1-evidence-in-titles",
    "zip": "materials/bi-5-1-evidence-in-titles.zip",
-   "zipBytes": 7958,
+   "zipBytes": 9991,
    "files": [
+    {
+     "path": "materials/bi-5-1-evidence-in-titles/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-5-1-evidence-in-titles/bi-5-1-evidence-in-titles.md",
      "name": "bi-5-1-evidence-in-titles.md",
@@ -8641,8 +9691,14 @@
   "bi-5-2": {
    "file": "bi-5-2-rounding-and-units",
    "zip": "materials/bi-5-2-rounding-and-units.zip",
-   "zipBytes": 8268,
+   "zipBytes": 10301,
    "files": [
+    {
+     "path": "materials/bi-5-2-rounding-and-units/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-5-2-rounding-and-units/bi-5-2-rounding-and-units.md",
      "name": "bi-5-2-rounding-and-units.md",
@@ -8691,8 +9747,14 @@
   "bi-5-3": {
    "file": "bi-5-3-focus-and-context",
    "zip": "materials/bi-5-3-focus-and-context.zip",
-   "zipBytes": 7834,
+   "zipBytes": 9865,
    "files": [
+    {
+     "path": "materials/bi-5-3-focus-and-context/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-5-3-focus-and-context/bi-5-3-focus-and-context.md",
      "name": "bi-5-3-focus-and-context.md",
@@ -8735,8 +9797,14 @@
   "bi-5-4": {
    "file": "bi-5-4-maps-and-rankings",
    "zip": "materials/bi-5-4-maps-and-rankings.zip",
-   "zipBytes": 8359,
+   "zipBytes": 10390,
    "files": [
+    {
+     "path": "materials/bi-5-4-maps-and-rankings/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-5-4-maps-and-rankings/areas.csv",
      "name": "areas.csv",
@@ -8779,8 +9847,14 @@
   "bi-8-1": {
    "file": "bi-8-1-filter-scope",
    "zip": "materials/bi-8-1-filter-scope.zip",
-   "zipBytes": 7591,
+   "zipBytes": 9612,
    "files": [
+    {
+     "path": "materials/bi-8-1-filter-scope/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-8-1-filter-scope/bi-8-1-filter-scope.md",
      "name": "bi-8-1-filter-scope.md",
@@ -8823,8 +9897,14 @@
   "bi-8-2": {
    "file": "bi-8-2-share-denominator",
    "zip": "materials/bi-8-2-share-denominator.zip",
-   "zipBytes": 8126,
+   "zipBytes": 10157,
    "files": [
+    {
+     "path": "materials/bi-8-2-share-denominator/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-8-2-share-denominator/bi-8-2-share-denominator.md",
      "name": "bi-8-2-share-denominator.md",
@@ -8867,8 +9947,14 @@
   "bi-8-3": {
    "file": "bi-8-3-drill-through",
    "zip": "materials/bi-8-3-drill-through.zip",
-   "zipBytes": 8386,
+   "zipBytes": 10409,
    "files": [
+    {
+     "path": "materials/bi-8-3-drill-through/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-8-3-drill-through/bi-8-3-drill-through.md",
      "name": "bi-8-3-drill-through.md",
@@ -8911,8 +9997,14 @@
   "bi-8-4": {
    "file": "bi-8-4-scenario-parameter",
    "zip": "materials/bi-8-4-scenario-parameter.zip",
-   "zipBytes": 7610,
+   "zipBytes": 9643,
    "files": [
+    {
+     "path": "materials/bi-8-4-scenario-parameter/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-8-4-scenario-parameter/bi-8-4-scenario-parameter.md",
      "name": "bi-8-4-scenario-parameter.md",
@@ -8955,8 +10047,14 @@
   "bi-3-1": {
    "file": "bi-3-1-table-or-chart",
    "zip": "materials/bi-3-1-table-or-chart.zip",
-   "zipBytes": 7662,
+   "zipBytes": 9687,
    "files": [
+    {
+     "path": "materials/bi-3-1-table-or-chart/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-3-1-table-or-chart/bi-3-1-table-or-chart.md",
      "name": "bi-3-1-table-or-chart.md",
@@ -8999,8 +10097,14 @@
   "bi-3-2": {
    "file": "bi-3-2-calendar-and-measures",
    "zip": "materials/bi-3-2-calendar-and-measures.zip",
-   "zipBytes": 7922,
+   "zipBytes": 9961,
    "files": [
+    {
+     "path": "materials/bi-3-2-calendar-and-measures/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-3-2-calendar-and-measures/bi-3-2-calendar-and-measures.md",
      "name": "bi-3-2-calendar-and-measures.md",
@@ -9043,8 +10147,14 @@
   "bi-3-3": {
    "file": "bi-3-3-parts-and-totals",
    "zip": "materials/bi-3-3-parts-and-totals.zip",
-   "zipBytes": 7750,
+   "zipBytes": 9779,
    "files": [
+    {
+     "path": "materials/bi-3-3-parts-and-totals/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-3-3-parts-and-totals/bi-3-3-parts-and-totals.md",
      "name": "bi-3-3-parts-and-totals.md",
@@ -9087,8 +10197,14 @@
   "bi-3-4": {
    "file": "bi-3-4-distribution-and-tails",
    "zip": "materials/bi-3-4-distribution-and-tails.zip",
-   "zipBytes": 7786,
+   "zipBytes": 9827,
    "files": [
+    {
+     "path": "materials/bi-3-4-distribution-and-tails/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-3-4-distribution-and-tails/bi-3-4-distribution-and-tails.md",
      "name": "bi-3-4-distribution-and-tails.md",
@@ -9131,8 +10247,14 @@
   "bi-3-5": {
    "file": "bi-3-5-scatter-and-groups",
    "zip": "materials/bi-3-5-scatter-and-groups.zip",
-   "zipBytes": 8501,
+   "zipBytes": 10534,
    "files": [
+    {
+     "path": "materials/bi-3-5-scatter-and-groups/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-3-5-scatter-and-groups/bi-3-5-scatter-and-groups.md",
      "name": "bi-3-5-scatter-and-groups.md",
@@ -9175,8 +10297,14 @@
   "bi-6-1": {
    "file": "bi-6-1-from-checkout-to-report",
    "zip": "materials/bi-6-1-from-checkout-to-report.zip",
-   "zipBytes": 8606,
+   "zipBytes": 10649,
    "files": [
+    {
+     "path": "materials/bi-6-1-from-checkout-to-report/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-6-1-from-checkout-to-report/bi-6-1-from-checkout-to-report.md",
      "name": "bi-6-1-from-checkout-to-report.md",
@@ -9225,8 +10353,14 @@
   "bi-6-2": {
    "file": "bi-6-2-one-row-one-grain",
    "zip": "materials/bi-6-2-one-row-one-grain.zip",
-   "zipBytes": 8391,
+   "zipBytes": 10422,
    "files": [
+    {
+     "path": "materials/bi-6-2-one-row-one-grain/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-6-2-one-row-one-grain/bi-6-2-one-row-one-grain.md",
      "name": "bi-6-2-one-row-one-grain.md",
@@ -9281,8 +10415,14 @@
   "bi-6-3": {
    "file": "bi-6-3-facts-and-dimensions",
    "zip": "materials/bi-6-3-facts-and-dimensions.zip",
-   "zipBytes": 9002,
+   "zipBytes": 11039,
    "files": [
+    {
+     "path": "materials/bi-6-3-facts-and-dimensions/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-6-3-facts-and-dimensions/bi-6-3-facts-and-dimensions.md",
      "name": "bi-6-3-facts-and-dimensions.md",
@@ -9337,8 +10477,14 @@
   "bi-6-4": {
    "file": "bi-6-4-allocating-order-totals",
    "zip": "materials/bi-6-4-allocating-order-totals.zip",
-   "zipBytes": 8882,
+   "zipBytes": 10925,
    "files": [
+    {
+     "path": "materials/bi-6-4-allocating-order-totals/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-6-4-allocating-order-totals/basket.csv",
      "name": "basket.csv",
@@ -9381,8 +10527,14 @@
   "bi-9-1": {
    "file": "bi-9-1-dashboard-brief",
    "zip": "materials/bi-9-1-dashboard-brief.zip",
-   "zipBytes": 8365,
+   "zipBytes": 10392,
    "files": [
+    {
+     "path": "materials/bi-9-1-dashboard-brief/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-9-1-dashboard-brief/bi-9-1-dashboard-brief.md",
      "name": "bi-9-1-dashboard-brief.md",
@@ -9425,8 +10577,14 @@
   "bi-9-2": {
    "file": "bi-9-2-morning-layout",
    "zip": "materials/bi-9-2-morning-layout.zip",
-   "zipBytes": 8338,
+   "zipBytes": 10363,
    "files": [
+    {
+     "path": "materials/bi-9-2-morning-layout/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-9-2-morning-layout/bi-9-2-morning-layout.md",
      "name": "bi-9-2-morning-layout.md",
@@ -9469,8 +10627,14 @@
   "bi-9-3": {
    "file": "bi-9-3-mobile-report",
    "zip": "materials/bi-9-3-mobile-report.zip",
-   "zipBytes": 8492,
+   "zipBytes": 10515,
    "files": [
+    {
+     "path": "materials/bi-9-3-mobile-report/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-9-3-mobile-report/bi-9-3-mobile-report.md",
      "name": "bi-9-3-mobile-report.md",
@@ -9513,8 +10677,14 @@
   "bi-9-4": {
    "file": "bi-9-4-reader-test",
    "zip": "materials/bi-9-4-reader-test.zip",
-   "zipBytes": 8598,
+   "zipBytes": 10617,
    "files": [
+    {
+     "path": "materials/bi-9-4-reader-test/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-9-4-reader-test/bi-9-4-reader-test.md",
      "name": "bi-9-4-reader-test.md",
@@ -9563,8 +10733,14 @@
   "bi-11-1": {
    "file": "bi-11-1-report-release",
    "zip": "materials/bi-11-1-report-release.zip",
-   "zipBytes": 7641,
+   "zipBytes": 9668,
    "files": [
+    {
+     "path": "materials/bi-11-1-report-release/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-11-1-report-release/bi-11-1-report-release.md",
      "name": "bi-11-1-report-release.md",
@@ -9607,8 +10783,14 @@
   "bi-11-2": {
    "file": "bi-11-2-reproduce-a-number",
    "zip": "materials/bi-11-2-reproduce-a-number.zip",
-   "zipBytes": 7782,
+   "zipBytes": 9817,
    "files": [
+    {
+     "path": "materials/bi-11-2-reproduce-a-number/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-11-2-reproduce-a-number/bi-11-2-reproduce-a-number.md",
      "name": "bi-11-2-reproduce-a-number.md",
@@ -9651,8 +10833,14 @@
   "bi-11-3": {
    "file": "bi-11-3-actionable-alerts",
    "zip": "materials/bi-11-3-actionable-alerts.zip",
-   "zipBytes": 8270,
+   "zipBytes": 10303,
    "files": [
+    {
+     "path": "materials/bi-11-3-actionable-alerts/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-11-3-actionable-alerts/bi-11-3-actionable-alerts.md",
      "name": "bi-11-3-actionable-alerts.md",
@@ -9701,8 +10889,14 @@
   "bi-4-1": {
    "file": "bi-4-1-calendar-baseline",
    "zip": "materials/bi-4-1-calendar-baseline.zip",
-   "zipBytes": 8313,
+   "zipBytes": 10344,
    "files": [
+    {
+     "path": "materials/bi-4-1-calendar-baseline/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-4-1-calendar-baseline/bi-4-1-calendar-baseline.md",
      "name": "bi-4-1-calendar-baseline.md",
@@ -9751,8 +10945,14 @@
   "bi-4-2": {
    "file": "bi-4-2-shared-scale-and-index",
    "zip": "materials/bi-4-2-shared-scale-and-index.zip",
-   "zipBytes": 7922,
+   "zipBytes": 9963,
    "files": [
+    {
+     "path": "materials/bi-4-2-shared-scale-and-index/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-4-2-shared-scale-and-index/bi-4-2-shared-scale-and-index.md",
      "name": "bi-4-2-shared-scale-and-index.md",
@@ -9795,8 +10995,14 @@
   "bi-4-3": {
    "file": "bi-4-3-zero-or-missing",
    "zip": "materials/bi-4-3-zero-or-missing.zip",
-   "zipBytes": 8305,
+   "zipBytes": 10332,
    "files": [
+    {
+     "path": "materials/bi-4-3-zero-or-missing/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-4-3-zero-or-missing/bi-4-3-zero-or-missing.md",
      "name": "bi-4-3-zero-or-missing.md",
@@ -9839,8 +11045,14 @@
   "bi-7-1": {
    "file": "bi-7-1-metric-definition",
    "zip": "materials/bi-7-1-metric-definition.zip",
-   "zipBytes": 8968,
+   "zipBytes": 10999,
    "files": [
+    {
+     "path": "materials/bi-7-1-metric-definition/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-7-1-metric-definition/bi-7-1-metric-definition.md",
      "name": "bi-7-1-metric-definition.md",
@@ -9883,8 +11095,14 @@
   "bi-7-2": {
    "file": "bi-7-2-summing-flows-and-balances",
    "zip": "materials/bi-7-2-summing-flows-and-balances.zip",
-   "zipBytes": 8812,
+   "zipBytes": 10861,
    "files": [
+    {
+     "path": "materials/bi-7-2-summing-flows-and-balances/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-7-2-summing-flows-and-balances/bi-7-2-summing-flows-and-balances.md",
      "name": "bi-7-2-summing-flows-and-balances.md",
@@ -9927,8 +11145,14 @@
   "bi-7-3": {
    "file": "bi-7-3-row-and-group-calculations",
    "zip": "materials/bi-7-3-row-and-group-calculations.zip",
-   "zipBytes": 8344,
+   "zipBytes": 10393,
    "files": [
+    {
+     "path": "materials/bi-7-3-row-and-group-calculations/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-7-3-row-and-group-calculations/bi-7-3-row-and-group-calculations.md",
      "name": "bi-7-3-row-and-group-calculations.md",
@@ -9971,8 +11195,14 @@
   "bi-10-1": {
    "file": "bi-10-1-reconcile-keys",
    "zip": "materials/bi-10-1-reconcile-keys.zip",
-   "zipBytes": 8338,
+   "zipBytes": 10365,
    "files": [
+    {
+     "path": "materials/bi-10-1-reconcile-keys/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-10-1-reconcile-keys/bi-10-1-reconcile-keys.md",
      "name": "bi-10-1-reconcile-keys.md",
@@ -10021,8 +11251,14 @@
   "bi-10-2": {
    "file": "bi-10-2-data-freshness",
    "zip": "materials/bi-10-2-data-freshness.zip",
-   "zipBytes": 8551,
+   "zipBytes": 10578,
    "files": [
+    {
+     "path": "materials/bi-10-2-data-freshness/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-10-2-data-freshness/arrivals.csv",
      "name": "arrivals.csv",
@@ -10071,8 +11307,14 @@
   "bi-10-3": {
    "file": "bi-10-3-report-roles",
    "zip": "materials/bi-10-3-report-roles.zip",
-   "zipBytes": 8690,
+   "zipBytes": 10713,
    "files": [
+    {
+     "path": "materials/bi-10-3-report-roles/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-10-3-report-roles/bi-10-3-report-roles.md",
      "name": "bi-10-3-report-roles.md",
@@ -10133,8 +11375,14 @@
   "bi-11-4": {
    "file": "bi-11-4-retire-a-report",
    "zip": "materials/bi-11-4-retire-a-report.zip",
-   "zipBytes": 7936,
+   "zipBytes": 9965,
    "files": [
+    {
+     "path": "materials/bi-11-4-retire-a-report/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-11-4-retire-a-report/bi-11-4-retire-a-report.md",
      "name": "bi-11-4-retire-a-report.md",
@@ -10189,8 +11437,14 @@
   "bi-12-1": {
    "file": "bi-12-1-morning-brief",
    "zip": "materials/bi-12-1-morning-brief.zip",
-   "zipBytes": 9765,
+   "zipBytes": 11790,
    "files": [
+    {
+     "path": "materials/bi-12-1-morning-brief/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-12-1-morning-brief/base.csv",
      "name": "base.csv",
@@ -10245,8 +11499,14 @@
   "bi-4-4": {
    "file": "bi-4-4-uncertainty-in-rates",
    "zip": "materials/bi-4-4-uncertainty-in-rates.zip",
-   "zipBytes": 8573,
+   "zipBytes": 10610,
    "files": [
+    {
+     "path": "materials/bi-4-4-uncertainty-in-rates/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-4-4-uncertainty-in-rates/bi-4-4-uncertainty-in-rates.md",
      "name": "bi-4-4-uncertainty-in-rates.md",
@@ -10289,8 +11549,14 @@
   "bi-7-4": {
    "file": "bi-7-4-calendar-roles",
    "zip": "materials/bi-7-4-calendar-roles.zip",
-   "zipBytes": 8197,
+   "zipBytes": 10222,
    "files": [
+    {
+     "path": "materials/bi-7-4-calendar-roles/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-7-4-calendar-roles/bi-7-4-calendar-roles.md",
      "name": "bi-7-4-calendar-roles.md",
@@ -10333,8 +11599,14 @@
   "bi-10-4": {
    "file": "bi-10-4-report-performance",
    "zip": "materials/bi-10-4-report-performance.zip",
-   "zipBytes": 8806,
+   "zipBytes": 10841,
    "files": [
+    {
+     "path": "materials/bi-10-4-report-performance/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-10-4-report-performance/bi-10-4-report-performance.md",
      "name": "bi-10-4-report-performance.md",
@@ -10389,8 +11661,14 @@
   "bi-12-2": {
    "file": "bi-12-2-morning-report",
    "zip": "materials/bi-12-2-morning-report.zip",
-   "zipBytes": 9132,
+   "zipBytes": 11159,
    "files": [
+    {
+     "path": "materials/bi-12-2-morning-report/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-12-2-morning-report/acceptance.csv",
      "name": "acceptance.csv",
@@ -10445,8 +11723,14 @@
   "bi-12-3": {
    "file": "bi-12-3-morning-handover",
    "zip": "materials/bi-12-3-morning-handover.zip",
-   "zipBytes": 10320,
+   "zipBytes": 12351,
    "files": [
+    {
+     "path": "materials/bi-12-3-morning-handover/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/bi-12-3-morning-handover/base.csv",
      "name": "base.csv",
@@ -10513,8 +11797,14 @@
   "ai-1-1": {
    "file": "ai-1-1-delivery-evidence",
    "zip": "materials/ai-1-1-delivery-evidence.zip",
-   "zipBytes": 9461,
+   "zipBytes": 11492,
    "files": [
+    {
+     "path": "materials/ai-1-1-delivery-evidence/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-1-1-delivery-evidence/ai-1-1-delivery-evidence.md",
      "name": "ai-1-1-delivery-evidence.md",
@@ -10557,8 +11847,14 @@
   "ai-1-2": {
    "file": "ai-1-2-next-token",
    "zip": "materials/ai-1-2-next-token.zip",
-   "zipBytes": 9097,
+   "zipBytes": 11114,
    "files": [
+    {
+     "path": "materials/ai-1-2-next-token/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-1-2-next-token/ai-1-2-next-token.md",
      "name": "ai-1-2-next-token.md",
@@ -10601,8 +11897,14 @@
   "ai-1-3": {
    "file": "ai-1-3-context-budget",
    "zip": "materials/ai-1-3-context-budget.zip",
-   "zipBytes": 9391,
+   "zipBytes": 11416,
    "files": [
+    {
+     "path": "materials/ai-1-3-context-budget/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-1-3-context-budget/ai-1-3-context-budget.md",
      "name": "ai-1-3-context-budget.md",
@@ -10645,8 +11947,14 @@
   "ai-2-1": {
    "file": "ai-2-1-message-roles",
    "zip": "materials/ai-2-1-message-roles.zip",
-   "zipBytes": 8359,
+   "zipBytes": 10382,
    "files": [
+    {
+     "path": "materials/ai-2-1-message-roles/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-2-1-message-roles/ai-2-1-message-roles.md",
      "name": "ai-2-1-message-roles.md",
@@ -10689,8 +11997,14 @@
   "ai-2-2": {
    "file": "ai-2-2-json-contract",
    "zip": "materials/ai-2-2-json-contract.zip",
-   "zipBytes": 8663,
+   "zipBytes": 10686,
    "files": [
+    {
+     "path": "materials/ai-2-2-json-contract/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-2-2-json-contract/ai-2-2-json-contract.md",
      "name": "ai-2-2-json-contract.md",
@@ -10733,8 +12047,14 @@
   "ai-2-3": {
    "file": "ai-2-3-evidence-match",
    "zip": "materials/ai-2-3-evidence-match.zip",
-   "zipBytes": 8057,
+   "zipBytes": 10082,
    "files": [
+    {
+     "path": "materials/ai-2-3-evidence-match/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-2-3-evidence-match/ai-2-3-evidence-match.md",
      "name": "ai-2-3-evidence-match.md",
@@ -10777,8 +12097,14 @@
   "ai-2-4": {
    "file": "ai-2-4-exchange-cost",
    "zip": "materials/ai-2-4-exchange-cost.zip",
-   "zipBytes": 7835,
+   "zipBytes": 9858,
    "files": [
+    {
+     "path": "materials/ai-2-4-exchange-cost/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-2-4-exchange-cost/ai-2-4-exchange-cost.md",
      "name": "ai-2-4-exchange-cost.md",
@@ -10821,8 +12147,14 @@
   "ai-3-1": {
    "file": "ai-3-1-answer-rubric",
    "zip": "materials/ai-3-1-answer-rubric.zip",
-   "zipBytes": 7664,
+   "zipBytes": 9687,
    "files": [
+    {
+     "path": "materials/ai-3-1-answer-rubric/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-3-1-answer-rubric/ai-3-1-answer-rubric.md",
      "name": "ai-3-1-answer-rubric.md",
@@ -10865,8 +12197,14 @@
   "ai-3-2": {
    "file": "ai-3-2-case-coverage",
    "zip": "materials/ai-3-2-case-coverage.zip",
-   "zipBytes": 8224,
+   "zipBytes": 10247,
    "files": [
+    {
+     "path": "materials/ai-3-2-case-coverage/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-3-2-case-coverage/ai-3-2-case-coverage.md",
      "name": "ai-3-2-case-coverage.md",
@@ -10909,8 +12247,14 @@
   "ai-3-3": {
    "file": "ai-3-3-rater-agreement",
    "zip": "materials/ai-3-3-rater-agreement.zip",
-   "zipBytes": 7814,
+   "zipBytes": 9841,
    "files": [
+    {
+     "path": "materials/ai-3-3-rater-agreement/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-3-3-rater-agreement/ai-3-3-rater-agreement.md",
      "name": "ai-3-3-rater-agreement.md",
@@ -10953,8 +12297,14 @@
   "ai-3-4": {
    "file": "ai-3-4-group-holdout",
    "zip": "materials/ai-3-4-group-holdout.zip",
-   "zipBytes": 8586,
+   "zipBytes": 10609,
    "files": [
+    {
+     "path": "materials/ai-3-4-group-holdout/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-3-4-group-holdout/ai-3-4-group-holdout.md",
      "name": "ai-3-4-group-holdout.md",
@@ -10997,8 +12347,14 @@
   "ai-4-1": {
    "file": "ai-4-1-evaluation-run",
    "zip": "materials/ai-4-1-evaluation-run.zip",
-   "zipBytes": 9186,
+   "zipBytes": 11211,
    "files": [
+    {
+     "path": "materials/ai-4-1-evaluation-run/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-4-1-evaluation-run/ai-4-1-evaluation-run.md",
      "name": "ai-4-1-evaluation-run.md",
@@ -11041,8 +12397,14 @@
   "ai-4-2": {
    "file": "ai-4-2-failure-trace",
    "zip": "materials/ai-4-2-failure-trace.zip",
-   "zipBytes": 8295,
+   "zipBytes": 10318,
    "files": [
+    {
+     "path": "materials/ai-4-2-failure-trace/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-4-2-failure-trace/ai-4-2-failure-trace.md",
      "name": "ai-4-2-failure-trace.md",
@@ -11085,8 +12447,14 @@
   "ai-4-3": {
    "file": "ai-4-3-abstention-rate",
    "zip": "materials/ai-4-3-abstention-rate.zip",
-   "zipBytes": 8075,
+   "zipBytes": 10102,
    "files": [
+    {
+     "path": "materials/ai-4-3-abstention-rate/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-4-3-abstention-rate/ai-4-3-abstention-rate.md",
      "name": "ai-4-3-abstention-rate.md",
@@ -11129,8 +12497,14 @@
   "ai-4-4": {
    "file": "ai-4-4-paired-results",
    "zip": "materials/ai-4-4-paired-results.zip",
-   "zipBytes": 8113,
+   "zipBytes": 10138,
    "files": [
+    {
+     "path": "materials/ai-4-4-paired-results/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-4-4-paired-results/ai-4-4-paired-results.md",
      "name": "ai-4-4-paired-results.md",
@@ -11173,8 +12547,14 @@
   "ai-4-5": {
    "file": "ai-4-5-paired-bootstrap",
    "zip": "materials/ai-4-5-paired-bootstrap.zip",
-   "zipBytes": 8630,
+   "zipBytes": 10659,
    "files": [
+    {
+     "path": "materials/ai-4-5-paired-bootstrap/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-4-5-paired-bootstrap/ai-4-5-paired-bootstrap.md",
      "name": "ai-4-5-paired-bootstrap.md",
@@ -11217,8 +12597,14 @@
   "ai-5-1": {
    "file": "ai-5-1-instruction-parts",
    "zip": "materials/ai-5-1-instruction-parts.zip",
-   "zipBytes": 8532,
+   "zipBytes": 10563,
    "files": [
+    {
+     "path": "materials/ai-5-1-instruction-parts/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-5-1-instruction-parts/ai-5-1-instruction-parts.md",
      "name": "ai-5-1-instruction-parts.md",
@@ -11261,8 +12647,14 @@
   "ai-5-2": {
    "file": "ai-5-2-contrastive-examples",
    "zip": "materials/ai-5-2-contrastive-examples.zip",
-   "zipBytes": 8250,
+   "zipBytes": 10287,
    "files": [
+    {
+     "path": "materials/ai-5-2-contrastive-examples/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-5-2-contrastive-examples/ai-5-2-contrastive-examples.md",
      "name": "ai-5-2-contrastive-examples.md",
@@ -11305,8 +12697,14 @@
   "ai-5-3": {
    "file": "ai-5-3-prompt-regression",
    "zip": "materials/ai-5-3-prompt-regression.zip",
-   "zipBytes": 8255,
+   "zipBytes": 10286,
    "files": [
+    {
+     "path": "materials/ai-5-3-prompt-regression/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-5-3-prompt-regression/ai-5-3-prompt-regression.md",
      "name": "ai-5-3-prompt-regression.md",
@@ -11349,8 +12747,14 @@
   "ai-5-4": {
    "file": "ai-5-4-conversation-state",
    "zip": "materials/ai-5-4-conversation-state.zip",
-   "zipBytes": 8249,
+   "zipBytes": 10282,
    "files": [
+    {
+     "path": "materials/ai-5-4-conversation-state/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-5-4-conversation-state/ai-5-4-conversation-state.md",
      "name": "ai-5-4-conversation-state.md",
@@ -11393,8 +12797,14 @@
   "ai-6-1": {
    "file": "ai-6-1-document-chunks",
    "zip": "materials/ai-6-1-document-chunks.zip",
-   "zipBytes": 10252,
+   "zipBytes": 12279,
    "files": [
+    {
+     "path": "materials/ai-6-1-document-chunks/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-6-1-document-chunks/ai-6-1-document-chunks.md",
      "name": "ai-6-1-document-chunks.md",
@@ -11443,8 +12853,14 @@
   "ai-6-2": {
    "file": "ai-6-2-words-and-vectors",
    "zip": "materials/ai-6-2-words-and-vectors.zip",
-   "zipBytes": 9004,
+   "zipBytes": 11035,
    "files": [
+    {
+     "path": "materials/ai-6-2-words-and-vectors/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-6-2-words-and-vectors/ai-6-2-words-and-vectors.md",
      "name": "ai-6-2-words-and-vectors.md",
@@ -11487,8 +12903,14 @@
   "ai-6-3": {
    "file": "ai-6-3-eligible-records",
    "zip": "materials/ai-6-3-eligible-records.zip",
-   "zipBytes": 8701,
+   "zipBytes": 10730,
    "files": [
+    {
+     "path": "materials/ai-6-3-eligible-records/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-6-3-eligible-records/ai-6-3-eligible-records.md",
      "name": "ai-6-3-eligible-records.md",
@@ -11531,8 +12953,14 @@
   "ai-6-4": {
    "file": "ai-6-4-retrieval-depth",
    "zip": "materials/ai-6-4-retrieval-depth.zip",
-   "zipBytes": 8760,
+   "zipBytes": 10787,
    "files": [
+    {
+     "path": "materials/ai-6-4-retrieval-depth/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-6-4-retrieval-depth/ai-6-4-retrieval-depth.md",
      "name": "ai-6-4-retrieval-depth.md",
@@ -11581,8 +13009,14 @@
   "ai-6-5": {
    "file": "ai-6-5-rank-fusion",
    "zip": "materials/ai-6-5-rank-fusion.zip",
-   "zipBytes": 8586,
+   "zipBytes": 10605,
    "files": [
+    {
+     "path": "materials/ai-6-5-rank-fusion/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-6-5-rank-fusion/ai-6-5-rank-fusion.md",
      "name": "ai-6-5-rank-fusion.md",
@@ -11631,8 +13065,14 @@
   "ai-7-1": {
    "file": "ai-7-1-supported-claims",
    "zip": "materials/ai-7-1-supported-claims.zip",
-   "zipBytes": 8559,
+   "zipBytes": 10588,
    "files": [
+    {
+     "path": "materials/ai-7-1-supported-claims/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-7-1-supported-claims/ai-7-1-supported-claims.md",
      "name": "ai-7-1-supported-claims.md",
@@ -11681,8 +13121,14 @@
   "ai-7-2": {
    "file": "ai-7-2-citation-check",
    "zip": "materials/ai-7-2-citation-check.zip",
-   "zipBytes": 9700,
+   "zipBytes": 11725,
    "files": [
+    {
+     "path": "materials/ai-7-2-citation-check/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-7-2-citation-check/ai-7-2-citation-check.md",
      "name": "ai-7-2-citation-check.md",
@@ -11731,8 +13177,14 @@
   "ai-7-3": {
    "file": "ai-7-3-when-to-clarify",
    "zip": "materials/ai-7-3-when-to-clarify.zip",
-   "zipBytes": 8198,
+   "zipBytes": 10225,
    "files": [
+    {
+     "path": "materials/ai-7-3-when-to-clarify/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-7-3-when-to-clarify/ai-7-3-when-to-clarify.md",
      "name": "ai-7-3-when-to-clarify.md",
@@ -11775,8 +13227,14 @@
   "ai-7-4": {
    "file": "ai-7-4-judge-bias",
    "zip": "materials/ai-7-4-judge-bias.zip",
-   "zipBytes": 9071,
+   "zipBytes": 11088,
    "files": [
+    {
+     "path": "materials/ai-7-4-judge-bias/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-7-4-judge-bias/ai-7-4-judge-bias.md",
      "name": "ai-7-4-judge-bias.md",
@@ -11825,8 +13283,14 @@
   "ai-8-1": {
    "file": "ai-8-1-receipt-photo",
    "zip": "materials/ai-8-1-receipt-photo.zip",
-   "zipBytes": 10033,
+   "zipBytes": 12056,
    "files": [
+    {
+     "path": "materials/ai-8-1-receipt-photo/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-8-1-receipt-photo/ai-8-1-receipt-photo.md",
      "name": "ai-8-1-receipt-photo.md",
@@ -11875,8 +13339,14 @@
   "ai-8-2": {
    "file": "ai-8-2-table-cells",
    "zip": "materials/ai-8-2-table-cells.zip",
-   "zipBytes": 10011,
+   "zipBytes": 12030,
    "files": [
+    {
+     "path": "materials/ai-8-2-table-cells/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-8-2-table-cells/ai-8-2-table-cells.md",
      "name": "ai-8-2-table-cells.md",
@@ -11931,8 +13401,14 @@
   "ai-8-3": {
    "file": "ai-8-3-voice-intent",
    "zip": "materials/ai-8-3-voice-intent.zip",
-   "zipBytes": 9779,
+   "zipBytes": 11800,
    "files": [
+    {
+     "path": "materials/ai-8-3-voice-intent/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-8-3-voice-intent/ai-8-3-voice-intent.md",
      "name": "ai-8-3-voice-intent.md",
@@ -11987,8 +13463,14 @@
   "ai-8-4": {
    "file": "ai-8-4-source-conflicts",
    "zip": "materials/ai-8-4-source-conflicts.zip",
-   "zipBytes": 9684,
+   "zipBytes": 11713,
    "files": [
+    {
+     "path": "materials/ai-8-4-source-conflicts/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-8-4-source-conflicts/ai-8-4-source-conflicts.md",
      "name": "ai-8-4-source-conflicts.md",
@@ -12037,8 +13519,14 @@
   "ai-9-1": {
    "file": "ai-9-1-tool-choice",
    "zip": "materials/ai-9-1-tool-choice.zip",
-   "zipBytes": 8715,
+   "zipBytes": 10734,
    "files": [
+    {
+     "path": "materials/ai-9-1-tool-choice/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-9-1-tool-choice/ai-9-1-tool-choice.md",
      "name": "ai-9-1-tool-choice.md",
@@ -12087,8 +13575,14 @@
   "ai-9-2": {
    "file": "ai-9-2-tool-contract",
    "zip": "materials/ai-9-2-tool-contract.zip",
-   "zipBytes": 9124,
+   "zipBytes": 11147,
    "files": [
+    {
+     "path": "materials/ai-9-2-tool-contract/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-9-2-tool-contract/ai-9-2-tool-contract.md",
      "name": "ai-9-2-tool-contract.md",
@@ -12137,8 +13631,14 @@
   "ai-9-3": {
    "file": "ai-9-3-tool-result",
    "zip": "materials/ai-9-3-tool-result.zip",
-   "zipBytes": 8056,
+   "zipBytes": 10075,
    "files": [
+    {
+     "path": "materials/ai-9-3-tool-result/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-9-3-tool-result/ai-9-3-tool-result.md",
      "name": "ai-9-3-tool-result.md",
@@ -12181,8 +13681,14 @@
   "ai-9-4": {
    "file": "ai-9-4-mcp-messages",
    "zip": "materials/ai-9-4-mcp-messages.zip",
-   "zipBytes": 9057,
+   "zipBytes": 11078,
    "files": [
+    {
+     "path": "materials/ai-9-4-mcp-messages/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-9-4-mcp-messages/ai-9-4-mcp-messages.md",
      "name": "ai-9-4-mcp-messages.md",
@@ -12225,8 +13731,14 @@
   "ai-10-1": {
    "file": "ai-10-1-choose-workflow",
    "zip": "materials/ai-10-1-choose-workflow.zip",
-   "zipBytes": 8511,
+   "zipBytes": 10540,
    "files": [
+    {
+     "path": "materials/ai-10-1-choose-workflow/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-10-1-choose-workflow/ai-10-1-choose-workflow.md",
      "name": "ai-10-1-choose-workflow.md",
@@ -12269,8 +13781,14 @@
   "ai-10-2": {
    "file": "ai-10-2-task-state",
    "zip": "materials/ai-10-2-task-state.zip",
-   "zipBytes": 8442,
+   "zipBytes": 10461,
    "files": [
+    {
+     "path": "materials/ai-10-2-task-state/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-10-2-task-state/ai-10-2-task-state.md",
      "name": "ai-10-2-task-state.md",
@@ -12313,8 +13831,14 @@
   "ai-10-3": {
    "file": "ai-10-3-stop-search",
    "zip": "materials/ai-10-3-stop-search.zip",
-   "zipBytes": 8704,
+   "zipBytes": 10725,
    "files": [
+    {
+     "path": "materials/ai-10-3-stop-search/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-10-3-stop-search/ai-10-3-stop-search.md",
      "name": "ai-10-3-stop-search.md",
@@ -12357,8 +13881,14 @@
   "ai-10-4": {
    "file": "ai-10-4-second-review",
    "zip": "materials/ai-10-4-second-review.zip",
-   "zipBytes": 8142,
+   "zipBytes": 10167,
    "files": [
+    {
+     "path": "materials/ai-10-4-second-review/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-10-4-second-review/ai-10-4-second-review.md",
      "name": "ai-10-4-second-review.md",
@@ -12401,8 +13931,14 @@
   "ai-11-1": {
    "file": "ai-11-1-order-access",
    "zip": "materials/ai-11-1-order-access.zip",
-   "zipBytes": 8592,
+   "zipBytes": 10615,
    "files": [
+    {
+     "path": "materials/ai-11-1-order-access/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-11-1-order-access/access.json",
      "name": "access.json",
@@ -12445,8 +13981,14 @@
   "ai-11-2": {
    "file": "ai-11-2-document-authority",
    "zip": "materials/ai-11-2-document-authority.zip",
-   "zipBytes": 8443,
+   "zipBytes": 10478,
    "files": [
+    {
+     "path": "materials/ai-11-2-document-authority/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-11-2-document-authority/ai-11-2-document-authority.md",
      "name": "ai-11-2-document-authority.md",
@@ -12489,8 +14031,14 @@
   "ai-11-3": {
    "file": "ai-11-3-confirmed-change",
    "zip": "materials/ai-11-3-confirmed-change.zip",
-   "zipBytes": 8709,
+   "zipBytes": 10740,
    "files": [
+    {
+     "path": "materials/ai-11-3-confirmed-change/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-11-3-confirmed-change/ai-11-3-confirmed-change.md",
      "name": "ai-11-3-confirmed-change.md",
@@ -12533,8 +14081,14 @@
   "ai-11-4": {
    "file": "ai-11-4-minimal-log",
    "zip": "materials/ai-11-4-minimal-log.zip",
-   "zipBytes": 8942,
+   "zipBytes": 10963,
    "files": [
+    {
+     "path": "materials/ai-11-4-minimal-log/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-11-4-minimal-log/ai-11-4-minimal-log.md",
      "name": "ai-11-4-minimal-log.md",
@@ -12577,8 +14131,14 @@
   "ai-12-1": {
    "file": "ai-12-1-model-benchmark",
    "zip": "materials/ai-12-1-model-benchmark.zip",
-   "zipBytes": 8357,
+   "zipBytes": 10386,
    "files": [
+    {
+     "path": "materials/ai-12-1-model-benchmark/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-12-1-model-benchmark/ai-12-1-model-benchmark.md",
      "name": "ai-12-1-model-benchmark.md",
@@ -12621,8 +14181,14 @@
   "ai-12-2": {
    "file": "ai-12-2-hosting-cost",
    "zip": "materials/ai-12-2-hosting-cost.zip",
-   "zipBytes": 8581,
+   "zipBytes": 10604,
    "files": [
+    {
+     "path": "materials/ai-12-2-hosting-cost/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-12-2-hosting-cost/ai-12-2-hosting-cost.md",
      "name": "ai-12-2-hosting-cost.md",
@@ -12665,8 +14231,14 @@
   "ai-12-3": {
    "file": "ai-12-3-weight-precision",
    "zip": "materials/ai-12-3-weight-precision.zip",
-   "zipBytes": 8798,
+   "zipBytes": 10829,
    "files": [
+    {
+     "path": "materials/ai-12-3-weight-precision/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-12-3-weight-precision/ai-12-3-weight-precision.md",
      "name": "ai-12-3-weight-precision.md",
@@ -12715,8 +14287,14 @@
   "ai-12-4": {
    "file": "ai-12-4-adapt-or-retrieve",
    "zip": "materials/ai-12-4-adapt-or-retrieve.zip",
-   "zipBytes": 9458,
+   "zipBytes": 11491,
    "files": [
+    {
+     "path": "materials/ai-12-4-adapt-or-retrieve/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-12-4-adapt-or-retrieve/ai-12-4-adapt-or-retrieve.md",
      "name": "ai-12-4-adapt-or-retrieve.md",
@@ -12771,8 +14349,14 @@
   "ai-13-1": {
    "file": "ai-13-1-chat-queue",
    "zip": "materials/ai-13-1-chat-queue.zip",
-   "zipBytes": 8072,
+   "zipBytes": 10091,
    "files": [
+    {
+     "path": "materials/ai-13-1-chat-queue/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-13-1-chat-queue/ai-13-1-chat-queue.md",
      "name": "ai-13-1-chat-queue.md",
@@ -12815,8 +14399,14 @@
   "ai-13-2": {
    "file": "ai-13-2-resolution-cost",
    "zip": "materials/ai-13-2-resolution-cost.zip",
-   "zipBytes": 7941,
+   "zipBytes": 9970,
    "files": [
+    {
+     "path": "materials/ai-13-2-resolution-cost/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-13-2-resolution-cost/ai-13-2-resolution-cost.md",
      "name": "ai-13-2-resolution-cost.md",
@@ -12859,8 +14449,14 @@
   "ai-13-3": {
    "file": "ai-13-3-reuse-boundary",
    "zip": "materials/ai-13-3-reuse-boundary.zip",
-   "zipBytes": 8400,
+   "zipBytes": 10427,
    "files": [
+    {
+     "path": "materials/ai-13-3-reuse-boundary/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-13-3-reuse-boundary/ai-13-3-reuse-boundary.md",
      "name": "ai-13-3-reuse-boundary.md",
@@ -12903,8 +14499,14 @@
   "ai-13-4": {
    "file": "ai-13-4-model-routing",
    "zip": "materials/ai-13-4-model-routing.zip",
-   "zipBytes": 8142,
+   "zipBytes": 10167,
    "files": [
+    {
+     "path": "materials/ai-13-4-model-routing/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-13-4-model-routing/ai-13-4-model-routing.md",
      "name": "ai-13-4-model-routing.md",
@@ -12947,8 +14549,14 @@
   "ai-14-1": {
    "file": "ai-14-1-retry-budget",
    "zip": "materials/ai-14-1-retry-budget.zip",
-   "zipBytes": 7910,
+   "zipBytes": 9933,
    "files": [
+    {
+     "path": "materials/ai-14-1-retry-budget/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-14-1-retry-budget/ai-14-1-retry-budget.md",
      "name": "ai-14-1-retry-budget.md",
@@ -12991,8 +14599,14 @@
   "ai-14-2": {
    "file": "ai-14-2-service-fallback",
    "zip": "materials/ai-14-2-service-fallback.zip",
-   "zipBytes": 8277,
+   "zipBytes": 10308,
    "files": [
+    {
+     "path": "materials/ai-14-2-service-fallback/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-14-2-service-fallback/ai-14-2-service-fallback.md",
      "name": "ai-14-2-service-fallback.md",
@@ -13035,8 +14649,14 @@
   "ai-14-3": {
    "file": "ai-14-3-release-manifest",
    "zip": "materials/ai-14-3-release-manifest.zip",
-   "zipBytes": 8319,
+   "zipBytes": 10350,
    "files": [
+    {
+     "path": "materials/ai-14-3-release-manifest/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-14-3-release-manifest/ai-14-3-release-manifest.md",
      "name": "ai-14-3-release-manifest.md",
@@ -13079,8 +14699,14 @@
   "ai-14-4": {
    "file": "ai-14-4-canary",
    "zip": "materials/ai-14-4-canary.zip",
-   "zipBytes": 8172,
+   "zipBytes": 10183,
    "files": [
+    {
+     "path": "materials/ai-14-4-canary/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-14-4-canary/ai-14-4-canary.md",
      "name": "ai-14-4-canary.md",
@@ -13123,8 +14749,14 @@
   "ai-15-1": {
    "file": "ai-15-1-delayed-reviews",
    "zip": "materials/ai-15-1-delayed-reviews.zip",
-   "zipBytes": 8048,
+   "zipBytes": 10077,
    "files": [
+    {
+     "path": "materials/ai-15-1-delayed-reviews/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-15-1-delayed-reviews/ai-15-1-delayed-reviews.md",
      "name": "ai-15-1-delayed-reviews.md",
@@ -13167,8 +14799,14 @@
   "ai-15-2": {
    "file": "ai-15-2-case-mix",
    "zip": "materials/ai-15-2-case-mix.zip",
-   "zipBytes": 7928,
+   "zipBytes": 9943,
    "files": [
+    {
+     "path": "materials/ai-15-2-case-mix/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-15-2-case-mix/ai-15-2-case-mix.md",
      "name": "ai-15-2-case-mix.md",
@@ -13211,8 +14849,14 @@
   "ai-15-3": {
    "file": "ai-15-3-incident-trace",
    "zip": "materials/ai-15-3-incident-trace.zip",
-   "zipBytes": 8362,
+   "zipBytes": 10389,
    "files": [
+    {
+     "path": "materials/ai-15-3-incident-trace/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-15-3-incident-trace/ai-15-3-incident-trace.md",
      "name": "ai-15-3-incident-trace.md",
@@ -13255,8 +14899,14 @@
   "ai-15-4": {
    "file": "ai-15-4-regression-suite",
    "zip": "materials/ai-15-4-regression-suite.zip",
-   "zipBytes": 8511,
+   "zipBytes": 10542,
    "files": [
+    {
+     "path": "materials/ai-15-4-regression-suite/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-15-4-regression-suite/ai-15-4-regression-suite.md",
      "name": "ai-15-4-regression-suite.md",
@@ -13299,8 +14949,14 @@
   "ai-16-1": {
    "file": "ai-16-1-delivery-brief",
    "zip": "materials/ai-16-1-delivery-brief.zip",
-   "zipBytes": 19374,
+   "zipBytes": 21401,
    "files": [
+    {
+     "path": "materials/ai-16-1-delivery-brief/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-16-1-delivery-brief/ai-16-1-delivery-brief.md",
      "name": "ai-16-1-delivery-brief.md",
@@ -13391,8 +15047,14 @@
   "ai-16-2": {
    "file": "ai-16-2-model-defense",
    "zip": "materials/ai-16-2-model-defense.zip",
-   "zipBytes": 21263,
+   "zipBytes": 23288,
    "files": [
+    {
+     "path": "materials/ai-16-2-model-defense/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-16-2-model-defense/ai-16-2-model-defense.md",
      "name": "ai-16-2-model-defense.md",
@@ -13489,8 +15151,14 @@
   "ai-16-3": {
    "file": "ai-16-3-shift-recovery",
    "zip": "materials/ai-16-3-shift-recovery.zip",
-   "zipBytes": 22051,
+   "zipBytes": 24078,
    "files": [
+    {
+     "path": "materials/ai-16-3-shift-recovery/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/ai-16-3-shift-recovery/ai-16-3-shift-recovery.md",
      "name": "ai-16-3-shift-recovery.md",
@@ -13605,8 +15273,14 @@
   "da-12-1": {
    "file": "da-12-1-audit-orders",
    "zip": "materials/da-12-1-audit-orders.zip",
-   "zipBytes": 18654,
+   "zipBytes": 20677,
    "files": [
+    {
+     "path": "materials/da-12-1-audit-orders/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-12-1-audit-orders/da-12-1-audit-orders.md",
      "name": "da-12-1-audit-orders.md",
@@ -13661,8 +15335,14 @@
   "da-12-2": {
    "file": "da-12-2-revenue-mix",
    "zip": "materials/da-12-2-revenue-mix.zip",
-   "zipBytes": 17517,
+   "zipBytes": 19538,
    "files": [
+    {
+     "path": "materials/da-12-2-revenue-mix/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-12-2-revenue-mix/da-12-2-revenue-mix.md",
      "name": "da-12-2-revenue-mix.md",
@@ -13723,8 +15403,14 @@
   "da-12-3": {
    "file": "da-12-3-delivery-decision",
    "zip": "materials/da-12-3-delivery-decision.zip",
-   "zipBytes": 22089,
+   "zipBytes": 24122,
    "files": [
+    {
+     "path": "materials/da-12-3-delivery-decision/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": ""
+    },
     {
      "path": "materials/da-12-3-delivery-decision/da-12-3-delivery-decision.md",
      "name": "da-12-3-delivery-decision.md",
@@ -13780,8 +15466,12 @@
  "data": {
   "ab": {
    "zip": "materials/data-ab.zip",
-   "zipBytes": 14400564,
+   "zipBytes": 14402561,
    "files": [
+    {
+     "path": "materials/data/ab/LICENSE.txt",
+     "bytes": 3842
+    },
     {
      "path": "materials/data/ab/README.md",
      "bytes": 12279
@@ -13822,8 +15512,12 @@
   },
   "clients": {
    "zip": "materials/data-clients.zip",
-   "zipBytes": 10441,
+   "zipBytes": 12448,
    "files": [
+    {
+     "path": "materials/data/clients/LICENSE.txt",
+     "bytes": 3842
+    },
     {
      "path": "materials/data/clients/README.md",
      "bytes": 2728
@@ -13840,8 +15534,12 @@
   },
   "eda": {
    "zip": "materials/data-eda.zip",
-   "zipBytes": 237355,
+   "zipBytes": 239354,
    "files": [
+    {
+     "path": "materials/data/eda/LICENSE.txt",
+     "bytes": 3842
+    },
     {
      "path": "materials/data/eda/README.md",
      "bytes": 5876
@@ -13862,8 +15560,12 @@
   },
   "events": {
    "zip": "materials/data-events.zip",
-   "zipBytes": 8873436,
+   "zipBytes": 8875441,
    "files": [
+    {
+     "path": "materials/data/events/LICENSE.txt",
+     "bytes": 3842
+    },
     {
      "path": "materials/data/events/README.md",
      "bytes": 12328
@@ -13892,8 +15594,12 @@
   },
   "inference": {
    "zip": "materials/data-inference.zip",
-   "zipBytes": 841463,
+   "zipBytes": 843474,
    "files": [
+    {
+     "path": "materials/data/inference/LICENSE.txt",
+     "bytes": 3842
+    },
     {
      "path": "materials/data/inference/README.md",
      "bytes": 5661
@@ -13938,8 +15644,12 @@
   },
   "probability": {
    "zip": "materials/data-probability.zip",
-   "zipBytes": 395612,
+   "zipBytes": 397627,
    "files": [
+    {
+     "path": "materials/data/probability/LICENSE.txt",
+     "bytes": 3842
+    },
     {
      "path": "materials/data/probability/README.md",
      "bytes": 3009
@@ -13968,8 +15678,12 @@
   },
   "shop": {
    "zip": "materials/data-shop.zip",
-   "zipBytes": 63671,
+   "zipBytes": 65672,
    "files": [
+    {
+     "path": "materials/data/shop/LICENSE.txt",
+     "bytes": 3842
+    },
     {
      "path": "materials/data/shop/README.md",
      "bytes": 3383
@@ -13994,8 +15708,12 @@
   },
   "unit": {
    "zip": "materials/data-unit.zip",
-   "zipBytes": 2130400,
+   "zipBytes": 2132401,
    "files": [
+    {
+     "path": "materials/data/unit/LICENSE.txt",
+     "bytes": 3842
+    },
     {
      "path": "materials/data/unit/README.md",
      "bytes": 9524
@@ -14028,8 +15746,12 @@
   },
   "viz": {
    "zip": "materials/data-viz.zip",
-   "zipBytes": 7979,
+   "zipBytes": 9978,
    "files": [
+    {
+     "path": "materials/data/viz/LICENSE.txt",
+     "bytes": 3842
+    },
     {
      "path": "materials/data/viz/README.md",
      "bytes": 2859

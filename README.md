@@ -77,3 +77,12 @@ python3 -m http.server -d site 8000   # просмотр: http://localhost:8000/
 Нужен Python 3.13. Для проверок в браузере (`tools/qa.js`, `tools/shot.js`, `tools/export_md.js`) — Node.js и Playwright. Материалы пересобираются отдельно и долго: нужны PostgreSQL 16, Jupyter и библиотеки тех версий, на которых запускался код страниц (Python 3.13, pandas 3.0, NumPy 2.5, DuckDB 2.0); подробности — в `tools/build_materials.py` и `ENGINE.md`.
 
 Ссылки на материалы в страницах относительные (`materials/…`): они работают на сайте и в собранной папке `site/`, а у страниц, открытых прямо из `dist/standalone/`, не находятся.
+
+## Лицензии
+
+© 2026 [Kanstantsin Hupalau](https://www.linkedin.com/in/konstantin-gupalov/) · [cosmiksoul@gmail.com](mailto:cosmiksoul@gmail.com)
+
+- **Учебные материалы** — [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt). Их можно распространять и адаптировать в некоммерческих целях с указанием авторства и сохранением условий лицензии.
+- **Программный код**, включая примеры из уроков, — [MIT](LICENSES/MIT.txt). Можно использовать в коммерческих проектах с сохранением уведомления об авторских правах и текста лицензии.
+
+В ноутбуках и других смешанных файлах эти условия применяются к соответствующим частям. У сторонних материалов свои лицензии. [Границы лицензий](LICENSE) · [Как указать источник](https://cosmiksoul.github.io/analytics-101/license.html).

@@ -53,7 +53,7 @@ def lesson_labs(pid):
     return '<ul class="toc lab-related">' + ''.join('<li>' + a + '</li>' for a in links) + '</ul>'
 
 
-def build_labs(course, head, social):
+def build_labs(course, head, social, license_footer):
     lessons, chapters, modules = {}, {}, {}
     for block in course['blocks']:
         key = block['key']
@@ -118,6 +118,7 @@ def build_labs(course, head, social):
 <header class="lab-head"><div class="lab-wrap"><a class="brand" href="index.html">{html.escape(course['title'])}</a>
 {lab_nav(key)}<a class="back-home" href="index.html#program">Программа</a></div></header>
 <main id="lab" class="lab-wrap">{contents(key + '.html')}</main>
+<div class="lab-wrap">{license_footer}</div>
 <script type="application/json" id="lab-data">{payload}</script>
 <script>(() => {{
 'use strict';

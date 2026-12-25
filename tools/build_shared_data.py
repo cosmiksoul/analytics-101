@@ -15,6 +15,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from material_license import add_license
+
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist" / "materials"
 
@@ -549,6 +551,7 @@ def build(name):
     for f in cfg["files"]:
         shutil.copy2(src / f, out / f)
     shutil.copy2(src / "README.reader.md", out / "README.md")
+    add_license(out)
     checks = []
     CHECKS[name](out, lambda what, ok, detail="": checks.append((bool(ok), what, detail)))
     z = DIST / f"data-{name}.zip"

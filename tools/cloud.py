@@ -23,7 +23,7 @@ def prepare(site, course, paths, labs):
     (site / 'course-sync.js').write_text("(()=>{\n'use strict';\n" + bundle + end, 'utf8')
     css = (ENGINE / 'account.css').read_text('utf8')
     def decorate(name, html):
-        if name == '404.html' or not name.endswith('.html'):
+        if name in ('404.html', 'license.html') or not name.endswith('.html'):
             return html
         if name == 'personal.html':
             html = html.replace('</head>', '<style>\n' + css + '\n</style>\n</head>', 1)

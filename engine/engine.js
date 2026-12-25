@@ -249,6 +249,8 @@
     L.push('', '## Глоссарий', '', ...Object.values(GL).sort((a, b) => a.t.localeCompare(b.t, 'ru')).map(g => `- **${g.t}**${g.en && g.en.toLowerCase() !== g.t.toLowerCase() ? ` (${g.en})` : ''} — ${lcMd(g.d)}`));
     const src = document.querySelectorAll('.sources li');
     if (src.length) L.push('', '## Источники', '', ...[...src].map((li, i) => `${i + 1}. ${clean(li.textContent)}${[...li.querySelectorAll('a')].map(a => ` ${a.href}`).join('')}`));
+    L.push('', '---', '', `[«${H1}»](${window.A101.source}) · «Аналитика 101» · © 2026 Kanstantsin Hupalau`,
+      '', 'Материалы — [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Код — [MIT](https://cosmiksoul.github.io/analytics-101/LICENSES/MIT.txt).');
     return L.join('\n');
   }
   const chapterPrompt = () => `${INTRO}\n\n${RULES}\n\nНиже вся страница в Markdown.\n\n${pageMd(true)}\n\n=== Что сейчас на интерактивах ===\n${interState() || 'Интерактивы не трогал.'}\n\n=== Мои ответы на вопросы ===\n${answersText() || 'Пока не отвечал.'}\n\nНачни так: спроси, что я уже знаю по теме страницы, и предложи маршрут из 3–4 шагов. После каждого шага проверяй понимание одним вопросом.`;
