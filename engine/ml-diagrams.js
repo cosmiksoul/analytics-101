@@ -100,7 +100,7 @@ window.MLGraphics = (() => {
     for(let j=0;j<=4;j++){
       const vx=zx+dx*j/4,vy=zy+dy*j/4;
       if(dx||!j)s+=stroke(x(vx),78,x(vx),295,guide,1,'2 5')+text(x(vx),315,fmt(vx),muted,14,'middle',54);
-      if(dy||!j)s+=stroke(56,y(vy),350,y(vy),guide,1,'2 5')+text(47,y(vy)+5,fmt(vy),muted,14,'end',42);
+      if(dy||!j)s+=stroke(56,y(vy),350,y(vy),guide,1,'2 5')+text(51,y(vy)+5,fmt(vy),muted,14,'end',42);
     }
     for(const [xx,yy,X,Y,c] of paths||[])s+=stroke(x(xx),y(yy),x(xx)+k*(x(X)-x(xx)),y(yy)+k*(y(Y)-y(yy)),color(c??1),2.3);
     const labels=[], occupied=[];
