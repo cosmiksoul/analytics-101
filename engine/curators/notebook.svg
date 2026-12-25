@@ -1,0 +1,95 @@
+<svg class="notebook" viewBox="0 0 600 432" role="img" aria-labelledby="illustration">
+  <title id="illustration">Ученица спрашивает, почему Аня встречается в отчёте дважды. Куратор предлагает сравнить номера заказов. У Ани два разных заказа, 701 и 702.</title>
+  <defs>
+    <pattern width="16" height="16" patternUnits="userSpaceOnUse" id="dots"><circle cx="2" cy="2" r="1.45" fill="#809fea"/></pattern>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#d8e6ff" stroke-width="1"/></pattern>
+    <linearGradient id="spine" x1="0" x2=".3" y1="0" y2="1"><stop stop-color="#6c94ff"/><stop offset="1" stop-color="#1939be"/></linearGradient>
+    <linearGradient id="wire"><stop stop-color="#3554ba"/><stop offset=".5" stop-color="#84b4ff"/><stop offset="1" stop-color="#2b49c4"/></linearGradient>
+    <linearGradient id="sheet" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f8fdff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#e1edff"/></linearGradient>
+    <linearGradient id="eraser"><stop stop-color="#f45336"/><stop offset=".39" stop-color="#ffab84"/><stop offset=".89" stop-color="#ff6c45"/><stop offset="1" stop-color="#d64318"/></linearGradient>
+    <linearGradient id="metal"><stop stop-color="#95a7de"/><stop offset=".38" stop-color="#edf6ff"/><stop offset=".84" stop-color="#bacaf2"/><stop offset="1" stop-color="#7389cb"/></linearGradient>
+    <linearGradient id="reply" x2=".68" y2="1"><stop stop-color="#4f72ff"/><stop offset="1" stop-color="#2743d8"/></linearGradient>
+    <filter id="book-shadow" x="-.5" y="-.5" width="2" height="2"><feDropShadow dx="-2" dy="13" stdDeviation="11" flood-color="#12298d" flood-opacity=".17"/></filter>
+    <filter id="bubble-shadow" x="-.5" y="-.5" width="2" height="2"><feDropShadow dx="0" dy="5" stdDeviation="5.4" flood-color="#0e2766" flood-opacity=".14"/></filter>
+    <g id="loop">
+      <circle cx="0" cy="14" r="5.5" fill="#8ca7e3"/><circle cx="0" cy="15" r="4.3" fill="#193396"/>
+      <path d="M-5-3C-6-27 6-29 5-6L4 10Q4 14 0 14" stroke="#1433aa" stroke-width="6.8" fill="none"/>
+      <path d="M-5-3C-6-27 6-29 5-6L4 10Q4 14 0 14" stroke="url(#wire)" stroke-width="5.2" fill="none"/>
+      <path d="M0-20Q5-20 4-5L3 10" stroke="#bfdaff" stroke-width="1.4" opacity=".8" fill="none"/>
+    </g>
+    <path id="ray" d="M0-15Q0 0 13 0 0 0 0 15 0 0-13 0 0 0 0-15"/>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round" font-family="Onest Variable, sans-serif">
+    <rect x="22" y="56" width="555" height="334" rx="129" opacity=".42" fill="url(#dots)"/>
+    <use href="#ray" x="503" y="57" fill="#4a69f2"/><use href="#ray" transform="translate(82 318) scale(.7)" fill="#ff754d"/>
+    <circle cx="73" cy="276" r="4" fill="#a0bbff"/><circle cx="540" cy="295" r="4.2" fill="#36b5a7"/>
+    <g transform="rotate(-7 300 227)">
+      <g filter="url(#book-shadow)">
+        <rect x="125" y="77" width="350" height="285" rx="17" fill="#1631a1"/>
+        <rect x="123" y="72" width="351" height="284" rx="17" fill="url(#spine)" stroke="#2845ce" stroke-width="2.1"/>
+        <rect x="130" y="70" width="338" height="278" rx="13" fill="#a8c0ff" stroke="#496aef" stroke-width="1.4"/>
+        <rect x="129" y="65" width="338" height="278" rx="13" fill="#fff" stroke="#8aa7ef" stroke-width="1.5"/>
+        <rect x="129" y="61" width="337" height="278" rx="13" fill="#dae7ff" stroke="#97b1ec"/>
+        <rect x="128" y="56" width="337" height="278" rx="13" fill="url(#sheet)" stroke="#a1b7ef" stroke-width="1.5"/>
+        <rect x="129" y="57" width="335" height="276" rx="13" fill="url(#grid)" opacity=".74"/>
+        <path d="M151 341h28v48l-14-10-14 10Z" fill="#cf3f20"/>
+        <path d="M149 340h28v46l-14-10-14 10Z" fill="#ff6239"/>
+        <path d="M154 344v31" stroke="#ffb193" stroke-width="2.5"/>
+      </g>
+      <g transform="translate(148 56)">
+        <use href="#loop"/><use href="#loop" x="27"/><use href="#loop" x="54"/><use href="#loop" x="81"/>
+        <use href="#loop" x="108"/><use href="#loop" x="135"/><use href="#loop" x="162"/><use href="#loop" x="189"/>
+        <use href="#loop" x="216"/><use href="#loop" x="243"/><use href="#loop" x="270"/><use href="#loop" x="297"/>
+      </g>
+      <g fill="#20315b" font-size="21.5" font-weight="570">
+        <path d="M149 112H445V272H149Z" fill="#fff" opacity=".63"/>
+        <path d="M149 111H445V149H149Z" fill="#d9e7ff"/>
+        <g stroke="#aec7fb" stroke-width="1.25" fill="none">
+          <path d="M149 111H445V272H149ZM149 149H445M149 190H445M149 231H445M247 111V272M344 111V272"/>
+        </g>
+        <g font-size="17.5" fill="#435986" font-weight="560">
+          <text x="164" y="136">Клиент</text><text x="272" y="136">Заказ</text><text x="374" y="136">Сумма</text>
+        </g>
+        <path d="M266 172l59-1m-59 42 57-1" stroke="#ffdd86" stroke-width="16" opacity=".7" class="under"/>
+        <g fill="#172c53">
+          <text x="166" y="177">Аня</text><text x="166" y="218">Аня</text><text x="166" y="259">Илья</text>
+          <text x="275" y="177">701</text><text x="275" y="218">702</text><text x="275" y="259">703</text>
+          <g text-anchor="end"><text x="430" y="177">1 200 ₽</text><text x="430" y="218">800 ₽</text><text x="430" y="259">600 ₽</text></g>
+        </g>
+        <path d="M217 162C202 144 152 151 148 180S156 227 187 228C235 231 242 181 217 162Q209 156 194 155" fill="none" stroke="#f55c36" stroke-width="3.6" pathLength="1" class="mark"/>
+        <g fill="#86a9f3"><rect x="152" y="290" width="84" height="5" rx="2.5"/><rect x="152" y="302" width="41" height="5" rx="2.5"/></g>
+      </g>
+    </g>
+    <g transform="translate(552 102) rotate(25)" filter="url(#bubble-shadow)">
+      <path d="M-16 0q1-9 10-9H6q10 0 10 9v32h-32Z" fill="url(#eraser)" stroke="#e4481c"/>
+      <path d="M-16 13h32v159L0 213l-16-41Z" fill="#ffe1ae" stroke="#d54a1c" stroke-width="1.5"/>
+      <path d="M-16 170V34H-6V171Q-12 165-16 170" fill="#ff9b4e"/>
+      <path d="M-6 171V34H7V171Q0 165-6 171" fill="#ff6a2d"/>
+      <path d="M7 171V34h9v136q-4-5-9 1" fill="#dc4116"/>
+      <path d="M-13 42V160" stroke="#ffc490" stroke-width="2.3"/>
+      <path d="M7 171q5-6 9-1L0 213Z" fill="#efb17f"/>
+      <path d="M-6.5 196q7-3 13 0L0 213Z" fill="#283454"/>
+      <rect x="-17" y="12" width="34" height="25" rx="3" fill="url(#metal)" stroke="#728bc8"/>
+      <path d="M-16 16H16M-16 32H16" stroke="#6b88c9" stroke-width="1.3"/>
+      <path d="M-16 18H16M-16 34H16" stroke="#eef3ff" stroke-width="1.1"/>
+    </g>
+    <g fill="none" stroke="#f55f37" stroke-width="3.5">
+      <path d="M89 118Q54 193 122 199"/><path d="m110 185 15 14-17 11"/>
+    </g>
+    <g transform="translate(17 24)" filter="url(#bubble-shadow)">
+      <path d="M22 0H256Q278 0 278 22V64Q278 86 256 86H97L74 104 76 86H22Q0 86 0 64V22Q0 0 22 0Z" fill="#fff" stroke="#c7d7fa" stroke-width="1.6"/>
+      <use href="#join-nina" x="13" y="13" width="60" height="60"/>
+      <text fill="#122043" font-weight="605" font-size="20.5" x="85" y="36">Аня два раза.<tspan x="85" dy="26">Это дубль?</tspan></text>
+    </g>
+    <g fill="none" stroke="#3454ec" stroke-width="3.4">
+      <path d="M360 316Q375 279 330 231"/><path d="m329 250-1-21 20 4"/>
+    </g>
+    <g transform="translate(245 307)" filter="url(#bubble-shadow)">
+      <path d="M22 0H91L108-15 115 0H305Q328 0 328 23V69Q328 92 305 92H23Q0 92 0 69V23Q0 0 22 0Z" fill="url(#reply)" stroke="#2649dd" stroke-width="1.5"/>
+      <text fill="#fff" font-weight="550" font-size="20" x="19" y="38">Сравни номера.<tspan x="19" dy="27">У Ани два заказа.</tspan></text>
+      <circle cx="279" cy="46" r="32" fill="#fff"/>
+      <use href="#join-ilya" x="248" y="15" width="62" height="62"/>
+    </g>
+    <path d="M21 13 14 4M10 24 1 21M39 9l2-7M583 370l11 1m-14-16 12-6m-15 37 8 8" stroke="#ff7248" stroke-width="3.5"/>
+  </g>
+</svg>

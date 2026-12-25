@@ -95,3 +95,26 @@ body[data-screen=lesson] #article>.lesson-overline+.eyebrow{display:none}
 body[data-screen=lesson] .side .lesson-modules summary{font-size:14px;padding-block:10px 0}
 .side .lab-related{border-top:1px solid var(--rule);margin-top:22px;padding-top:10px}
 @media(max-width:980px){.all-chapters{display:none}}
+
+/* В оглавлении приглашение остаётся рядом со справочниками. В уроке оно вынесено за статью. */
+body[data-screen] a.curator-link{
+  display:flex;align-items:center;gap:8px;min-height:44px;
+  color:var(--brand);font:535 15px/1.4 var(--ui);letter-spacing:-.01em;text-decoration:none;
+}
+.curator-link .ico{width:19px;height:19px;flex:none}
+.curator-link:hover span{text-decoration:underline;text-underline-offset:4px}
+.course .toc-tools a.curator-link{font-size:14px;gap:6px}
+.main>a.curator-link{max-width:700px;margin:26px auto 0;background:var(--sky);padding:14px 18px;border-radius:12px}
+.main>a.curator-link .i-right{margin-left:auto}
+@media(max-width:700px){
+  .course .toc-tools a.curator-link{font-size:13px}
+  .main>a.curator-link{font-size:14px;padding:12px}
+}
+@media(max-width:550px){
+  .course .toc-tools .module-links{flex-basis:100%}
+}
+@media(max-width:374px){
+  .course .toc-tools{column-gap:6px}
+  .course .curator-scope{display:none}
+}
+@media print{body[data-screen] a.curator-link{display:none}}

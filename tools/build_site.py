@@ -110,10 +110,17 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     if cls.startswith('guide '):
         screen = 'guide'
     css = (ROOT / 'engine' / 'base.css').read_text(encoding='utf-8')
-    if screen != 'home':
+    if screen not in ('home', 'curators'):
         css += '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
     data = {'storageKey': COURSE['storageKey']}
+    if cls == 'curators':
+        data['modules'] = [
+            dict(key=b['key'], name=design.NAMES.get(b['key'], b['name']),
+                 topics=[dict(n=t['n'], name=t['name']) for t in b['topics'] if topic_pages(t)])
+            for b in COURSE['blocks'] if b['ready'] and ready_pages(b)
+        ]
+        js = (ROOT / 'engine' / 'curators' / 'page.js').read_text(encoding='utf-8')
     if cls in ('license', 'privacy'):
         css += '\n' + (ROOT / 'engine' / 'license.css').read_text(encoding='utf-8')
         js = ''
@@ -170,8 +177,8 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         body = (top + f'<div class="shell {cls}">\n<nav class="side" id="side" aria-label="Оглавление">\n{side}\n</nav>\n'
                 f'<main class="main" id="top">\n<article class="article">\n{main}\n</article>\n</main>\n</div>\n'
                 '<div class="scrim" id="scrim" hidden></div>\n')
-    elif screen == 'home':
-        body = top + f'<main class="home" id="top">\n{main}\n</main>\n'
+    elif screen in ('home', 'curators'):
+        body = top + f'<main class="{screen}" id="top">\n{main}\n</main>\n'
     else:
         body = top + f'<main class="wrap {cls}">\n{main}\n</main>\n' + design.FOOT
     social = share_meta(share_path, title, desc) if share_path is not None else ''
@@ -340,6 +347,33 @@ def program(vocabulary):
 </section>'''
 
 
+def portraits():
+    return (ROOT / 'engine' / 'portraits.svg').read_text(encoding='utf-8').strip()
+
+
+def curators_html():
+    folder = ROOT / 'engine' / 'curators'
+    lessons = {p['id']: (b, t, p) for b in COURSE['blocks'] if b['ready']
+               for t in b['topics'] for p in topic_pages(t)}
+    tip = Template((folder / 'tip.html').read_text(encoding='utf-8'))
+    examples = json.loads((folder / 'examples.json').read_text(encoding='utf-8'))
+    cards = []
+    for item in examples:
+        block, topic, lesson = lessons[item['id']]
+        key = block['key']
+        cards.append(tip.substitute(
+            module=key, chapter=topic['n'], name=esc(design.NAMES.get(key, block['name'])),
+            topic=esc(topic['name']), num=esc(lesson['num']), title=esc(lesson['title']),
+            url=lesson['file'] + '.html', question=esc(item['question']), answer=esc(item['answer']),
+            inactive=' aria-hidden="true" inert' if cards else ' aria-hidden="false"'))
+    main = Template((folder / 'page.html').read_text(encoding='utf-8')).substitute(
+        portraits=portraits(), notebook=(folder / 'notebook.svg').read_text(encoding='utf-8'),
+        tips=''.join(cards), credit=CREDIT, legal_links=LEGAL_LINKS)
+    return page(f'Стать куратором · {COURSE["title"]}',
+                'Предложите разбор для урока или станьте куратором главы бесплатного учебника «Аналитика 101».',
+                main, cls='curators', share_path='curators.html')
+
+
 def index_html(vocabulary, tasks, examples):
     pages = [p for b in COURSE['blocks'] for p in ready_pages(b)]
     total = sum(p.get('minutes') or 0 for p in pages)
@@ -350,7 +384,7 @@ def index_html(vocabulary, tasks, examples):
     demo = Template((ROOT / 'engine' / 'join.html').read_text(encoding='utf-8'))
     main = template.substitute(
         first=pages[0]['file'] + '.html', hours=f'{round(total / 60)} ч',
-        join_demo=demo.substitute(sample=sp['file'] + '.html', sample_num=sp['num']),
+        join_demo=demo.substitute(sample=sp['file'] + '.html', sample_num=sp['num'], portraits=portraits()),
         program=program(vocabulary), study=shortcuts(), credit=CREDIT, legal_links=LEGAL_LINKS,
         transfer=(ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8'))
     return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', intro, main, cls='home', share_path='',
@@ -421,7 +455,7 @@ def course_html():
                 + f'  <div class="meta-row">{route_counts(b["topics"], pages, "pill")}'
                 f'{route_text(timing, core_time + " чтения", "pill")}'
                 f'<span class="pill prog" data-pages="{ids}" data-fmt="пройдено {{n}} из {{t}}">пройдено 0 из {len(pages)}</span></div>\n'
-                f'  {route_switch(pages, short=True)}<p class="route-alert" hidden></p><div class="toc-tools">{module_links(k)}<label><input type="checkbox" class="compact-toggle">Только названия</label></div>\n  <p class="note">{coverage}<a href="personal.html">Моё обучение</a> · <a href="index.html#progress">Перенести на другое устройство</a></p>\n'
+                f'  {route_switch(pages, short=True)}<p class="route-alert" hidden></p><div class="toc-tools">{module_links(k)}{design.curator_invite(b)}<label><input type="checkbox" class="compact-toggle">Только названия</label></div>\n  <p class="note">{coverage}<a href="personal.html">Моё обучение</a> · <a href="index.html#progress">Перенести на другое устройство</a></p>\n'
                 + '\n'.join(cards) + '\n</section>')
         else:
             toc = '\n'.join(f'      <li><span><b class="n">{t["n"]}</b>{esc(t["name"])}</span></li>' for t in b['topics'])
@@ -476,6 +510,7 @@ def main():
     study = study_pages(COURSE, page, article, progress_catalog(), tasks, search)
     print('Учебные разделы: ' + ', '.join(study))
     built['index.html'] = index_html(vocabulary, tasks, examples)
+    built['curators.html'] = curators_html()
     built['privacy.html'] = page('Конфиденциальность · Аналитика 101',
                                  'Какие данные остаются в браузере, что хранится в облаке и как удалить свои данные.',
                                  (ROOT / 'engine' / 'privacy.html').read_text(encoding='utf-8'),
@@ -522,7 +557,7 @@ def main():
         shutil.copytree(DIST / 'materials', SITE / 'materials', ignore=shutil.ignore_patterns('index.json'))
     size = sum(p.stat().st_size for p in SITE.rglob('*') if p.is_file())
     guides = sum(name.endswith(('-glossary.html', '-links.html')) for name in built)
-    print(f'site/: главная, оглавление, справочников {guides}, кабинет, лицензия, конфиденциальность, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
+    print(f'site/: главная, кураторы, оглавление, справочников {guides}, кабинет, лицензия, конфиденциальность, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
           f'{size / 1048576:.1f} МБ')
 
 

@@ -1,0 +1,92 @@
+  <svg width="0" height="0" class="icons" aria-hidden="true" focusable="false">
+    $portraits
+    <defs>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.4 6 7 6a2.5 2.5 0 0 0 3.2 0l7-6"/></symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M5 10 12 17 19 10"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="pen" viewBox="0 0 28 28"><path d="M4 22h3l3-1L24 7q1-1 0-2l-2-2q-1-1-2 0L6 17l-2 5ZM17.5 5.5l5 5M6 17l4 4"/><path d="M4 25h20"/></symbol>
+      <symbol id="chat" viewBox="0 0 28 28"><path d="M7 3h10q4 0 4 4v6q0 4-4 4h-7l-6 4v-5q-1-1-1-3V7q0-4 4-4Z"/><path d="M12 20q0 2 4 2h3l5 3v-4q1-1 1-3v-5M8 8h8m-8 4h5"/></symbol>
+      <symbol id="ln" viewBox="0 0 24 24"><rect width="22" height="22" x="1" y="1" rx="3" fill="currentColor"/><circle cx="6.8" cy="7" r="1.7" fill="var(--bg)"/><path d="M5.3 10h3v9h-3zm5 0h2.9v1.2q.9-1.6 3.1-1.5c2.4 0 3.5 1.5 3.5 4.5V19h-3v-4.8q0-2-1.6-2c-1.3 0-1.9.9-1.9 2.3V19h-3Z" fill="var(--bg)"/></symbol>
+    </defs>
+  </svg>
+    <section class="opening">
+      <div class="wrap hero">
+        <div class="curator-intro">
+          <h1>Станьте куратором<br>«Аналитики 101»</h1>
+          <p>Я делаю этот учебник с&nbsp;помощью ИИ. Иногда в&nbsp;объяснении не&nbsp;хватает одного шага, который практику кажется очевидным. Помогите новичкам разобраться на&nbsp;примере из&nbsp;вашей работы.</p>
+          <div class="actions">
+            <a class="primary" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Написать автору</a>
+            <a class="more" href="#examples">Что это даёт<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+        </div>
+        $notebook
+      </div>
+    </section>
+    <section id="examples" class="wrap benefits" aria-labelledby="why">
+      <div class="pitch">
+        <h2 id="why">Что даёт кураторство</h2>
+        <div class="point">
+          <svg class="icon" aria-hidden="true"><use href="#pen"/></svg>
+          <div>
+            <h3>Ваше имя в учебнике</h3>
+            <p>Выберите главу и&nbsp;разберите частую ошибку или предложите свой пример. Я&nbsp;помогу отредактировать текст и&nbsp;опубликую разбор под&nbsp;вашим именем.</p>
+          </div>
+        </div>
+        <div class="point">
+          <svg class="icon" aria-hidden="true"><use href="#chat"/></svg>
+          <div>
+            <h3>Личные консультации</h3>
+            <p>Читатель увидит в уроке пример из вашей практики и ссылку на ваш профиль в LinkedIn. Он сможет написать вам напрямую. Вы сами решаете, брать&nbsp;ли учеников и&nbsp;сколько будет стоить занятие. Учебник останется бесплатным для&nbsp;всех.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sample" role="region" aria-label="Примеры советов куратора из пяти модулей" aria-roledescription="карусель">
+        <div class="switcher">
+          <h3>Пример в уроке</h3>
+          <div class="controls" hidden>
+            <span id="counter" aria-hidden="true"></span>
+            <button type="button" aria-label="Предыдущий пример" id="prev" aria-controls="tip"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" aria-label="Следующий пример" id="next" aria-controls="tip"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="stack" id="tip" aria-live="polite" aria-atomic="true">
+$tips
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="say">
+      <div class="wrap talk">
+        <div class="hello">
+          <h2 id="say">Давайте познакомимся</h2>
+          <p>Я ищу первых кураторов. Для начала хватит одного примера. Если интересно поработать над целым модулем или всем учебником, тоже пишите.</p>
+          <p>Напишите в&nbsp;двух словах, чем занимаетесь и&nbsp;что хотели&nbsp;бы объяснить по-своему. Детали обсудим в&nbsp;переписке.</p>
+          <div class="contact-links">
+            <a class="direct" id="email" href="mailto:cosmiksoul@gmail.com">cosmiksoul@gmail.com</a>
+            <a class="direct" href="https://www.linkedin.com/in/konstantin-gupalov/" target="_blank" rel="noopener">LinkedIn<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <div class="draft" hidden>
+          <h3>Черновик сообщения</h3>
+          <div class="fields">
+            <label>Модуль<span class="select"><select id="book"></select><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></label>
+            <label id="chapterLabel">Глава<span class="select"><select id="chapter"></select><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></label>
+          </div>
+          <div class="letter">
+            <p id="greeting" aria-live="polite"></p>
+            <textarea rows="2" id="details" aria-label="Рассказ о себе и предложение для главы" placeholder="Допишите пару слов о себе…"></textarea>
+          </div>
+          <div class="send">
+            <a id="openMail" class="primary" href="mailto:cosmiksoul@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Открыть почту</a>
+            <button type="button" id="copyText" class="more"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Скопировать текст</span></button>
+          </div>
+          <span id="status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  <footer class="wrap foot">
+    <span>$credit</span>$legal_links
+    <a href="#top" class="back">Наверх<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>

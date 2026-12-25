@@ -28,7 +28,7 @@ def head(screen):
     styles = ['font', 'shared']
     if screen == 'home':
         styles.extend(['home', 'join'])
-    styles += ['pages', 'reading', 'responsive']
+    styles += ['curators'] if screen == 'curators' else ['pages', 'reading', 'responsive']
     scripts = ['nav']
     if screen in ('home', 'practice', 'paths', 'review', 'personal', 'sql', 'cases', 'map'):
         scripts.append('drawings')
@@ -57,6 +57,22 @@ def practice_nav(screen, count, labs):
     return '<nav class="labSwitch" aria-label="Практика">' + ''.join(links) + '</nav>'
 
 
+def curator_invite(block, topic=None, page=None):
+    """Куратор модуля или главы уже закреплён за всеми входящими в них уроками."""
+    if any(item and item.get('curator') for item in (block, topic, page)):
+        return ''
+    url = f'curators.html?module={block["key"]}'
+    title = 'Стать куратором<span class="curator-scope"> модуля</span>'
+    anchor = arrow = ''
+    if topic:
+        url += f'&chapter={topic["n"]}'
+        title = f'Стать куратором главы «{escape(topic["name"])}»'
+        anchor = ' id="curators"'
+        arrow = '<i data-icon="right"></i>'
+    return (f'<a{anchor} class="curator-link" href="{escape(url)}"><i data-icon="user"></i>'
+            f'<span>{title}</span>{arrow}</a>')
+
+
 def lesson(text, block, topic, page, fonts):
     """Точки вставки определены в engine/shell.html. Автономным урокам общие файлы не нужны."""
     key = block['key']
@@ -71,6 +87,7 @@ def lesson(text, block, topic, page, fonts):
         '<body>': '<body data-screen="lesson">' + NAV,
         '</head>': head('lesson') + '</head>',
         '<!--site-module-->': label,
+        '<footer class="rights">': curator_invite(block, topic, page) + '<footer class="rights">',
         '<!--site-lesson-->': header,
         '<!--site-toc-->': f'<a class="all-chapters" href="course.html#{key}"><i data-icon="list"></i> Оглавление</a>',
     }

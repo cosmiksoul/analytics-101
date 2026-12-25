@@ -311,3 +311,28 @@ main#top {padding:0}
 #searchResults .lesson:hover{color:var(--brand)}
 #searchResults .practice-hit{color:var(--brand)}
 #searchResults a{scroll-margin-block:calc(var(--bar) + 10px)}
+
+/* Приглашение продолжает пример с клиентами и заказами. */
+.curator-home{border-bottom:1px solid var(--rule);scroll-margin-top:210px}
+.curator-home a,.curator-home a>span{display:flex;align-items:center}
+.curator-home a{gap:26px;padding:33px 0}
+.curator-home a>svg{width:93px}
+.curator-home strong{font:620 23px/1.26 var(--ui);letter-spacing:-.03em}
+.curator-home p{max-width:640px;margin-top:6px;color:var(--body);line-height:1.55;text-wrap:pretty}
+.curator-home a>span{gap:10px;margin-left:auto;color:var(--brand);white-space:nowrap;font-weight:555}
+.curator-home a:hover>span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+  .curator-home a{gap:18px}
+  .curator-home a>svg{width:78px}
+  .curator-home strong{font-size:20px}
+  .curator-home p{font-size:15px}
+}
+@media(max-width:720px){
+  .curator-home a{display:grid;grid-template-columns:58px 1fr;gap:11px 14px;padding:26px 0}
+  .curator-home a>div{display:contents}
+  .curator-home a>svg{width:58px}
+  .curator-home p,.curator-home a>span{grid-column:1/-1;margin:0}
+  .curator-home a>span{font-size:15px}
+  .curator-home strong{font-size:19px}
+}
+@media print{.curator-home{display:none}}
