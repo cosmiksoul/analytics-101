@@ -1,5 +1,6 @@
 # Сборка: страницы и сайт пересобираются из исходников (python build.py --all, python tools/build_site.py)
 dist/standalone/
+dist/.preview.json
 dist/artifact/
 site/
 # dist/materials/ коммитится: материалы собраны заранее, в CI их не пересобрать (нужны PostgreSQL, Jupyter и данные)

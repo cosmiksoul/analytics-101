@@ -1,0 +1,87 @@
+"""Проверки команды локального просмотра без перезаписи рабочей сборки."""
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+import subprocess
+import tempfile
+from threading import Thread
+import unittest
+from unittest.mock import patch
+from urllib.request import urlopen
+
+import preview
+
+
+class PreviewTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        home = Path(tmp.name)
+        self.root = home
+        self.site = home / 'site'
+        self.stamp = home / 'dist/.preview.json'
+        self.material = home / 'dist/materials/test.zip'
+        self.material.parent.mkdir(parents=True)
+        self.material.write_bytes(b'original')
+        self.source = home / 'engine/test.js'
+        self.source.parent.mkdir()
+        self.source.write_text('v1', encoding='utf8')
+        self.version = 'abcd123'
+        self.runs = []
+        self.failure = None
+        for change in (patch.multiple(preview, ROOT=home, SITE=self.site, STAMP=self.stamp),
+                       patch('preview.subprocess.check_output', side_effect=lambda *a, **k: self.version),
+                       patch('preview.subprocess.run', side_effect=self.build)):
+            change.start()
+            self.addCleanup(change.stop)
+
+    def build(self, cmd, **kwargs):
+        self.runs.append(cmd[1])
+        if self.failure == cmd[1]:
+            raise subprocess.CalledProcessError(1, cmd)
+        if cmd[1] == 'tools/build_site.py':
+            self.site.mkdir(exist_ok=True)
+            (self.site / 'index.html').write_bytes(b'fresh')
+
+    def test_build(self):
+        with redirect_stdout(StringIO()):
+            preview.prepare()
+            steps = ['build.py', 'tools/build_site.py', 'tools/check_site.py']
+            self.assertEqual(self.runs, steps)
+            preview.prepare()
+            self.assertEqual(self.runs, steps)
+            self.source.write_text('changed', encoding='utf8')
+            preview.prepare()
+            self.source.unlink()
+            preview.prepare()
+            (self.site / 'index.html').unlink()
+            preview.prepare()
+            self.version = 'abcd124'
+            preview.prepare()
+            preview.prepare(force=True)
+            self.assertEqual(self.runs, steps * 6)
+            self.assertEqual(self.material.read_bytes(), b'original')
+
+    def test_failure(self):
+        self.failure = 'tools/check_site.py'
+        with redirect_stdout(StringIO()), self.assertRaises(subprocess.CalledProcessError):
+            preview.prepare()
+        self.assertFalse(self.stamp.exists())
+
+    def test_address(self):
+        with redirect_stdout(StringIO()):
+            preview.prepare()
+        with preview.ThreadingHTTPServer(('127.0.0.1', 0), preview.Preview) as server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                with urlopen(f'http://127.0.0.1:{server.server_port}/', timeout=10) as r:
+                    self.assertEqual(r.headers.get('Cache-Control'), 'no-store')
+                    self.assertEqual(r.read(), b'fresh')
+            finally:
+                server.shutdown()
+                thread.join()
+
+
+if __name__ == '__main__':
+    unittest.main()
