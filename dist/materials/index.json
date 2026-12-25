@@ -8259,12 +8259,12 @@
   "bi-1-1": {
    "file": "bi-1-1-sales-snapshot",
    "zip": "materials/bi-1-1-sales-snapshot.zip",
-   "zipBytes": 9928,
+   "zipBytes": 9555,
    "files": [
     {
      "path": "materials/bi-1-1-sales-snapshot/bi-1-1-sales-snapshot.md",
      "name": "bi-1-1-sales-snapshot.md",
-     "bytes": 18163,
+     "bytes": 17146,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8294,7 +8294,7 @@
     {
      "path": "materials/bi-1-1-sales-snapshot/practice.md",
      "name": "practice.md",
-     "bytes": 1175,
+     "bytes": 1209,
      "about": "Условие и словарь полей"
     },
     {
@@ -8306,7 +8306,7 @@
     {
      "path": "materials/bi-1-1-sales-snapshot/solution.py",
      "name": "solution.py",
-     "bytes": 727,
+     "bytes": 812,
      "about": "Проверка самостоятельной работы с пояснением"
     }
    ],
@@ -8315,12 +8315,12 @@
   "bi-1-2": {
    "file": "bi-1-2-sales-changes",
    "zip": "materials/bi-1-2-sales-changes.zip",
-   "zipBytes": 9604,
+   "zipBytes": 9593,
    "files": [
     {
      "path": "materials/bi-1-2-sales-changes/bi-1-2-sales-changes.md",
      "name": "bi-1-2-sales-changes.md",
-     "bytes": 17854,
+     "bytes": 17633,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8344,7 +8344,7 @@
     {
      "path": "materials/bi-1-2-sales-changes/practice.md",
      "name": "practice.md",
-     "bytes": 1212,
+     "bytes": 1284,
      "about": "Условие и словарь полей"
     },
     {
@@ -8356,7 +8356,7 @@
     {
      "path": "materials/bi-1-2-sales-changes/solution.py",
      "name": "solution.py",
-     "bytes": 1158,
+     "bytes": 1311,
      "about": "Проверка самостоятельной работы с пояснением"
     }
    ],
@@ -8365,12 +8365,12 @@
   "bi-1-3": {
    "file": "bi-1-3-paid-share",
    "zip": "materials/bi-1-3-paid-share.zip",
-   "zipBytes": 9255,
+   "zipBytes": 9044,
    "files": [
     {
      "path": "materials/bi-1-3-paid-share/bi-1-3-paid-share.md",
      "name": "bi-1-3-paid-share.md",
-     "bytes": 18268,
+     "bytes": 17600,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8415,12 +8415,12 @@
   "bi-2-1": {
    "file": "bi-2-1-position-length-area",
    "zip": "materials/bi-2-1-position-length-area.zip",
-   "zipBytes": 7773,
+   "zipBytes": 7694,
    "files": [
     {
      "path": "materials/bi-2-1-position-length-area/bi-2-1-position-length-area.md",
      "name": "bi-2-1-position-length-area.md",
-     "bytes": 14628,
+     "bytes": 14674,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8432,7 +8432,7 @@
     {
      "path": "materials/bi-2-1-position-length-area/practice.md",
      "name": "practice.md",
-     "bytes": 807,
+     "bytes": 853,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8459,12 +8459,12 @@
   "bi-2-2": {
    "file": "bi-2-2-axis-baseline",
    "zip": "materials/bi-2-2-axis-baseline.zip",
-   "zipBytes": 7489,
+   "zipBytes": 7351,
    "files": [
     {
      "path": "materials/bi-2-2-axis-baseline/bi-2-2-axis-baseline.md",
      "name": "bi-2-2-axis-baseline.md",
-     "bytes": 13791,
+     "bytes": 13508,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8482,7 +8482,7 @@
     {
      "path": "materials/bi-2-2-axis-baseline/practice.md",
      "name": "practice.md",
-     "bytes": 812,
+     "bytes": 802,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8503,12 +8503,12 @@
   "bi-2-3": {
    "file": "bi-2-3-sorting-and-spacing",
    "zip": "materials/bi-2-3-sorting-and-spacing.zip",
-   "zipBytes": 7982,
+   "zipBytes": 7909,
    "files": [
     {
      "path": "materials/bi-2-3-sorting-and-spacing/bi-2-3-sorting-and-spacing.md",
      "name": "bi-2-3-sorting-and-spacing.md",
-     "bytes": 13950,
+     "bytes": 13780,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8526,7 +8526,7 @@
     {
      "path": "materials/bi-2-3-sorting-and-spacing/practice.md",
      "name": "practice.md",
-     "bytes": 1079,
+     "bytes": 1146,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8553,12 +8553,12 @@
   "bi-2-4": {
    "file": "bi-2-4-color-and-labels",
    "zip": "materials/bi-2-4-color-and-labels.zip",
-   "zipBytes": 7682,
+   "zipBytes": 7530,
    "files": [
     {
      "path": "materials/bi-2-4-color-and-labels/bi-2-4-color-and-labels.md",
      "name": "bi-2-4-color-and-labels.md",
-     "bytes": 14484,
+     "bytes": 14172,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8576,7 +8576,7 @@
     {
      "path": "materials/bi-2-4-color-and-labels/practice.md",
      "name": "practice.md",
-     "bytes": 843,
+     "bytes": 833,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8597,12 +8597,12 @@
   "bi-5-1": {
    "file": "bi-5-1-evidence-in-titles",
    "zip": "materials/bi-5-1-evidence-in-titles.zip",
-   "zipBytes": 7941,
+   "zipBytes": 7758,
    "files": [
     {
      "path": "materials/bi-5-1-evidence-in-titles/bi-5-1-evidence-in-titles.md",
      "name": "bi-5-1-evidence-in-titles.md",
-     "bytes": 14880,
+     "bytes": 14299,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8614,7 +8614,7 @@
     {
      "path": "materials/bi-5-1-evidence-in-titles/practice.md",
      "name": "practice.md",
-     "bytes": 874,
+     "bytes": 864,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8641,12 +8641,12 @@
   "bi-5-2": {
    "file": "bi-5-2-rounding-and-units",
    "zip": "materials/bi-5-2-rounding-and-units.zip",
-   "zipBytes": 8229,
+   "zipBytes": 8062,
    "files": [
     {
      "path": "materials/bi-5-2-rounding-and-units/bi-5-2-rounding-and-units.md",
      "name": "bi-5-2-rounding-and-units.md",
-     "bytes": 14228,
+     "bytes": 13903,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8664,7 +8664,7 @@
     {
      "path": "materials/bi-5-2-rounding-and-units/practice.md",
      "name": "practice.md",
-     "bytes": 955,
+     "bytes": 945,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8691,12 +8691,12 @@
   "bi-5-3": {
    "file": "bi-5-3-focus-and-context",
    "zip": "materials/bi-5-3-focus-and-context.zip",
-   "zipBytes": 7892,
+   "zipBytes": 7640,
    "files": [
     {
      "path": "materials/bi-5-3-focus-and-context/bi-5-3-focus-and-context.md",
      "name": "bi-5-3-focus-and-context.md",
-     "bytes": 14601,
+     "bytes": 14365,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8708,7 +8708,7 @@
     {
      "path": "materials/bi-5-3-focus-and-context/practice.md",
      "name": "practice.md",
-     "bytes": 886,
+     "bytes": 912,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8720,7 +8720,7 @@
     {
      "path": "materials/bi-5-3-focus-and-context/solution.py",
      "name": "solution.py",
-     "bytes": 873,
+     "bytes": 789,
      "about": "Решение с пояснениями"
     },
     {
@@ -8735,7 +8735,7 @@
   "bi-5-4": {
    "file": "bi-5-4-maps-and-rankings",
    "zip": "materials/bi-5-4-maps-and-rankings.zip",
-   "zipBytes": 8177,
+   "zipBytes": 8194,
    "files": [
     {
      "path": "materials/bi-5-4-maps-and-rankings/areas.csv",
@@ -8746,7 +8746,7 @@
     {
      "path": "materials/bi-5-4-maps-and-rankings/bi-5-4-maps-and-rankings.md",
      "name": "bi-5-4-maps-and-rankings.md",
-     "bytes": 14901,
+     "bytes": 15039,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8758,7 +8758,7 @@
     {
      "path": "materials/bi-5-4-maps-and-rankings/practice.md",
      "name": "practice.md",
-     "bytes": 932,
+     "bytes": 1018,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8779,12 +8779,12 @@
   "bi-8-1": {
    "file": "bi-8-1-filter-scope",
    "zip": "materials/bi-8-1-filter-scope.zip",
-   "zipBytes": 7584,
+   "zipBytes": 7400,
    "files": [
     {
      "path": "materials/bi-8-1-filter-scope/bi-8-1-filter-scope.md",
      "name": "bi-8-1-filter-scope.md",
-     "bytes": 14138,
+     "bytes": 13766,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8802,7 +8802,7 @@
     {
      "path": "materials/bi-8-1-filter-scope/practice.md",
      "name": "practice.md",
-     "bytes": 789,
+     "bytes": 779,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8823,12 +8823,12 @@
   "bi-8-2": {
    "file": "bi-8-2-share-denominator",
    "zip": "materials/bi-8-2-share-denominator.zip",
-   "zipBytes": 7992,
+   "zipBytes": 7944,
    "files": [
     {
      "path": "materials/bi-8-2-share-denominator/bi-8-2-share-denominator.md",
      "name": "bi-8-2-share-denominator.md",
-     "bytes": 13350,
+     "bytes": 13505,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8846,7 +8846,7 @@
     {
      "path": "materials/bi-8-2-share-denominator/practice.md",
      "name": "practice.md",
-     "bytes": 839,
+     "bytes": 829,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8867,12 +8867,12 @@
   "bi-8-3": {
    "file": "bi-8-3-drill-through",
    "zip": "materials/bi-8-3-drill-through.zip",
-   "zipBytes": 8120,
+   "zipBytes": 8228,
    "files": [
     {
      "path": "materials/bi-8-3-drill-through/bi-8-3-drill-through.md",
      "name": "bi-8-3-drill-through.md",
-     "bytes": 14277,
+     "bytes": 14639,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8890,7 +8890,7 @@
     {
      "path": "materials/bi-8-3-drill-through/practice.md",
      "name": "practice.md",
-     "bytes": 827,
+     "bytes": 893,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8911,12 +8911,12 @@
   "bi-8-4": {
    "file": "bi-8-4-scenario-parameter",
    "zip": "materials/bi-8-4-scenario-parameter.zip",
-   "zipBytes": 7443,
+   "zipBytes": 7418,
    "files": [
     {
      "path": "materials/bi-8-4-scenario-parameter/bi-8-4-scenario-parameter.md",
      "name": "bi-8-4-scenario-parameter.md",
-     "bytes": 12591,
+     "bytes": 12630,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8934,7 +8934,7 @@
     {
      "path": "materials/bi-8-4-scenario-parameter/practice.md",
      "name": "practice.md",
-     "bytes": 824,
+     "bytes": 814,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8955,12 +8955,12 @@
   "bi-3-1": {
    "file": "bi-3-1-table-or-chart",
    "zip": "materials/bi-3-1-table-or-chart.zip",
-   "zipBytes": 7610,
+   "zipBytes": 7509,
    "files": [
     {
      "path": "materials/bi-3-1-table-or-chart/bi-3-1-table-or-chart.md",
      "name": "bi-3-1-table-or-chart.md",
-     "bytes": 13481,
+     "bytes": 13424,
      "about": "Урок в формате Markdown"
     },
     {
@@ -8972,7 +8972,7 @@
     {
      "path": "materials/bi-3-1-table-or-chart/practice.md",
      "name": "practice.md",
-     "bytes": 875,
+     "bytes": 865,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -8999,12 +8999,12 @@
   "bi-3-2": {
    "file": "bi-3-2-calendar-and-measures",
    "zip": "materials/bi-3-2-calendar-and-measures.zip",
-   "zipBytes": 7898,
+   "zipBytes": 7743,
    "files": [
     {
      "path": "materials/bi-3-2-calendar-and-measures/bi-3-2-calendar-and-measures.md",
      "name": "bi-3-2-calendar-and-measures.md",
-     "bytes": 13898,
+     "bytes": 13733,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9016,7 +9016,7 @@
     {
      "path": "materials/bi-3-2-calendar-and-measures/practice.md",
      "name": "practice.md",
-     "bytes": 904,
+     "bytes": 952,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9043,12 +9043,12 @@
   "bi-3-3": {
    "file": "bi-3-3-parts-and-totals",
    "zip": "materials/bi-3-3-parts-and-totals.zip",
-   "zipBytes": 7586,
+   "zipBytes": 7578,
    "files": [
     {
      "path": "materials/bi-3-3-parts-and-totals/bi-3-3-parts-and-totals.md",
      "name": "bi-3-3-parts-and-totals.md",
-     "bytes": 13371,
+     "bytes": 13437,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9066,7 +9066,7 @@
     {
      "path": "materials/bi-3-3-parts-and-totals/practice.md",
      "name": "practice.md",
-     "bytes": 849,
+     "bytes": 839,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9087,12 +9087,12 @@
   "bi-3-4": {
    "file": "bi-3-4-distribution-and-tails",
    "zip": "materials/bi-3-4-distribution-and-tails.zip",
-   "zipBytes": 7596,
+   "zipBytes": 7592,
    "files": [
     {
      "path": "materials/bi-3-4-distribution-and-tails/bi-3-4-distribution-and-tails.md",
      "name": "bi-3-4-distribution-and-tails.md",
-     "bytes": 13535,
+     "bytes": 13357,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9110,7 +9110,7 @@
     {
      "path": "materials/bi-3-4-distribution-and-tails/practice.md",
      "name": "practice.md",
-     "bytes": 919,
+     "bytes": 977,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9122,7 +9122,7 @@
     {
      "path": "materials/bi-3-4-distribution-and-tails/solution.py",
      "name": "solution.py",
-     "bytes": 848,
+     "bytes": 958,
      "about": "Решение с пояснениями"
     }
    ],
@@ -9131,12 +9131,12 @@
   "bi-3-5": {
    "file": "bi-3-5-scatter-and-groups",
    "zip": "materials/bi-3-5-scatter-and-groups.zip",
-   "zipBytes": 8204,
+   "zipBytes": 8340,
    "files": [
     {
      "path": "materials/bi-3-5-scatter-and-groups/bi-3-5-scatter-and-groups.md",
      "name": "bi-3-5-scatter-and-groups.md",
-     "bytes": 14948,
+     "bytes": 15328,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9148,7 +9148,7 @@
     {
      "path": "materials/bi-3-5-scatter-and-groups/practice.md",
      "name": "practice.md",
-     "bytes": 923,
+     "bytes": 947,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9160,7 +9160,7 @@
     {
      "path": "materials/bi-3-5-scatter-and-groups/solution.py",
      "name": "solution.py",
-     "bytes": 977,
+     "bytes": 1083,
      "about": "Решение с пояснениями"
     },
     {
@@ -9175,12 +9175,12 @@
   "bi-6-1": {
    "file": "bi-6-1-from-checkout-to-report",
    "zip": "materials/bi-6-1-from-checkout-to-report.zip",
-   "zipBytes": 8645,
+   "zipBytes": 8415,
    "files": [
     {
      "path": "materials/bi-6-1-from-checkout-to-report/bi-6-1-from-checkout-to-report.md",
      "name": "bi-6-1-from-checkout-to-report.md",
-     "bytes": 15140,
+     "bytes": 14747,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9204,7 +9204,7 @@
     {
      "path": "materials/bi-6-1-from-checkout-to-report/practice.md",
      "name": "practice.md",
-     "bytes": 1010,
+     "bytes": 987,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9225,12 +9225,12 @@
   "bi-6-2": {
    "file": "bi-6-2-one-row-one-grain",
    "zip": "materials/bi-6-2-one-row-one-grain.zip",
-   "zipBytes": 8317,
+   "zipBytes": 8236,
    "files": [
     {
      "path": "materials/bi-6-2-one-row-one-grain/bi-6-2-one-row-one-grain.md",
      "name": "bi-6-2-one-row-one-grain.md",
-     "bytes": 14255,
+     "bytes": 14299,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9260,7 +9260,7 @@
     {
      "path": "materials/bi-6-2-one-row-one-grain/practice.md",
      "name": "practice.md",
-     "bytes": 979,
+     "bytes": 969,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9281,12 +9281,12 @@
   "bi-6-3": {
    "file": "bi-6-3-facts-and-dimensions",
    "zip": "materials/bi-6-3-facts-and-dimensions.zip",
-   "zipBytes": 8827,
+   "zipBytes": 8825,
    "files": [
     {
      "path": "materials/bi-6-3-facts-and-dimensions/bi-6-3-facts-and-dimensions.md",
      "name": "bi-6-3-facts-and-dimensions.md",
-     "bytes": 14805,
+     "bytes": 14894,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9316,7 +9316,7 @@
     {
      "path": "materials/bi-6-3-facts-and-dimensions/practice.md",
      "name": "practice.md",
-     "bytes": 1016,
+     "bytes": 1033,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9337,7 +9337,7 @@
   "bi-6-4": {
    "file": "bi-6-4-allocating-order-totals",
    "zip": "materials/bi-6-4-allocating-order-totals.zip",
-   "zipBytes": 8697,
+   "zipBytes": 8664,
    "files": [
     {
      "path": "materials/bi-6-4-allocating-order-totals/basket.csv",
@@ -9348,7 +9348,7 @@
     {
      "path": "materials/bi-6-4-allocating-order-totals/bi-6-4-allocating-order-totals.md",
      "name": "bi-6-4-allocating-order-totals.md",
-     "bytes": 15337,
+     "bytes": 15292,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9360,7 +9360,7 @@
     {
      "path": "materials/bi-6-4-allocating-order-totals/practice.md",
      "name": "practice.md",
-     "bytes": 989,
+     "bytes": 966,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9381,12 +9381,12 @@
   "bi-9-1": {
    "file": "bi-9-1-dashboard-brief",
    "zip": "materials/bi-9-1-dashboard-brief.zip",
-   "zipBytes": 8089,
+   "zipBytes": 8197,
    "files": [
     {
      "path": "materials/bi-9-1-dashboard-brief/bi-9-1-dashboard-brief.md",
      "name": "bi-9-1-dashboard-brief.md",
-     "bytes": 14880,
+     "bytes": 15319,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9404,7 +9404,7 @@
     {
      "path": "materials/bi-9-1-dashboard-brief/practice.md",
      "name": "practice.md",
-     "bytes": 870,
+     "bytes": 1024,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9425,12 +9425,12 @@
   "bi-9-2": {
    "file": "bi-9-2-morning-layout",
    "zip": "materials/bi-9-2-morning-layout.zip",
-   "zipBytes": 8069,
+   "zipBytes": 8189,
    "files": [
     {
      "path": "materials/bi-9-2-morning-layout/bi-9-2-morning-layout.md",
      "name": "bi-9-2-morning-layout.md",
-     "bytes": 13914,
+     "bytes": 14544,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9448,7 +9448,7 @@
     {
      "path": "materials/bi-9-2-morning-layout/practice.md",
      "name": "practice.md",
-     "bytes": 974,
+     "bytes": 1056,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9469,12 +9469,12 @@
   "bi-9-3": {
    "file": "bi-9-3-mobile-report",
    "zip": "materials/bi-9-3-mobile-report.zip",
-   "zipBytes": 8234,
+   "zipBytes": 8298,
    "files": [
     {
      "path": "materials/bi-9-3-mobile-report/bi-9-3-mobile-report.md",
      "name": "bi-9-3-mobile-report.md",
-     "bytes": 14100,
+     "bytes": 14213,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9492,7 +9492,7 @@
     {
      "path": "materials/bi-9-3-mobile-report/practice.md",
      "name": "practice.md",
-     "bytes": 982,
+     "bytes": 1105,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9513,12 +9513,12 @@
   "bi-9-4": {
    "file": "bi-9-4-reader-test",
    "zip": "materials/bi-9-4-reader-test.zip",
-   "zipBytes": 8509,
+   "zipBytes": 8394,
    "files": [
     {
      "path": "materials/bi-9-4-reader-test/bi-9-4-reader-test.md",
      "name": "bi-9-4-reader-test.md",
-     "bytes": 14500,
+     "bytes": 14184,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9536,7 +9536,7 @@
     {
      "path": "materials/bi-9-4-reader-test/practice.md",
      "name": "practice.md",
-     "bytes": 901,
+     "bytes": 891,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9548,7 +9548,7 @@
     {
      "path": "materials/bi-9-4-reader-test/solution.py",
      "name": "solution.py",
-     "bytes": 1335,
+     "bytes": 1363,
      "about": "Решение с пояснениями"
     },
     {
@@ -9563,12 +9563,12 @@
   "bi-11-1": {
    "file": "bi-11-1-report-release",
    "zip": "materials/bi-11-1-report-release.zip",
-   "zipBytes": 7398,
+   "zipBytes": 7457,
    "files": [
     {
      "path": "materials/bi-11-1-report-release/bi-11-1-report-release.md",
      "name": "bi-11-1-report-release.md",
-     "bytes": 13188,
+     "bytes": 13254,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9580,7 +9580,7 @@
     {
      "path": "materials/bi-11-1-report-release/practice.md",
      "name": "practice.md",
-     "bytes": 852,
+     "bytes": 944,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9592,7 +9592,7 @@
     {
      "path": "materials/bi-11-1-report-release/solution.py",
      "name": "solution.py",
-     "bytes": 957,
+     "bytes": 1174,
      "about": "Решение с пояснениями"
     },
     {
@@ -9607,12 +9607,12 @@
   "bi-11-2": {
    "file": "bi-11-2-reproduce-a-number",
    "zip": "materials/bi-11-2-reproduce-a-number.zip",
-   "zipBytes": 7594,
+   "zipBytes": 7577,
    "files": [
     {
      "path": "materials/bi-11-2-reproduce-a-number/bi-11-2-reproduce-a-number.md",
      "name": "bi-11-2-reproduce-a-number.md",
-     "bytes": 12795,
+     "bytes": 12807,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9624,7 +9624,7 @@
     {
      "path": "materials/bi-11-2-reproduce-a-number/practice.md",
      "name": "practice.md",
-     "bytes": 816,
+     "bytes": 806,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9651,12 +9651,12 @@
   "bi-11-3": {
    "file": "bi-11-3-actionable-alerts",
    "zip": "materials/bi-11-3-actionable-alerts.zip",
-   "zipBytes": 7919,
+   "zipBytes": 8062,
    "files": [
     {
      "path": "materials/bi-11-3-actionable-alerts/bi-11-3-actionable-alerts.md",
      "name": "bi-11-3-actionable-alerts.md",
-     "bytes": 13164,
+     "bytes": 13506,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9680,7 +9680,7 @@
     {
      "path": "materials/bi-11-3-actionable-alerts/practice.md",
      "name": "practice.md",
-     "bytes": 971,
+     "bytes": 961,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9692,7 +9692,7 @@
     {
      "path": "materials/bi-11-3-actionable-alerts/solution.py",
      "name": "solution.py",
-     "bytes": 938,
+     "bytes": 1198,
      "about": "Решение с пояснениями"
     }
    ],
@@ -9701,12 +9701,12 @@
   "bi-4-1": {
    "file": "bi-4-1-calendar-baseline",
    "zip": "materials/bi-4-1-calendar-baseline.zip",
-   "zipBytes": 7997,
+   "zipBytes": 8133,
    "files": [
     {
      "path": "materials/bi-4-1-calendar-baseline/bi-4-1-calendar-baseline.md",
      "name": "bi-4-1-calendar-baseline.md",
-     "bytes": 13951,
+     "bytes": 14246,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9730,7 +9730,7 @@
     {
      "path": "materials/bi-4-1-calendar-baseline/practice.md",
      "name": "practice.md",
-     "bytes": 1063,
+     "bytes": 1162,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9751,12 +9751,12 @@
   "bi-4-2": {
    "file": "bi-4-2-shared-scale-and-index",
    "zip": "materials/bi-4-2-shared-scale-and-index.zip",
-   "zipBytes": 7796,
+   "zipBytes": 7743,
    "files": [
     {
      "path": "materials/bi-4-2-shared-scale-and-index/bi-4-2-shared-scale-and-index.md",
      "name": "bi-4-2-shared-scale-and-index.md",
-     "bytes": 13983,
+     "bytes": 13891,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9768,7 +9768,7 @@
     {
      "path": "materials/bi-4-2-shared-scale-and-index/practice.md",
      "name": "practice.md",
-     "bytes": 882,
+     "bytes": 872,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9795,12 +9795,12 @@
   "bi-4-3": {
    "file": "bi-4-3-zero-or-missing",
    "zip": "materials/bi-4-3-zero-or-missing.zip",
-   "zipBytes": 8051,
+   "zipBytes": 8099,
    "files": [
     {
      "path": "materials/bi-4-3-zero-or-missing/bi-4-3-zero-or-missing.md",
      "name": "bi-4-3-zero-or-missing.md",
-     "bytes": 14297,
+     "bytes": 14193,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9818,7 +9818,7 @@
     {
      "path": "materials/bi-4-3-zero-or-missing/practice.md",
      "name": "practice.md",
-     "bytes": 917,
+     "bytes": 932,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9830,7 +9830,7 @@
     {
      "path": "materials/bi-4-3-zero-or-missing/solution.py",
      "name": "solution.py",
-     "bytes": 947,
+     "bytes": 1129,
      "about": "Решение с пояснениями"
     }
    ],
@@ -9839,12 +9839,12 @@
   "bi-7-1": {
    "file": "bi-7-1-metric-definition",
    "zip": "materials/bi-7-1-metric-definition.zip",
-   "zipBytes": 8800,
+   "zipBytes": 8751,
    "files": [
     {
      "path": "materials/bi-7-1-metric-definition/bi-7-1-metric-definition.md",
      "name": "bi-7-1-metric-definition.md",
-     "bytes": 16091,
+     "bytes": 15890,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9862,7 +9862,7 @@
     {
      "path": "materials/bi-7-1-metric-definition/practice.md",
      "name": "practice.md",
-     "bytes": 949,
+     "bytes": 977,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9874,7 +9874,7 @@
     {
      "path": "materials/bi-7-1-metric-definition/solution.py",
      "name": "solution.py",
-     "bytes": 1590,
+     "bytes": 1733,
      "about": "Решение с пояснениями"
     }
    ],
@@ -9883,12 +9883,12 @@
   "bi-7-2": {
    "file": "bi-7-2-summing-flows-and-balances",
    "zip": "materials/bi-7-2-summing-flows-and-balances.zip",
-   "zipBytes": 8547,
+   "zipBytes": 8580,
    "files": [
     {
      "path": "materials/bi-7-2-summing-flows-and-balances/bi-7-2-summing-flows-and-balances.md",
      "name": "bi-7-2-summing-flows-and-balances.md",
-     "bytes": 15155,
+     "bytes": 15418,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9900,7 +9900,7 @@
     {
      "path": "materials/bi-7-2-summing-flows-and-balances/practice.md",
      "name": "practice.md",
-     "bytes": 1001,
+     "bytes": 1102,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9927,12 +9927,12 @@
   "bi-7-3": {
    "file": "bi-7-3-row-and-group-calculations",
    "zip": "materials/bi-7-3-row-and-group-calculations.zip",
-   "zipBytes": 8166,
+   "zipBytes": 8129,
    "files": [
     {
      "path": "materials/bi-7-3-row-and-group-calculations/bi-7-3-row-and-group-calculations.md",
      "name": "bi-7-3-row-and-group-calculations.md",
-     "bytes": 14527,
+     "bytes": 14406,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9944,7 +9944,7 @@
     {
      "path": "materials/bi-7-3-row-and-group-calculations/practice.md",
      "name": "practice.md",
-     "bytes": 825,
+     "bytes": 897,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -9971,12 +9971,12 @@
   "bi-10-1": {
    "file": "bi-10-1-reconcile-keys",
    "zip": "materials/bi-10-1-reconcile-keys.zip",
-   "zipBytes": 8198,
+   "zipBytes": 8142,
    "files": [
     {
      "path": "materials/bi-10-1-reconcile-keys/bi-10-1-reconcile-keys.md",
      "name": "bi-10-1-reconcile-keys.md",
-     "bytes": 13696,
+     "bytes": 13572,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9988,7 +9988,7 @@
     {
      "path": "materials/bi-10-1-reconcile-keys/practice.md",
      "name": "practice.md",
-     "bytes": 1014,
+     "bytes": 1004,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -10021,7 +10021,7 @@
   "bi-10-2": {
    "file": "bi-10-2-data-freshness",
    "zip": "materials/bi-10-2-data-freshness.zip",
-   "zipBytes": 8358,
+   "zipBytes": 8339,
    "files": [
     {
      "path": "materials/bi-10-2-data-freshness/arrivals.csv",
@@ -10032,7 +10032,7 @@
     {
      "path": "materials/bi-10-2-data-freshness/bi-10-2-data-freshness.md",
      "name": "bi-10-2-data-freshness.md",
-     "bytes": 14025,
+     "bytes": 14068,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10044,7 +10044,7 @@
     {
      "path": "materials/bi-10-2-data-freshness/practice.md",
      "name": "practice.md",
-     "bytes": 998,
+     "bytes": 988,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -10062,7 +10062,7 @@
     {
      "path": "materials/bi-10-2-data-freshness/solution.py",
      "name": "solution.py",
-     "bytes": 1354,
+     "bytes": 1399,
      "about": "Решение с пояснениями"
     }
    ],
@@ -10071,12 +10071,12 @@
   "bi-10-3": {
    "file": "bi-10-3-report-roles",
    "zip": "materials/bi-10-3-report-roles.zip",
-   "zipBytes": 8627,
+   "zipBytes": 8489,
    "files": [
     {
      "path": "materials/bi-10-3-report-roles/bi-10-3-report-roles.md",
      "name": "bi-10-3-report-roles.md",
-     "bytes": 14565,
+     "bytes": 14406,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10100,7 +10100,7 @@
     {
      "path": "materials/bi-10-3-report-roles/practice.md",
      "name": "practice.md",
-     "bytes": 1184,
+     "bytes": 1174,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -10133,12 +10133,12 @@
   "bi-11-4": {
    "file": "bi-11-4-retire-a-report",
    "zip": "materials/bi-11-4-retire-a-report.zip",
-   "zipBytes": 7707,
+   "zipBytes": 7729,
    "files": [
     {
      "path": "materials/bi-11-4-retire-a-report/bi-11-4-retire-a-report.md",
      "name": "bi-11-4-retire-a-report.md",
-     "bytes": 12805,
+     "bytes": 13007,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10162,7 +10162,7 @@
     {
      "path": "materials/bi-11-4-retire-a-report/practice.md",
      "name": "practice.md",
-     "bytes": 907,
+     "bytes": 897,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -10180,7 +10180,7 @@
     {
      "path": "materials/bi-11-4-retire-a-report/solution.py",
      "name": "solution.py",
-     "bytes": 821,
+     "bytes": 922,
      "about": "Решение с пояснениями"
     }
    ],
@@ -10189,7 +10189,7 @@
   "bi-12-1": {
    "file": "bi-12-1-morning-brief",
    "zip": "materials/bi-12-1-morning-brief.zip",
-   "zipBytes": 9411,
+   "zipBytes": 9617,
    "files": [
     {
      "path": "materials/bi-12-1-morning-brief/base.csv",
@@ -10200,7 +10200,7 @@
     {
      "path": "materials/bi-12-1-morning-brief/bi-12-1-morning-brief.md",
      "name": "bi-12-1-morning-brief.md",
-     "bytes": 13287,
+     "bytes": 13790,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10224,7 +10224,7 @@
     {
      "path": "materials/bi-12-1-morning-brief/practice.md",
      "name": "practice.md",
-     "bytes": 2248,
+     "bytes": 2450,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -10236,7 +10236,7 @@
     {
      "path": "materials/bi-12-1-morning-brief/solution.py",
      "name": "solution.py",
-     "bytes": 1188,
+     "bytes": 1425,
      "about": "Решение с пояснениями"
     }
    ],
@@ -10245,12 +10245,12 @@
   "bi-4-4": {
    "file": "bi-4-4-uncertainty-in-rates",
    "zip": "materials/bi-4-4-uncertainty-in-rates.zip",
-   "zipBytes": 8470,
+   "zipBytes": 8403,
    "files": [
     {
      "path": "materials/bi-4-4-uncertainty-in-rates/bi-4-4-uncertainty-in-rates.md",
      "name": "bi-4-4-uncertainty-in-rates.md",
-     "bytes": 15636,
+     "bytes": 15659,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10268,7 +10268,7 @@
     {
      "path": "materials/bi-4-4-uncertainty-in-rates/practice.md",
      "name": "practice.md",
-     "bytes": 964,
+     "bytes": 941,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -10289,12 +10289,12 @@
   "bi-7-4": {
    "file": "bi-7-4-calendar-roles",
    "zip": "materials/bi-7-4-calendar-roles.zip",
-   "zipBytes": 8085,
+   "zipBytes": 7977,
    "files": [
     {
      "path": "materials/bi-7-4-calendar-roles/bi-7-4-calendar-roles.md",
      "name": "bi-7-4-calendar-roles.md",
-     "bytes": 14547,
+     "bytes": 14457,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10306,7 +10306,7 @@
     {
      "path": "materials/bi-7-4-calendar-roles/practice.md",
      "name": "practice.md",
-     "bytes": 871,
+     "bytes": 861,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -10333,12 +10333,12 @@
   "bi-10-4": {
    "file": "bi-10-4-report-performance",
    "zip": "materials/bi-10-4-report-performance.zip",
-   "zipBytes": 8602,
+   "zipBytes": 8613,
    "files": [
     {
      "path": "materials/bi-10-4-report-performance/bi-10-4-report-performance.md",
      "name": "bi-10-4-report-performance.md",
-     "bytes": 14041,
+     "bytes": 14213,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10356,7 +10356,7 @@
     {
      "path": "materials/bi-10-4-report-performance/practice.md",
      "name": "practice.md",
-     "bytes": 1206,
+     "bytes": 1271,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -10389,7 +10389,7 @@
   "bi-12-2": {
    "file": "bi-12-2-morning-report",
    "zip": "materials/bi-12-2-morning-report.zip",
-   "zipBytes": 9054,
+   "zipBytes": 8961,
    "files": [
     {
      "path": "materials/bi-12-2-morning-report/acceptance.csv",
@@ -10406,7 +10406,7 @@
     {
      "path": "materials/bi-12-2-morning-report/bi-12-2-morning-report.md",
      "name": "bi-12-2-morning-report.md",
-     "bytes": 12855,
+     "bytes": 12532,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10436,7 +10436,7 @@
     {
      "path": "materials/bi-12-2-morning-report/solution.py",
      "name": "solution.py",
-     "bytes": 1051,
+     "bytes": 1247,
      "about": "Решение с пояснениями"
     }
    ],
@@ -10445,7 +10445,7 @@
   "bi-12-3": {
    "file": "bi-12-3-morning-handover",
    "zip": "materials/bi-12-3-morning-handover.zip",
-   "zipBytes": 10218,
+   "zipBytes": 10179,
    "files": [
     {
      "path": "materials/bi-12-3-morning-handover/base.csv",
@@ -10456,7 +10456,7 @@
     {
      "path": "materials/bi-12-3-morning-handover/bi-12-3-morning-handover.md",
      "name": "bi-12-3-morning-handover.md",
-     "bytes": 13404,
+     "bytes": 13150,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10504,7 +10504,7 @@
     {
      "path": "materials/bi-12-3-morning-handover/solution.py",
      "name": "solution.py",
-     "bytes": 1690,
+     "bytes": 1853,
      "about": "Решение с пояснениями"
     }
    ],
