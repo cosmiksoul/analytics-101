@@ -102,6 +102,15 @@ async function coverage(browser) {
     assert.equal(Object.keys(links).length,pages.length);
     for(const p of pages) assert.equal(links[p.id],p.file+'.html'+(members.includes(p.id)?'?path='+key:''),key+' '+p.id);
   }
+  await go(page,'practice.html?path=product&at=da-11-5.code#da-11-5');
+  await el(page,'#taskModule').selectOption('da');
+  await page.evaluate(() => { location.hash = 'da-3-2'; });
+  await el(page,'[data-task="da-3-2"][open]').waitFor();
+  assert.equal(await el(page,'#taskModule').inputValue(),'da');
+  assert.equal(await href(page,'[data-task="da-3-2"] .task-bottom a'),file('da-3-2')+'?path=product');
+  await page.evaluate(() => { location.hash = 'da-11-5'; });
+  await el(page,'[data-task="da-11-5"][open]').waitFor();
+  assert.equal(await href(page,'[data-task="da-11-5"] .task-bottom a'),file('da-11-5')+'?path=product#code');
   await page.evaluate(() => {
     localStorage.setItem('a101-path',JSON.stringify('product'));
     localStorage.setItem('a101-last',JSON.stringify({id:'da-3-1',section:'code',path:'product'}));
@@ -109,6 +118,18 @@ async function coverage(browser) {
   });
   await go(page,'index.html');
   assert.equal(await href(page,'#resume'),file('da-9-1')+'?path=product');
+  const missed = await page.evaluate(() => {
+    const input = document.getElementById('programQuery');
+    const titles = Array.from(document.querySelectorAll('a[data-lesson]'), a =>
+      [a.dataset.lesson, a.querySelector('.lesson-name').firstChild.textContent]);
+    return titles.filter(([id,title]) => {
+      input.value = title;
+      input.dispatchEvent(new Event('input'));
+      return document.querySelector('#searchResults [data-lesson]')?.dataset.lesson !== id;
+    });
+  });
+  assert.deepEqual(missed,[]);
+  console.log('Поиск по полным названиям уроков OK');
   await page.close();
   console.log('Маршрутов',Object.keys(data.paths).length,'· переходов',data.links,'· заданий на каждом маршруте',pages.length,'OK');
 }

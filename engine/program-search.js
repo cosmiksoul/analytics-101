@@ -53,8 +53,10 @@
   function parse(raw) {
     const code = raw.match(/(?:^|\s)(da|bi|de|ml|ai)?[ -]*0?(\d{1,2})[.-]0?(\d{1,2})(?=\s|$)/);
     const text = fold(code ? raw.replace(code[0], ' ') : raw);
-    const words = intent(text) || text;
-    return {mod:code?.[1], num:code && code[2] + '.' + code[3], phrase:words, words:words.split(' ')};
+    const expanded = intent(text);
+    const variants = expanded && expanded !== text ? [text, expanded] : [text];
+    return variants.map(phrase => ({mod:code?.[1], num:code && code[2] + '.' + code[3],
+      phrase, words:phrase.split(' ')}));
   }
   function index(p, tasks) {
     const a = p.link, mod = a.closest('.subject');
@@ -89,15 +91,22 @@
     let rows;
     const catalog = cases.map(c => ({...c, titleKey:fold(c.title),
       text:fold([c.title,c.short,c.lead,topics[c.key]].join(' '))}));
-    function find(q, allowed, bookmarks) {
+    function find(variants, allowed, bookmarks) {
       const hits = [];
-      if (q.phrase || q.num) for (const row of rows) {
+      if (!variants[0].phrase && !variants[0].num) return hits;
+      for (const row of rows) {
         if (!allowed(row.p.id)) continue;
-        const hit = match(row,q);
-        if (hit) hits.push({row,...hit});
+        // Синоним дополняет исходный запрос. Точное название всегда остаётся первым.
+        let best;
+        for (const q of variants) {
+          const hit = match(row,q);
+          if (hit && (!best || hit.score > best.score)) best = hit;
+        }
+        if (best) hits.push({row,...best});
       }
-      if (!bookmarks && !q.num && q.phrase.length >= 3) for (const item of catalog) {
-        if (includes(item.text,q.words)) hits.push({item, score:includes(item.titleKey,q.words) ? 112 : 83});
+      if (!bookmarks && !variants[0].num) for (const item of catalog) {
+        const matches = text => variants.some(q => q.phrase.length >= 3 && includes(text,q.words));
+        if (matches(item.text)) hits.push({item, score:matches(item.titleKey) ? 112 : 83});
       }
       // Когда совпало только название или описание кейса, поясняем, какие уроки в нём используются.
       if (hits.length === 1 && hits[0].item) {

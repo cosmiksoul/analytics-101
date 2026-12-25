@@ -20,8 +20,8 @@
   const available = rows.map(r => r.p);
   const target = () => location.hash.slice(1);
   let saved = ids(storage), limit = size;
-  const params = new URLSearchParams(location.search);
-  const key = params.get('path'), at = params.get('at') || '';
+  const entry = new URLSearchParams(location.search);
+  const key = entry.get('path'), at = entry.get('at') || '';
   const members = new Set(key && Object.hasOwn(window.A101.paths, key) ? window.A101.paths[key].stages.flat() : []);
   function task({p,t,minutes,level}) {
     const section = at.startsWith(p.id + '.') ? at.slice(p.id.length + 1) : '';
@@ -70,6 +70,7 @@
     try { history.replaceState(null,'',url.href); } catch { /* локальная копия */ }
   }
   function init() {
+    const params = new URLSearchParams(location.search);
     subjects(controls.module,controls.topic,available);
     for (const [k,c] of Object.entries(controls)) {
       const value = params.get(k) || '';
