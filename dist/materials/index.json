@@ -8255,6 +8255,138 @@
     }
    ],
    "shared": []
+  },
+  "ai-1-1": {
+   "file": "ai-1-1-delivery-evidence",
+   "zip": "materials/ai-1-1-delivery-evidence.zip",
+   "zipBytes": 9359,
+   "files": [
+    {
+     "path": "materials/ai-1-1-delivery-evidence/ai-1-1-delivery-evidence.md",
+     "name": "ai-1-1-delivery-evidence.md",
+     "bytes": 19811,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-1-1-delivery-evidence/events.csv",
+     "name": "events.csv",
+     "bytes": 149,
+     "about": "Сведения о двух заказах из ML 15.3. Моменты повторных расчётов 12:05 и 12:12 назначены для урока"
+    },
+    {
+     "path": "materials/ai-1-1-delivery-evidence/example.py",
+     "name": "example.py",
+     "bytes": 556,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/ai-1-1-delivery-evidence/practice.md",
+     "name": "practice.md",
+     "bytes": 989,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-1-1-delivery-evidence/README.md",
+     "name": "README.md",
+     "bytes": 1252,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-1-1-delivery-evidence/solution.py",
+     "name": "solution.py",
+     "bytes": 1039,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-1-2": {
+   "file": "ai-1-2-next-token",
+   "zip": "materials/ai-1-2-next-token.zip",
+   "zipBytes": 8867,
+   "files": [
+    {
+     "path": "materials/ai-1-2-next-token/ai-1-2-next-token.md",
+     "name": "ai-1-2-next-token.md",
+     "bytes": 18182,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-1-2-next-token/example.py",
+     "name": "example.py",
+     "bytes": 448,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/ai-1-2-next-token/practice.md",
+     "name": "practice.md",
+     "bytes": 918,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-1-2-next-token/README.md",
+     "name": "README.md",
+     "bytes": 1199,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-1-2-next-token/solution.py",
+     "name": "solution.py",
+     "bytes": 895,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-1-2-next-token/weights.csv",
+     "name": "weights.csv",
+     "bytes": 40,
+     "about": "Два учебных набора весов для одного шага. Веса заданы для опыта"
+    }
+   ],
+   "shared": []
+  },
+  "ai-1-3": {
+   "file": "ai-1-3-context-budget",
+   "zip": "materials/ai-1-3-context-budget.zip",
+   "zipBytes": 9228,
+   "files": [
+    {
+     "path": "materials/ai-1-3-context-budget/ai-1-3-context-budget.md",
+     "name": "ai-1-3-context-budget.md",
+     "bytes": 19343,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-1-3-context-budget/example.py",
+     "name": "example.py",
+     "bytes": 438,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/ai-1-3-context-budget/parts.csv",
+     "name": "parts.csv",
+     "bytes": 52,
+     "about": "Условные длины четырёх фрагментов в токенах"
+    },
+    {
+     "path": "materials/ai-1-3-context-budget/practice.md",
+     "name": "practice.md",
+     "bytes": 1040,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-1-3-context-budget/README.md",
+     "name": "README.md",
+     "bytes": 1160,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-1-3-context-budget/solution.py",
+     "name": "solution.py",
+     "bytes": 840,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
   }
  },
  "data": {
