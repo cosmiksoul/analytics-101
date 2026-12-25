@@ -20,7 +20,13 @@
   const available = rows.map(r => r.p);
   const target = () => location.hash.slice(1);
   let saved = ids(storage), limit = size;
+  const entry = new URLSearchParams(location.search);
+  const key = entry.get('path'), at = entry.get('at') || '';
+  const members = new Set(key && Object.hasOwn(window.A101.paths, key) ? window.A101.paths[key].stages.flat() : []);
   function task({p,t,minutes,level}) {
+    const section = at.startsWith(p.id + '.') ? at.slice(p.id.length + 1) : '';
+    const url = p.file + '.html' + (members.has(p.id) ? '?path=' + key : '')
+      + (p.sections.includes(section) ? '#' + section : '');
     const done = saved.has(p.id);
     return '<details class="task' + (done ? ' done' : '') + '" data-task="' + p.id + '"><summary>'
       + CourseUI.volume(p.module) + '<span class="task-info"><small>' + (done ? '✓ Выполнено · ' : '') + esc(label(p)) + '</small>'
@@ -32,7 +38,7 @@
         + (i ? 'ghost' : 'accent') + '">' + esc(name) + '</a>').join('') + '</div>'
       + '<div class="task-bottom"><label><input type="checkbox" data-practice="' + p.id + '"'
       + (done ? ' checked' : '') + '>Выполнено</label>'
-      + '<a href="' + p.file + '.html">Перейти к уроку</a></div></div></details>';
+      + '<a href="' + url + '">Перейти к уроку</a></div></div></details>';
   }
   function render() {
     const words = norm(controls.q.value).split(' ');
@@ -115,7 +121,7 @@
   };
   $('toggleFilters').onclick = () => collapse(!$('practiceFilters').hidden);
   init();
-  if (innerWidth < 620 && !location.search) collapse(true);
+  if (innerWidth < 620 && !Object.values(controls).some(c => c.value)) collapse(true);
   window.addEventListener('hashchange', init);
   sync(() => { saved = ids(storage); render(); });
 })();

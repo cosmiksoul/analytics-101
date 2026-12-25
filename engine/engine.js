@@ -122,8 +122,16 @@
   const params = new URLSearchParams(location.search);
   const studyKey = params.get('path');
   const studyPath = studyKey && Object.hasOwn(window.A101.studyPaths || {}, studyKey) ? window.A101.studyPaths[studyKey] : null;
+  // Адрес маршрута уже проверен по списку маршрутов именно этого урока.
+  const practiceLink = section => {
+    const query = new URLSearchParams();
+    if (studyPath) query.set('path', studyKey);
+    if (section) query.set('at', P.id + '.' + section);
+    return 'practice.html' + (query.size ? '?' + query : '') + '#' + P.id;
+  };
   function trackReading() {
     const headings = secs.map(s => s.querySelector('h2'));
+    const tasks = document.querySelectorAll('#mat a[href^="practice.html"], #prog a[href^="practice.html"]');
     let lastSection, pending = false;
     function remember() {
       pending = false;
@@ -141,7 +149,12 @@
       if (params.get('from') === 'review' || (/^(term-|src-)/.test(hash) && store.get(LAST_KEY, null))) return;
       const section = scrollY > 24 ? headings[i].id : '';
       if (lastSection === section) return;
+      if (lastSection === undefined && studyPath && store.get('a101-path', '') !== studyKey) {
+        store.set('a101-path', studyKey);
+      }
       lastSection = section;
+      // Ссылка хранит точку возврата даже в другой вкладке или без localStorage.
+      for (const a of tasks) a.href = practiceLink(section);
       const current = { id: PG.id, file: PG.file, num: PG.num, title: PG.title };
       if (section) current.section = section;
       if (studyPath) current.path = studyKey;
@@ -296,7 +309,7 @@
       const all = MAT && MAT.zip ? `<div class="acts mat-all"><a class="btn small accent" href="${MAT.zip}" download>Скачать всё архивом · ${size(MAT.zipBytes)}</a>${shared ? '<span class="hint">Общие данные темы — отдельным архивом в списке: распакуйте его рядом с папкой страницы.</span>' : ''}</div>` : '';
       box.innerHTML = `${all}<ul class="files">${(P.materials || []).map(([f, d]) => `<li><span><code>${esc(f)}</code><small>${esc(d)}</small></span>${link(f)}</li>`).join('')}</ul>
 <div class="acts"><button type="button" class="btn small" id="mdCopy">Скопировать страницу в Markdown</button><span class="hint">Текст, код, вопросы и глоссарий одним куском — для заметок или своего чата с ИИ.</span></div>`;
-      box.insertAdjacentHTML('afterbegin', '<p class="hint"><a href="practice.html#' + P.id + '">Открыть задание в каталоге практики</a></p>');
+      box.insertAdjacentHTML('afterbegin', '<p class="hint"><a href="' + practiceLink() + '">Открыть задание в каталоге практики</a></p>');
       $('mdCopy').addEventListener('click', () => copy(pageMd(true), 'Страница в Markdown скопирована'));
     }
     const pr = $('prompts');
@@ -426,7 +439,7 @@
 <div class="prog-body">
 <section class="prog-page"><p class="eyebrow">Эта страница</p><h4>${esc(PG.num)} ${esc(PG.title)}</h4>
 <div class="acts"><button type="button" class="btn small done-btn" data-done="${PG.id}"></button><button type="button" class="btn ghost small" data-mark="${PG.id}"></button></div>
-<p class="hint" id="progQ"></p><p class="hint"><a href="review.html">Повторить ошибки</a> · <a href="practice.html#${PG.id}">Практика урока</a></p></section>
+<p class="hint" id="progQ"></p><p class="hint"><a href="review.html">Повторить ошибки</a> · <a href="${practiceLink()}">Практика урока</a></p></section>
 <section><p class="eyebrow">Модуль «${esc(CR.name)}»</p>${routeChoice}<div class="bar" id="progBar"><i></i></div><p class="hint" id="progCnt"></p>
 <p class="hint"><a href="index.html#progress">Перенести прогресс на другое устройство</a></p></section>
 <section><p class="eyebrow">Закладки</p><ul class="prog-list" id="progMarks"></ul></section>

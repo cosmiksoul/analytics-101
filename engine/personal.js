@@ -13,7 +13,6 @@
   const label = p => modules[p.mod]+' · '+p.num;
   const fold = t => t.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
   const validSection = (p,s) => typeof s === 'string' && Object.hasOwn(p.sections,s);
-  const track = id => Object.hasOwn(paths,id);
   const tab = () => {
     const [active,lesson] = location.hash.slice(1).split('/');
     return {active:Object.hasOwn(sections,active)?active:'overview', lesson:known(lesson)?lesson:''};
@@ -47,31 +46,21 @@
       total+=n;right+=ok;due+=misses;
     }
     answers.sort((x,y)=>y.misses-x.misses || (y.n-y.ok)-(x.n-x.ok));
-    const last = read('a101-last',{}), selected = read('a101-path','');
-    const key = track(selected)?selected:'';
-    const path = paths[key], start = read('a101-path-starts',{})[key];
-    const skip = path && Number.isInteger(start) && start>0 && start<path.stages.length?start:0;
-    const active = path ? path.stages.slice(skip).flat().filter(known).map(id=>lessons[id])
-      : all.filter(p=>!route.core || !p.optional);
-    const subset = new Set(active.map(p=>p.id));
-    const href = (p, anchor='') => p.file+'.html'+(path && subset.has(p.id)?'?path='+key:'')
-      +(validSection(p,anchor)?'#'+anchor:'');
-    return {done, marks, practice, recent, notes, answers, due, total, right, last, key, path, active, href};
+    return {done, marks, practice, recent, notes, answers, due, total, right,
+      ...window.A101.continuation(lessons, done)};
   }
   function summary() {
-    const {active,done,last,href,key,path} = state;
-    const left = active.filter(p=>!done.has(p.id)), n = active.length-left.length;
+    const {active,left,key,path,continuing,next:p,section,url,back} = state;
+    const n = active.length-left.length;
     const pct = active.length ? 100*n/active.length : 0;
-    const previous = active.find(p=>p.id===last.id || p.file===last.file);
-    const continuing = previous && !done.has(previous.id);
-    const p = continuing ? previous : left[0];
-    const section = continuing && validSection(previous,last.section) ? last.section : '';
     $('meLead').textContent = p?label(p):'Маршрут пройден';
     $('meTitle').textContent = p ? p.title : 'Вы прошли все уроки маршрута';
     $('meDetail').textContent = p?(section?'Раздел «'+p.sections[section]+'»':p.topic+' · '+duration(p.minutes)):
       'Вернитесь к заметкам или выберите новую тему.';
-    $('meResume').textContent = (continuing?'Продолжить':p?(n?'Дальше по маршруту':'Начать обучение'):'К программе')+'  →';
-    $('meResume').href = p ? href(p,section) : 'index.html#program';
+    $('meResume').textContent = (p ? continuing || n ? 'Продолжить' : 'Начать обучение' : 'Перейти к практике')+'  →';
+    $('meResume').href = url;
+    $('previousLesson').hidden = !back;
+    if (back) $('previousLesson').href = back;
     $('meRoute').textContent=path ? path.title : route.core?'Основной маршрут':'Весь курс';
     $('meArc').setAttribute('stroke-dasharray',pct+' 100');
     $('mePercent').textContent= (pct>0 && pct<1?'<1':Math.floor(pct))+'%';
@@ -137,7 +126,7 @@
       empty='Здесь будут ваши записи и ссылки на разделы уроков.';
     }else if(active==='practice'){
       head('Выполненные задания','Задания отмечаются отдельно от чтения в разделе «Материалы» каждого урока.',
-        tools?'practice.html':'index.html#program',tools?'К каталогу →':'Выбрать урок →');
+        tools?'practice.html'+(state.key?'?path='+state.key:''):'index.html#program',tools?'К каталогу →':'Выбрать урок →');
       items=all.filter(p=>practice.has(p.id)).map(p=>({p,anchor:'materials',actions:button('undo',p.id,'Снять отметку')}));
       empty='Когда выполните задание, отметьте его в материалах урока.';
     }else if(active==='history'){

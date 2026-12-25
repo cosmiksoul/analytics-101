@@ -64,6 +64,11 @@ async function check(browser, width) {
   await click('.quickMark');
   assert.equal(await find('.quickMark').getAttribute('aria-pressed'), 'true');
   await show('.quickMark svg');
+  await page.emulateMedia({ media: 'print' });
+  assert(await find('course-nav').isHidden());
+  assert(await find('.quickMark').isHidden());
+  assert.equal(await find('html').evaluate(el => getComputedStyle(el).colorScheme), 'light');
+  await page.emulateMedia({ media: 'screen' });
   await click('course-nav .brand');
   await show('#resume');
   assert.match(await find('#resume').getAttribute('href'), /da-3-2-join\.html/);
@@ -90,6 +95,7 @@ async function check(browser, width) {
                        'review.html', 'personal.html', 'license.html']) {
     await open(file);
     await show('h1:visible');
+    assert.doesNotMatch(await page.title(), /[<>]/, file);
     await show('course-nav .to-personal');
     assert.equal(await find('html').getAttribute('data-theme'), 'dark', file);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), file);

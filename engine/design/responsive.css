@@ -47,7 +47,8 @@
  .directions h3{font-size:22px;grid-area:1/1}
  .directions p,.directions a{grid-column:1/-1;margin:0;font-size:15.5px;line-height:1.48}
  .directions a{justify-self:start}
- .return .intro h1.long-title{grid-column:1/-1;font-size:clamp(29px,7.6vw,36px)}
+ .return .intro h1{grid-column:1/-1}
+ .return .intro h1.long-title{font-size:clamp(29px,7.6vw,36px)}
  .return .book{display:none}
  .labSwitch{margin:6px 0 19px;justify-content:space-between;gap:9px;white-space:nowrap}
  .labSwitch>a{font-size:15px;min-height:51px;gap:5px}

@@ -11,6 +11,7 @@ dist/standalone/*.html (собранные страницы) и dist/materials/ 
 У каждой страницы в оглавлении — её основная мысль (заголовок раздела «Идея») и превью (лид статьи).
 """
 import html
+from functools import cache
 import json
 import re
 import shutil
@@ -24,10 +25,11 @@ from build import (CREDIT, LICENSE_FOOTER, LICENSE_LINK, SITE_URL, FAVICON, FAVI
                    FONTS, SHARE_IMAGE, esc, share_meta, module_links)
 
 from tools import design  # noqa: E402
-from tools.course_labs import build_labs, lab_catalog, lab_nav  # noqa: E402
+from tools.course_labs import build_labs, lab_catalog, lab_nav, cases  # noqa: E402
 from tools.module_guides import collect, guide_body  # noqa: E402
 
-from tools.learning import shortcuts, study_pages, stage_counts  # noqa: E402
+from tools.learning import (shortcuts, study_pages, stage_counts, compact_paths,
+                            catalog, practice, task_prompts)  # noqa: E402
 from tools.cloud import prepare as prepare_cloud  # noqa: E402
 
 SITE = ROOT / 'site'
@@ -102,7 +104,7 @@ def topic_pages(topic):
     return [p for p in topic['pages'] if p.get('file')]
 
 
-def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=None, study_data=None):
+def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=None, study_data=None, search_data=None):
     """Обёртка страницы. С side — каркас страниц курса (боковина + колонка чтения), без — простая колонка .wrap."""
     screen = cls.split()[-1] if cls else '404'
     if cls.startswith('guide '):
@@ -127,19 +129,23 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         data['optional'] = [p['id'] for p in pages if p.get('optional')]
         js = (ROOT / 'engine' / 'route.js').read_text(encoding='utf-8') + '\n' + js
         if cls == 'home':
+            data['search'] = search_data
             data['labs'] = lab_catalog()
+            js = (ROOT / 'engine/program-search.js').read_text(encoding='utf-8') + '\n' + js
+            data['paths'] = compact_paths(COURSE)
             data['studyStages'] = stage_counts(COURSE)
-            data['catalog'] = progress_catalog(pages)
+            data['catalog'] = progress_catalog()
             js += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                                          for f in ('journal.js', 'personal-transfer.js', 'transfer.js'))
     if cls == 'personal':
         from tools.personal import dashboard
-        pages = [p for b in COURSE['blocks'] for p in ready_pages(b)]
-        data.update(dashboard(COURSE, progress_catalog(pages)))
+        data.update(dashboard(COURSE, progress_catalog()))
         css += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                                      for f in ('journal.css', 'personal.css'))
         js = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                        for f in ('route.js', 'journal.js', 'personal.js'))
+    if cls in ('home', 'personal', 'study paths'):
+        js = (ROOT / 'engine/continuation.js').read_text(encoding='utf-8') + '\n' + js
     a101 = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     top = design.NAV
     if side is not None:
@@ -147,9 +153,8 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
                 'id="menuBtn" aria-controls="side" aria-expanded="false">Модули и главы</button>'
                 f'<span class="crumbs" id="crumbs">{esc(crumbs)}</span><span class="spacer"></span>{nav}</div></header>\n')
     if study_data is not None:
-        title, rest = main.split('</header>', 1)
-        top += design.intro(screen, title + '</header>')
-        main = rest
+        heading, main = main.split('</header>', 1)
+        top += design.intro(screen, heading + '</header>')
         if screen == 'practice':
             main = design.practice_nav(screen, len(data['tasks']), lab_catalog()) + main
     if cls in ('course', 'personal') or study_data is not None:
@@ -232,9 +237,11 @@ def route_switch(pages, *, short=False):
             + route_text(all_text, core_text, 'route-info') + '</div>')
 
 
-def progress_catalog(pages):
+@cache
+def progress_catalog():
     """Файл прогресса хранит только идентификаторы. Подписи и допустимые ответы берём из текущей сборки."""
     catalog = {}
+    pages = [p for block in COURSE['blocks'] for p in ready_pages(block)]
     for p in pages:
         markup = article(p['id'])
         sections = re.findall(r'<section [^>]*data-title="([^"]*)"[^>]*>\s*<h2 id="([^"]+)"', markup)
@@ -305,15 +312,17 @@ def program(vocabulary):
     topics = [t for b in blocks for t in b['topics'] if topic_pages(t)]
     pages = [p for t in topics for p in topic_pages(t)]
     totals = route_counts(topics, pages)
+    ids = ' '.join(p['id'] for p in pages)
     return f'''<section id="program" class="wrap program" aria-labelledby="programHeading">
   <div class="program-head">
     <div class="program-label"><h2 id="programHeading">Программа курса</h2>
       <p id="totals">{count(len(blocks), ('модуль','модуля','модулей'))} · {totals}</p>
+      <span id="courseProgress" data-pages="{ids}" data-fmt="Весь курс · {{n}} из {{t}}" data-hide-zero hidden></span>
     </div>
     <div class="finder" id="programTools" hidden>
       <label class="search"><i data-icon="search"></i>
-        <input id="programQuery" type="search" aria-label="Поиск по урокам, главам и терминам"
-          placeholder="Найти урок или термин" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+        <input id="programQuery" type="search" aria-label="Поиск по урокам, главам, терминам и заданиям"
+          placeholder="Урок, термин или задача" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
       <label class="scope" aria-label="Основной маршрут">
         <input type="checkbox" role="switch" aria-label="Только основной маршрут" data-route-toggle>
         <i data-icon="options"></i>
@@ -330,6 +339,7 @@ def program(vocabulary):
   <div class="search-info" id="searchInfo" hidden><span role="status" id="foundLessons"></span>
     <button type="button" id="clearProgram">Сбросить</button>
   </div>
+  <ol id="searchResults" aria-label="Результаты поиска" hidden></ol>
   {modules}
   <div class="program-tail">
     <a class="textLink" href="course.html"><i data-icon="list"></i>Полное оглавление</a>
@@ -338,7 +348,7 @@ def program(vocabulary):
 </section>'''
 
 
-def index_html(vocabulary):
+def index_html(vocabulary, tasks):
     pages = [p for b in COURSE['blocks'] for p in ready_pages(b)]
     total = sum(p.get('minutes') or 0 for p in pages)
     sp = next(p for p in pages if p['id'] == SAMPLE_PAGE)
@@ -349,8 +359,13 @@ def index_html(vocabulary):
         first=pages[0]['file'] + '.html', sample=sp['file'] + '.html', hours=f'{round(total / 60)} ч',
         program=program(vocabulary), venn=join_demo(sp), study=shortcuts(), credit=CREDIT, license=LICENSE_LINK,
         transfer=(ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8'))
-    return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', intro, main, cls='home', share_path='')
+    examples = [dict(key=c['key'], title=c['title'], short=c['short'], lead=c['lead'],
+                     steps=[[step['lesson'], step['title']] for step in c['steps']]) for c in cases()]
+    return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', intro, main, cls='home', share_path='',
+                search_data=dict(tasks=task_prompts(tasks), cases=examples))
 
+
+# ---------- оглавление ----------
 
 def course_html():
     chips = ''.join(f'<a href="course.html#{b["key"]}" data-mod="{b["key"]}">{esc(design.short_name(b))}</a>' for b in COURSE['blocks'])
@@ -443,7 +458,8 @@ def lost_html():
 def main():
     with_materials = '--no-materials' not in sys.argv[1:]
     built = {'course.html': course_html(), '404.html': lost_html()}
-    study = study_pages(COURSE, page, article)
+    tasks = practice(catalog(COURSE))
+    study = study_pages(COURSE, page, article, progress_catalog(), tasks)
     print('Учебные разделы: ' + ', '.join(study))
     vocabulary = {}
     for block in COURSE['blocks']:
@@ -462,7 +478,7 @@ def main():
             content = guide_body(block, name, kind, entries, module_links(key, kind), CREDIT, LICENSE_LINK)
             built[filename] = page(f'{label} · {COURSE["title"]}', label, content,
                                    cls=f'guide {kind}-guide', share_path=filename)
-    built['index.html'] = index_html(vocabulary)
+    built['index.html'] = index_html(vocabulary, tasks)
     built['license.html'] = page('Лицензия · Аналитика 101', 'Условия использования учебных материалов и кода курса.',
                                  (ROOT / 'engine' / 'license.html').read_text(encoding='utf-8'),
                                  cls='license', share_path='license.html')

@@ -110,14 +110,10 @@ def build_labs(course, head, social, license_footer):
         name = title + ' · ' + course['title']
         ids = {k: v for k, v in lessons.items() if k in include[key]}
         payload = json.dumps(dict(lessons=ids, **data[key]), ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
-        intro, rest = contents(key + '.html').split('</div>', 1)
-        if key == 'cases':
-            intro = intro.split('<section id="case-index">', 1)[1]
-        hero = design.intro(key, intro + '</div>')
-        tabs = design.practice_nav(key, len(lessons), lab_catalog()) if key != 'map' else ''
-        if key == 'cases':
-            rest = '<section id="case-index">' + tabs + rest
-            tabs = ''
+        intro, rest = contents(key + '.html').split('</header>', 1)
+        hero = design.intro(key, intro + '</header>')
+        if key != 'map':
+            rest = rest.replace('<!--lab-tabs-->', design.practice_nav(key, len(lessons), lab_catalog()))
         out[filename] = f'''<!doctype html>
 <html lang="ru" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -125,7 +121,7 @@ def build_labs(course, head, social, license_footer):
 <style>{contents('labs.css')}</style>{design.head(key)}</head>
 <body class="lab-page lab-{key}" data-screen="{key}">
 {design.NAV}{hero}
-<main id="lab" class="lab-wrap">{tabs}{rest}</main>
+<main id="lab" class="lab-wrap">{rest}</main>
 <div class="lab-wrap">{license_footer}</div>
 {design.FOOT}
 <script type="application/json" id="lab-data">{payload}</script>

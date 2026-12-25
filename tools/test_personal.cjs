@@ -210,7 +210,7 @@ async function personal(browser,width) {
   assert.equal(await locator('#meDone').textContent(),'Пройдено 0 из 3');
   assert.equal(await locator('#meResume').getAttribute('href'),file('da-12-1')+'?path=analyst');
   await fit(dest);
-  for(const [sel,target] of [['#meChoose','paths.html#analyst'],['review','review.html'],['practice','practice.html']]){
+  for(const [sel,target] of [['#meChoose','paths.html#analyst'],['review','review.html'],['practice','practice.html?path=analyst']]){
     if(sel!=='#meChoose') await locator('#meTabs a[href="#'+sel+'"]').click();
     const jump=locator(sel==='#meChoose'?sel:'#meMore');
     await jump.waitFor({state:'visible'});

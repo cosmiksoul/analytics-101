@@ -138,20 +138,37 @@ def practice(lessons):
     return tasks
 
 
-def study_pages(course, page, article):
+def compact_paths(course):
+    routes, _ = compile_paths(course)
+    return {key: dict(title=route['title'], stages=[s['ids'] for s in route['stages']])
+            for key, route in routes.items()}
+
+
+def task_prompts(tasks):
+    # В поиск попадает условие без разбора, ссылок на архив и служебных разделов.
+    prompts = {}
+    for pid, row in tasks.items():
+        text = re.split(r'<details|<h4>|<p>Начните с <code>', row['body'], maxsplit=1)[0]
+        prompts[pid] = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', text)).split())
+    return prompts
+
+
+def study_pages(course, page, article, progress, tasks):
     lessons = catalog(course)
     modules = {b['key']: design.short_name(b) for b in course['blocks']}
     data = dict(paths={'routes': compile_paths(course)[0]},
-                review={'quizzes': quizzes(lessons, article)}, practice={'tasks': practice(lessons)})
+                review={'quizzes': quizzes(lessons, article)}, practice={'tasks': tasks, 'paths': compact_paths(course)})
     pages = {}
     for key, extra in data.items():
         body = read(ENGINE / (key + '.html'))
         title = {'paths': 'Персональные маршруты', 'review': 'Работа над ошибками',
                  'practice': 'Каталог практики'}[key]
         filename = key + '.html'
+        rows = lessons if key == 'review' else {
+            pid: dict(row, sections=list(progress[pid]['sections'])) for pid, row in lessons.items()}
         pages[filename] = page(f'{title} · {course["title"]}', title, body,
                                cls='study ' + key, share_path=filename,
-                               study_data=dict(modules=modules, lessons=lessons, **extra))
+                               study_data=dict(modules=modules, lessons=rows, **extra))
     return pages
 
 

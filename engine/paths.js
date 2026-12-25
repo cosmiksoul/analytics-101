@@ -9,7 +9,7 @@
   let key, route, start, answers;
   const link = p => p.file + '.html?path=' + key;
   const titles = stages => stages.flatMap(s => s.ids);
-  const minutes = list => list.reduce((sum,id) => sum + lessons[id].minutes,0);
+  const minutes = list => list.reduce((sum,p) => sum + p.minutes,0);
   function setStart(i) {
     save(storage, {...read(storage,{}), [key]:i});
     save('a101-path', key);
@@ -20,11 +20,11 @@
     key = active();
     route = routes[key];
     const done = ids();
-    const from = read(storage,{})[key];
-    start = Number.isInteger(from) && from >= 0 && from < route.stages.length ? from : 0;
+    const reading = window.A101.continuation(lessons, done, key);
+    start = reading.start;
     const symbols = {analyst:'book',product:'route',bi:'list',engineer:'cases',science:'map',ai:'sql',manager:'user'};
     $('pathMenu').innerHTML = keys.map(k => {
-      const row = routes[k], all = titles(row.stages);
+      const row = routes[k], all = titles(row.stages).map(id => lessons[id]);
       return '<a href="#' + k + '"' + (k === key ? ' aria-current="true"' : '') + '>' + CourseUI.icon(symbols[k] || 'book') + '<b>' + esc(row.title)
         + '</b><small>' + count(all.length) + ' · ' + duration(minutes(all)) + '</small></a>';
     }).join('');
@@ -33,7 +33,7 @@
     $('pathLead').textContent = route.lead;
     $('diagnostic').hidden = true;
     $('pathOverview').hidden = false;
-    const all = titles(route.stages.slice(start)), left = all.filter(id => !done.has(id));
+    const {active:all, left, url, back, continuing, previous} = reading;
     $('pathTotals').textContent = count(all.length) + ' · ' + duration(minutes(all)) + ' чтения';
     $('pathTotals').hidden = all.length !== left.length;
     $('pathTrack').innerHTML = route.stages.map((s,i) => {
@@ -46,13 +46,15 @@
     $('pathProgress').textContent = 'Пройдено ' + (all.length-left.length) + ' из ' + all.length
       + (left.length ? '. Осталось ' + duration(minutes(left)) + ' чтения.' : '. Маршрут завершён.');
     const next = $('followPath');
-    next.href = left.length ? link(lessons[left[0]]) : 'practice.html';
-    next.textContent = !left.length ? 'Перейти к практике' : all.length === left.length ? 'Начать маршрут' : 'Продолжить маршрут';
+    next.href = url;
+    $('previousLesson').hidden = !back || !all.includes(previous);
+    if (back) $('previousLesson').href = back;
+    next.textContent = !left.length ? 'Перейти к практике' : !continuing && all.length === left.length ? 'Начать маршрут' : 'Продолжить маршрут';
     $('pathNote').innerHTML = start ? 'Начало с этапа ' + (start+1) + '. Пропущенные уроки не отмечены пройденными. '
       + '<button type="button" class="study-link" id="resetStart">Вернуть все этапы</button>'
       : 'Короткая проверка поможет выбрать, с какого этапа начать. По одному вопросу на этап.';
     if (start) $('resetStart').onclick = () => setStart(0);
-    const current = Math.max(start, route.stages.findIndex(s => s.ids.includes(left[0])));
+    const current = Math.max(start, route.stages.findIndex(s => s.ids.includes(reading.next?.id)));
     if (left.length) $('pathTrack').children[current].setAttribute('aria-current','step');
     $('stages').innerHTML = route.stages.map((s,i) => {
       const n = s.ids.filter(id => done.has(id)).length;
