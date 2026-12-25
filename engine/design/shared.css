@@ -1,0 +1,30 @@
+html:root[data-theme]{
+  --bg:#fff;--sky:#f3f6fd;--ice:#f6f8fc;--ink:#131f39;--body:#42506a;--sub:#5f6e86;--rule:#e1e6ef;--border:#d8dfeb;--brand:#3353eb;--btn:#3150e7;--hover:#203ecc;--btn-txt:#fff;--selected:#edf2ff;--dp:0 12px 40px #10285815,0 3px 8px #13245309;
+  --ui:"Onest Variable",system-ui,sans-serif;--container:1140px;--gutter:6.25vw;--bar:76px;color-scheme:light;
+  --read:var(--ui);--mono:"Cascadia Mono",Consolas,monospace;--paper:var(--bg);--surface:var(--bg);--sunk:var(--ice);--ink-2:var(--body);--muted:var(--sub);--line:var(--rule);--line-2:var(--border);--accent:var(--brand);--accent-soft:var(--selected);--accent-ink:var(--btn-txt);--shadow:var(--dp);
+  --warm:#dc4721;--teal:#007f71;--violet:#7747d9;--azure:#0076b0;
+}
+html:root[data-theme=dark]{
+  color-scheme:dark;--bg:#0e1626;--sky:#131f34;--ice:#152035;--ink:#f3f6ff;--body:#c2cde1;--sub:#a1b0ca;--rule:#293952;--border:#3c4d69;--brand:#91adff;--btn:#90adff;--hover:#aec3ff;--btn-txt:#0a1a39;--selected:#20335a;--dp:0 14px 40px #03091680;
+  --surface:#131e32;--warm:#ff996d;--teal:#47d2bd;--violet:#bea2ff;--azure:#60c5fb
+}
+body{margin:0;color:var(--ink);font:440 16px/1.5 var(--ui);background:var(--bg);-webkit-font-smoothing:antialiased}
+course-nav{display:block;min-height:var(--bar);position:sticky;top:0;z-index:48}
+body[data-screen=lesson] course-nav,body[data-screen=course] course-nav{position:relative}
+:where(main,div,section,dialog) :focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+body[data-screen] .btn{font:555 15px/1.3 var(--ui);border-radius:11px;min-height:44px;letter-spacing:-.015em;display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;text-decoration:none;cursor:pointer}
+body[data-screen] .btn.small{font-size:14px;min-height:37px;padding:8px 12px}
+body[data-screen] .btn.ghost{color:var(--ink);background:var(--bg);border:1px solid var(--border)}
+body[data-screen] .btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
+body[data-screen] .btn.accent{background:var(--btn);border:1px solid var(--btn);color:var(--btn-txt)}
+body[data-screen] .btn.accent:hover{background:var(--hover);filter:none}
+body[data-screen] input,body[data-screen] select,body[data-screen] button{font-family:var(--ui)}
+body:not([data-screen=home]) .wrap,body[data-screen] .lab-wrap{max-width:none;width:min(calc(100% - var(--gutter)*2),var(--container));margin-inline:auto;padding-inline:0}
+:root{--focus:var(--brand)}
+html{scroll-padding-top:calc(var(--bar) + 10px)}
+@media(min-width:1600px){html:root[data-theme]{--container:1184px}}
+@media(max-width:1110px){html:root[data-theme]{--gutter:5vw;--bar:70px}}
+@media(max-width:940px){html:root[data-theme]{--gutter:4vw}}
+@media(max-width:720px){html:root[data-theme]{--bar:62px;--gutter:5.2vw}}
+@media(max-width:371px){html:root[data-theme]{--gutter:4.7vw}}
+@media(min-width:941px) and (max-height:820px){html:root[data-theme]{--bar:68px}}

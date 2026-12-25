@@ -1,10 +1,11 @@
 """Данные страницы «Моё обучение». Подписи и результаты берутся из текущих уроков."""
 from tools.learning import question_bank
+from tools import design
 from tools.learning_paths import compile_paths
 
 
 def dashboard(course, catalog):
-    modules = {b['key']: b['name'] for b in course['blocks'] if b['ready']}
+    modules = {b['key']: design.short_name(b) for b in course['blocks'] if b['ready']}
     lessons = {p['id']: dict(id=p['id'], file=p['file'], title=p['title'], num=p['num'],
                              mod=b['key'], topic=t['name'], minutes=p.get('minutes') or 0,
                              optional=bool(p.get('optional')))

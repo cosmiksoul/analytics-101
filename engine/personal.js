@@ -98,7 +98,7 @@
       if(!group.length)return '';
       const rest=group.filter(p=>!done.has(p.id)), n=group.length-rest.length;
       const link=rest.length?href(rest[0]):'course.html#'+k;
-      return `<div class="me-module"><span class="me-symbol" aria-hidden="true">${k.toUpperCase()}</span>
+      return `<div class="me-module"><span class="me-symbol" aria-hidden="true">${CourseUI.volume(k) || k.toUpperCase()}</span>
         <div><a href="course.html#${k}">${esc(name)}</a>
         <div class="me-progress"><i style="width:${100*n/group.length}%"></i></div></div>
         <div class="me-fraction">${n} из ${group.length}<small>${rest.length?duration(rest.reduce((a,p)=>a+p.minutes,0)):'Готово'}</small></div>

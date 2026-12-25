@@ -1,0 +1,87 @@
+<section class="cover">
+  <div class="wrap opening">
+    <div class="intro">
+      <div class="openingText">
+        <div class="resume-meta" hidden><i data-icon="book"></i><span id="resumeMeta"></span></div>
+        <h1>Как работать<br>с данными</h1>
+        <p>Бесплатный интерактивный учебник по&nbsp;аналитике. Пишите запросы, стройте отчёты и&nbsp;проверяйте гипотезы на&nbsp;данных учебного магазина.</p>
+      </div>
+      <div class="start">
+        <a class="mainCTA" href="$first" id="start">Начать<span class="fullStart">&nbsp;с первого урока</span><span class="shortStart">&nbsp;учиться</span><i data-icon="right"></i></a>
+        <a class="mainCTA" id="resume" hidden>Продолжить урок<i data-icon="right"></i></a>
+        <a class="routeLink" href="paths.html"><i data-icon="route"></i><span id="routeTitle">Собрать маршрут</span></a>
+      </div>
+      <a id="restart" class="restart" hidden>С начала урока</a>
+    </div>
+    <div class="book" id="book" role="img" aria-label="Раскрытый учебник. Из координатной сетки на страницах поднимается график с двумя вершинами."></div>
+  </div>
+</section>
+$program
+<section class="possibilities" id="about">
+  <div class="wrap">
+    <h2>Как учиться в своём темпе</h2>
+    <div class="directions">
+      <article><div data-figure="paths"></div><h3>Соберите маршрут</h3>
+        <p>Выберите одну из семи целей и&nbsp;пройдите короткую проверку. Она подскажет, с&nbsp;какого этапа начать и&nbsp;что уже можно пропустить.</p>
+        <a href="paths.html" class="textLink">Конструктор маршрута <i data-icon="right"></i></a></article>
+      <article><div data-figure="practice"></div><h3>Проверьте себя на практике</h3>
+        <p>Возьмите задание к&nbsp;уроку, напишите запрос в&nbsp;SQL-практикуме или разберите кейс учебного магазина.</p>
+        <a href="practice.html" class="textLink">Выбрать задание <i data-icon="right"></i></a></article>
+      <article><div data-figure="personal"></div><h3>Сохраните прогресс</h3>
+        <p>Без входа прогресс хранится в&nbsp;браузере. Войдите по&nbsp;логину и&nbsp;паролю, чтобы продолжить с&nbsp;того же урока на&nbsp;другом устройстве. Почта необязательна.</p>
+        <a href="personal.html?auth=signup" class="textLink">Создать аккаунт без почты <i data-icon="right"></i></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="example" id="sample">
+  <div class="wrap split">
+    <div>
+      <a class="sampleLabel" href="$sample">Урок 3.2 <span>·</span> SQL для анализа</a>
+      <h2>Как устроен урок</h2>
+      <p>Сначала вы видите, как работает приём. Затем меняете условия, повторяете пример в&nbsp;коде и&nbsp;проверяете себя.</p>
+      <p>Например, у&nbsp;Нины нет заказов. Смените тип соединения таблиц и&nbsp;посмотрите, останется ли она в&nbsp;отчёте.</p>
+      <a class="textLink" id="sampleLink" href="$sample">Открыть урок про JOIN <i data-icon="right"></i></a>
+    </div>
+    <div class="worked"><div class="demo">
+      <div class="demohead"><b>Клиенты и заказы</b><div class="switch" aria-label="Тип соединения" role="group">
+        <button aria-pressed="true" data-join="inner">INNER</button><button aria-pressed="false" data-join="left">LEFT</button>
+      </div></div>
+      <table><thead><tr><th>Клиент</th><th>Заказ</th><th>Сумма</th></tr></thead>
+        <tbody>
+        <tr><td>Аня</td><td>701</td><td>1 200 ₽</td></tr>
+        <tr><td>Аня</td><td>702</td><td>800 ₽</td></tr>
+        <tr><td>Илья</td><td>703</td><td>600 ₽</td></tr>
+        <tr id="nina" hidden><td>Нина</td><td>NULL</td><td>NULL</td></tr>
+        </tbody>
+      </table>
+      <div class="explain" aria-live="polite" id="explain">INNER JOIN оставляет только клиентов с заказами. Аня попала в отчёт дважды, по строке на каждый заказ.</div>
+    </div>
+      <details class="diagram"><summary>Четыре типа JOIN на диаграмме <i data-icon="down"></i></summary>$venn</details>
+    </div>
+  </div>
+</section>
+<section id="faq" class="wrap info">
+  <h2>О курсе</h2>
+  <div>
+    <details><summary>С чего лучше начать?<i data-icon="plus"></i></summary>
+      <p>Если впервые работаете с данными, начните с <a href="$first">урока про Jupyter</a>. Если уже знаете, чем хотите заниматься, <a href="paths.html">выберите маршрут</a>. Короткая проверка подскажет, какие темы можно пропустить.</p></details>
+    <details><summary>Сколько времени займёт обучение?<i data-icon="plus"></i></summary>
+      <p>На чтение всех уроков уйдёт около $hours. Время на практику зависит от задачи. Можно пройти только основные темы или собрать свой набор глав с помощью <a href="map.html">карты знаний</a>.</p></details>
+    <details><summary>Нужна ли регистрация?<i data-icon="plus"></i></summary>
+      <p>Учиться можно без регистрации. По умолчанию прогресс остаётся в этом браузере. Для синхронизации достаточно логина и пароля. Почту можно привязать позже, если хотите восстанавливать доступ по письму.</p></details>
+    <details><summary>Что можно перенести на другое устройство?<i data-icon="plus"></i></summary><p>После входа синхронизируются маршрут, последний урок, закладки и результаты практики, включая SQL и кейсы. Заметки, ответы, история чтения и расписание повторений остаются на устройстве. Чтобы перенести и их, <a href="#progress">скачайте файл прогресса</a> и откройте его на другом устройстве.</p></details>
+    <details><summary>Как пользоваться ИИ на курсе?<i data-icon="plus"></i></summary>
+      <p>Кнопка «Обсудить с ИИ» копирует вопрос с фрагментом урока. Вставьте его в свой чат с ИИ. По целым главам можно задать вопросы в NotebookLM, где собраны материалы курса.</p></details>
+    <details><summary>Кто подготовил материалы?<i data-icon="plus"></i></summary>
+      <p>Автор разработал методику курса и использовал ИИ для подготовки текстов, примеров и сцен. Если заметите ошибку, выделите фрагмент в уроке и нажмите «Предложить исправление». Исходники доступны на <a href="https://github.com/cosmiksoul/analytics-101">GitHub</a>.</p></details>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  $study
+  <button type="button" class="textLink" data-transfer><i data-icon="move"></i>Перенос прогресса</button>
+  <a href="https://github.com/cosmiksoul/analytics-101">GitHub<i data-icon="out"></i></a>
+  <a href="#top">Наверх<i data-icon="up"></i></a>
+</div><div class="wrap attribution"><span>$credit</span>$license</div></footer>
+$transfer

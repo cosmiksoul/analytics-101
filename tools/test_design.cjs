@@ -1,0 +1,109 @@
+// После сборки site/. Обслуживаем сайт из файлов под тем же префиксом,
+// что на GitHub Pages. Внешние запросы, в том числе к службе входа, запрещены.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const { chromium } = require('playwright');
+
+const site = path.resolve(__dirname, '../site');
+const base = new URL('http://127.0.0.1:8080/analytics-101/');
+
+async function check(browser, width) {
+  const page = await browser.newPage({ viewport: { width, height: 850 }, reducedMotion: 'reduce' });
+  const errors = [];
+  const find = sel => page.locator(sel);
+  const show = sel => find(sel).waitFor({ state: 'visible' });
+  const click = sel => find(sel).click();
+  const open = file => page.goto(new URL(file, base).href);
+  page.setDefaultTimeout(5000);
+  page.on('pageerror', err => errors.push(err.message));
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    const rel = url.pathname.slice(base.pathname.length) || 'index.html';
+    const file = path.resolve(site, rel);
+    if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) ||
+        !file.startsWith(site + path.sep) || !fs.existsSync(file)) {
+      errors.push(url.origin + url.pathname);
+      return route.abort();
+    }
+    return route.fulfill({ path: file });
+  });
+
+  await open('');
+  await show('#book svg');
+  await show('course-nav .to-personal');
+  assert.equal(await find('#about .directions a').count(), 3);
+  const menu = width < 915 ? 'phone' : 'labs';
+  const trigger = 'course-nav [aria-controls="' + menu + '"]';
+  await click(trigger);
+  await show('course-nav #' + menu + ' a[href="practice.html"]');
+  await page.keyboard.press('Escape');
+  assert.equal(await find(trigger).getAttribute('aria-expanded'), 'false');
+  await click('course-nav #theme');
+  assert.equal(await find('html').getAttribute('data-theme'), 'dark');
+  await click('[data-join="left"]');
+  await show('#nina');
+  await click('[data-join="inner"]');
+  assert(await find('#nina').isHidden());
+
+  await page.keyboard.press('/');
+  assert(await find('#programQuery:focus').count());
+  await find('#programQuery').fill('JOIN');
+  await show('[data-lesson="da-3-2"]');
+  await find('#programQuery').fill('');
+  await click('#module-da > summary');
+  await click('#allChapters');
+  assert.equal(await find('.subject[open]').count(), await find('.subject').count());
+  await click('.scope');
+  await click('#showFull');
+  assert(!await find('#program [data-route-toggle]').isChecked());
+
+  await click('#sampleLink');
+  await show('.quickMark');
+  assert.equal(await find('html').getAttribute('data-theme'), 'dark');
+  await click('.quickMark');
+  assert.equal(await find('.quickMark').getAttribute('aria-pressed'), 'true');
+  await show('.quickMark svg');
+  await click('course-nav .brand');
+  await show('#resume');
+  assert.match(await find('#resume').getAttribute('href'), /da-3-2-join\.html/);
+  await click('#favorites');
+  await show('[data-lesson="da-3-2"]');
+  assert.equal(await find('[data-lesson]:visible').count(), 1);
+  await click('#favorites');
+
+  if (fs.existsSync(path.join(site, 'course-sync.js'))) {
+    await click('#about a[href*="auth=signup"]');
+    await show('#syncDialog[open] input[name="password"]');
+    await show('#syncDialog[open] input[name="repeat"]');
+    assert.equal(await find('#syncDialog input[type="email"]').count(), 0);
+    assert.equal(new URL(page.url()).search, '');
+    await click('#syncClose');
+    await show('#loginNote');
+    await click('#syncEntry');
+    await show('#syncDialog[open] input[name="password"]');
+    await click('#syncClose');
+  }
+
+  for (const file of ['course.html#bi', 'da-glossary.html', 'da-links.html', 'paths.html',
+                       'map.html', 'practice.html', 'cases.html?case=payments', 'sql.html',
+                       'review.html', 'personal.html', 'license.html']) {
+    await open(file);
+    await show('h1:visible');
+    await show('course-nav .to-personal');
+    assert.equal(await find('html').getAttribute('data-theme'), 'dark', file);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), file);
+    if (file.startsWith('cases.html?')) assert(await find('.introBand').isHidden());
+    if (file === 'sql.html') await show('a[href^="/warpbook/"]:visible >> nth=0');
+  }
+  assert.deepEqual(errors, []);
+  await page.context().close();
+  console.log('Дизайн и навигация, ' + width + ' px — OK');
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    for (const width of [320, 1366]) await check(browser, width);
+  } finally { await browser.close(); }
+})().catch(err => { console.error(err); process.exitCode = 1; });

@@ -15,7 +15,7 @@ import re
 import sys
 from tools.lesson_links import LessonLinks
 from pathlib import Path
-from tools import lesson_context
+from tools import design, lesson_context
 from tools.learning_paths import compile_paths
 
 from tools.course_labs import lesson_labs
@@ -153,7 +153,7 @@ def build(pid):
             toc.append(f'      <li data-unit="{tp["n"]}"><a href="{ready[0]["file"]}.html"><b class="n">{tp["n"]}</b>{esc(tp["name"])}</a></li>')
         else:
             toc.append(f'      <li><span><b class="n">{tp["n"]}</b>{esc(tp["name"])}</span></li>')
-    blocks = ''.join(f'<span class="on">{esc(b["name"])}</span>' if b is block else f'<a href="course.html#{b["key"]}">{esc(b["name"])}</a>'
+    blocks = ''.join(f'<span class="on">{esc(design.short_name(b))}</span>' if b is block else f'<a href="course.html#{b["key"]}">{esc(design.short_name(b))}</a>'
                      for b in COURSE['blocks'])
     nlm_item, nlm_inline, nlm_state = nlm_parts(block, topic)
     article = (d / 'article.html').read_text(encoding='utf-8')
@@ -204,7 +204,7 @@ def build(pid):
     brief = lambda p: {'id': p['id'], 'num': p['num'], 'title': p['title'], 'file': p['file'], 'minutes': p.get('minutes') or 0,
                        'optional': bool(p.get('optional'))}
     pos = next(i for i, p in enumerate(ready) if p['id'] == pid)
-    course = {'key': block['key'], 'name': block['name'],
+    course = {'key': block['key'], 'name': design.short_name(block),
               'topics': [{'n': tp['n'], 'name': tp['name'], 'pages': [brief(p) for p in tp['pages'] if p.get('file')]}
                          for tp in block['topics'] if any(p.get('file') for p in tp['pages'])]}
     a101 = {'storageKey': COURSE['storageKey'], 'materials': materials_map(pid), 'page': brief(page), 'course': course,

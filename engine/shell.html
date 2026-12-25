@@ -2,6 +2,7 @@
   <div class="top-in">
     <button type="button" class="btn ghost small menu-btn" id="menuBtn" aria-controls="side" aria-expanded="false">Содержание</button>
     <a class="brand" href="index.html">Аналитика 101</a>
+    <!--site-toc-->
     <span class="crumbs">{{CRUMBS}}</span>
     <span class="spacer"></span>
     <button type="button" class="btn ghost small prog-btn" id="progBtn" aria-controls="prog" aria-expanded="false"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lg">Прогресс</span><b id="progN"></b></button>
@@ -21,10 +22,11 @@
 
 <div class="shell">
   <nav class="side" id="side" aria-label="Оглавление">
-    <h4>Модули</h4>
-    <div class="blocks">{{BLOCKS}}</div>
+    <!--site-module-->
+    <details class="lesson-modules"><summary>Все модули</summary>
+      <div class="blocks">{{BLOCKS}}</div>
+    </details>
     {{MODULE_LINKS}}
-    {{LAB_RELATED}}
     <h4>Главы модуля</h4>
     <ul class="toc">
 {{TOC}}
@@ -32,10 +34,12 @@
     <a class="toc-all" href="course.html#{{TOC_ANCHOR}}">Оглавление курса</a>
     <h4>На этой странице</h4>
     <ul class="onpage" id="onpage"></ul>
+    {{LAB_RELATED}}
   </nav>
 
   <main class="main" id="top">
     <article class="article" id="article">
+<!--site-lesson-->
 {{ARTICLE}}
     </article>
     {{LICENSE_FOOTER}}

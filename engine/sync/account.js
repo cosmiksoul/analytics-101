@@ -151,12 +151,23 @@ function courseAccount(api) {
   $('syncClose').onclick=()=>{if(!busy)dialog.close();};
   dialog.oncancel=e=>{if(busy)e.preventDefault();};
   dialog.onclose=()=>{api.cancel();form.replaceChildren();address='';};
+  if($('loginNote'))$('loginNote').hidden=!!api.current();
+  const signup=$('syncSignup');
+  if(signup)signup.onclick=()=>view(api.current()?'settings':'signup');
+  const requested=new URL(location.href);
+  const entryMode=requested.searchParams.get('auth');
+  if(['signup','signin'].includes(entryMode)){
+    requested.searchParams.delete('auth');
+    history.replaceState(history.state,'',requested);
+    view(api.current()?'settings':entryMode);
+  }
   entry.onclick=()=>view(api.current()?'settings':'signin');
   now.onclick=()=>{if(api.conflict())view('conflict');else if(api.current()?.paused)view('settings');else api.sync(true);};
   return {status(user,status,n){
     entry.querySelector('span').textContent=user?user.login:'Войти';
     entry.title=user?'Настройки аккаунта':'Синхронизировать прогресс между устройствами';
     bar.hidden=!user;
+    if($('loginNote'))$('loginNote').hidden=!!user;
     if(!user)return;
     const time=new Date(user.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
     const labels={paused:'Синхронизация приостановлена',busy:'Сверяем прогресс…',ready:'Синхронизировано в '+time,

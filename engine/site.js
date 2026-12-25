@@ -73,6 +73,30 @@
     const links = [...program.querySelectorAll('[data-lesson]')];
     const query = $('programQuery'), favorite = $('favorites'), resume = $('resume');
     const key = 'a101-program';
+    const title = document.querySelector('.openingText h1');
+    const lead = document.querySelector('.openingText p');
+    const defaultTitle = title.innerHTML, defaultLead = lead.textContent;
+    $('showFull').onclick = () => {
+      const toggle = program.querySelector('[data-route-toggle]');
+      if (toggle.checked) toggle.click();
+      toggle.focus({preventScroll:true});
+    };
+    const expand = $('allChapters');
+    const showExpansion = () => {
+      const open = subjects.filter(s => s.open);
+      expand.checked = open.length === subjects.length;
+      expand.closest('label').hidden = !open.length || initial !== null;
+    };
+    expand.onchange = () => { for (const mod of subjects) mod.open = expand.checked; };
+    for (const mod of subjects) mod.addEventListener('toggle', showExpansion);
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey &&
+          !e.target.closest('input,textarea,select,dialog,[contenteditable]') && !$('progress').open) {
+        e.preventDefault();
+        query.focus();
+        query.select();
+      }
+    });
     const labels = new Map(links.map(a => {
       const mod = a.closest('.subject'), unit = a.closest('.unit');
       const label = fold([mod.dataset.label, mod.dataset.key, mod.querySelector('strong').textContent,
@@ -119,6 +143,8 @@
         if (filtering) item.open = !item.hidden;
       }
       subjects.forEach(updateButton);
+      showExpansion();
+      program.querySelector('.route-info').hidden = !route.core;
       program.classList.toggle('searching', filtering);
       program.classList.toggle('show-bookmarks', only);
       $('searchInfo').hidden = !filtering;
@@ -143,20 +169,30 @@
       const sections = target && window.A101.catalog[target.dataset.lesson].sections;
       const section = sections && typeof last.section === 'string' && Object.hasOwn(sections, last.section) ? last.section : '';
       $('restart').hidden = !section;
-      $('sampleLink').hidden = !!section;
+      document.body.classList.toggle('return', !!target);
+      document.querySelector('.resume-meta').hidden = !target;
+      let pathKey;
+      try { pathKey = JSON.parse(localStorage.getItem('a101-path')); } catch { /* без маршрута */ }
+      $('routeTitle').textContent = Object.hasOwn(window.A101.studyStages, pathKey) ? 'Мой маршрут' : 'Собрать маршрут';
       if (target) {
-        const label = target.closest('.subject').dataset.label;
+        const label = target.closest('.subject').querySelector('strong').textContent;
         const path = typeof last.path === 'string' && Object.hasOwn(window.A101.studyStages, last.path) ? last.path : '';
         const file = labels.get(target).file + (path ? '?path=' + path : '');
         $('restart').href = file;
         resume.href = file + (section ? '#' + section : '');
-        resume.textContent = 'Продолжить · ' + label + ' ' + target.querySelector('.lesson-num').textContent
-          + ' ' + target.querySelector('.lesson-name').firstChild.textContent;
-        if (section) {
-          const note = document.createElement('small');
-          note.textContent = 'Раздел «' + sections[section] + '»';
-          resume.append(note);
-        }
+        const name = target.querySelector('.lesson-name').firstChild.textContent;
+        const num = target.querySelector('.lesson-num').textContent;
+        $('resumeMeta').textContent = label + ' · Урок ' + num;
+        title.textContent = name;
+        title.classList.toggle('long-title', name.length > 26);
+        lead.textContent = section ? 'Продолжите с раздела «' + sections[section] + '».'
+          : 'Глава «' + target.closest('.unit').querySelector('.unit-name').textContent + '» · '
+            + target.querySelector('.lesson-time').textContent;
+        resume.setAttribute('aria-label', 'Продолжить урок ' + num + ' «' + name + '»');
+      } else {
+        title.innerHTML = defaultTitle;
+        lead.textContent = defaultLead;
+        title.classList.remove('long-title');
       }
       resume.hidden = !target;
       $('start').hidden = !!target;
@@ -192,12 +228,22 @@
       try { sessionStorage.setItem(key, JSON.stringify({ids: initial || expanded(), query: query.value, saved: inFavorites()})); }
       catch (e) { /* состояние останется до ухода со страницы */ }
     });
+    for (const button of document.querySelectorAll('[data-join]')) {
+      button.onclick = () => {
+        for (const other of document.querySelectorAll('[data-join]')) other.setAttribute('aria-pressed', String(other === button));
+        const left = button.dataset.join === 'left';
+        $('nina').hidden = !left;
+        $('explain').textContent = left
+          ? 'LEFT JOIN сохраняет всех клиентов. У Нины нет заказов, поэтому в двух полях стоит NULL.'
+          : 'INNER JOIN оставляет только клиентов с заказами. Аня попала в отчёт дважды, по строке на каждый заказ.';
+      };
+    }
     $('programTools').hidden = false;
     const reload = () => { done = load(); syncHome(); render(); };
     window.addEventListener('a101-route-change', syncHome);
     window.addEventListener('a101-progress-change', reload);
     window.addEventListener('pageshow', e => { if (e.persisted) reload(); });
-    window.addEventListener('storage', e => { if (!e.key || [MARKS, KEY, 'a101-last'].includes(e.key)) reload(); });
+    window.addEventListener('storage', e => { if (!e.key || [MARKS, KEY, 'a101-last', 'a101-path'].includes(e.key)) reload(); });
   }
 
   const find = $('guideQuery');

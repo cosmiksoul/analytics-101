@@ -1,0 +1,126 @@
+@media(max-width:1110px){
+ .me-summary{grid-template-columns:minmax(0,1.3fr) minmax(310px,1fr)}
+ .me-summary .chapterArt{display:none}
+ .directions{gap:3%}
+ .directions h3{font-size:20px}
+ .introBand-in{min-height:170px;padding-block:22px}
+ .introBand .chapterArt{width:20%;margin-right:1%}
+ .introBand .helper{font-size:17px}
+}
+@media(max-width:920px){
+ .me-tabs{gap:0 22px}
+ #taskList .task>summary{grid-template-columns:38px minmax(0,1fr) 92px 84px 22px;gap:14px}
+ #taskList .task-info b{font-size:17px}
+ #taskList .mini{width:38px;height:45px}
+ #taskList .task-meta,#taskList .difficulty{font-size:14px}
+ .task-content{margin-left:52px}
+ .directions p{font-size:15px}
+ .directions [data-figure]{width:120px}
+ .directions a{font-size:14px}
+}
+@media(max-width:850px){
+ .path-layout{padding-top:23px}
+ #pathMain{padding-top:0}
+ #pathLead{font-size:16px}
+ .me-summary{grid-template-columns:1fr;gap:20px;padding:23px}
+ .me-summary .me-total{border:0;border-top:1px solid var(--border);padding:18px 0 0}
+ .me-time strong{font-size:17px}
+ .me-heading h1{font-size:32px}
+ .me-tabs a{font-size:15px;padding-block:13px}
+}
+@media(max-width:720px){
+ .wrap.study,.wrap.personal,main.lab-wrap,.wrap.guide{padding-bottom:43px}
+ .introBand-in{display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:10px 12px;padding:21px 0 24px;min-height:0}
+ .introBand-in>div:first-child,.introBand-in .study-title,.introBand-in .lab-intro{display:contents}
+ .introBand-in h1,.me-heading h1,.guide h1{margin:0;font-size:clamp(28px,7.65vw,36px);line-height:1.09;letter-spacing:-.04em}
+ .introBand-in h1{grid-area:1/1}
+ .introBand-in .chapterArt{grid-area:1/2;width:100%;margin:0;max-width:132px;justify-self:end}
+ .introBand .helper{font-size:15.5px;line-height:1.48;margin:0;grid-column:1/-1}
+ .introBand .task-jump{grid-column:1/-1;margin:0}
+ .endNav>div{gap:10px 20px}
+ .endNav a{font-size:14px}
+ .endNav a:first-child{width:100%}
+ .possibilities{padding:36px 0 40px}
+ .directions{grid-template-columns:1fr;gap:23px;margin-top:23px}
+ .directions article{display:grid;grid-template-columns:minmax(0,1fr) 29%;gap:8px 12px;border-top:1px solid var(--rule);padding-top:20px;align-items:center}
+ .directions [data-figure]{width:100%;max-width:112px;grid-area:1/2;margin:0;justify-self:end}
+ .directions h3{font-size:22px;grid-area:1/1}
+ .directions p,.directions a{grid-column:1/-1;margin:0;font-size:15.5px;line-height:1.48}
+ .directions a{justify-self:start}
+ .return .intro h1.long-title{grid-column:1/-1;font-size:clamp(29px,7.6vw,36px)}
+ .return .book{display:none}
+ .labSwitch{margin:6px 0 19px;justify-content:space-between;gap:9px;white-space:nowrap}
+ .labSwitch>a{font-size:15px;min-height:51px;gap:5px}
+ .labSwitch a span{font-size:12px;padding:3px 6px}
+ .lab-page .case-entry{padding:19px;border-radius:16px}
+ .lab-page .case-entry h2{font-size:21px}
+ .lab-page .case-entry p{font-size:15px}
+ .lab-page .map-tools,#reviewHome{margin-top:21px}
+ .wrap .review-plan,.study-quiz{padding:18px}
+ #taskList .task>summary{grid-template-columns:35px minmax(0,1fr) auto 19px;gap:7px 12px;align-items:center;padding:16px 0}
+ #taskList .mini{width:35px;height:41px;grid-area:1/1/2/2;align-self:start;margin-top:2px}
+ #taskList .task-info{grid-area:1/2/2/4}
+ #taskList .task-info b{font-size:16.5px}
+ #taskList .task-info small{font-size:13px}
+ #taskList .difficulty{grid-area:2/2/3/3}
+ #taskList .task-meta{grid-area:2/3/3/4}
+ #taskList .task-meta,#taskList .difficulty{font-size:13px;color:var(--sub)}
+ #taskList summary>.ico{grid-area:1/4/3/5}
+ .task-content{margin-left:0}
+ .task-search{gap:9px}
+ #practiceFilters{padding:16px;gap:10px}
+ #taskCount{font-size:14px}
+ .me-heading{gap:10px 18px;align-items:center}
+ .me-heading h1{width:100%}
+ .me-heading .me-export{order:1;margin:0;font-size:14px}
+ body[data-screen] #syncEntry{min-height:40px;padding:8px 12px;font-size:14px}
+ .me-continue h2{font-size:24px}
+ .loginNote{font-size:14.5px}
+ .me-tabs{margin-top:20px;gap:0 19px}
+ .me-tabs a{padding:10px 0;font-size:14px}
+ .me-tabs small{font-size:12px}
+ .me-summary{padding:19px;gap:17px;border-radius:16px}
+ .transfer{padding:23px 21px;border-radius:17px}
+ .transfer h2{font-size:25px}
+ .guide-head{gap:9px}
+ .guide-head .module-links{margin-left:0}
+ body[data-screen=lesson] .main,body[data-screen=course] .main{padding:21px var(--gutter) 54px}
+ .top-in{padding-inline:var(--gutter);gap:8px}
+ .lesson-overline{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 39px;gap:6px 10px;font-size:14px;margin-bottom:15px}
+ .lesson-overline a{grid-column:1/3}
+ .lesson-overline>span:first-of-type{display:none}
+ .lesson-overline b{font-size:13px;padding:3px 6px}
+ .lesson-overline .quickMark{grid-area:1/3/3/4}
+ .article h1{font-size:clamp(31px,8vw,40px);margin-bottom:14px}
+ .article p.lead{font-size:16.5px;line-height:1.56}
+ .article .meta-row .pill{font-size:12px;padding:5px 7px}
+ .article .meta-row{gap:6px;margin-bottom:18px}
+ .article .lesson-context{padding-inline:15px}
+ .article .lesson-context summary{padding-block:12px}
+}
+@media(max-width:620px){
+ #stages .path-unit summary{font-size:16px;gap:10px;grid-template-columns:30px minmax(0,1fr) auto 15px}
+ #stages .path-unit>a{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px}
+ #stages .path-unit>a small{grid-column:1/-1}
+ #pathTrack{gap:6px}
+ #pathOverview>.study-actions{gap:9px}
+ #pathOverview>.study-actions .btn{font-size:14px;padding:10px 13px}
+ #pathOverview>.planHeading{margin-top:23px}
+ .top-in .menu{top:calc(var(--bar) + 56px);max-height:calc(96dvh - var(--bar) - 56px);overflow:auto}
+}
+@media(max-width:530px){
+ .labSwitch span{display:none}
+ .labSwitch a{font-size:14.5px}
+ body[data-screen] #toggleFilters{font-size:0;gap:0;padding:0;width:49px;flex-shrink:0}
+ #taskQuery{font-size:16px}
+ body[data-screen=lesson] .top-in .dl-link{display:none}
+ .guide-head .module-links{width:100%}
+ .me-tabs{gap:0 16px}
+}
+@media(max-width:371px){
+ .labSwitch a{font-size:13.5px}
+ .introBand-in h1{font-size:clamp(24px,7.3vw,27px)}
+ #pathOverview>.study-actions .btn{font-size:13px;padding:9px 10px}
+ body[data-screen] .top-in .btn{padding-inline:9px}
+ .directions h3{font-size:20px}
+}

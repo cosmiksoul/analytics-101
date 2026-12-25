@@ -6,6 +6,7 @@ import subprocess
 from functools import lru_cache
 from pathlib import Path
 
+from tools import design
 from tools.learning_paths import compile_paths
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,17 +140,16 @@ def practice(lessons):
 
 def study_pages(course, page, article):
     lessons = catalog(course)
-    modules = {b['key']: b['name'] for b in course['blocks']}
+    modules = {b['key']: design.short_name(b) for b in course['blocks']}
     data = dict(paths={'routes': compile_paths(course)[0]},
                 review={'quizzes': quizzes(lessons, article)}, practice={'tasks': practice(lessons)})
     pages = {}
     for key, extra in data.items():
-        body = shortcuts(key) + read(ENGINE / (key + '.html'))
+        body = read(ENGINE / (key + '.html'))
         title = {'paths': 'Персональные маршруты', 'review': 'Работа над ошибками',
                  'practice': 'Каталог практики'}[key]
         filename = key + '.html'
         pages[filename] = page(f'{title} · {course["title"]}', title, body,
-                               nav='<a class="back" href="personal.html">Моё обучение</a>',
                                cls='study ' + key, share_path=filename,
                                study_data=dict(modules=modules, lessons=lessons, **extra))
     return pages

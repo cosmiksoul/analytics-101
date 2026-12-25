@@ -22,9 +22,10 @@
     const done = ids();
     const from = read(storage,{})[key];
     start = Number.isInteger(from) && from >= 0 && from < route.stages.length ? from : 0;
+    const symbols = {analyst:'book',product:'route',bi:'list',engineer:'cases',science:'map',ai:'sql',manager:'user'};
     $('pathMenu').innerHTML = keys.map(k => {
       const row = routes[k], all = titles(row.stages);
-      return '<a href="#' + k + '"' + (k === key ? ' aria-current="true"' : '') + '><b>' + esc(row.title)
+      return '<a href="#' + k + '"' + (k === key ? ' aria-current="true"' : '') + '>' + CourseUI.icon(symbols[k] || 'book') + '<b>' + esc(row.title)
         + '</b><small>' + count(all.length) + ' · ' + duration(minutes(all)) + '</small></a>';
     }).join('');
     $('pathSelect').value = key;

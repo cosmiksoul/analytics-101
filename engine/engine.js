@@ -398,7 +398,7 @@
   function renderProgress() {
     const done = getDone(), marks = getMarks();
     document.querySelectorAll('[data-done]').forEach(b => { const on = done.has(b.dataset.done); b.classList.toggle('on', on); b.innerHTML = on ? '✓ Пройдено<small>снять отметку</small>' : '○ Отметить пройденной'; b.setAttribute('aria-pressed', String(on)); });
-    document.querySelectorAll('[data-mark]').forEach(b => { const on = marks.has(b.dataset.mark); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Убрать из закладок' : 'В закладки'); if (b.classList.contains('btn')) b.textContent = on ? '★ В закладках' : '☆ В закладки'; else b.textContent = on ? '★' : '☆'; });
+    document.querySelectorAll('[data-mark]').forEach(b => { const on = marks.has(b.dataset.mark); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Убрать из закладок' : 'В закладки'); if (b.classList.contains('quickMark')) return; if (b.classList.contains('btn')) b.textContent = on ? '★ В закладках' : '☆ В закладки'; else b.textContent = on ? '★' : '☆'; });
     document.querySelectorAll('.prog input[data-page]').forEach(c => { c.checked = done.has(c.dataset.page); c.closest('li').classList.toggle('done', c.checked); });
     document.querySelectorAll('.toc [data-page]').forEach(li => li.classList.toggle('done', done.has(li.dataset.page)));
     document.querySelectorAll('[data-tcnt]').forEach(el => { const ids = el.dataset.tcnt.split(' ').filter(id => onRoute(BYID[id])), n = ids.filter(i => done.has(i)).length; el.textContent = `${n}/${ids.length}`; el.classList.toggle('full', n === ids.length); });

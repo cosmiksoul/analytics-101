@@ -23,9 +23,10 @@
   function task({p,t,minutes,level}) {
     const done = saved.has(p.id);
     return '<details class="task' + (done ? ' done' : '') + '" data-task="' + p.id + '"><summary>'
-      + '<span class="task-info"><small>' + (done ? '✓ Выполнено · ' : '') + esc(label(p)) + '</small>'
-      + '<b>' + esc(p.title) + '</b></span><span class="task-meta">' + levelNames[level]
-      + ' · ' + (minutes === 60 ? 'от часа' : '≈ ' + minutes + ' мин') + '</span></summary>'
+      + CourseUI.volume(p.module) + '<span class="task-info"><small>' + (done ? '✓ Выполнено · ' : '') + esc(label(p)) + '</small>'
+      + '<b>' + esc(p.title) + '</b></span><span class="difficulty">' + levelNames[level]
+      + '</span><span class="task-meta">' + (minutes === 60 ? 'от часа' : '≈ ' + minutes + ' мин')
+      + '</span>' + CourseUI.icon('down') + '</summary>'
       + '<div class="task-content"><p class="task-files">' + esc(t.tools.join(' · ')) + '</p>' + t.body + '<div class="study-actions">'
       + t.downloads.map(([name,path],i) => '<a download href="' + esc(path) + '" class="btn '
         + (i ? 'ghost' : 'accent') + '">' + esc(name) + '</a>').join('') + '</div>'

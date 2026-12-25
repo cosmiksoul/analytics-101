@@ -473,3 +473,6 @@ pre.code { margin: 0; padding: 14px 16px; background: var(--sunk); font: 13.5px/
 .rights-link:hover, .rights-link:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
 .wrap > .rights { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; max-width: none; }
 .lab-wrap > .rights { padding-bottom: 36px; max-width: none; }
+
+.lesson-modules summary { font: 500 14px/1.5 var(--ui); padding: 6px; cursor: pointer; color: var(--muted); }
+.lesson-modules .blocks { margin: 8px 0; }
