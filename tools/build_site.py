@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from build import (CREDIT, LICENSE_FOOTER, LICENSE_LINK, SITE_URL, FAVICON, FAVICON_TAG,  # noqa: E402
+from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVICON_TAG,  # noqa: E402
                    FONTS, SHARE_IMAGE, esc, share_meta, module_links)
 
 from tools.course_labs import build_labs, lab_catalog, lab_nav, cases  # noqa: E402
@@ -112,10 +112,12 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     css = (ROOT / 'engine' / 'base.css').read_text(encoding='utf-8') + '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
     data = {'storageKey': COURSE['storageKey']}
+    if cls in ('license', 'privacy'):
+        css += '\n' + (ROOT / 'engine' / 'license.css').read_text(encoding='utf-8')
+        js = ''
     if cls == 'license':
         data = {'url': SITE_URL, 'lessons': {p['id']: [p['title'], p['file']]
                                             for b in COURSE['blocks'] for p in ready_pages(b)}}
-        css += '\n' + (ROOT / 'engine' / 'license.css').read_text(encoding='utf-8')
         js = (ROOT / 'engine' / 'license.js').read_text(encoding='utf-8')
     if study_data is not None:
         data.update(study_data)
@@ -138,10 +140,11 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     if cls == 'personal':
         from tools.personal import dashboard
         data.update(dashboard(COURSE, progress_catalog()))
+        data['labs'] = lab_catalog()
         css += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                                      for f in ('journal.css', 'personal.css'))
         js = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
-                       for f in ('route.js', 'journal.js', 'personal.js'))
+                       for f in ('route.js', 'journal.js', 'personal.js', 'local-data.js'))
     if cls in ('home', 'personal', 'study paths'):
         js = (ROOT / 'engine/continuation.js').read_text(encoding='utf-8') + '\n' + js
     a101 = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
@@ -449,7 +452,7 @@ def index_html(vocabulary, tasks):
            f'    <div><b>Как сохранить прогресс</b><p>{esc(typo("Без входа прогресс хранится в браузере. Чтобы продолжить на другом устройстве, войдите в «Моё обучение» или перенесите файл через «Прогресс». Заметки и ответы можно перенести только файлом."))}</p></div>\n'
            f'  </div>\n</section>')
 
-    foot = (f'<footer class="foot"><span>{CREDIT}</span>{LICENSE_LINK}<a href="course.html">Оглавление курса</a></footer>')
+    foot = (f'<footer class="foot"><span>{CREDIT}</span>{LEGAL_LINKS}<a href="course.html">Оглавление курса</a></footer>')
     transfer = (ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8')
     main = '\n'.join([hero, program(vocabulary), why, features, how, sample, foot, transfer])
     nav = '<nav class="home-nav" aria-label="На главной"><a class="to-program" href="#program">Программа</a><a class="to-about" href="#about">О курсе</a><a href="personal.html" class="to-personal">Моё обучение</a><button type="button" class="btn ghost small" data-transfer aria-label="Перенести прогресс">Прогресс</button></nav>'
@@ -569,11 +572,16 @@ def main():
         for kind, title, entries in [('glossary', 'Глоссарий', terms), ('links', 'Ссылки и литература', links)]:
             filename = f'{key}-{kind}.html'
             label = f'{title} · {name}'
-            content = guide_body(block, name, kind, entries, module_links(key, kind), CREDIT, LICENSE_LINK)
+            content = guide_body(block, name, kind, entries, module_links(key, kind), CREDIT, LEGAL_LINKS)
             built[filename] = page(f'{label} · {COURSE["title"]}', label, content,
                                    nav='<a class="btn ghost small" href="index.html#program">Программа курса</a>',
                                    cls=f'guide {kind}-guide', share_path=filename)
     built['index.html'] = index_html(vocabulary, tasks)
+    built['privacy.html'] = page('Конфиденциальность · Аналитика 101',
+                                 'Какие данные остаются в браузере, что хранится в облаке и как удалить свои данные.',
+                                 (ROOT / 'engine' / 'privacy.html').read_text(encoding='utf-8'),
+                                 nav='<a class="back" href="personal.html">Моё обучение</a>',
+                                 cls='privacy', share_path='privacy.html')
     built['license.html'] = page('Лицензия · Аналитика 101', 'Условия использования учебных материалов и кода курса.',
                                  (ROOT / 'engine' / 'license.html').read_text(encoding='utf-8'),
                                  nav='<a class="back" href="index.html#program">Программа курса</a>',
@@ -614,7 +622,7 @@ def main():
         shutil.copytree(DIST / 'materials', SITE / 'materials', ignore=shutil.ignore_patterns('index.json'))
     size = sum(p.stat().st_size for p in SITE.rglob('*') if p.is_file())
     guides = sum(name.endswith(('-glossary.html', '-links.html')) for name in built)
-    print(f'site/: главная, оглавление, справочников {guides}, кабинет, лицензия, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
+    print(f'site/: главная, оглавление, справочников {guides}, кабинет, лицензия, конфиденциальность, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
           f'{size / 1048576:.1f} МБ')
 
 

@@ -29,8 +29,9 @@ LESSON_PAGES, CONTEXTS = lesson_context.read_contexts(COURSE)
 MAT_INDEX = ROOT / 'dist' / 'materials' / 'index.json'
 SITE_URL = 'https://cosmiksoul.github.io/analytics-101/'
 CREDIT = '© 2026 Kanstantsin Hupalau'
-LICENSE_LINK = '<a class="rights-link" rel="license" href="license.html">Лицензия</a>'
-LICENSE_FOOTER = f'<footer class="rights"><span>{CREDIT}</span>{LICENSE_LINK}</footer>'
+LEGAL_LINKS = ('<a class="rights-link" rel="license" href="license.html">Лицензия</a>'
+               '<a class="rights-link" rel="privacy-policy" href="privacy.html">Конфиденциальность</a>')
+LICENSE_FOOTER = f'<footer class="rights"><span>{CREDIT}</span>{LEGAL_LINKS}</footer>'
 SHARE_IMAGE = ROOT / 'engine' / 'share-preview.png'
 FAVICON = ROOT / 'engine' / 'favicon.ico'
 FAVICON_TAG = f'<link rel="icon" href="{SITE_URL}{FAVICON.name}" sizes="16x16 32x32 48x48">\n'
