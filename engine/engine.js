@@ -77,8 +77,18 @@
 
   /* ---------- вопросы ---------- */
   const QS = P.questions || {}, QK = Object.keys(QS), QN = QK.length;
-  const ANS = store.get(`${P.id}-answers`, {});
-  Object.keys(ANS).forEach(k => { if (!QS[k]) delete ANS[k]; });
+  const answerKey = P.id + '-answers';
+  function loadAnswers() {
+    const saved = store.get(answerKey, {}) || {};
+    return Object.fromEntries(QK.filter(k => Number.isInteger(saved[k]) && saved[k] >= 0
+      && saved[k] < QS[k].opts.length).map(k => [k, saved[k]]));
+  }
+  let ANS = loadAnswers();
+  function syncAnswers() {
+    ANS = loadAnswers();
+    document.querySelectorAll('.check[data-q]').forEach(renderQ);
+    qprog();
+  }
   function renderQ(box) {
     const id = box.dataset.q, Q = QS[id], n = QK.indexOf(id) + 1, done = ANS[id] !== undefined;
     box.innerHTML = `<div class="qn"><span>${Q.title ? esc(Q.title) : `Вопрос ${n} из ${QN}`}</span><button type="button" class="ask" data-ask="${id}">${BUBBLE}<span>${done ? 'Разобрать с ИИ' : 'Подсказка от ИИ'}</span></button></div>
@@ -91,7 +101,7 @@
       box.querySelector('.fbw').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><p><b>${ok ? 'Верно.' : `Верный ответ: «${esc(Q.opts.find(o => o[1])[0])}».`}</b> ${esc(Q.why)}</p></div>`;
     };
     if (done) settle(ANS[id]);
-    btns.forEach((b, i) => b.addEventListener('click', () => { if (ANS[id] !== undefined) return; ANS[id] = i; store.set(`${P.id}-answers`, ANS); settle(i); qprog(); box.querySelector('[data-ask] span').textContent = 'Разобрать с ИИ'; }));
+    btns.forEach((b, i) => b.addEventListener('click', () => { if (ANS[id] !== undefined) return; ANS[id] = i; store.set(answerKey, ANS); settle(i); qprog(); box.querySelector('[data-ask] span').textContent = 'Разобрать с ИИ'; }));
     box.querySelector('[data-ask]').addEventListener('click', () => copyPrompt(qPrompt(id), ANS[id] === undefined ? 'с подсказкой к вопросу' : 'с разбором вопроса'));
   }
   function qprog() { const n = Object.keys(ANS).length, ok = Object.entries(ANS).filter(([k, v]) => QS[k] && QS[k].opts[v][1]).length; const el = $('progQ'); if (el) el.textContent = `Вопросы: ${n} из ${QN}${n ? ` · верно ${ok}` : ''}`; }
@@ -102,9 +112,39 @@
   $('onpage').innerHTML = secs.map(s => `<li><a href="#${s.querySelector('h2').id}" data-s="${s.dataset.sec}">${esc(s.dataset.title)}</a></li>`).join('');
   const ai = { refresh() { const n = $('aiSecName'); if (n && curSec) n.textContent = curSec.dataset.sec === 'watch' && scene ? `Анимация, шаг ${scene.current().n} из ${scene.current().total}` : `Раздел «${curSec.dataset.title}»`; } };
   const setCur = s => { curSec = s; document.querySelectorAll('#onpage a').forEach(a => a.classList.toggle('on', a.dataset.s === s.dataset.sec)); ai.refresh(); };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { es.filter(e => e.isIntersecting).forEach(e => setCur(e.target)); }, { rootMargin: '-35% 0px -60% 0px' });
-    secs.forEach(s => io.observe(s));
+  function trackReading() {
+    const headings = secs.map(s => s.querySelector('h2'));
+    let lastSection, pending = false;
+    function remember() {
+      pending = false;
+      if (document.hidden) return;
+      const limit = Math.max(90, Math.min(190, innerHeight * .28));
+      let i = 0;
+      while (i + 1 < headings.length && headings[i + 1].getBoundingClientRect().top <= limit) i++;
+      // В самом конце страницы якорь короткого раздела может оказаться ниже верхней границы.
+      const hash = location.hash.slice(1);
+      const target = headings.findIndex(h => h.id === hash);
+      if (target > i && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) i = target;
+      if (secs[i] !== curSec) setCur(secs[i]);
+      // Ссылка из справочника открывает определение, сохраняя исходное место чтения.
+      if (/^(term-|src-)/.test(hash) && store.get(LAST_KEY, null)) return;
+      const section = scrollY > 24 ? headings[i].id : '';
+      if (lastSection === section) return;
+      lastSection = section;
+      const current = { id: PG.id, file: PG.file, num: PG.num, title: PG.title };
+      if (section) current.section = section;
+      store.set(LAST_KEY, current);
+    }
+    const queue = () => {
+      if (!pending) { pending = true; requestAnimationFrame(remember); }
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('pageshow', queue);
+    document.addEventListener('visibilitychange', queue);
+    if (!location.hash) remember();
+    else queue();
   }
   const side = $('side'), scrim = $('scrim');
   const closeSide = () => { side.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); scrim.hidden = true; };
@@ -323,7 +363,9 @@
   // закладки — под a101-marks, последняя открытая страница — под a101-last. Панель строится из window.A101.course.
   const A = window.A101 || {}, CR = A.course, PG = A.page || { id: P.id, title: H1, num: '', file: '' };
   const DONE_KEY = A.storageKey || 'a101-done', MARK_KEY = 'a101-marks', LAST_KEY = 'a101-last';
-  const getDone = () => new Set(store.get(DONE_KEY, [])), getMarks = () => new Set(store.get(MARK_KEY, []));
+  const savedSet = key => { const ids = store.get(key, []); return new Set(Array.isArray(ids) ? ids : []); };
+  const getDone = () => savedSet(DONE_KEY), getMarks = () => savedSet(MARK_KEY);
+  const onRoute = p => !A.route.core || !p.optional;
   const PAGES = CR ? CR.topics.flatMap(t => t.pages) : [];
   const BYID = Object.fromEntries(PAGES.map(p => [p.id, p]));
   const hm = m => { m = Math.round(m / 5) * 5; return m < 60 ? `${m} мин` : m % 60 ? `${Math.floor(m / 60)} ч ${m % 60} мин` : `${m / 60} ч`; };
@@ -336,12 +378,14 @@
     document.querySelectorAll('[data-mark]').forEach(b => { const on = marks.has(b.dataset.mark); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Убрать из закладок' : 'В закладки'); if (b.classList.contains('btn')) b.textContent = on ? '★ В закладках' : '☆ В закладки'; else b.textContent = on ? '★' : '☆'; });
     document.querySelectorAll('.prog input[data-page]').forEach(c => { c.checked = done.has(c.dataset.page); c.closest('li').classList.toggle('done', c.checked); });
     document.querySelectorAll('.toc [data-page]').forEach(li => li.classList.toggle('done', done.has(li.dataset.page)));
-    document.querySelectorAll('[data-tcnt]').forEach(el => { const ids = el.dataset.tcnt.split(' '), n = ids.filter(i => done.has(i)).length; el.textContent = `${n}/${ids.length}`; el.classList.toggle('full', n === ids.length); });
+    document.querySelectorAll('[data-tcnt]').forEach(el => { const ids = el.dataset.tcnt.split(' ').filter(id => onRoute(BYID[id])), n = ids.filter(i => done.has(i)).length; el.textContent = `${n}/${ids.length}`; el.classList.toggle('full', n === ids.length); });
     if (!CR) return;
-    const n = PAGES.filter(p => done.has(p.id)).length, total = PAGES.length;
-    const mDone = PAGES.filter(p => done.has(p.id)).reduce((s, p) => s + p.minutes, 0), mAll = PAGES.reduce((s, p) => s + p.minutes, 0);
+    const route = PAGES.filter(onRoute), finished = route.filter(p => done.has(p.id));
+    const n = finished.length, total = route.length;
+    const minutes = pages => pages.reduce((s, p) => s + p.minutes, 0);
+    const mDone = minutes(finished), mAll = minutes(route);
     $('progN').textContent = `${n}/${total}`;
-    $('progBar').firstElementChild.style.width = `${(100 * n / total).toFixed(1)}%`;
+    $('progBar').firstElementChild.style.width = `${(100 * n / (total || 1)).toFixed(1)}%`;
     $('progCnt').textContent = `Пройдено ${n} из ${total} · ${hm(mDone)} из ${hm(mAll)}`;
     const ml = PAGES.filter(p => marks.has(p.id));
     $('progMarks').innerHTML = ml.length
@@ -351,28 +395,54 @@
   }
   function buildProgress() {
     if (!prog || !CR) { if (progBtn) progBtn.hidden = true; return; }
-    // Переход за определением или сноской сохраняет место основного чтения.
-    if (!/^#(?:term-|src-)/.test(location.hash) || !store.get(LAST_KEY, null)) {
-      store.set(LAST_KEY, { id: PG.id, file: PG.file, num: PG.num, title: PG.title });
-    }
+    const routeChoice = PAGES.some(p => p.optional)
+      ? '<label class="route-label"><input type="checkbox" role="switch" data-route-toggle>Основной маршрут</label>'
+        + '<p class="hint" id="routeHint" hidden></p>' : '';
     const row = p => `<li class="${p.id === PG.id ? 'here' : ''}"><input type="checkbox" data-page="${p.id}" aria-label="Пройдено: ${p.num} ${esc(p.title)}"><span class="pn">${p.num}</span>${p.id === PG.id ? `<span class="lt">${esc(p.title)}</span>` : `<a class="lt" href="${p.file}.html">${esc(p.title)}</a>`}<span class="pm">${p.minutes ? `≈ ${p.minutes} мин` : ''}</span><button type="button" class="mk" data-mark="${p.id}">☆</button></li>`;
     prog.innerHTML = `<div class="prog-hd"><b>Мой прогресс</b><button type="button" class="prog-x" id="progX" aria-label="Закрыть">✕</button></div>
 <div class="prog-body">
 <section class="prog-page"><p class="eyebrow">Эта страница</p><h4>${esc(PG.num)} ${esc(PG.title)}</h4>
 <div class="acts"><button type="button" class="btn small done-btn" data-done="${PG.id}"></button><button type="button" class="btn ghost small" data-mark="${PG.id}"></button></div>
 <p class="hint" id="progQ"></p></section>
-<section><p class="eyebrow">Модуль «${esc(CR.name)}»</p><div class="bar" id="progBar"><i></i></div><p class="hint" id="progCnt"></p></section>
+<section><p class="eyebrow">Модуль «${esc(CR.name)}»</p>${routeChoice}<div class="bar" id="progBar"><i></i></div><p class="hint" id="progCnt"></p>
+<p class="hint"><a href="index.html#progress">Перенести прогресс на другое устройство</a></p></section>
 <section><p class="eyebrow">Закладки</p><ul class="prog-list" id="progMarks"></ul></section>
 <section><p class="eyebrow">Программа модуля</p>
 ${CR.topics.map(t => `<details class="prog-t"${t.pages.some(p => p.id === PG.id) ? ' open' : ''}><summary><b class="n">${t.n}</b><span>${esc(t.name)}</span><small data-tcnt="${t.pages.map(p => p.id).join(' ')}"></small></summary><ul class="prog-list">${t.pages.map(row).join('')}</ul></details>`).join('')}
 <p class="hint"><a href="course.html#${CR.key}">Оглавление курса →</a></p></section>
 <section class="prog-tools"><div class="acts"><button type="button" class="btn ghost small" id="printBtn">Версия для печати</button><button type="button" class="btn ghost small" id="fixBtn">Сообщить об ошибке</button></div><span class="hint">Печать: текст, код и вопросы без сцены и интерактивов. Нашли опечатку в тексте? Выделите её и нажмите «Предложить исправление».</span></section>
-<p class="note">Отметки и закладки хранятся только в этом браузере.</p>
 </div>`;
     const nav = document.createElement('nav'); nav.className = 'page-end'; nav.setAttribute('aria-label', 'Соседние страницы');
-    nav.innerHTML = `${A.prev ? `<a class="pe prev" href="${A.prev.file}.html"><small>← Предыдущая</small><span>${esc(A.prev.num)} ${esc(A.prev.title)}</span></a>` : '<span></span>'}
+    const pos = PAGES.findIndex(p => p.id === PG.id);
+    function updateRoute() {
+      const prev = PAGES.slice(0, pos).reverse().find(onRoute);
+      const next = PAGES.slice(pos + 1).find(onRoute);
+      nav.innerHTML = `${prev ? `<a class="pe prev" href="${prev.file}.html"><small>← Предыдущая</small><span>${esc(prev.num)} ${esc(prev.title)}</span></a>` : '<span></span>'}
 <button type="button" class="btn done-btn" data-done="${PG.id}"></button>
-${A.next ? `<a class="pe next" href="${A.next.file}.html"><small>Следующая →</small><span>${esc(A.next.num)} ${esc(A.next.title)}</span></a>` : `<a class="pe next" href="course.html#${CR.key}"><small>Дальше →</small><span>Оглавление курса</span></a>`}`;
+${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая →</small><span>${esc(next.num)} ${esc(next.title)}</span></a>` : `<a class="pe next" href="course.html#${CR.key}"><small>Дальше →</small><span>Оглавление курса</span></a>`}`;
+      for (const li of document.querySelectorAll('.toc [data-unit]')) {
+        const unit = CR.topics.find(t => String(t.n) === li.dataset.unit);
+        const first = unit.pages.find(onRoute);
+        li.hidden = !first && !li.classList.contains('open');
+        const link = li.querySelector(':scope > a');
+        if (link && first) link.href = first.file + '.html';
+        li.querySelectorAll('[data-page]').forEach(row => {
+          row.hidden = !onRoute(BYID[row.dataset.page]) && row.dataset.page !== PG.id;
+        });
+      }
+      for (const topic of prog.querySelectorAll('.prog-t')) {
+        const rows = [...topic.querySelectorAll('input[data-page]')];
+        for (const c of rows) c.closest('li').hidden = !onRoute(BYID[c.dataset.page]);
+        topic.hidden = !rows.some(c => onRoute(BYID[c.dataset.page]));
+      }
+      if ($('routeHint')) {
+        $('routeHint').hidden = !A.route.core;
+        $('routeHint').textContent = PG.optional ? 'Этот урок на выбор. В основной маршрут он не входит.'
+          : 'Уроки на выбор скрыты. Все закладки сохранены.';
+      }
+      renderProgress();
+    }
+    window.addEventListener('a101-route-change', updateRoute);
     $('article').appendChild(nav);
     progBtn.addEventListener('click', () => (prog.classList.contains('open') ? closeProg() : openProg()));
     $('progX').addEventListener('click', closeProg);
@@ -385,8 +455,14 @@ ${A.next ? `<a class="pe next" href="${A.next.file}.html"><small>Следующ�
     });
     prog.addEventListener('change', e => { const c = e.target.closest('input[data-page]'); if (!c) return; const s = getDone(); if (c.checked) s.add(c.dataset.page); else s.delete(c.dataset.page); store.set(DONE_KEY, [...s]); renderProgress(); });
     prog.addEventListener('click', e => { if (e.target.closest('a[href]')) closeProg(); });
-    window.addEventListener('storage', e => { if (e.key === DONE_KEY || e.key === MARK_KEY) renderProgress(); });
-    renderProgress(); qprog();
+    window.addEventListener('storage', e => {
+      if (!e.key || e.key === DONE_KEY || e.key === MARK_KEY) renderProgress();
+      if (!e.key || e.key === answerKey) syncAnswers();
+    });
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) { renderProgress(); syncAnswers(); }
+    });
+    A.route.refresh();
   }
 
   scrim.addEventListener('click', () => { closeSide(); closeProg(); });
@@ -533,6 +609,7 @@ ${A.next ? `<a class="pe next" href="${A.next.file}.html"><small>Следующ�
   tst.addEventListener('pointerleave', () => { tt = setTimeout(() => { tst.hidden = true; }, 2500); });
   qprog(); setCur(secs[0]);
   if (P.start) P.start(API);
+  if (CR && secs.length) trackReading();
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
   if (mq.addEventListener) mq.addEventListener('change', () => Object.values(widgets).forEach(w => w.redraw && w.redraw()));
 })();

@@ -104,7 +104,15 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     """Обёртка страницы. С side — каркас страниц курса (боковина + колонка чтения), без — простая колонка .wrap."""
     css = (ROOT / 'engine' / 'base.css').read_text(encoding='utf-8') + '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
-    a101 = json.dumps({'storageKey': COURSE['storageKey']}, ensure_ascii=False)
+    data = {'storageKey': COURSE['storageKey']}
+    if cls in ('home', 'course'):
+        pages = [p for b in COURSE['blocks'] for p in ready_pages(b)]
+        data['optional'] = [p['id'] for p in pages if p.get('optional')]
+        js = (ROOT / 'engine' / 'route.js').read_text(encoding='utf-8') + '\n' + js
+        if cls == 'home':
+            data['catalog'] = progress_catalog(pages)
+            js += '\n' + (ROOT / 'engine' / 'transfer.js').read_text(encoding='utf-8')
+    a101 = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     menu = ('<button type="button" class="btn ghost small menu-btn" id="menuBtn" aria-controls="side" aria-expanded="false">Содержание</button>'
             if side is not None else '')
     top = (f'<header class="top"><div class="top-in">{menu}<a class="brand" href="index.html">{esc(COURSE["title"])}</a>'
@@ -234,6 +242,51 @@ MODULES = {
 }
 
 
+def route_text(full, core, cls=''):
+    return (f'<span class="{cls}" data-all-text="{esc(full)}" data-core-text="{esc(core)}">{esc(full)}</span>')
+
+
+def route_counts(topics, pages, cls=''):
+    chapters = sum(any(p.get('file') and not p.get('optional') for p in t['pages']) for t in topics)
+    main = sum(not p.get('optional') for p in pages)
+    return (route_text(count(len(topics), CHAPTERS), count(chapters, CHAPTERS), cls)
+            + route_text(count(len(pages), LESSONS), count(main, LESSONS), cls))
+
+
+def route_switch(pages, *, short=False):
+    primary = [p for p in pages if not p.get('optional')]
+    if len(primary) == len(pages):
+        return ''
+    def summary(items):
+        return count(len(items), LESSONS) + ' · ' + duration(sum(p.get('minutes') or 0 for p in items))
+    all_text = 'Видны все уроки' if short else 'Все ' + summary(pages)
+    core_text = 'Уроки на выбор скрыты' if short else 'Без уроков на выбор · ' + summary(primary)
+    return ('<div class="route-options"><label class="route-label">'
+            '<input type="checkbox" role="switch" data-route-toggle>Основной маршрут</label>'
+            + route_text(all_text, core_text, 'route-info') + '</div>')
+
+
+def progress_catalog(pages):
+    """Файл прогресса хранит только идентификаторы. Подписи и допустимые ответы берём из текущей сборки."""
+    catalog = {}
+    for p in pages:
+        markup = article(p['id'])
+        sections = re.findall(r'<section [^>]*data-title="([^"]*)"[^>]*>\s*<h2 id="([^"]+)"', markup)
+        source = DIST / 'materials' / p['file'] / (p['file'] + '.md')
+        questions = source.read_text(encoding='utf-8').partition('## Глоссарий')[0].rsplit('\n## ', 1)[-1]
+        letters = ''.join(re.findall(r'^   ([АБВГ])\)', questions, re.M))
+        ids = re.findall(r'data-q="([^"]+)"', markup)
+        choices = re.findall(r'АБВГ?', letters)
+        if (len(choices) != len(ids) or ''.join(choices) != letters
+                or len(sections) != len(re.findall(r'<section [^>]*data-sec=', markup))):
+            raise ValueError(f'{p["id"]} — проверьте разделы и варианты ответов')
+        catalog[p['id']] = {
+            'sections': {key: html.unescape(name) for name, key in sections},
+            'choices': dict(zip(ids, map(len, choices))),
+        }
+    return catalog
+
+
 def program_module(block, vocabulary):
     key = block['key']
     name, hint, drawing = MODULES.get(key, (block['name'], '', ''))
@@ -251,10 +304,11 @@ def program_module(block, vocabulary):
                         f'<span class="lesson-num">{p["num"]}</span><span class="lesson-name">{esc(p["title"])}{opt}</span>'
                         f'<span class="lesson-time">{timing}</span></a></li>')
         chapter_ids = ' '.join(p['id'] for p in tp)
+        core_count = sum(not p.get('optional') for p in tp)
         chapters.append(
             f'<details class="unit" id="unit-{key}-{t["n"]}"><summary>'
             f'<span class="unit-num">{t["n"]}</span><span class="unit-name">{esc(t["name"])}</span>'
-            f'<span class="unit-meta" data-pages="{chapter_ids}" data-fmt="{{n}} / {{t}}" data-empty="{count(len(tp), LESSONS)}">{count(len(tp), LESSONS)}</span>'
+            f'<span class="unit-meta" data-pages="{chapter_ids}" data-fmt="{{n}} / {{t}}" data-core-empty="{count(core_count, LESSONS)}" data-empty="{count(len(tp), LESSONS)}">{count(len(tp), LESSONS)}</span>'
             f'{CHEVRON}</summary><ol>{"".join(rows)}</ol></details>')
     if not chapters:
         return f'<a class="pending" href="course.html#{key}">{esc(name)} · В работе</a>'
@@ -263,7 +317,7 @@ def program_module(block, vocabulary):
   <summary>
     <svg class="module-art" viewBox="0 0 40 40" aria-hidden="true">{drawing}</svg>
     <span class="subject-name"><strong>{esc(name)}</strong><span>{esc(hint)}</span></span>
-    <span class="subject-meta"><span>{count(len(chapters), CHAPTERS)}</span><span>{count(len(pages), LESSONS)}</span>
+    <span class="subject-meta">{route_counts([t for t in block['topics'] if topic_pages(t)], pages)}
       <span class="progress-label" data-pages="{ids}" data-fmt="Пройдено {{n}} из {{t}}" data-hide-zero hidden></span></span>
     {CHEVRON}
   </summary>
@@ -288,6 +342,7 @@ def program(vocabulary):
       {search_input('Глава, урок или термин', 'programQuery')}
     </div>
   </div>
+  {route_switch([p for b in COURSE['blocks'] for p in ready_pages(b)])}
   <div class="search-info" id="searchInfo" hidden><span role="status" id="foundLessons"></span>
     <button type="button" id="clearProgram">Сбросить</button>
   </div>
@@ -315,9 +370,10 @@ def index_html(vocabulary):
     <div class="acts">
       <a class="btn accent" id="resume" hidden></a>
       <a class="btn accent" id="start" href="{first["file"]}.html">Начать с первого урока</a>
-      <a class="sample-link" href="#sample">Пример урока</a>
+      <a class="sample-link" id="restart" hidden>С начала урока</a>
+      <a class="sample-link" id="sampleLink" href="#sample">Пример урока</a>
     </div>
-    <div class="facts">{count(len(ready), ('модуль','модуля','модулей'))} · {count(len(published), CHAPTERS)} · {count(len(pages), LESSONS)}
+    <div class="facts">{count(len(ready), ('модуль','модуля','модулей'))} <span class="fact-counts">{route_counts(published, pages)}</span>
       <span data-pages="{ids}" data-fmt="Пройдено {{n}} из {{t}}" data-hide-zero hidden></span>
     </div>
   </div>
@@ -350,12 +406,13 @@ def index_html(vocabulary):
     how = ('<section class="how">\n  <p class="eyebrow">Как читать курс</p>\n  <div class="how-grid">\n'
            f'    <div><b>По порядку или с нужной темы</b><p>{esc(typo("Начните с Python или выберите главу по своей задаче. В каждом модуле есть общий глоссарий и список источников. По ним можно вернуться к нужному месту в уроке."))}</p></div>\n'
            f'    <div><b>{min(mins)}–{max(mins)} минут на урок</b><p>{esc(typo(f"Все доступные уроки можно прочитать примерно за {hours} ч. Время на практику и установку программ стоит заложить отдельно."))}</p></div>\n'
-           f'    <div><b>Прогресс в браузере</b><p>{esc(typo("Отметки «пройдено» и ответы на вопросы хранятся в этом браузере. Регистрации нет, поэтому и переноса на другое устройство тоже нет."))}</p></div>\n'
+           f'    <div><b>Прогресс в браузере</b><p>{esc(typo("Отметки, закладки и ответы хранятся в браузере. Чтобы продолжить на другом устройстве, откройте «Прогресс», скачайте файл и загрузите его на втором устройстве."))}</p></div>\n'
            f'  </div>\n</section>')
 
     foot = (f'<footer class="foot"><span>{esc(COURSE["title"])}</span><a href="course.html">Оглавление курса</a></footer>')
-    main = '\n'.join([hero, program(vocabulary), why, features, how, sample, foot])
-    nav = '<nav class="home-nav" aria-label="На главной"><a href="#program">Программа</a><a href="#about">О курсе</a></nav>'
+    transfer = (ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8')
+    main = '\n'.join([hero, program(vocabulary), why, features, how, sample, foot, transfer])
+    nav = '<nav class="home-nav" aria-label="На главной"><a class="to-program" href="#program">Программа</a><a class="to-about" href="#about">О курсе</a><button type="button" class="btn ghost small" data-transfer>Прогресс</button></nav>'
     return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', intro, main, nav=nav, cls='home', share_path='')
 
 
@@ -371,8 +428,9 @@ def course_html():
             pages, total = block_stats(b)
             planned = sum(len(t['pages']) for t in b['topics'])
             partial = len(pages) < planned
-            timing = duration(total) if partial else f'≈{NB}{round(total / 60)}{NB}ч чтения'
+            timing = duration(total) + ' чтения'
             coverage = f'Доступно {len(pages)} из {planned}. ' if partial else ''
+            core_time = duration(sum(p.get('minutes') or 0 for p in pages if not p.get('optional')))
             ids = ' '.join(p['id'] for p in pages)
             toc, cards = [], []
             for t in b['topics']:
@@ -392,6 +450,9 @@ def course_html():
                     continue
                 toc.append(f'      <li><a href="#{k}-{t["n"]}"><b class="n">{t["n"]}</b><span>{esc(t["name"])}</span>'
                            f'<small class="tc" data-pages="{tids}" data-fmt="{{n}}/{{t}}"></small></a></li>')
+                primary = [p for p in tp if not p.get('optional')]
+                core_meta = count(len(primary), LESSONS) + ' · ' + duration(sum(p.get('minutes') or 0 for p in primary))
+                meta = route_text(count(len(tp), LESSONS) + ' · ' + duration(tmin), core_meta)
                 rows = []
                 for p in tp:
                     rows.append(
@@ -404,7 +465,7 @@ def course_html():
                 cards.append(
                     f'    <section class="topic" id="t-{k}-{t["n"]}">\n'
                     f'      <h2><span class="sn">{t["n"]}</span><a class="th" href="{tp[0]["file"]}.html">{esc(t["name"])}</a></h2>\n'
-                    f'      <p class="tmeta">{count(len(tp), LESSONS)} · {duration(tmin)} · <span class="tcnt" data-pages="{tids}">0 из {len(tp)}</span></p>\n'
+                    f'      <p class="tmeta">{meta} · <span class="tcnt" data-pages="{tids}">0 из {len(tp)}</span></p>\n'
                     + (f'      <p class="tlead">{esc(typo(t["lead"]))}</p>\n' if t.get('lead') else '')
                     + f'      <ol class="lessons">\n' + '\n'.join(rows) + '\n      </ol>\n    </section>')
             sides.append(
@@ -416,10 +477,10 @@ def course_html():
                 f'<section class="mod" id="m-{k}" data-mod="{k}" data-name="{esc(name)}" hidden>\n'
                 f'  <p class="eyebrow">{esc(COURSE["title"])} · <b>Оглавление модуля</b></p>\n  <h1>{esc(name)}</h1>\n'
                 + (f'  <p class="lead">{esc(typo(b["lead"]))}</p>\n' if b.get('lead') else '')
-                + f'  <div class="meta-row"><span class="pill">{count(len(b["topics"]), CHAPTERS)}</span><span class="pill">{count(len(pages), LESSONS)}</span>'
-                f'<span class="pill">{timing}</span>'
+                + f'  <div class="meta-row">{route_counts(b["topics"], pages, "pill")}'
+                f'{route_text(timing, core_time + " чтения", "pill")}'
                 f'<span class="pill prog" data-pages="{ids}" data-fmt="пройдено {{n}} из {{t}}">пройдено 0 из {len(pages)}</span></div>\n'
-                f'  <div class="toc-tools">{module_links(k)}<label><input type="checkbox" class="compact-toggle">Только названия</label></div>\n  <p class="note">{coverage}Прогресс и закладки сохраняются в этом браузере.</p>\n'
+                f'  {route_switch(pages, short=True)}<p class="route-alert" hidden></p><div class="toc-tools">{module_links(k)}<label><input type="checkbox" class="compact-toggle">Только названия</label></div>\n  <p class="note">{coverage}Прогресс сохраняется в браузере. <a href="index.html#progress">Перенести на другое устройство</a></p>\n'
                 + '\n'.join(cards) + '\n</section>')
         else:
             toc = '\n'.join(f'      <li><span><b class="n">{t["n"]}</b>{esc(t["name"])}</span></li>' for t in b['topics'])
@@ -434,7 +495,7 @@ def course_html():
                 f'  <ol class="soon-list">\n{rows}\n  </ol>\n</section>')
     side = f'<h4>Модули</h4>\n<div class="blocks">{chips}</div>\n' + '\n'.join(sides)
     return page(f'Оглавление · {COURSE["title"]}', f'Модули, темы и страницы курса «{COURSE["title"]}» с отметками о пройденном.',
-                '\n'.join(mods), crumbs='Оглавление', side=side, cls='course', share_path='course.html')
+                '\n'.join(mods), nav='<a class="btn ghost small" href="index.html#progress">Прогресс</a>', crumbs='Оглавление', side=side, cls='course', share_path='course.html')
 
 
 def lost_html():

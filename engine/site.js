@@ -10,6 +10,9 @@
   };
   const save = s => { try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch (e) { /* хранилище недоступно */ } };
   let done = load();
+  const route = window.A101.route;
+  const optional = new Set(window.A101.optional);
+  const onRoute = id => !route?.core || !optional.has(id);
 
   // Счётчики: data-pages — id страниц через пробел, data-fmt — шаблон с {n} и {t}; полоса — .bar с data-pages.
   const render = () => {
@@ -18,12 +21,13 @@
       c.closest('li').classList.toggle('done', c.checked);
     });
     document.querySelectorAll('[data-pages]').forEach(el => {
-      const ids = el.dataset.pages.split(' ');
+      const ids = el.dataset.pages.split(' ').filter(onRoute);
       const n = ids.filter(id => done.has(id)).length;
-      if (el.classList.contains('bar')) { el.firstElementChild.style.width = `${(100 * n / ids.length).toFixed(1)}%`; return; }
+      if (el.classList.contains('bar')) { el.firstElementChild.style.width = `${(100 * n / (ids.length || 1)).toFixed(1)}%`; return; }
       if (el.dataset.hideZero !== undefined) el.hidden = n === 0;
-      el.textContent = !n && el.dataset.empty ? el.dataset.empty : (el.dataset.fmt || '{n} из {t}').replace('{n}', n).replace('{t}', ids.length);
-      el.classList.toggle('full', n === ids.length);
+      const empty = route?.core ? el.dataset.coreEmpty || el.dataset.empty : el.dataset.empty;
+      el.textContent = !n && empty ? empty : (el.dataset.fmt || '{n} из {t}').replace('{n}', n).replace('{t}', ids.length);
+      el.classList.toggle('full', n > 0 && n === ids.length);
     });
   };
 
@@ -84,7 +88,7 @@
     const restore = ids => program.querySelectorAll('details').forEach(d => { d.open = ids.includes(d.id); });
     const inFavorites = () => favorite.getAttribute('aria-pressed') === 'true';
     const updateButton = mod => {
-      const open = !mod.querySelector('.unit:not([open])');
+      const open = !mod.querySelector('.unit:not([hidden]):not([open])');
       const b = mod.querySelector('.open-units');
       b.textContent = open ? 'Свернуть главы' : 'Все уроки';
       b.hidden = initial !== null;
@@ -98,7 +102,7 @@
       for (const [a, {label, terms, file}] of labels) {
         const titleHit = matches(label, words);
         const term = titleHit ? null : terms.find(t => matches(t.text, words));
-        const keep = (!only || saved.has(a.dataset.lesson)) && (titleHit || !!term);
+        const keep = (only ? saved.has(a.dataset.lesson) : onRoute(a.dataset.lesson)) && (titleHit || !!term);
         a.querySelector('.term-hit')?.remove();
         if (term && keep) {
           const hint = document.createElement('span');
@@ -116,8 +120,11 @@
       }
       subjects.forEach(updateButton);
       program.classList.toggle('searching', filtering);
+      program.classList.toggle('show-bookmarks', only);
       $('searchInfo').hidden = !filtering;
-      $('foundLessons').textContent = n ? 'Найдено уроков — ' + n : 'Уроков не найдено. Попробуйте другое название.';
+      const hint = !route.core ? '' : only ? ' · Включая уроки на выбор' : ' · Поиск по основному маршруту';
+      $('foundLessons').textContent = n ? 'Найдено уроков — ' + n + hint :
+        'Уроков не найдено. ' + (route.core && !only ? 'Отключите основной маршрут, чтобы искать по всему курсу.' : 'Попробуйте другое название.');
     };
     const syncHome = () => {
       const saved = marks();
@@ -133,11 +140,22 @@
       let last;
       try { last = JSON.parse(localStorage.getItem('a101-last')); } catch (e) { /* нет данных */ }
       const target = last && links.find(a => labels.get(a).file === last.file + '.html');
+      const sections = target && window.A101.catalog[target.dataset.lesson].sections;
+      const section = sections && typeof last.section === 'string' && Object.hasOwn(sections, last.section) ? last.section : '';
+      $('restart').hidden = !section;
+      $('sampleLink').hidden = !!section;
       if (target) {
         const label = target.closest('.subject').dataset.label;
-        resume.href = labels.get(target).file;
+        const file = labels.get(target).file;
+        $('restart').href = file;
+        resume.href = file + (section ? '#' + section : '');
         resume.textContent = 'Продолжить · ' + label + ' ' + target.querySelector('.lesson-num').textContent
           + ' ' + target.querySelector('.lesson-name').firstChild.textContent;
+        if (section) {
+          const note = document.createElement('small');
+          note.textContent = 'Раздел «' + sections[section] + '»';
+          resume.append(note);
+        }
       }
       resume.hidden = !target;
       $('start').hidden = !!target;
@@ -145,8 +163,8 @@
     };
     for (const mod of subjects) {
       mod.querySelector('.open-units').addEventListener('click', () => {
-        const open = !!mod.querySelector('.unit:not([open])');
-        mod.querySelectorAll('.unit').forEach(d => { d.open = open; });
+        const open = !!mod.querySelector('.unit:not([hidden]):not([open])');
+        mod.querySelectorAll('.unit:not([hidden])').forEach(d => { d.open = open; });
         updateButton(mod);
       });
       mod.addEventListener('toggle', e => {
@@ -174,9 +192,11 @@
       catch (e) { /* состояние останется до ухода со страницы */ }
     });
     $('programTools').hidden = false;
-    syncHome();
-    window.addEventListener('pageshow', () => { done = load(); syncHome(); render(); });
-    window.addEventListener('storage', () => { done = load(); syncHome(); render(); });
+    const reload = () => { done = load(); syncHome(); render(); };
+    window.addEventListener('a101-route-change', syncHome);
+    window.addEventListener('a101-progress-change', reload);
+    window.addEventListener('pageshow', e => { if (e.persisted) reload(); });
+    window.addEventListener('storage', e => { if (!e.key || [MARKS, KEY, 'a101-last'].includes(e.key)) reload(); });
   }
 
   const find = $('guideQuery');
@@ -277,6 +297,36 @@
       compact(c.checked);
       try { localStorage.setItem(compactKey, c.checked ? '1' : '0'); } catch (e) { /* до закрытия страницы */ }
     }));
+    const updateTopics = () => {
+      for (const mod of mods) {
+        const alert = mod.querySelector('.route-alert');
+        if (alert) alert.hidden = true;
+        for (const topic of mod.querySelectorAll('.topic')) {
+          const lessons = topic.querySelectorAll('.lesson');
+          if (!lessons.length) continue;
+          for (const li of lessons) li.hidden = !onRoute(li.querySelector('[data-page]').dataset.page);
+          const first = topic.querySelector('.lesson:not([hidden]) .lt');
+          topic.hidden = !first;
+          if (first) topic.querySelector('.th').href = first.getAttribute('href');
+          const hash = topic.id.slice(2);
+          document.querySelector('.side-mod .toc a[href="#' + hash + '"]').closest('li').hidden = !first;
+          if (!first && location.hash === '#' + hash) {
+            alert.textContent = 'В главе «' + topic.querySelector('.th').textContent
+              + '» все уроки на выбор. Чтобы их увидеть, отключите основной маршрут.';
+            alert.hidden = false;
+          }
+        }
+      }
+    };
+    window.addEventListener('a101-route-change', () => {
+      const current = $('t-' + location.hash.slice(1));
+      const wasHidden = current?.hidden;
+      updateTopics();
+      if (wasHidden && !current.hidden) current.scrollIntoView();
+    });
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) { done = load(); render(); renderMarks(); }
+    });
     const show = () => {
       const h = location.hash.slice(1);
       const mod = mods.find(m => m.dataset.mod === h.split('-')[0]) || mods[0];
@@ -290,7 +340,8 @@
       });
       if (crumbs) crumbs.textContent = `Оглавление · ${mod.dataset.name}`;
       const topic = $(`t-${h}`);
-      if (topic) topic.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+      updateTopics();
+      if (topic && !topic.hidden) topic.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', show);
     window.addEventListener('load', () => { if ($(`t-${location.hash.slice(1)}`)) show(); });
@@ -324,5 +375,7 @@
     }
   }
 
-  render();
+  window.addEventListener('a101-route-change', render);
+  if (route) route.refresh();
+  else render();
 })();

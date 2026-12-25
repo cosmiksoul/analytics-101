@@ -365,3 +365,41 @@ details[open] > summary > .chevron { transform: rotate(180deg); }
   .filter-status { gap: 0 6px; }
   .filter-status button:not([hidden]) + a { display: none; }
 }
+
+/* Маршрут и перенос прогресса */
+.home-nav { align-items: center; }
+.home .acts #resume { flex-direction: column; align-items: flex-start; gap: 2px; }
+.home .acts #resume small { font-size: 13px; font-weight: 500; }
+.fact-counts { display: contents; }
+.fact-counts span::before { content: "·"; padding-right: 14px; }
+.route-options { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 0 0 12px; }
+.route-info, .article .route-alert { font: 400 14px/1.5 var(--ui); color: var(--ink-2); }
+.article .route-alert { background: var(--accent-soft); padding: 12px 16px; border-radius: 9px; }
+.show-bookmarks .unit-meta { visibility: hidden; }
+.transfer { margin: auto; padding: 24px; width: min(460px, calc(100vw - 24px)); max-width: none; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--surface); border-radius: 18px; border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+.transfer::backdrop { background: rgba(3, 7, 16, .72); }
+body:has(.transfer[open]) { overflow: hidden; }
+.transfer-head, .transfer-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.transfer-actions { justify-content: flex-start; }
+.transfer h2, .transfer h3 { margin: 0; font: 600 23px/1.25 var(--ui); }
+.transfer h3 { font-size: 17px; }
+.transfer p, .transfer label { color: var(--ink-2); font: 400 14px/1.55 var(--ui); margin: 10px 0 14px; }
+.transfer section, .transfer #importPreview { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 18px; }
+.transfer .btn { min-height: 42px; }
+.transfer #lastOption { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.transfer input[type=checkbox] { margin: 2px 0; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+#importMessage { color: var(--good); margin-bottom: 0; }
+#importMessage.error { color: var(--bad); }
+#importMessage:empty { display: none; }
+@media (max-width: 560px) {
+  .home-nav .to-about { display: none; }
+  .transfer { padding: 16px; }
+  .transfer h2 { font-size: 20px; }
+  .transfer .btn { font-size: 13px; padding: 8px 11px; }
+  .route-info { flex-basis: 100%; font-size: 13px; }
+  .facts { gap: 3px 10px; }
+  .fact-counts span::before { padding-right: 10px; }
+}
+@media (max-width: 385px) {
+  .home-nav .to-program, body:has(.course) .top-in > a[href$="#progress"] { display: none; }
+}

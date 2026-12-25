@@ -1,0 +1,192 @@
+/* Перенос прогресса. В файл попадают только данные курса, без настроек и содержимого уроков. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const dialog = $('progress'), input = $('importProgress'), preview = $('importPreview');
+  const { storageKey, catalog } = window.A101;
+  const ids = Object.keys(catalog);
+  const pages = new Map([...document.querySelectorAll('[data-lesson]')].map(a => {
+    const id = a.dataset.lesson;
+    return [id, {
+      id, file: a.getAttribute('href').split('#')[0].replace(/\.html$/, ''),
+      title: a.querySelector('.lesson-name').firstChild.textContent,
+      num: a.querySelector('.lesson-num').textContent,
+    }];
+  }));
+  const format = 'analytics-101', version = 1;
+  const record = x => x && typeof x === 'object' && !Array.isArray(x);
+  const validAnswer = (id, q, i) => Object.hasOwn(catalog[id].choices, q)
+    && Number.isInteger(i) && i >= 0 && i < catalog[id].choices[q];
+  const validSection = ({ id, section }) => typeof section === 'string'
+    && Object.hasOwn(catalog[id].sections, section);
+  const validList = x => Array.isArray(x) && x.every(id => pages.has(id));
+  function valid(data) {
+    if (!record(data) || data.format !== format || data.version !== version
+      || !validList(data.completed) || !validList(data.bookmarks) || !record(data.answers)) return false;
+    if (data.last !== null && (!record(data.last) || !pages.has(data.last.id)
+      || (data.last.section !== undefined && !validSection(data.last)))) return false;
+    return Object.entries(data.answers).every(([id, answers]) => pages.has(id) && record(answers)
+      && Object.entries(answers).every(([q, i]) => validAnswer(id, q, i)));
+  }
+  const get = (key, fallback) => JSON.parse(localStorage.getItem(key) ?? JSON.stringify(fallback));
+  function snapshot() {
+    const completed = get(storageKey, []), bookmarks = get('a101-marks', []);
+    const answers = {};
+    for (const id of ids) {
+      const row = get(id + '-answers', {});
+      if (!record(row)) throw new Error('answers');
+      const pairs = Object.entries(row).filter(([q, i]) => validAnswer(id, q, i));
+      if (pairs.length) answers[id] = Object.fromEntries(pairs);
+    }
+    const saved = get('a101-last', null);
+    let last = null;
+    if (saved && pages.has(saved.id)) {
+      last = { id: saved.id };
+      if (validSection(saved)) last.section = saved.section;
+    }
+    const known = list => [...new Set(list.filter(id => pages.has(id)))];
+    return { format, version, completed: known(completed), bookmarks: known(bookmarks), answers, last };
+  }
+  function additions(local, incoming) {
+    const extra = (list, saved) => [...new Set(list)].filter(id => !saved.includes(id));
+    const completed = extra(incoming.completed, local.completed);
+    const bookmarks = extra(incoming.bookmarks, local.bookmarks);
+    const answers = {};
+    let conflicts = 0;
+    for (const [id, row] of Object.entries(incoming.answers)) {
+      for (const [q, value] of Object.entries(row)) {
+        const previous = local.answers[id]?.[q];
+        if (previous === undefined) (answers[id] ??= {})[q] = value;
+        else if (previous !== value) conflicts++;
+      }
+    }
+    return { completed, bookmarks, answers, conflicts };
+  }
+  const count = data => Object.values(data.answers).reduce((n, row) => n + Object.keys(row).length, 0);
+  const stats = data => 'Уроков\u00a0—\u00a0' + data.completed.length + ' · Закладок\u00a0—\u00a0'
+    + data.bookmarks.length + ' · Ответов\u00a0—\u00a0' + count(data);
+  const message = (text, error = false) => {
+    $('importMessage').textContent = text;
+    $('importMessage').classList.toggle('error', error);
+  };
+  const readError = () => message('Не удалось прочитать прогресс. Проверьте доступ к хранилищу браузера.', true);
+  let incoming;
+  function reset() {
+    incoming = null;
+    preview.hidden = true;
+    input.value = '';
+    message('');
+  }
+  function showStats() {
+    $('localStats').textContent = '';
+    $('downloadProgress').disabled = $('chooseProgress').disabled = true;
+    try {
+      $('localStats').textContent = stats(snapshot());
+      $('downloadProgress').disabled = $('chooseProgress').disabled = false;
+    } catch (e) { readError(); }
+  }
+  function open() {
+    if (dialog.open) return;
+    reset();
+    showStats();
+    dialog.showModal();
+  }
+  document.querySelector('[data-transfer]').addEventListener('click', open);
+  $('closeProgress').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    reset();
+    if (location.hash === '#progress') {
+      try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* локальная копия */ }
+    }
+  });
+  const fromLink = () => { if (location.hash === '#progress') open(); };
+  window.addEventListener('hashchange', fromLink);
+  fromLink();
+
+  $('downloadProgress').addEventListener('click', () => {
+    try {
+      const blob = new Blob([JSON.stringify(snapshot())], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'analytics-101-' + new Date().toISOString().slice(0, 10) + '.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    } catch (e) { readError(); }
+  });
+  $('chooseProgress').addEventListener('click', () => input.click());
+  input.addEventListener('change', async () => {
+    incoming = null;
+    preview.hidden = true;
+    message('');
+    const file = input.files[0];
+    if (!file) return;
+    let data;
+    try {
+      if (file.size > 1024 * 1024) throw new Error('size');
+      data = JSON.parse(await file.text());
+      if (!valid(data)) throw new Error('format');
+    } catch (e) {
+      if (input.files[0] === file) {
+        reset();
+        message('Файл не подходит. Выберите JSON, скачанный через «Прогресс» этого курса.', true);
+      }
+      return;
+    }
+    if (input.files[0] !== file) return;
+    let local;
+    try { local = snapshot(); } catch (e) { readError(); return; }
+    const delta = additions(local, data);
+    $('importStats').textContent = stats(delta) + (delta.conflicts
+      ? '. Расхождений в ответах — ' + delta.conflicts + '. Сохраним ваши ответы.' : '');
+    const last = data.last;
+    $('lastOption').hidden = !last;
+    $('takeLast').checked = !!last && !local.last;
+    if (last) {
+      const page = pages.get(last.id);
+      $('lastOption').querySelector('span').textContent = 'Продолжить с урока ' + page.num + ' «' + page.title + '»'
+        + (last.section ? ', раздел «' + catalog[last.id].sections[last.section] + '»' : '');
+    }
+    incoming = data;
+    preview.hidden = false;
+    $('mergeProgress').scrollIntoView({ block: 'nearest' });
+  });
+  $('cancelImport').addEventListener('click', () => { reset(); $('chooseProgress').focus(); });
+  $('mergeProgress').addEventListener('click', () => {
+    if (!incoming) return;
+    // Повторно читаем данные, если во время предпросмотра ученик работал в соседней вкладке.
+    const before = new Map();
+    function write(key, value) {
+      const old = localStorage.getItem(key);
+      localStorage.setItem(key, JSON.stringify(value));
+      before.set(key, old);
+    }
+    try {
+      const delta = additions(snapshot(), incoming);
+      if (delta.completed.length) write(storageKey, [...get(storageKey, []), ...delta.completed]);
+      if (delta.bookmarks.length) write('a101-marks', [...get('a101-marks', []), ...delta.bookmarks]);
+      for (const [id, row] of Object.entries(delta.answers)) {
+        const key = id + '-answers';
+        write(key, { ...get(key, {}), ...row });
+      }
+      if (incoming.last && $('takeLast').checked) {
+        const {id, section} = incoming.last;
+        write('a101-last', { ...pages.get(id), section });
+      }
+      reset();
+      window.dispatchEvent(new Event('a101-progress-change'));
+      showStats();
+      message('Готово. Прогресс объединён.');
+      $('closeProgress').focus();
+    } catch (e) {
+      try {
+        for (const [k, old] of [...before].reverse()) {
+          if (old === null) localStorage.removeItem(k);
+          else localStorage.setItem(k, old);
+        }
+        message('Не удалось сохранить прогресс. Проверьте свободное место и доступ к хранилищу.', true);
+      } catch (rollbackError) {
+        message('Не удалось восстановить все данные. Проверьте прогресс после перезагрузки страницы.', true);
+      }
+    }
+  });
+})();

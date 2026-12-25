@@ -136,10 +136,10 @@ def build(pid):
                     sub.append(f'          <li data-page="{p["id"]}"><a href="{p["file"]}.html">{t}</a></li>')
                 else:
                     sub.append(f'          <li>{t}<small>скоро</small></li>')
-            toc.append(f'      <li class="open"><span><b class="n">{tp["n"]}</b>{esc(tp["name"])}</span>\n        <ul>\n'
+            toc.append(f'      <li class="open" data-unit="{tp["n"]}"><span><b class="n">{tp["n"]}</b>{esc(tp["name"])}</span>\n        <ul>\n'
                        + '\n'.join(sub) + '\n        </ul>\n      </li>')
         elif ready:
-            toc.append(f'      <li><a href="{ready[0]["file"]}.html"><b class="n">{tp["n"]}</b>{esc(tp["name"])}</a></li>')
+            toc.append(f'      <li data-unit="{tp["n"]}"><a href="{ready[0]["file"]}.html"><b class="n">{tp["n"]}</b>{esc(tp["name"])}</a></li>')
         else:
             toc.append(f'      <li><span><b class="n">{tp["n"]}</b>{esc(tp["name"])}</span></li>')
     blocks = ''.join(f'<span class="on">{esc(b["name"])}</span>' if b is block else f'<a href="course.html#{b["key"]}">{esc(b["name"])}</a>'
@@ -178,10 +178,11 @@ def build(pid):
     if block['key'] == 'de':
         css += '\n' + (ROOT / 'engine' / 'de-scene.css').read_text(encoding='utf-8')
         page_js = (ROOT / 'engine' / 'de-scene.js').read_text(encoding='utf-8') + '\n' + page_js
-    engine = (ROOT / 'engine' / 'engine.js').read_text(encoding='utf-8')
+    engine = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('route.js', 'engine.js'))
     # структура модуля для панели прогресса (только готовые страницы), соседние страницы для навигации внизу
     ready = [p for tp in block['topics'] for p in tp['pages'] if p.get('file')]
-    brief = lambda p: {'id': p['id'], 'num': p['num'], 'title': p['title'], 'file': p['file'], 'minutes': p.get('minutes') or 0}
+    brief = lambda p: {'id': p['id'], 'num': p['num'], 'title': p['title'], 'file': p['file'], 'minutes': p.get('minutes') or 0,
+                       'optional': bool(p.get('optional'))}
     pos = next(i for i, p in enumerate(ready) if p['id'] == pid)
     course = {'key': block['key'], 'name': block['name'],
               'topics': [{'n': tp['n'], 'name': tp['name'], 'pages': [brief(p) for p in tp['pages'] if p.get('file')]}

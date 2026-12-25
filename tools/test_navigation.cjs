@@ -21,6 +21,7 @@ async function layout(page, name) {
 async function test(page, width) {
   page.on('pageerror', e => { console.error(e); errors.push(e.message); });
   page.setDefaultTimeout(5000);
+  page.setDefaultNavigationTimeout(20000);
   const el = selector => page.locator(selector);
   await page.route('https://**', route => route.abort());
   await page.goto(home);
