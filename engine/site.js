@@ -303,21 +303,6 @@
     if (find.value || chapter.value) filter();
   }
 
-  // Боковина на узком экране: кнопка «Содержание», затемнение, Escape — как на страницах курса.
-  const side = $('side'), scrim = $('scrim'), menuBtn = $('menuBtn');
-  const closeSide = () => {
-    if (!side) return;
-    side.classList.remove('open');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    if (scrim) scrim.hidden = true;
-  };
-  if (side && menuBtn) {
-    menuBtn.addEventListener('click', () => { side.classList.add('open'); menuBtn.setAttribute('aria-expanded', 'true'); if (scrim) scrim.hidden = false; });
-    side.addEventListener('click', e => { if (e.target.closest('a')) closeSide(); });
-    if (scrim) scrim.addEventListener('click', closeSide);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSide(); });
-  }
-
   // Оглавление: виден один модуль и его темы в боковине. Ссылки #da и #da-03 ведут на модуль и тему, а id у секций
   // m-da и t-da-03, чтобы браузер сам не прокручивал к скрытому блоку: прокрутку делает show().
   const mods = [...document.querySelectorAll('section.mod')];

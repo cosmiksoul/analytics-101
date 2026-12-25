@@ -199,7 +199,7 @@ def build(pid):
     if block['key'] == 'de':
         css += '\n' + (ROOT / 'engine' / 'de-scene.css').read_text(encoding='utf-8')
         page_js = (ROOT / 'engine' / 'de-scene.js').read_text(encoding='utf-8') + '\n' + page_js
-    engine = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('route.js', 'journal.js', 'lesson-context.js', 'engine.js', 'lesson-personal.js'))
+    engine = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('route.js', 'journal.js', 'lesson-context.js', 'drawer.js', 'engine.js', 'lesson-personal.js'))
     # структура модуля для панели прогресса (только готовые страницы), соседние страницы для навигации внизу
     ready = [p for tp in block['topics'] for p in tp['pages'] if p.get('file')]
     brief = lambda p: {'id': p['id'], 'num': p['num'], 'title': p['title'], 'file': p['file'], 'minutes': p.get('minutes') or 0,

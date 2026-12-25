@@ -30,7 +30,6 @@
   };
   $('jn-new').onclick = () => {
     const sec = sections.find(s => s.dataset.sec === document.querySelector('#onpage a.on')?.dataset.s);
-    $('progX').click();
     open(sec || sections[0], '');
   };
   const area = $('mat');

@@ -186,10 +186,6 @@
     if (!location.hash) remember();
     else queue();
   }
-  const side = $('side'), scrim = $('scrim');
-  const closeSide = () => { side.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); scrim.hidden = true; };
-  $('menuBtn').addEventListener('click', () => { side.classList.add('open'); $('menuBtn').setAttribute('aria-expanded', 'true'); scrim.hidden = false; });
-  side.addEventListener('click', e => { if (e.target.closest('a')) closeSide(); });
 
   /* ---------- подсказки к терминам и сноски ---------- */
   const GL = P.glossary || {};
@@ -424,8 +420,7 @@
   const BYID = Object.fromEntries(PAGES.map(p => [p.id, p]));
   const hm = m => { m = Math.round(m / 5) * 5; return m < 60 ? `${m} мин` : m % 60 ? `${Math.floor(m / 60)} ч ${m % 60} мин` : `${m / 60} ч`; };
   const prog = $('prog'), progBtn = $('progBtn');
-  const closeProg = () => { if (!prog) return; prog.classList.remove('open'); prog.setAttribute('aria-hidden', 'true'); progBtn.setAttribute('aria-expanded', 'false'); if (!side.classList.contains('open')) scrim.hidden = true; };
-  const openProg = () => { prog.classList.add('open'); prog.setAttribute('aria-hidden', 'false'); progBtn.setAttribute('aria-expanded', 'true'); scrim.hidden = false; };
+  let closeProg = () => {};
   function renderProgress() {
     const done = getDone(), marks = getMarks();
     document.querySelectorAll('[data-done]').forEach(b => { const on = done.has(b.dataset.done); b.classList.toggle('on', on); b.innerHTML = on ? '✓ Пройдено<small>снять отметку</small>' : '○ Отметить пройденной'; b.setAttribute('aria-pressed', String(on)); });
@@ -515,8 +510,7 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
     }
     window.addEventListener('a101-route-change', updateRoute);
     $('article').appendChild(nav);
-    progBtn.addEventListener('click', () => (prog.classList.contains('open') ? closeProg() : openProg()));
-    $('progX').addEventListener('click', closeProg);
+    closeProg = A.progressDrawer();
     $('printBtn').addEventListener('click', () => { closeProg(); window.print(); });
     $('fixBtn').addEventListener('click', () => openFix('', curSec ? curSec.dataset.title : ''));
     document.addEventListener('click', e => {
@@ -525,7 +519,6 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
       else if (m) { const s = getMarks(); if (s.has(m.dataset.mark)) s.delete(m.dataset.mark); else s.add(m.dataset.mark); store.set(MARK_KEY, [...s]); renderProgress(); toast(s.has(m.dataset.mark) ? `Закладка: ${BYID[m.dataset.mark] ? BYID[m.dataset.mark].num + ' ' + BYID[m.dataset.mark].title : 'добавлена'}` : 'Закладка убрана'); }
     });
     prog.addEventListener('change', e => { const c = e.target.closest('input[data-page]'); if (!c) return; const s = getDone(); if (c.checked) s.add(c.dataset.page); else s.delete(c.dataset.page); store.set(DONE_KEY, [...s]); renderProgress(); });
-    prog.addEventListener('click', e => { if (e.target.closest('a[href]')) closeProg(); });
     window.addEventListener('storage', e => {
       if (!e.key || e.key === DONE_KEY || e.key === MARK_KEY) renderProgress();
       if (!e.key || e.key === answerKey) syncAnswers();
@@ -536,8 +529,7 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
     A.route.refresh();
   }
 
-  scrim.addEventListener('click', () => { closeSide(); closeProg(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideTip(); closeMenu(); closeSide(); closeProg(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideTip(); closeMenu(); } });
 
   /* ---------- сцена: плеер по шагам ---------- */
   // P.scene = { parts:[{n,name,s:[i…]}], steps:[{title, body, dur, next?}], hud:[{id,label}], legend, info,

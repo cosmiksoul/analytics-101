@@ -152,6 +152,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     a101 = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     top = design.NAV
     if side is not None:
+        js = (ROOT / 'engine/drawer.js').read_text(encoding='utf-8') + '\n' + js
         top += ('<header class="top"><div class="top-in"><button type="button" class="btn ghost small menu-btn" '
                 'id="menuBtn" aria-controls="side" aria-expanded="false">Модули и главы</button>'
                 f'<span class="crumbs" id="crumbs">{esc(crumbs)}</span><span class="spacer"></span>{nav}</div></header>\n')
