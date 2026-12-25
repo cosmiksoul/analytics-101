@@ -25,5 +25,20 @@
  "de-12": {"title": "Дата Инжиниринг 101 · 12 · Когда данные не помещаются в память — практикум с ментором", "url": "https://notebook.google.com/notebook/2f212f6d-e696-489e-9a97-620cb6ba088f"},
  "de-13": {"title": "Дата Инжиниринг 101 · 13 · Доступ, хранение и восстановление — практикум с ментором", "url": "https://notebook.google.com/notebook/f70460e3-810b-4ef6-8232-c3985ada662f"},
  "de-14": {"title": "Дата Инжиниринг 101 · 14 · Облачная инфраструктура и стоимость — практикум с ментором", "url": "https://notebook.google.com/notebook/3e9a9aa9-8d00-4291-8751-e846aeb3aca8"},
- "de-15": {"title": "Дата Инжиниринг 101 · 15 · Итоговый проект. Витрина продаж — практикум с ментором", "url": "https://notebook.google.com/notebook/6aefde24-72b0-4562-9360-e78f595adf07"}
+ "de-15": {"title": "Дата Инжиниринг 101 · 15 · Итоговый проект. Витрина продаж — практикум с ментором", "url": "https://notebook.google.com/notebook/6aefde24-72b0-4562-9360-e78f595adf07"},
+ "ml-01": {"title": "Машинное обучение 101 · 01 · Первый прогноз доставки — практикум с ментором", "url": "https://notebook.google.com/notebook/db8e1eaa-daa5-48f8-8d28-fdcf9e386411"},
+ "ml-02": {"title": "Машинное обучение 101 · 02 · Как собрать выборку — практикум с ментором", "url": "https://notebook.google.com/notebook/6a051be3-5399-44fc-932a-953c32f6b2b5"},
+ "ml-03": {"title": "Машинное обучение 101 · 03 · Регрессия и цена ошибки — практикум с ментором", "url": "https://notebook.google.com/notebook/2e0e1708-0926-4460-a54e-e1d8e6157ffb"},
+ "ml-04": {"title": "Машинное обучение 101 · 04 · Риск опоздания — практикум с ментором", "url": "https://notebook.google.com/notebook/b513e579-b80d-4f8c-bec4-1e2655e5bddb"},
+ "ml-05": {"title": "Машинное обучение 101 · 05 · Деревья и ансамбли — практикум с ментором", "url": "https://notebook.google.com/notebook/6ff2ff72-0782-4702-bee9-ff8020e5f8e1"},
+ "ml-06": {"title": "Машинное обучение 101 · 06 · Насколько надёжен прогноз — практикум с ментором", "url": "https://notebook.google.com/notebook/6dbdf635-4615-4111-8dcd-4b1ed0a4ff57"},
+ "ml-07": {"title": "Машинное обучение 101 · 07 · Структура данных без готового ответа — практикум с ментором", "url": "https://notebook.google.com/notebook/c3a244d5-e343-42a7-80c1-b026e235e9a0"},
+ "ml-08": {"title": "Машинное обучение 101 · 08 · Спрос по часам — практикум с ментором", "url": "https://notebook.google.com/notebook/90177055-e173-4417-adef-aa633cc4f7d9"},
+ "ml-09": {"title": "Машинное обучение 101 · 09 · Рекомендации товаров — практикум с ментором", "url": "https://notebook.google.com/notebook/cd7f1790-81a3-40fb-9cc8-1eb1040425fb"},
+ "ml-10": {"title": "Машинное обучение 101 · 10 · Нейросеть на небольшом наборе данных — практикум с ментором", "url": "https://notebook.google.com/notebook/bcaccb15-4dcd-42e6-902e-166116b942f9"},
+ "ml-11": {"title": "Машинное обучение 101 · 11 · Обращения покупателей — практикум с ментором", "url": "https://notebook.google.com/notebook/f318dcb8-16ef-4a6c-ab3c-aedfeb31e47a"},
+ "ml-12": {"title": "Машинное обучение 101 · 12 · Контроль посылок по фото — практикум с ментором", "url": "https://notebook.google.com/notebook/291a1d2a-90d6-4bb9-a9f3-1f7064ba3798"},
+ "ml-13": {"title": "Машинное обучение 101 · 13 · Звук и речь — практикум с ментором", "url": "https://notebook.google.com/notebook/baba8d54-60e0-47a0-bc90-aa51ce9a57df"},
+ "ml-14": {"title": "Машинное обучение 101 · 14 · Модель в работе — практикум с ментором", "url": "https://notebook.google.com/notebook/2318db04-5338-4604-b0b9-e29f9746ca1a"},
+ "ml-15": {"title": "Машинное обучение 101 · 15 · Итоговый проект. Обещание покупателю — практикум с ментором", "url": "https://notebook.google.com/notebook/5039b1f5-b9ac-4ef8-90b2-312d091f9cf3"}
 }
