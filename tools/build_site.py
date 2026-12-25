@@ -496,6 +496,7 @@ def main():
     (SITE / '.nojekyll').write_text('', encoding='utf-8')
     for folder in (SITE, DIST / 'standalone'):
         design.install(folder)
+        shutil.copytree(ROOT / 'engine/labs/files', folder / 'case-files', dirs_exist_ok=True)
         shutil.copyfile(ROOT / 'LICENSE', folder / 'LICENSE.txt')
         shutil.copytree(ROOT / 'LICENSES', folder / 'LICENSES', dirs_exist_ok=True)
         for name, text in labs.items():

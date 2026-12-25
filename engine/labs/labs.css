@@ -94,6 +94,11 @@
 .evidence th { font: 500 14px var(--ui); background: var(--sunk); }
 .evidence :is(th,td):first-child { text-align: left; font-family: var(--ui); }
 .case-source { margin-top: 14px; }
+.case-downloads { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-block: 16px; }
+.case-guide { margin: 14px 0 18px; font-size: 16px; line-height: 1.55; }
+.case-guide summary { cursor: pointer; color: var(--accent); font-weight: 550; }
+.case-guide ol { padding-left: 1.4em; margin: 8px 0; }
+.case-guide li + li { margin-top: 8px; }
 .case-answer, .case-report { padding: clamp(16px, 2.6vw, 28px); border: 1px solid var(--line); background: var(--surface); border-radius: 14px; }
 .case-answer fieldset { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
 .case-answer legend { font: 550 19px/1.42 var(--ui); margin: 0 0 14px; padding: 0; }
@@ -108,6 +113,8 @@
 .case-report h2, .case-report h3 { margin: 12px 0; }
 .case-report .lab-lesson { margin: 8px 0 20px; }
 .case-report details { padding-block: 16px; border-block: 1px solid var(--line); margin-bottom: 22px; }
+.case-report pre { overflow-x: auto; margin-block: 14px 0; padding: 14px; background: var(--sunk); }
+.case-report code { font: 14px/1.6 var(--mono); }
 /* Линии модулей и переходы между ними */
 .map-tools { margin-bottom: 14px; }
 .map-search { width: min(390px, 100%); gap: 10px; height: 46px; color: var(--soft); background: var(--surface); }

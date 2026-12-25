@@ -157,7 +157,8 @@ async function search(browser,width) {
   for(const [q,id] of [['SQL','da-3-1'],['gistogramma','da-7-2'],['как объединить две таблицы в pandas','da-2-4'],['пандас','da-2-1'],['убрать дубли','da-2-3'],['group by','da-3-3'],
     ['groupby','da-2-4'],['ROC AUC','ml-4-3'],['ML 2.2','ml-2-2']]) await lesson(q,id);
   assert.equal(await el(page,results).count(),1);
-  for(const [q,key] of [['конверсия упала','funnel'],['не совпадает выручка','payments']]) {
+  for(const [q,key] of [['конверсия упала','funnel'],['не совпадает выручка','payments'],
+    ['велопрокат','bikes'],['вторая смена','support'],['конфиденциальность','club']]) {
     await find(q);
     assert.equal(await el(page,results).first().getAttribute('href'),'cases.html?case='+key);
     assert.ok(await el(page,'#searchResults .lesson-hit').count() > 0);
