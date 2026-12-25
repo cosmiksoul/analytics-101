@@ -1,0 +1,84 @@
+<p class="eyebrow">BI · Тема 11 · <b>Жизнь отчёта после публикации</b></p>
+<h1>Почему у&nbsp;коллег разные числа</h1>
+<p class="lead">Вера видит на&nbsp;экране 7&nbsp;200&nbsp;₽, Илья называет 4&nbsp;000&nbsp;₽. Оба открыли отчёт за&nbsp;воскресенье. Найдём причину за&nbsp;несколько проверок, которые коллеги могут повторить сами.</p>
+<div class="meta-row"><span class="pill">≈ 21&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Два снимка с&nbsp;одинаковым заголовком</h2>
+<p>«Вчера у&nbsp;нас было четыре тысячи. Откуда в&nbsp;сводке ещё три с&nbsp;лишним?» Илья смотрит на&nbsp;воскресные оплаты. Вера проверяет отчёт с&nbsp;тем же названием и&nbsp;датой. Обоим кажется, что второй человек открыл старую страницу. Попробуем разобраться на&nbsp;отдельном учебном наборе из&nbsp;четырёх заказов.</p>
+<div class="scene" id="scene" aria-label="Почему у коллег разные числа"></div>
+<p class="scene-hint">Следите за&nbsp;правой колонкой. Одно совпадение цифр по&nbsp;дороге ещё не&nbsp;означает, что отчёты настроены одинаково.</p>
+<p>Сохраните <span class="term" tabindex="0" data-g="t1">состояние отчёта</span> до&nbsp;первого обновления страницы. Название представления, период, включённые фильтры, время поставки и&nbsp;подпись показателя легко записать в&nbsp;несколько строк. Иногда полезно уточнить даже способ входа. У&nbsp;ссылки из&nbsp;вчерашнего письма может быть свой набор параметров, а&nbsp;у&nbsp;закладки в&nbsp;браузере свой. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Сначала повторим обе суммы</h2>
+<p>В&nbsp;понедельник в&nbsp;восемь утра в&nbsp;файле были четыре воскресных заказа. Все четыре оплачены. К&nbsp;десяти покупатель отменил заказ Р4. Условимся, что суммы относятся к&nbsp;дню оплаты. Отмену учитываем, если она уже известна к&nbsp;моменту подготовки файла.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Заказ</th><th>Филиал</th><th>Канал</th><th>Рубли</th></tr>
+<tr><td>Р1</td><td>Парк</td><td>Касса</td><td>4&nbsp;000</td></tr>
+<tr><td>Р2</td><td>Парк</td><td>Сайт</td><td>1&nbsp;000</td></tr>
+<tr><td>Р3</td><td>Река</td><td>Касса</td><td>1&nbsp;500</td></tr>
+<tr><td>Р4</td><td>Река</td><td>Сайт</td><td>700</td></tr>
+</table></div>
+<p>Вера видит оба филиала и&nbsp;оба канала, у&nbsp;неё открыт <span class="term" tabindex="0" data-g="t2">срез данных</span> на&nbsp;восемь утра. Складываем все четыре строки и&nbsp;получаем 7&nbsp;200&nbsp;₽. Илья работает в&nbsp;«Парке». У&nbsp;него на&nbsp;экране кассовые операции за&nbsp;тот же день по&nbsp;файлу на&nbsp;десять утра. Условия выполняет только Р1.</p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>За&nbsp;что отвечают недостающие 3&nbsp;200&nbsp;₽</h2>
+<p>Сохраним вариант Веры. В&nbsp;её копии последовательно изменим канал, время и&nbsp;филиал. Зафиксируйте сумму после каждого шага. В&nbsp;какой момент исчезает Р4?</p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>При&nbsp;выборе кассы итог уменьшается на&nbsp;1&nbsp;700&nbsp;₽. Это два интернет-заказа. Обновление больше ничего не&nbsp;меняет, ведь отмена относится к&nbsp;сайту. Наконец, убрав из&nbsp;сравнения «Реку», мы теряем ещё 1&nbsp;500&nbsp;₽. Сумма сходится до&nbsp;рубля. В&nbsp;другом порядке те же три действия дадут другие промежуточные разницы.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Почему объяснение зависит от&nbsp;порядка действий</h2>
+<p>Попробуйте начать с&nbsp;времени. Сначала исчезнет 700&nbsp;₽, затем при&nbsp;выборе кассы ещё тысяча. Бессмысленно добавить к&nbsp;этим потерям все 1&nbsp;700&nbsp;₽ с&nbsp;первого маршрута. Р4 в&nbsp;таком рассуждении исчез бы дважды. При&nbsp;расследовании расхождения записывайте всю последовательность с&nbsp;исходными настройками и&nbsp;каждым промежуточным итогом.</p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>Остаётся проверить, почему Илья не&nbsp;может выбрать «Реку». Его <span class="term" tabindex="0" data-g="t3">область доступа</span> ограничена одним филиалом. Даже при&nbsp;отключении фильтра по&nbsp;филиалам он увидит «Парк». Вера может сама ограничить свою сводку этим магазином и&nbsp;назвать сумму по&nbsp;кассе. Коллегам достаточно сравнить доступную обоим часть. Расширять для&nbsp;проверки чьи-либо права или передавать выгрузку по&nbsp;всей сети незачем.</p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Когда одинаковых сумм мало</h2>
+<p>Представьте, что продавец вернул товар за&nbsp;тысячу рублей, а&nbsp;рядом появился новый заказ на&nbsp;такую же сумму. Итог остался прежним, список изменился. При&nbsp;споре о&nbsp;конкретном заказе сначала сравните доступные обеим сторонам номера. Если таких общих строк нет, попросите владельца отчёта сверить результат у&nbsp;себя. Для&nbsp;вымышленных заказов из&nbsp;таблицы эти ограничения мы разыгрываем в&nbsp;учебном режиме.</p>
+<p>Так достигается <span class="term" tabindex="0" data-g="t4">воспроизводимость</span> проверки. Человек, который прочитает вашу запись завтра, поймёт, какие строки сравнивать. Если старый файл успели заменить, отметьте это в&nbsp;ответе. По&nbsp;сегодняшней версии нельзя проверить, что именно вчера видел Илья. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Два маршрута к&nbsp;кассе «Парка»</h2>
+<p>Программа читает те же четыре строки. В&nbsp;файле столбец <code class="bi-mono">void_hour</code> содержит час, с&nbsp;которого известна отмена. Пустая ячейка означает, что в&nbsp;наших двух поставках отмены не&nbsp;было. Выберем нужный канал, час и&nbsp;набор филиалов отдельными условиями.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Возвращать вместе с&nbsp;итогом список номеров удобно при&nbsp;сверке учебного файла. Так видно, когда из&nbsp;расчёта исчез Р4. В&nbsp;рабочем ответе коллеге достаточно времени, общих настроек и&nbsp;проверенной цифры по&nbsp;«Парку».</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Восстановите третий маршрут. Сначала выберите только «Парк», затем обновите данные до&nbsp;десяти и&nbsp;в&nbsp;конце оставьте кассу. Запишите три изменения суммы и&nbsp;подготовьте ответ Илье в&nbsp;двух предложениях.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>Переход к&nbsp;«Парку» даёт −2&nbsp;200&nbsp;₽, новая поставка ничего не&nbsp;меняет, выбор кассы даёт −1&nbsp;000&nbsp;₽. Илье можно ответить так. «Я открыла воскресенье, выбрала “Парк” и&nbsp;кассу. По&nbsp;файлу на&nbsp;десять утра у&nbsp;меня тоже 4&nbsp;000&nbsp;₽, в&nbsp;исходной сводке было больше филиалов и&nbsp;оба канала».</div><pre><code>[&#x27;Р1&#x27;, &#x27;Р2&#x27;, &#x27;Р3&#x27;, &#x27;Р4&#x27;] 7200
+[&#x27;Р1&#x27;, &#x27;Р2&#x27;] 5000
+[&#x27;Р1&#x27;, &#x27;Р2&#x27;] 5000
+[&#x27;Р1&#x27;] 4000</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Жизнь отчёта после публикации» <span class="nlm-state"></span></p>
+<ol class="nlm-steps">
+  <li>Откройте блокнот <span class="nlm-open"></span>.</li>
+  <li>Задайте свой вопрос или скопируйте в&nbsp;чат один из&nbsp;запросов ниже.</li>
+  <li>Нажмите на&nbsp;номер источника в&nbsp;ответе и&nbsp;сверьте объяснение с&nbsp;текстом урока.</li>
+</ol>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-building-and-managing-dashboards/" target="_blank" rel="noopener">UK Analysis Function. Создание и сопровождение дашбордов</a>. Выбор формата, работа с&nbsp;читателями и&nbsp;проверка отчёта</li>
+<li id="src-2"><a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework" target="_blank" rel="noopener">Government Data Quality Framework</a>. Полнота, согласованность и&nbsp;своевременность данных</li>
+</ol></section>

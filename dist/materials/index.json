@@ -8256,6 +8256,2260 @@
    ],
    "shared": []
   },
+  "bi-1-1": {
+   "file": "bi-1-1-sales-snapshot",
+   "zip": "materials/bi-1-1-sales-snapshot.zip",
+   "zipBytes": 9928,
+   "files": [
+    {
+     "path": "materials/bi-1-1-sales-snapshot/bi-1-1-sales-snapshot.md",
+     "name": "bi-1-1-sales-snapshot.md",
+     "bytes": 18163,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/bi-1-1-sales-snapshot/daily.csv",
+     "name": "daily.csv",
+     "bytes": 239,
+     "about": "Дневные суммы и количество заказов на каждую дату"
+    },
+    {
+     "path": "materials/bi-1-1-sales-snapshot/events.csv",
+     "name": "events.csv",
+     "bytes": 1245,
+     "about": "История статусов с точным временем события"
+    },
+    {
+     "path": "materials/bi-1-1-sales-snapshot/example.py",
+     "name": "example.py",
+     "bytes": 468,
+     "about": "Расчёт из урока"
+    },
+    {
+     "path": "materials/bi-1-1-sales-snapshot/orders.csv",
+     "name": "orders.csv",
+     "bytes": 684,
+     "about": "16 заказов и их статусы на три даты"
+    },
+    {
+     "path": "materials/bi-1-1-sales-snapshot/practice.md",
+     "name": "practice.md",
+     "bytes": 1175,
+     "about": "Условие и словарь полей"
+    },
+    {
+     "path": "materials/bi-1-1-sales-snapshot/README.md",
+     "name": "README.md",
+     "bytes": 1427,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-1-1-sales-snapshot/solution.py",
+     "name": "solution.py",
+     "bytes": 727,
+     "about": "Проверка самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "bi-1-2": {
+   "file": "bi-1-2-sales-changes",
+   "zip": "materials/bi-1-2-sales-changes.zip",
+   "zipBytes": 9604,
+   "files": [
+    {
+     "path": "materials/bi-1-2-sales-changes/bi-1-2-sales-changes.md",
+     "name": "bi-1-2-sales-changes.md",
+     "bytes": 17854,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/bi-1-2-sales-changes/daily.csv",
+     "name": "daily.csv",
+     "bytes": 239,
+     "about": "Дневные суммы и количество заказов на каждую дату"
+    },
+    {
+     "path": "materials/bi-1-2-sales-changes/example.py",
+     "name": "example.py",
+     "bytes": 510,
+     "about": "Расчёт из урока"
+    },
+    {
+     "path": "materials/bi-1-2-sales-changes/orders.csv",
+     "name": "orders.csv",
+     "bytes": 684,
+     "about": "16 заказов и их статусы на три даты"
+    },
+    {
+     "path": "materials/bi-1-2-sales-changes/practice.md",
+     "name": "practice.md",
+     "bytes": 1212,
+     "about": "Условие и словарь полей"
+    },
+    {
+     "path": "materials/bi-1-2-sales-changes/README.md",
+     "name": "README.md",
+     "bytes": 1329,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-1-2-sales-changes/solution.py",
+     "name": "solution.py",
+     "bytes": 1158,
+     "about": "Проверка самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "bi-1-3": {
+   "file": "bi-1-3-paid-share",
+   "zip": "materials/bi-1-3-paid-share.zip",
+   "zipBytes": 9255,
+   "files": [
+    {
+     "path": "materials/bi-1-3-paid-share/bi-1-3-paid-share.md",
+     "name": "bi-1-3-paid-share.md",
+     "bytes": 18268,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/bi-1-3-paid-share/daily.csv",
+     "name": "daily.csv",
+     "bytes": 239,
+     "about": "Дневные суммы и количество заказов на каждую дату"
+    },
+    {
+     "path": "materials/bi-1-3-paid-share/example.py",
+     "name": "example.py",
+     "bytes": 491,
+     "about": "Расчёт из урока"
+    },
+    {
+     "path": "materials/bi-1-3-paid-share/orders.csv",
+     "name": "orders.csv",
+     "bytes": 684,
+     "about": "16 заказов и их статусы на три даты"
+    },
+    {
+     "path": "materials/bi-1-3-paid-share/practice.md",
+     "name": "practice.md",
+     "bytes": 1246,
+     "about": "Условие и словарь полей"
+    },
+    {
+     "path": "materials/bi-1-3-paid-share/README.md",
+     "name": "README.md",
+     "bytes": 1338,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-1-3-paid-share/solution.py",
+     "name": "solution.py",
+     "bytes": 995,
+     "about": "Проверка самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "bi-2-1": {
+   "file": "bi-2-1-position-length-area",
+   "zip": "materials/bi-2-1-position-length-area.zip",
+   "zipBytes": 7773,
+   "files": [
+    {
+     "path": "materials/bi-2-1-position-length-area/bi-2-1-position-length-area.md",
+     "name": "bi-2-1-position-length-area.md",
+     "bytes": 14628,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-2-1-position-length-area/example.py",
+     "name": "example.py",
+     "bytes": 327,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-2-1-position-length-area/practice.md",
+     "name": "practice.md",
+     "bytes": 807,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-2-1-position-length-area/README.md",
+     "name": "README.md",
+     "bytes": 1273,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-2-1-position-length-area/sales.csv",
+     "name": "sales.csv",
+     "bytes": 86,
+     "about": "Продажи шести магазинов за 15 апреля в тысячах рублей"
+    },
+    {
+     "path": "materials/bi-2-1-position-length-area/solution.py",
+     "name": "solution.py",
+     "bytes": 622,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-2-2": {
+   "file": "bi-2-2-axis-baseline",
+   "zip": "materials/bi-2-2-axis-baseline.zip",
+   "zipBytes": 7489,
+   "files": [
+    {
+     "path": "materials/bi-2-2-axis-baseline/bi-2-2-axis-baseline.md",
+     "name": "bi-2-2-axis-baseline.md",
+     "bytes": 13791,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-2-2-axis-baseline/departments.csv",
+     "name": "departments.csv",
+     "bytes": 57,
+     "about": "Оформленные и оплаченные заказы двух отделов за 15 апреля"
+    },
+    {
+     "path": "materials/bi-2-2-axis-baseline/example.py",
+     "name": "example.py",
+     "bytes": 343,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-2-2-axis-baseline/practice.md",
+     "name": "practice.md",
+     "bytes": 812,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-2-2-axis-baseline/README.md",
+     "name": "README.md",
+     "bytes": 1278,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-2-2-axis-baseline/solution.py",
+     "name": "solution.py",
+     "bytes": 730,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-2-3": {
+   "file": "bi-2-3-sorting-and-spacing",
+   "zip": "materials/bi-2-3-sorting-and-spacing.zip",
+   "zipBytes": 7982,
+   "files": [
+    {
+     "path": "materials/bi-2-3-sorting-and-spacing/bi-2-3-sorting-and-spacing.md",
+     "name": "bi-2-3-sorting-and-spacing.md",
+     "bytes": 13950,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-2-3-sorting-and-spacing/example.py",
+     "name": "example.py",
+     "bytes": 261,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-2-3-sorting-and-spacing/months.csv",
+     "name": "months.csv",
+     "bytes": 64,
+     "about": "Отдельный киоск с мая по август, суммы в тысячах рублей"
+    },
+    {
+     "path": "materials/bi-2-3-sorting-and-spacing/practice.md",
+     "name": "practice.md",
+     "bytes": 1079,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-2-3-sorting-and-spacing/README.md",
+     "name": "README.md",
+     "bytes": 1403,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-2-3-sorting-and-spacing/solution.py",
+     "name": "solution.py",
+     "bytes": 785,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-2-3-sorting-and-spacing/stores.csv",
+     "name": "stores.csv",
+     "bytes": 145,
+     "about": "Районы и продажи шести магазинов за 15 апреля в порядке обхода"
+    }
+   ],
+   "shared": []
+  },
+  "bi-2-4": {
+   "file": "bi-2-4-color-and-labels",
+   "zip": "materials/bi-2-4-color-and-labels.zip",
+   "zipBytes": 7682,
+   "files": [
+    {
+     "path": "materials/bi-2-4-color-and-labels/bi-2-4-color-and-labels.md",
+     "name": "bi-2-4-color-and-labels.md",
+     "bytes": 14484,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-2-4-color-and-labels/example.py",
+     "name": "example.py",
+     "bytes": 337,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-2-4-color-and-labels/plans.csv",
+     "name": "plans.csv",
+     "bytes": 63,
+     "about": "Продажи и планы трёх магазинов в тысячах рублей за 15 апреля"
+    },
+    {
+     "path": "materials/bi-2-4-color-and-labels/practice.md",
+     "name": "practice.md",
+     "bytes": 843,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-2-4-color-and-labels/README.md",
+     "name": "README.md",
+     "bytes": 1270,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-2-4-color-and-labels/solution.py",
+     "name": "solution.py",
+     "bytes": 724,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-5-1": {
+   "file": "bi-5-1-evidence-in-titles",
+   "zip": "materials/bi-5-1-evidence-in-titles.zip",
+   "zipBytes": 7941,
+   "files": [
+    {
+     "path": "materials/bi-5-1-evidence-in-titles/bi-5-1-evidence-in-titles.md",
+     "name": "bi-5-1-evidence-in-titles.md",
+     "bytes": 14880,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-5-1-evidence-in-titles/example.py",
+     "name": "example.py",
+     "bytes": 388,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-5-1-evidence-in-titles/practice.md",
+     "name": "practice.md",
+     "bytes": 874,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-5-1-evidence-in-titles/README.md",
+     "name": "README.md",
+     "bytes": 1291,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-5-1-evidence-in-titles/sets.csv",
+     "name": "sets.csv",
+     "bytes": 58,
+     "about": "Оплаченные подарочные наборы за три недели апреля 2026 года, шт."
+    },
+    {
+     "path": "materials/bi-5-1-evidence-in-titles/solution.py",
+     "name": "solution.py",
+     "bytes": 742,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-5-2": {
+   "file": "bi-5-2-rounding-and-units",
+   "zip": "materials/bi-5-2-rounding-and-units.zip",
+   "zipBytes": 8229,
+   "files": [
+    {
+     "path": "materials/bi-5-2-rounding-and-units/bi-5-2-rounding-and-units.md",
+     "name": "bi-5-2-rounding-and-units.md",
+     "bytes": 14228,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-5-2-rounding-and-units/example.py",
+     "name": "example.py",
+     "bytes": 525,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-5-2-rounding-and-units/pickup.csv",
+     "name": "pickup.csv",
+     "bytes": 72,
+     "about": "Число выданных заказов по способу получения"
+    },
+    {
+     "path": "materials/bi-5-2-rounding-and-units/practice.md",
+     "name": "practice.md",
+     "bytes": 955,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-5-2-rounding-and-units/README.md",
+     "name": "README.md",
+     "bytes": 1373,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-5-2-rounding-and-units/solution.py",
+     "name": "solution.py",
+     "bytes": 773,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-5-2-rounding-and-units/targets.csv",
+     "name": "targets.csv",
+     "bytes": 66,
+     "about": "Отдельный пример с продажами и планами за апрель, ₽"
+    }
+   ],
+   "shared": []
+  },
+  "bi-5-3": {
+   "file": "bi-5-3-focus-and-context",
+   "zip": "materials/bi-5-3-focus-and-context.zip",
+   "zipBytes": 7892,
+   "files": [
+    {
+     "path": "materials/bi-5-3-focus-and-context/bi-5-3-focus-and-context.md",
+     "name": "bi-5-3-focus-and-context.md",
+     "bytes": 14601,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-5-3-focus-and-context/example.py",
+     "name": "example.py",
+     "bytes": 283,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-5-3-focus-and-context/practice.md",
+     "name": "practice.md",
+     "bytes": 886,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-5-3-focus-and-context/README.md",
+     "name": "README.md",
+     "bytes": 1291,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-5-3-focus-and-context/solution.py",
+     "name": "solution.py",
+     "bytes": 873,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-5-3-focus-and-context/wait.csv",
+     "name": "wait.csv",
+     "bytes": 195,
+     "about": "Среднее ожидание выдачи за час до каждой отметки 22 апреля, мин"
+    }
+   ],
+   "shared": []
+  },
+  "bi-5-4": {
+   "file": "bi-5-4-maps-and-rankings",
+   "zip": "materials/bi-5-4-maps-and-rankings.zip",
+   "zipBytes": 8177,
+   "files": [
+    {
+     "path": "materials/bi-5-4-maps-and-rankings/areas.csv",
+     "name": "areas.csv",
+     "bytes": 118,
+     "about": "Завершённые доставки и опоздания по районам 20–26 апреля"
+    },
+    {
+     "path": "materials/bi-5-4-maps-and-rankings/bi-5-4-maps-and-rankings.md",
+     "name": "bi-5-4-maps-and-rankings.md",
+     "bytes": 14901,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-5-4-maps-and-rankings/example.py",
+     "name": "example.py",
+     "bytes": 459,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-5-4-maps-and-rankings/practice.md",
+     "name": "practice.md",
+     "bytes": 932,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-5-4-maps-and-rankings/README.md",
+     "name": "README.md",
+     "bytes": 1279,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-5-4-maps-and-rankings/solution.py",
+     "name": "solution.py",
+     "bytes": 995,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-8-1": {
+   "file": "bi-8-1-filter-scope",
+   "zip": "materials/bi-8-1-filter-scope.zip",
+   "zipBytes": 7584,
+   "files": [
+    {
+     "path": "materials/bi-8-1-filter-scope/bi-8-1-filter-scope.md",
+     "name": "bi-8-1-filter-scope.md",
+     "bytes": 14138,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-8-1-filter-scope/example.py",
+     "name": "example.py",
+     "bytes": 357,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-8-1-filter-scope/orders.csv",
+     "name": "orders.csv",
+     "bytes": 373,
+     "about": "Оплаченные заказы ярмарки 16 и 17 апреля. Время среза — 18 апреля в 00:00 по Минску."
+    },
+    {
+     "path": "materials/bi-8-1-filter-scope/practice.md",
+     "name": "practice.md",
+     "bytes": 789,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-8-1-filter-scope/README.md",
+     "name": "README.md",
+     "bytes": 1316,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-8-1-filter-scope/solution.py",
+     "name": "solution.py",
+     "bytes": 616,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-8-2": {
+   "file": "bi-8-2-share-denominator",
+   "zip": "materials/bi-8-2-share-denominator.zip",
+   "zipBytes": 7992,
+   "files": [
+    {
+     "path": "materials/bi-8-2-share-denominator/bi-8-2-share-denominator.md",
+     "name": "bi-8-2-share-denominator.md",
+     "bytes": 13350,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-8-2-share-denominator/example.py",
+     "name": "example.py",
+     "bytes": 526,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-8-2-share-denominator/orders.csv",
+     "name": "orders.csv",
+     "bytes": 373,
+     "about": "Оплаченные заказы ярмарки 16 и 17 апреля. Время среза — 18 апреля в 00:00 по Минску."
+    },
+    {
+     "path": "materials/bi-8-2-share-denominator/practice.md",
+     "name": "practice.md",
+     "bytes": 839,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-8-2-share-denominator/README.md",
+     "name": "README.md",
+     "bytes": 1314,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-8-2-share-denominator/solution.py",
+     "name": "solution.py",
+     "bytes": 931,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-8-3": {
+   "file": "bi-8-3-drill-through",
+   "zip": "materials/bi-8-3-drill-through.zip",
+   "zipBytes": 8120,
+   "files": [
+    {
+     "path": "materials/bi-8-3-drill-through/bi-8-3-drill-through.md",
+     "name": "bi-8-3-drill-through.md",
+     "bytes": 14277,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-8-3-drill-through/example.py",
+     "name": "example.py",
+     "bytes": 712,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-8-3-drill-through/orders.csv",
+     "name": "orders.csv",
+     "bytes": 373,
+     "about": "Оплаченные заказы ярмарки 16 и 17 апреля. Время среза — 18 апреля в 00:00 по Минску."
+    },
+    {
+     "path": "materials/bi-8-3-drill-through/practice.md",
+     "name": "practice.md",
+     "bytes": 827,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-8-3-drill-through/README.md",
+     "name": "README.md",
+     "bytes": 1311,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-8-3-drill-through/solution.py",
+     "name": "solution.py",
+     "bytes": 1169,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-8-4": {
+   "file": "bi-8-4-scenario-parameter",
+   "zip": "materials/bi-8-4-scenario-parameter.zip",
+   "zipBytes": 7443,
+   "files": [
+    {
+     "path": "materials/bi-8-4-scenario-parameter/bi-8-4-scenario-parameter.md",
+     "name": "bi-8-4-scenario-parameter.md",
+     "bytes": 12591,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-8-4-scenario-parameter/example.py",
+     "name": "example.py",
+     "bytes": 440,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-8-4-scenario-parameter/orders.csv",
+     "name": "orders.csv",
+     "bytes": 373,
+     "about": "Оплаченные заказы ярмарки 16 и 17 апреля. Время среза — 18 апреля в 00:00 по Минску."
+    },
+    {
+     "path": "materials/bi-8-4-scenario-parameter/practice.md",
+     "name": "practice.md",
+     "bytes": 824,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-8-4-scenario-parameter/README.md",
+     "name": "README.md",
+     "bytes": 1310,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-8-4-scenario-parameter/solution.py",
+     "name": "solution.py",
+     "bytes": 845,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-3-1": {
+   "file": "bi-3-1-table-or-chart",
+   "zip": "materials/bi-3-1-table-or-chart.zip",
+   "zipBytes": 7610,
+   "files": [
+    {
+     "path": "materials/bi-3-1-table-or-chart/bi-3-1-table-or-chart.md",
+     "name": "bi-3-1-table-or-chart.md",
+     "bytes": 13481,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-3-1-table-or-chart/example.py",
+     "name": "example.py",
+     "bytes": 306,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-3-1-table-or-chart/practice.md",
+     "name": "practice.md",
+     "bytes": 875,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-3-1-table-or-chart/README.md",
+     "name": "README.md",
+     "bytes": 1308,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-3-1-table-or-chart/solution.py",
+     "name": "solution.py",
+     "bytes": 945,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-3-1-table-or-chart/stores.csv",
+     "name": "stores.csv",
+     "bytes": 228,
+     "about": "Магазины, площадь в м², размер смены, недельный план и продажи в рублях"
+    }
+   ],
+   "shared": []
+  },
+  "bi-3-2": {
+   "file": "bi-3-2-calendar-and-measures",
+   "zip": "materials/bi-3-2-calendar-and-measures.zip",
+   "zipBytes": 7898,
+   "files": [
+    {
+     "path": "materials/bi-3-2-calendar-and-measures/bi-3-2-calendar-and-measures.md",
+     "name": "bi-3-2-calendar-and-measures.md",
+     "bytes": 13898,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-3-2-calendar-and-measures/example.py",
+     "name": "example.py",
+     "bytes": 415,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-3-2-calendar-and-measures/practice.md",
+     "name": "practice.md",
+     "bytes": 904,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-3-2-calendar-and-measures/README.md",
+     "name": "README.md",
+     "bytes": 1322,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-3-2-calendar-and-measures/solution.py",
+     "name": "solution.py",
+     "bytes": 841,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-3-2-calendar-and-measures/stock.csv",
+     "name": "stock.csv",
+     "bytes": 171,
+     "about": "Одна игра в «Реке» с 11 по 17 мая. Продажи за сутки и остатки на конец дня в коробках"
+    }
+   ],
+   "shared": []
+  },
+  "bi-3-3": {
+   "file": "bi-3-3-parts-and-totals",
+   "zip": "materials/bi-3-3-parts-and-totals.zip",
+   "zipBytes": 7586,
+   "files": [
+    {
+     "path": "materials/bi-3-3-parts-and-totals/bi-3-3-parts-and-totals.md",
+     "name": "bi-3-3-parts-and-totals.md",
+     "bytes": 13371,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-3-3-parts-and-totals/channels.csv",
+     "name": "channels.csv",
+     "bytes": 69,
+     "about": "Каналы оформления в «Реке» за две недели мая, все суммы в тысячах рублей"
+    },
+    {
+     "path": "materials/bi-3-3-parts-and-totals/example.py",
+     "name": "example.py",
+     "bytes": 576,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-3-3-parts-and-totals/practice.md",
+     "name": "practice.md",
+     "bytes": 849,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-3-3-parts-and-totals/README.md",
+     "name": "README.md",
+     "bytes": 1301,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-3-3-parts-and-totals/solution.py",
+     "name": "solution.py",
+     "bytes": 659,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-3-4": {
+   "file": "bi-3-4-distribution-and-tails",
+   "zip": "materials/bi-3-4-distribution-and-tails.zip",
+   "zipBytes": 7596,
+   "files": [
+    {
+     "path": "materials/bi-3-4-distribution-and-tails/bi-3-4-distribution-and-tails.md",
+     "name": "bi-3-4-distribution-and-tails.md",
+     "bytes": 13535,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-3-4-distribution-and-tails/deliveries.csv",
+     "name": "deliveries.csv",
+     "bytes": 264,
+     "about": "Шестнадцать доставок 13 мая, время в минутах и признак жалобы"
+    },
+    {
+     "path": "materials/bi-3-4-distribution-and-tails/example.py",
+     "name": "example.py",
+     "bytes": 368,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-3-4-distribution-and-tails/practice.md",
+     "name": "practice.md",
+     "bytes": 919,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-3-4-distribution-and-tails/README.md",
+     "name": "README.md",
+     "bytes": 1298,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-3-4-distribution-and-tails/solution.py",
+     "name": "solution.py",
+     "bytes": 848,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-3-5": {
+   "file": "bi-3-5-scatter-and-groups",
+   "zip": "materials/bi-3-5-scatter-and-groups.zip",
+   "zipBytes": 8204,
+   "files": [
+    {
+     "path": "materials/bi-3-5-scatter-and-groups/bi-3-5-scatter-and-groups.md",
+     "name": "bi-3-5-scatter-and-groups.md",
+     "bytes": 14948,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-3-5-scatter-and-groups/example.py",
+     "name": "example.py",
+     "bytes": 444,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-3-5-scatter-and-groups/practice.md",
+     "name": "practice.md",
+     "bytes": 923,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-3-5-scatter-and-groups/README.md",
+     "name": "README.md",
+     "bytes": 1332,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-3-5-scatter-and-groups/solution.py",
+     "name": "solution.py",
+     "bytes": 977,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-3-5-scatter-and-groups/stores.csv",
+     "name": "stores.csv",
+     "bytes": 228,
+     "about": "Те же шесть магазинов за 11–17 мая. Площадь зала, размер смены, план и продажи в рублях"
+    }
+   ],
+   "shared": []
+  },
+  "bi-6-1": {
+   "file": "bi-6-1-from-checkout-to-report",
+   "zip": "materials/bi-6-1-from-checkout-to-report.zip",
+   "zipBytes": 8645,
+   "files": [
+    {
+     "path": "materials/bi-6-1-from-checkout-to-report/bi-6-1-from-checkout-to-report.md",
+     "name": "bi-6-1-from-checkout-to-report.md",
+     "bytes": 15140,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-6-1-from-checkout-to-report/example.py",
+     "name": "example.py",
+     "bytes": 691,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-6-1-from-checkout-to-report/morning.csv",
+     "name": "morning.csv",
+     "bytes": 87,
+     "about": "Расписание операций утром 16 мая по местному времени"
+    },
+    {
+     "path": "materials/bi-6-1-from-checkout-to-report/orders.csv",
+     "name": "orders.csv",
+     "bytes": 56,
+     "about": "Стоимость заказов в рублях и флаг полной оплаты до 07:30"
+    },
+    {
+     "path": "materials/bi-6-1-from-checkout-to-report/practice.md",
+     "name": "practice.md",
+     "bytes": 1010,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-6-1-from-checkout-to-report/README.md",
+     "name": "README.md",
+     "bytes": 1402,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-6-1-from-checkout-to-report/solution.py",
+     "name": "solution.py",
+     "bytes": 1155,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-6-2": {
+   "file": "bi-6-2-one-row-one-grain",
+   "zip": "materials/bi-6-2-one-row-one-grain.zip",
+   "zipBytes": 8317,
+   "files": [
+    {
+     "path": "materials/bi-6-2-one-row-one-grain/bi-6-2-one-row-one-grain.md",
+     "name": "bi-6-2-one-row-one-grain.md",
+     "bytes": 14255,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-6-2-one-row-one-grain/example.py",
+     "name": "example.py",
+     "bytes": 496,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-6-2-one-row-one-grain/items.csv",
+     "name": "items.csv",
+     "bytes": 100,
+     "about": "Позиции чека с количеством и ценой за штуку, ₽"
+    },
+    {
+     "path": "materials/bi-6-2-one-row-one-grain/orders.csv",
+     "name": "orders.csv",
+     "bytes": 37,
+     "about": "По одному итогу на заказ, ₽"
+    },
+    {
+     "path": "materials/bi-6-2-one-row-one-grain/payments.csv",
+     "name": "payments.csv",
+     "bytes": 65,
+     "about": "Отдельные успешные платежи, ₽"
+    },
+    {
+     "path": "materials/bi-6-2-one-row-one-grain/practice.md",
+     "name": "practice.md",
+     "bytes": 979,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-6-2-one-row-one-grain/README.md",
+     "name": "README.md",
+     "bytes": 1411,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-6-2-one-row-one-grain/solution.py",
+     "name": "solution.py",
+     "bytes": 1287,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-6-3": {
+   "file": "bi-6-3-facts-and-dimensions",
+   "zip": "materials/bi-6-3-facts-and-dimensions.zip",
+   "zipBytes": 8827,
+   "files": [
+    {
+     "path": "materials/bi-6-3-facts-and-dimensions/bi-6-3-facts-and-dimensions.md",
+     "name": "bi-6-3-facts-and-dimensions.md",
+     "bytes": 14805,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-6-3-facts-and-dimensions/calendar.csv",
+     "name": "calendar.csv",
+     "bytes": 61,
+     "about": "Тип дня по календарю учебного магазина"
+    },
+    {
+     "path": "materials/bi-6-3-facts-and-dimensions/catalog.csv",
+     "name": "catalog.csv",
+     "bytes": 57,
+     "about": "Исходные категории по уникальному коду товара"
+    },
+    {
+     "path": "materials/bi-6-3-facts-and-dimensions/example.py",
+     "name": "example.py",
+     "bytes": 593,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-6-3-facts-and-dimensions/lines.csv",
+     "name": "lines.csv",
+     "bytes": 144,
+     "about": "Ключи позиций, день оформления, товар и стоимость, ₽"
+    },
+    {
+     "path": "materials/bi-6-3-facts-and-dimensions/practice.md",
+     "name": "practice.md",
+     "bytes": 1016,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-6-3-facts-and-dimensions/README.md",
+     "name": "README.md",
+     "bytes": 1462,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-6-3-facts-and-dimensions/solution.py",
+     "name": "solution.py",
+     "bytes": 1399,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-6-4": {
+   "file": "bi-6-4-allocating-order-totals",
+   "zip": "materials/bi-6-4-allocating-order-totals.zip",
+   "zipBytes": 8697,
+   "files": [
+    {
+     "path": "materials/bi-6-4-allocating-order-totals/basket.csv",
+     "name": "basket.csv",
+     "bytes": 119,
+     "about": "Стоимость товаров категории в заказе и порядок для разрешения равенства"
+    },
+    {
+     "path": "materials/bi-6-4-allocating-order-totals/bi-6-4-allocating-order-totals.md",
+     "name": "bi-6-4-allocating-order-totals.md",
+     "bytes": 15337,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-6-4-allocating-order-totals/example.py",
+     "name": "example.py",
+     "bytes": 827,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-6-4-allocating-order-totals/practice.md",
+     "name": "practice.md",
+     "bytes": 989,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-6-4-allocating-order-totals/README.md",
+     "name": "README.md",
+     "bytes": 1313,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-6-4-allocating-order-totals/solution.py",
+     "name": "solution.py",
+     "bytes": 1633,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-9-1": {
+   "file": "bi-9-1-dashboard-brief",
+   "zip": "materials/bi-9-1-dashboard-brief.zip",
+   "zipBytes": 8089,
+   "files": [
+    {
+     "path": "materials/bi-9-1-dashboard-brief/bi-9-1-dashboard-brief.md",
+     "name": "bi-9-1-dashboard-brief.md",
+     "bytes": 14880,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-9-1-dashboard-brief/example.py",
+     "name": "example.py",
+     "bytes": 500,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-9-1-dashboard-brief/minutes.csv",
+     "name": "minutes.csv",
+     "bytes": 49,
+     "about": "Условные затраты аналитика на подготовку и ежедневную проверку в минутах."
+    },
+    {
+     "path": "materials/bi-9-1-dashboard-brief/practice.md",
+     "name": "practice.md",
+     "bytes": 870,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-9-1-dashboard-brief/README.md",
+     "name": "README.md",
+     "bytes": 1311,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-9-1-dashboard-brief/solution.py",
+     "name": "solution.py",
+     "bytes": 1160,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-9-2": {
+   "file": "bi-9-2-morning-layout",
+   "zip": "materials/bi-9-2-morning-layout.zip",
+   "zipBytes": 8069,
+   "files": [
+    {
+     "path": "materials/bi-9-2-morning-layout/bi-9-2-morning-layout.md",
+     "name": "bi-9-2-morning-layout.md",
+     "bytes": 13914,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-9-2-morning-layout/example.py",
+     "name": "example.py",
+     "bytes": 429,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-9-2-morning-layout/morning.csv",
+     "name": "morning.csv",
+     "bytes": 117,
+     "about": "Учебные продажи и план за 20 мая 2026 года, факт 20 мая 2025 года и по два оплаченных заказа 2026 года на точку. Суммы в тысячах рублей."
+    },
+    {
+     "path": "materials/bi-9-2-morning-layout/practice.md",
+     "name": "practice.md",
+     "bytes": 974,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-9-2-morning-layout/README.md",
+     "name": "README.md",
+     "bytes": 1401,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-9-2-morning-layout/solution.py",
+     "name": "solution.py",
+     "bytes": 1007,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-9-3": {
+   "file": "bi-9-3-mobile-report",
+   "zip": "materials/bi-9-3-mobile-report.zip",
+   "zipBytes": 8234,
+   "files": [
+    {
+     "path": "materials/bi-9-3-mobile-report/bi-9-3-mobile-report.md",
+     "name": "bi-9-3-mobile-report.md",
+     "bytes": 14100,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-9-3-mobile-report/example.py",
+     "name": "example.py",
+     "bytes": 568,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-9-3-mobile-report/morning.csv",
+     "name": "morning.csv",
+     "bytes": 117,
+     "about": "Учебные продажи и план за 20 мая 2026 года, факт 20 мая 2025 года и по два оплаченных заказа 2026 года на точку. Суммы в тысячах рублей."
+    },
+    {
+     "path": "materials/bi-9-3-mobile-report/practice.md",
+     "name": "practice.md",
+     "bytes": 982,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-9-3-mobile-report/README.md",
+     "name": "README.md",
+     "bytes": 1401,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-9-3-mobile-report/solution.py",
+     "name": "solution.py",
+     "bytes": 1257,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-9-4": {
+   "file": "bi-9-4-reader-test",
+   "zip": "materials/bi-9-4-reader-test.zip",
+   "zipBytes": 8509,
+   "files": [
+    {
+     "path": "materials/bi-9-4-reader-test/bi-9-4-reader-test.md",
+     "name": "bi-9-4-reader-test.md",
+     "bytes": 14500,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-9-4-reader-test/example.py",
+     "name": "example.py",
+     "bytes": 557,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-9-4-reader-test/notes.csv",
+     "name": "notes.csv",
+     "bytes": 382,
+     "about": "Учебная запись двух попыток участника А."
+    },
+    {
+     "path": "materials/bi-9-4-reader-test/practice.md",
+     "name": "practice.md",
+     "bytes": 901,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-9-4-reader-test/README.md",
+     "name": "README.md",
+     "bytes": 1385,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-9-4-reader-test/solution.py",
+     "name": "solution.py",
+     "bytes": 1335,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-9-4-reader-test/visits.csv",
+     "name": "visits.csv",
+     "bytes": 110,
+     "about": "Шесть условных просмотров. Время в секундах, точность и помощь."
+    }
+   ],
+   "shared": []
+  },
+  "bi-11-1": {
+   "file": "bi-11-1-report-release",
+   "zip": "materials/bi-11-1-report-release.zip",
+   "zipBytes": 7398,
+   "files": [
+    {
+     "path": "materials/bi-11-1-report-release/bi-11-1-report-release.md",
+     "name": "bi-11-1-report-release.md",
+     "bytes": 13188,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-11-1-report-release/example.py",
+     "name": "example.py",
+     "bytes": 261,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-11-1-report-release/practice.md",
+     "name": "practice.md",
+     "bytes": 852,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-11-1-report-release/README.md",
+     "name": "README.md",
+     "bytes": 1288,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-11-1-report-release/solution.py",
+     "name": "solution.py",
+     "bytes": 957,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-11-1-report-release/weeks.csv",
+     "name": "weeks.csv",
+     "bytes": 50,
+     "about": "Недели июня, все оплаты и полные отмены в тысячах рублей"
+    }
+   ],
+   "shared": []
+  },
+  "bi-11-2": {
+   "file": "bi-11-2-reproduce-a-number",
+   "zip": "materials/bi-11-2-reproduce-a-number.zip",
+   "zipBytes": 7594,
+   "files": [
+    {
+     "path": "materials/bi-11-2-reproduce-a-number/bi-11-2-reproduce-a-number.md",
+     "name": "bi-11-2-reproduce-a-number.md",
+     "bytes": 12795,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-11-2-reproduce-a-number/example.py",
+     "name": "example.py",
+     "bytes": 569,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-11-2-reproduce-a-number/practice.md",
+     "name": "practice.md",
+     "bytes": 816,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-11-2-reproduce-a-number/README.md",
+     "name": "README.md",
+     "bytes": 1299,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-11-2-reproduce-a-number/solution.py",
+     "name": "solution.py",
+     "bytes": 1040,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-11-2-reproduce-a-number/sunday.csv",
+     "name": "sunday.csv",
+     "bytes": 152,
+     "about": "Воскресные заказы и момент, когда стала известна отмена"
+    }
+   ],
+   "shared": []
+  },
+  "bi-11-3": {
+   "file": "bi-11-3-actionable-alerts",
+   "zip": "materials/bi-11-3-actionable-alerts.zip",
+   "zipBytes": 7919,
+   "files": [
+    {
+     "path": "materials/bi-11-3-actionable-alerts/bi-11-3-actionable-alerts.md",
+     "name": "bi-11-3-actionable-alerts.md",
+     "bytes": 13164,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-11-3-actionable-alerts/example.py",
+     "name": "example.py",
+     "bytes": 421,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-11-3-actionable-alerts/hours.csv",
+     "name": "hours.csv",
+     "bytes": 117,
+     "about": "Отмены, заказы и признак закрытого часа (1 — готов)"
+    },
+    {
+     "path": "materials/bi-11-3-actionable-alerts/log.csv",
+     "name": "log.csv",
+     "bytes": 37,
+     "about": "Независимый журнал подтверждённых случаев, границы включены"
+    },
+    {
+     "path": "materials/bi-11-3-actionable-alerts/practice.md",
+     "name": "practice.md",
+     "bytes": 971,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-11-3-actionable-alerts/README.md",
+     "name": "README.md",
+     "bytes": 1408,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-11-3-actionable-alerts/solution.py",
+     "name": "solution.py",
+     "bytes": 938,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-4-1": {
+   "file": "bi-4-1-calendar-baseline",
+   "zip": "materials/bi-4-1-calendar-baseline.zip",
+   "zipBytes": 7997,
+   "files": [
+    {
+     "path": "materials/bi-4-1-calendar-baseline/bi-4-1-calendar-baseline.md",
+     "name": "bi-4-1-calendar-baseline.md",
+     "bytes": 13951,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-4-1-calendar-baseline/days.csv",
+     "name": "days.csv",
+     "bytes": 84,
+     "about": "«Берег» в июне. Утренние заказы до 12 часов, полные дни и длительность смен"
+    },
+    {
+     "path": "materials/bi-4-1-calendar-baseline/example.py",
+     "name": "example.py",
+     "bytes": 436,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-4-1-calendar-baseline/periods.csv",
+     "name": "periods.csv",
+     "bytes": 78,
+     "about": "Число оформленных заказов по отрезкам мая и июня. Обе граничные даты включены"
+    },
+    {
+     "path": "materials/bi-4-1-calendar-baseline/practice.md",
+     "name": "practice.md",
+     "bytes": 1063,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-4-1-calendar-baseline/README.md",
+     "name": "README.md",
+     "bytes": 1476,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-4-1-calendar-baseline/solution.py",
+     "name": "solution.py",
+     "bytes": 774,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-4-2": {
+   "file": "bi-4-2-shared-scale-and-index",
+   "zip": "materials/bi-4-2-shared-scale-and-index.zip",
+   "zipBytes": 7796,
+   "files": [
+    {
+     "path": "materials/bi-4-2-shared-scale-and-index/bi-4-2-shared-scale-and-index.md",
+     "name": "bi-4-2-shared-scale-and-index.md",
+     "bytes": 13983,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-4-2-shared-scale-and-index/example.py",
+     "name": "example.py",
+     "bytes": 435,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-4-2-shared-scale-and-index/practice.md",
+     "name": "practice.md",
+     "bytes": 882,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-4-2-shared-scale-and-index/README.md",
+     "name": "README.md",
+     "bytes": 1302,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-4-2-shared-scale-and-index/solution.py",
+     "name": "solution.py",
+     "bytes": 863,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-4-2-shared-scale-and-index/weeks.csv",
+     "name": "weeks.csv",
+     "bytes": 65,
+     "about": "Недельные продажи «Косы», «Берега» и «Моста» за 1–28 июня в тысячах рублей"
+    }
+   ],
+   "shared": []
+  },
+  "bi-4-3": {
+   "file": "bi-4-3-zero-or-missing",
+   "zip": "materials/bi-4-3-zero-or-missing.zip",
+   "zipBytes": 8051,
+   "files": [
+    {
+     "path": "materials/bi-4-3-zero-or-missing/bi-4-3-zero-or-missing.md",
+     "name": "bi-4-3-zero-or-missing.md",
+     "bytes": 14297,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-4-3-zero-or-missing/example.py",
+     "name": "example.py",
+     "bytes": 561,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-4-3-zero-or-missing/morning.csv",
+     "name": "morning.csv",
+     "bytes": 286,
+     "about": "Утренние заказы за 14–16 июня. У 16 июня две версии за одно окно 08:00–12:00"
+    },
+    {
+     "path": "materials/bi-4-3-zero-or-missing/practice.md",
+     "name": "practice.md",
+     "bytes": 917,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-4-3-zero-or-missing/README.md",
+     "name": "README.md",
+     "bytes": 1297,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-4-3-zero-or-missing/solution.py",
+     "name": "solution.py",
+     "bytes": 947,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-7-1": {
+   "file": "bi-7-1-metric-definition",
+   "zip": "materials/bi-7-1-metric-definition.zip",
+   "zipBytes": 8800,
+   "files": [
+    {
+     "path": "materials/bi-7-1-metric-definition/bi-7-1-metric-definition.md",
+     "name": "bi-7-1-metric-definition.md",
+     "bytes": 16091,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-7-1-metric-definition/events.csv",
+     "name": "events.csv",
+     "bytes": 224,
+     "about": "Условное сопоставление шести заказов, платежей и отмен на начало 2 июля"
+    },
+    {
+     "path": "materials/bi-7-1-metric-definition/example.py",
+     "name": "example.py",
+     "bytes": 685,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-7-1-metric-definition/practice.md",
+     "name": "practice.md",
+     "bytes": 949,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-7-1-metric-definition/README.md",
+     "name": "README.md",
+     "bytes": 1319,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-7-1-metric-definition/solution.py",
+     "name": "solution.py",
+     "bytes": 1590,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-7-2": {
+   "file": "bi-7-2-summing-flows-and-balances",
+   "zip": "materials/bi-7-2-summing-flows-and-balances.zip",
+   "zipBytes": 8547,
+   "files": [
+    {
+     "path": "materials/bi-7-2-summing-flows-and-balances/bi-7-2-summing-flows-and-balances.md",
+     "name": "bi-7-2-summing-flows-and-balances.md",
+     "bytes": 15155,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-7-2-summing-flows-and-balances/example.py",
+     "name": "example.py",
+     "bytes": 613,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-7-2-summing-flows-and-balances/practice.md",
+     "name": "practice.md",
+     "bytes": 1001,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-7-2-summing-flows-and-balances/README.md",
+     "name": "README.md",
+     "bytes": 1373,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-7-2-summing-flows-and-balances/solution.py",
+     "name": "solution.py",
+     "bytes": 1551,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-7-2-summing-flows-and-balances/stock.csv",
+     "name": "stock.csv",
+     "bytes": 363,
+     "about": "Остатки перед открытием, движение кружек и номер покупателя по складам за 6–12 июля с контролем утром 13 июля"
+    }
+   ],
+   "shared": []
+  },
+  "bi-7-3": {
+   "file": "bi-7-3-row-and-group-calculations",
+   "zip": "materials/bi-7-3-row-and-group-calculations.zip",
+   "zipBytes": 8166,
+   "files": [
+    {
+     "path": "materials/bi-7-3-row-and-group-calculations/bi-7-3-row-and-group-calculations.md",
+     "name": "bi-7-3-row-and-group-calculations.md",
+     "bytes": 14527,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-7-3-row-and-group-calculations/example.py",
+     "name": "example.py",
+     "bytes": 481,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-7-3-row-and-group-calculations/practice.md",
+     "name": "practice.md",
+     "bytes": 825,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-7-3-row-and-group-calculations/promo.csv",
+     "name": "promo.csv",
+     "bytes": 130,
+     "about": "Условный состав трёх корзин до акции с ценами в рублях"
+    },
+    {
+     "path": "materials/bi-7-3-row-and-group-calculations/README.md",
+     "name": "README.md",
+     "bytes": 1278,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-7-3-row-and-group-calculations/solution.py",
+     "name": "solution.py",
+     "bytes": 1306,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-10-1": {
+   "file": "bi-10-1-reconcile-keys",
+   "zip": "materials/bi-10-1-reconcile-keys.zip",
+   "zipBytes": 8198,
+   "files": [
+    {
+     "path": "materials/bi-10-1-reconcile-keys/bi-10-1-reconcile-keys.md",
+     "name": "bi-10-1-reconcile-keys.md",
+     "bytes": 13696,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-10-1-reconcile-keys/example.py",
+     "name": "example.py",
+     "bytes": 479,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-10-1-reconcile-keys/practice.md",
+     "name": "practice.md",
+     "bytes": 1014,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-10-1-reconcile-keys/README.md",
+     "name": "README.md",
+     "bytes": 1438,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-10-1-reconcile-keys/receipts.csv",
+     "name": "receipts.csv",
+     "bytes": 137,
+     "about": "Сверенные заказы учебной сети за 14 и 15 июня 2026 года в рублях. Один заказ на строку."
+    },
+    {
+     "path": "materials/bi-10-1-reconcile-keys/report.csv",
+     "name": "report.csv",
+     "bytes": 143,
+     "about": "Учебный отчёт с намеренным пропуском и дублем."
+    },
+    {
+     "path": "materials/bi-10-1-reconcile-keys/solution.py",
+     "name": "solution.py",
+     "bytes": 1082,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-10-2": {
+   "file": "bi-10-2-data-freshness",
+   "zip": "materials/bi-10-2-data-freshness.zip",
+   "zipBytes": 8358,
+   "files": [
+    {
+     "path": "materials/bi-10-2-data-freshness/arrivals.csv",
+     "name": "arrivals.csv",
+     "bytes": 42,
+     "about": "Получение файлов за 15 июня утром 16 июня по Минску."
+    },
+    {
+     "path": "materials/bi-10-2-data-freshness/bi-10-2-data-freshness.md",
+     "name": "bi-10-2-data-freshness.md",
+     "bytes": 14025,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-10-2-data-freshness/example.py",
+     "name": "example.py",
+     "bytes": 759,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-10-2-data-freshness/practice.md",
+     "name": "practice.md",
+     "bytes": 998,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-10-2-data-freshness/README.md",
+     "name": "README.md",
+     "bytes": 1438,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-10-2-data-freshness/receipts.csv",
+     "name": "receipts.csv",
+     "bytes": 137,
+     "about": "Сверенные заказы учебной сети за 14 и 15 июня 2026 года в рублях. Один заказ на строку."
+    },
+    {
+     "path": "materials/bi-10-2-data-freshness/solution.py",
+     "name": "solution.py",
+     "bytes": 1354,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-10-3": {
+   "file": "bi-10-3-report-roles",
+   "zip": "materials/bi-10-3-report-roles.zip",
+   "zipBytes": 8627,
+   "files": [
+    {
+     "path": "materials/bi-10-3-report-roles/bi-10-3-report-roles.md",
+     "name": "bi-10-3-report-roles.md",
+     "bytes": 14565,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-10-3-report-roles/example.py",
+     "name": "example.py",
+     "bytes": 636,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-10-3-report-roles/network.csv",
+     "name": "network.csv",
+     "bytes": 78,
+     "about": "Учебная выгрузка директора по точкам и дням."
+    },
+    {
+     "path": "materials/bi-10-3-report-roles/north.csv",
+     "name": "north.csv",
+     "bytes": 89,
+     "about": "Учебная выгрузка заведующей Севера."
+    },
+    {
+     "path": "materials/bi-10-3-report-roles/practice.md",
+     "name": "practice.md",
+     "bytes": 1184,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-10-3-report-roles/README.md",
+     "name": "README.md",
+     "bytes": 1591,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-10-3-report-roles/receipts.csv",
+     "name": "receipts.csv",
+     "bytes": 137,
+     "about": "Сверенные заказы учебной сети за 14 и 15 июня 2026 года в рублях. Один заказ на строку."
+    },
+    {
+     "path": "materials/bi-10-3-report-roles/solution.py",
+     "name": "solution.py",
+     "bytes": 968,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-10-3-report-roles/south.csv",
+     "name": "south.csv",
+     "bytes": 71,
+     "about": "Учебная выгрузка заведующего Юга."
+    }
+   ],
+   "shared": []
+  },
+  "bi-11-4": {
+   "file": "bi-11-4-retire-a-report",
+   "zip": "materials/bi-11-4-retire-a-report.zip",
+   "zipBytes": 7707,
+   "files": [
+    {
+     "path": "materials/bi-11-4-retire-a-report/bi-11-4-retire-a-report.md",
+     "name": "bi-11-4-retire-a-report.md",
+     "bytes": 12805,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-11-4-retire-a-report/example.py",
+     "name": "example.py",
+     "bytes": 260,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-11-4-retire-a-report/new.csv",
+     "name": "new.csv",
+     "bytes": 39,
+     "about": "Пробная выгрузка за тот же период, рубли"
+    },
+    {
+     "path": "materials/bi-11-4-retire-a-report/old.csv",
+     "name": "old.csv",
+     "bytes": 39,
+     "about": "Прежняя выгрузка по филиалам, рубли"
+    },
+    {
+     "path": "materials/bi-11-4-retire-a-report/practice.md",
+     "name": "practice.md",
+     "bytes": 907,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-11-4-retire-a-report/README.md",
+     "name": "README.md",
+     "bytes": 1439,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-11-4-retire-a-report/reports.csv",
+     "name": "reports.csv",
+     "bytes": 95,
+     "about": "Открытия в мае и две группы зависимостей"
+    },
+    {
+     "path": "materials/bi-11-4-retire-a-report/solution.py",
+     "name": "solution.py",
+     "bytes": 821,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-12-1": {
+   "file": "bi-12-1-morning-brief",
+   "zip": "materials/bi-12-1-morning-brief.zip",
+   "zipBytes": 9411,
+   "files": [
+    {
+     "path": "materials/bi-12-1-morning-brief/base.csv",
+     "name": "base.csv",
+     "bytes": 533,
+     "about": "Заказы по состоянию на 25 мая, 07:30"
+    },
+    {
+     "path": "materials/bi-12-1-morning-brief/bi-12-1-morning-brief.md",
+     "name": "bi-12-1-morning-brief.md",
+     "bytes": 13287,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-12-1-morning-brief/brief.md",
+     "name": "brief.md",
+     "bytes": 1158,
+     "about": "Письмо управляющего и бланк для ответа"
+    },
+    {
+     "path": "materials/bi-12-1-morning-brief/example.py",
+     "name": "example.py",
+     "bytes": 537,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-12-1-morning-brief/expected.csv",
+     "name": "expected.csv",
+     "bytes": 30,
+     "about": "Независимый контроль числа заказов по дню создания"
+    },
+    {
+     "path": "materials/bi-12-1-morning-brief/practice.md",
+     "name": "practice.md",
+     "bytes": 2248,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-12-1-morning-brief/README.md",
+     "name": "README.md",
+     "bytes": 1447,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-12-1-morning-brief/solution.py",
+     "name": "solution.py",
+     "bytes": 1188,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-4-4": {
+   "file": "bi-4-4-uncertainty-in-rates",
+   "zip": "materials/bi-4-4-uncertainty-in-rates.zip",
+   "zipBytes": 8470,
+   "files": [
+    {
+     "path": "materials/bi-4-4-uncertainty-in-rates/bi-4-4-uncertainty-in-rates.md",
+     "name": "bi-4-4-uncertainty-in-rates.md",
+     "bytes": 15636,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-4-4-uncertainty-in-rates/complaints.csv",
+     "name": "complaints.csv",
+     "bytes": 56,
+     "about": "Клиенты услуги упаковки за 15–21 июня и число людей с жалобой за три дня после визита"
+    },
+    {
+     "path": "materials/bi-4-4-uncertainty-in-rates/example.py",
+     "name": "example.py",
+     "bytes": 602,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-4-4-uncertainty-in-rates/practice.md",
+     "name": "practice.md",
+     "bytes": 964,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-4-4-uncertainty-in-rates/README.md",
+     "name": "README.md",
+     "bytes": 1329,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-4-4-uncertainty-in-rates/solution.py",
+     "name": "solution.py",
+     "bytes": 1186,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-7-4": {
+   "file": "bi-7-4-calendar-roles",
+   "zip": "materials/bi-7-4-calendar-roles.zip",
+   "zipBytes": 8085,
+   "files": [
+    {
+     "path": "materials/bi-7-4-calendar-roles/bi-7-4-calendar-roles.md",
+     "name": "bi-7-4-calendar-roles.md",
+     "bytes": 14547,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-7-4-calendar-roles/example.py",
+     "name": "example.py",
+     "bytes": 563,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-7-4-calendar-roles/practice.md",
+     "name": "practice.md",
+     "bytes": 871,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-7-4-calendar-roles/README.md",
+     "name": "README.md",
+     "bytes": 1283,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-7-4-calendar-roles/solution.py",
+     "name": "solution.py",
+     "bytes": 1325,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-7-4-calendar-roles/times.csv",
+     "name": "times.csv",
+     "bytes": 190,
+     "about": "Оформление и полная оплата трёх заказов по UTC, суммы в рублях"
+    }
+   ],
+   "shared": []
+  },
+  "bi-10-4": {
+   "file": "bi-10-4-report-performance",
+   "zip": "materials/bi-10-4-report-performance.zip",
+   "zipBytes": 8602,
+   "files": [
+    {
+     "path": "materials/bi-10-4-report-performance/bi-10-4-report-performance.md",
+     "name": "bi-10-4-report-performance.md",
+     "bytes": 14041,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-10-4-report-performance/daily.csv",
+     "name": "daily.csv",
+     "bytes": 78,
+     "about": "Контрольные итоги за день и точку в рублях на тех же заказах."
+    },
+    {
+     "path": "materials/bi-10-4-report-performance/example.py",
+     "name": "example.py",
+     "bytes": 310,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-10-4-report-performance/practice.md",
+     "name": "practice.md",
+     "bytes": 1206,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-10-4-report-performance/README.md",
+     "name": "README.md",
+     "bytes": 1671,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-10-4-report-performance/receipts.csv",
+     "name": "receipts.csv",
+     "bytes": 137,
+     "about": "Сверенные заказы учебной сети за 14 и 15 июня 2026 года в рублях. Один заказ на строку."
+    },
+    {
+     "path": "materials/bi-10-4-report-performance/solution.py",
+     "name": "solution.py",
+     "bytes": 1155,
+     "about": "Решение с пояснениями"
+    },
+    {
+     "path": "materials/bi-10-4-report-performance/timings.csv",
+     "name": "timings.csv",
+     "bytes": 477,
+     "about": "Вымышленные последовательные длительности четырёх этапов в секундах. Суммы заказов проверяются отдельно."
+    }
+   ],
+   "shared": []
+  },
+  "bi-12-2": {
+   "file": "bi-12-2-morning-report",
+   "zip": "materials/bi-12-2-morning-report.zip",
+   "zipBytes": 9054,
+   "files": [
+    {
+     "path": "materials/bi-12-2-morning-report/acceptance.csv",
+     "name": "acceptance.csv",
+     "bytes": 285,
+     "about": "Бланк наблюдений за проверкой экрана"
+    },
+    {
+     "path": "materials/bi-12-2-morning-report/base.csv",
+     "name": "base.csv",
+     "bytes": 533,
+     "about": "Заказы по состоянию на 25 мая, 07:30"
+    },
+    {
+     "path": "materials/bi-12-2-morning-report/bi-12-2-morning-report.md",
+     "name": "bi-12-2-morning-report.md",
+     "bytes": 12855,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-12-2-morning-report/example.py",
+     "name": "example.py",
+     "bytes": 518,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-12-2-morning-report/expected.csv",
+     "name": "expected.csv",
+     "bytes": 30,
+     "about": "Независимый контроль числа заказов по дню создания"
+    },
+    {
+     "path": "materials/bi-12-2-morning-report/practice.md",
+     "name": "practice.md",
+     "bytes": 2529,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-12-2-morning-report/README.md",
+     "name": "README.md",
+     "bytes": 1465,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-12-2-morning-report/solution.py",
+     "name": "solution.py",
+     "bytes": 1051,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
+  "bi-12-3": {
+   "file": "bi-12-3-morning-handover",
+   "zip": "materials/bi-12-3-morning-handover.zip",
+   "zipBytes": 10218,
+   "files": [
+    {
+     "path": "materials/bi-12-3-morning-handover/base.csv",
+     "name": "base.csv",
+     "bytes": 533,
+     "about": "Заказы по состоянию на 25 мая, 07:30"
+    },
+    {
+     "path": "materials/bi-12-3-morning-handover/bi-12-3-morning-handover.md",
+     "name": "bi-12-3-morning-handover.md",
+     "bytes": 13404,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/bi-12-3-morning-handover/decision.md",
+     "name": "decision.md",
+     "bytes": 625,
+     "about": "Вопросы к защите и состав готовой работы"
+    },
+    {
+     "path": "materials/bi-12-3-morning-handover/example.py",
+     "name": "example.py",
+     "bytes": 662,
+     "about": "Проверка из урока"
+    },
+    {
+     "path": "materials/bi-12-3-morning-handover/expected.csv",
+     "name": "expected.csv",
+     "bytes": 30,
+     "about": "Независимый контроль числа заказов по дню создания"
+    },
+    {
+     "path": "materials/bi-12-3-morning-handover/fixed.csv",
+     "name": "fixed.csv",
+     "bytes": 533,
+     "about": "Исправленная поставка в 07:50"
+    },
+    {
+     "path": "materials/bi-12-3-morning-handover/partial.csv",
+     "name": "partial.csv",
+     "bytes": 482,
+     "about": "Пробная поставка в 07:40"
+    },
+    {
+     "path": "materials/bi-12-3-morning-handover/practice.md",
+     "name": "practice.md",
+     "bytes": 2478,
+     "about": "Самостоятельная работа и состав файлов"
+    },
+    {
+     "path": "materials/bi-12-3-morning-handover/README.md",
+     "name": "README.md",
+     "bytes": 1569,
+     "about": ""
+    },
+    {
+     "path": "materials/bi-12-3-morning-handover/solution.py",
+     "name": "solution.py",
+     "bytes": 1690,
+     "about": "Решение с пояснениями"
+    }
+   ],
+   "shared": []
+  },
   "ai-1-1": {
    "file": "ai-1-1-delivery-evidence",
    "zip": "materials/ai-1-1-delivery-evidence.zip",

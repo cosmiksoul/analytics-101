@@ -1,0 +1,99 @@
+<p class="eyebrow">BI · Тема 07 · <b>Как договориться о&nbsp;показателях</b></p>
+<h1>Что можно складывать</h1>
+<p class="lead">По&nbsp;накладным на&nbsp;два склада поступило 19 кружек, на&nbsp;начало недели было 20. Откуда в&nbsp;отчёте появились 126? Разберитесь, какую операцию выполнял автор итоговой строки.</p>
+<div class="meta-row"><span class="pill">≈ 25&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Одна кружка прожила на&nbsp;полке неделю</h2>
+<p>Кладовщик поставил в&nbsp;дальний угол кружку с&nbsp;синей ручкой. Каждый день перед открытием он пересчитывал товар. Кружку никто не&nbsp;забрал. За&nbsp;неделю она вошла в&nbsp;семь утренних записей. Сколько таких кружек он сможет отдать следующему покупателю?</p>
+<div class="scene" id="scene" aria-label="Что можно складывать"></div>
+<p class="scene-hint">Найдите последнюю утреннюю отметку перед началом следующей недели. Это число не&nbsp;входит в&nbsp;среднее семи утренних проверок.</p>
+<p>Возьмём новый условный набор учебного магазина за&nbsp;6–12 июля 2026 года. На&nbsp;двух складах продают один вид кружек. Товар каждой поставки попадает ровно на&nbsp;один склад. Переводов между складами, потерь и&nbsp;возвратов нет. Запас проверяют ежедневно в&nbsp;восемь утра, до&nbsp;начала работы. Между вечерним закрытием и&nbsp;следующей проверкой движений нет.</p>
+<p>Такой <span class="term" tabindex="0" data-g="t1">снимок</span> показывает количество кружек в&nbsp;определённый момент. Каждая продажа за&nbsp;день уменьшает запас, приёмка увеличивает. А&nbsp;кружка, которую никто не&nbsp;купил, перейдёт в&nbsp;следующий снимок без единой записи о&nbsp;движении. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Начало, движение и&nbsp;конец</h2>
+<p>Вот полный журнал для&nbsp;проверки. В&nbsp;первых двух числовых столбцах показаны запасы утром. Дальше через косую черту идут значения для&nbsp;Севера и&nbsp;Юга соответственно. В&nbsp;последний столбец записаны номера клиентов. Каждый склад за&nbsp;день обслужил одного покупателя, иногда тот брал несколько кружек.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Июль</th><th>Север</th><th>Юг</th><th>Приход</th><th>Продано</th><th>Клиенты</th></tr>
+<tr><td>6</td><td>12</td><td>8</td><td>4 / 0</td><td>3 / 1</td><td>К1 / К2</td></tr>
+<tr><td>7</td><td>13</td><td>7</td><td>0 / 0</td><td>2 / 1</td><td>К2 / К3</td></tr>
+<tr><td>8</td><td>11</td><td>6</td><td>0 / 6</td><td>1 / 2</td><td>К1 / К6</td></tr>
+<tr><td>9</td><td>10</td><td>10</td><td>0 / 0</td><td>2 / 3</td><td>К3 / К6</td></tr>
+<tr><td>10</td><td>8</td><td>7</td><td>6 / 0</td><td>2 / 1</td><td>К4 / К1</td></tr>
+<tr><td>11</td><td>12</td><td>6</td><td>0 / 3</td><td>3 / 2</td><td>К2 / К4</td></tr>
+<tr><td>12</td><td>9</td><td>7</td><td>0 / 0</td><td>1 / 2</td><td>К5 / К5</td></tr>
+<tr><td>13</td><td>8</td><td>5</td><td>—</td><td>—</td><td>—</td></tr>
+</table></div>
+<p>Утром 6 июля на&nbsp;Севере было 12 кружек. Приняли четыре, продали три. На&nbsp;следующее утро осталось 13. Проверьте переход за&nbsp;9 июля по&nbsp;обоим складам. Утром сеть держала 20 штук. Новых не&nbsp;поступило, пять продано. Поэтому 10 июля начинаем с&nbsp;пятнадцати.</p>
+<p>Для&nbsp;отчёта за&nbsp;неделю нам пригодится утро 13 июля. Оно подтверждает остаток после последней продажи 12 июля. События самого 13 июля в&nbsp;отчёт не&nbsp;входят.</p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Три итога за&nbsp;один период</h2>
+<p>Попросите управляющего закончить вопрос. Сколько кружек продали за&nbsp;неделю? Сколько осталось к&nbsp;закрытию воскресенья? Сколько в&nbsp;среднем было на&nbsp;полках перед открытием? Выберите ответ для&nbsp;каждого случая. Затем сравните две строки склада и&nbsp;общий результат.</p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>Продажи за&nbsp;непересекающиеся дни можно сложить. Это <span class="term" tabindex="0" data-g="t2">аддитивный показатель</span>. На&nbsp;Севере продали 14 кружек, на&nbsp;Юге 12. За&nbsp;неделю запас сети стал равен 20 + 19 − 26 = 13. Проверим результат независимо по&nbsp;утру 13 июля. Восемь штук на&nbsp;Севере плюс пять на&nbsp;Юге дают те же тринадцать.</p>
+<p>Запас&nbsp;— <span class="term" tabindex="0" data-g="t3">полуаддитивный показатель</span>. На&nbsp;одну дату складываем разные склады. По&nbsp;времени выбираем нужную дату либо считаем заранее определённое среднее. Семь утренних значений сети составляют 20, 20, 17, 20, 15, 18 и&nbsp;16. Сумма 126 после деления на&nbsp;семь даёт 18 кружек в&nbsp;среднем за&nbsp;одно утро. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Покупатели встречаются дважды</h2>
+<p>Клиент К5 пришёл 12 июля на&nbsp;оба склада. Для&nbsp;каждой точки это один покупатель. Если сложить два дневных счётчика, получим два, хотя по&nbsp;всей сети это один человек. У&nbsp;К1 другая особенность. Он возвращается в&nbsp;разные дни недели.</p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>Число разных клиентов в&nbsp;нашей задаче&nbsp;— <span class="term" tabindex="0" data-g="t4">неаддитивный показатель</span>. У&nbsp;Севера пять разных номеров, у&nbsp;Юга шесть. Сумма одиннадцать не&nbsp;подходит для&nbsp;сети. Объедините исходные номера и&nbsp;оставьте каждый один раз. В&nbsp;списке останутся К1, К2, К3, К4, К5 и&nbsp;К6.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Величина</th><th>По&nbsp;складам</th><th>По&nbsp;дням</th></tr>
+<tr><td>Продано штук</td><td>Сложить</td><td>Сложить</td></tr>
+<tr><td>Запас</td><td>Сложить на&nbsp;один момент</td><td>Выбрать момент или среднее по&nbsp;правилу</td></tr>
+<tr><td>Разные клиенты</td><td>Объединить номера</td><td>Объединить номера</td></tr>
+</table></div>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Пропущено одно утро</h2>
+<p>Предположим, 10 июля Южный склад не&nbsp;прислал снимок. Считать запас нулевым оснований нет. Сложив только известные числа, вы сравните один склад с&nbsp;двумя. Среднее по&nbsp;шести полным утрам ответит на&nbsp;другой вопрос. Укажите число доступных дней и&nbsp;пометьте неполноту периода. <a class="ref" href="#src-3" data-ref="src-3">3</a></p>
+<p>При&nbsp;полной проверенной истории движений в&nbsp;нашем примере можно независимо восстановить пропуск. Утром 9 июля на&nbsp;Юге было десять, за&nbsp;день продано три, новых нет. Получится семь. Отметьте восстановленное значение отдельно. Если складские перемещения тоже могли потеряться, отложите вывод до&nbsp;сверки.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Неделя в&nbsp;файле</h2>
+<p>В&nbsp;<code class="bi-mono">stock.csv</code> одна строка описывает один склад в&nbsp;один день. У&nbsp;13 июля заполнен только утренний запас. Отдельно сохраним семь рабочих дней и&nbsp;завершающую проверку. Средний запас сети получим, разделив сумму всех утренних запасов за&nbsp;рабочие дни на&nbsp;семь.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Деление на&nbsp;четырнадцать дало бы запас среднего склада за&nbsp;одно утро. Сейчас нас интересует вся сеть. Для&nbsp;клиентов фигурные скобки в&nbsp;программе собирают множество уникальных номеров по&nbsp;всем выбранным дням и&nbsp;складам.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Оставьте только Север. Посчитайте продажи, запас на&nbsp;конец, средний утренний запас и&nbsp;число разных покупателей. Подпишите допустимые операции по&nbsp;датам и&nbsp;по&nbsp;складам. Что можно сообщить о&nbsp;конце недели, если снимок 13 июля не&nbsp;пришёл, но&nbsp;все движения проверены?</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>Север продал 14 кружек, осталось 8. Семь утренних остатков в&nbsp;сумме дают 75, среднее около 10,71. Разных клиентов пять. Продажи складываются по&nbsp;дням и&nbsp;складам. Остатки складываем по&nbsp;складам на&nbsp;один момент, по&nbsp;времени выбираем конец или считаем согласованное среднее. Номера клиентов объединяем без повторов. Если последнего снимка нет, расчёт 12 + 10 − 14 даёт восстановленный остаток 8, это нужно пометить.</div><pre><code>Продано 14
+Осталось 8
+Среднее утром 10.71
+Клиенты 5
+По движениям 8</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Как договориться о&nbsp;показателях» <span class="nlm-state"></span></p>
+<ol class="nlm-steps">
+  <li>Откройте блокнот <span class="nlm-open"></span>.</li>
+  <li>Задайте свой вопрос или скопируйте в&nbsp;чат один из&nbsp;запросов ниже.</li>
+  <li>Нажмите на&nbsp;номер источника в&nbsp;ответе и&nbsp;сверьте объяснение с&nbsp;текстом урока.</li>
+</ol>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/periodic-snapshot-fact-table/" target="_blank" rel="noopener">Kimball Group. Periodic Snapshot Fact Tables</a>. Как определить, что именно описывает строка периодического снимка</li>
+<li id="src-2"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/" target="_blank" rel="noopener">Kimball Group. Additive, Semi-Additive, and Non-Additive Facts</a>. Почему для&nbsp;расчёта общей доли нужны её исходные составляющие</li>
+<li id="src-3"><a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework" target="_blank" rel="noopener">Government Data Quality Framework</a>. Полнота, согласованность и&nbsp;своевременность данных</li>
+</ol></section>

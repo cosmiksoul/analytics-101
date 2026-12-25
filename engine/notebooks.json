@@ -40,5 +40,17 @@
  "ml-12": {"title": "Машинное обучение 101 · 12 · Контроль посылок по фото — практикум с ментором", "url": "https://notebook.google.com/notebook/291a1d2a-90d6-4bb9-a9f3-1f7064ba3798"},
  "ml-13": {"title": "Машинное обучение 101 · 13 · Звук и речь — практикум с ментором", "url": "https://notebook.google.com/notebook/baba8d54-60e0-47a0-bc90-aa51ce9a57df"},
  "ml-14": {"title": "Машинное обучение 101 · 14 · Модель в работе — практикум с ментором", "url": "https://notebook.google.com/notebook/2318db04-5338-4604-b0b9-e29f9746ca1a"},
- "ml-15": {"title": "Машинное обучение 101 · 15 · Итоговый проект. Обещание покупателю — практикум с ментором", "url": "https://notebook.google.com/notebook/5039b1f5-b9ac-4ef8-90b2-312d091f9cf3"}
+ "ml-15": {"title": "Машинное обучение 101 · 15 · Итоговый проект. Обещание покупателю — практикум с ментором", "url": "https://notebook.google.com/notebook/5039b1f5-b9ac-4ef8-90b2-312d091f9cf3"},
+ "bi-01": {"title": "Визуализация данных и BI 101 · 01 · Читаем утренний отчёт — практикум с ментором", "url": "https://notebook.google.com/notebook/a6c74263-0100-457d-9be8-6171c1ea8250"},
+ "bi-02": {"title": "Визуализация данных и BI 101 · 02 · Как глаз сравнивает числа — практикум с ментором", "url": "https://notebook.google.com/notebook/522e6202-50f1-4a12-b60d-2380e5b936d8"},
+ "bi-03": {"title": "Визуализация данных и BI 101 · 03 · От вопроса к графику — практикум с ментором", "url": "https://notebook.google.com/notebook/8bf9b4a8-f884-470a-b632-cf610ee12962"},
+ "bi-04": {"title": "Визуализация данных и BI 101 · 04 · Честное сравнение — практикум с ментором", "url": "https://notebook.google.com/notebook/5932c058-9d7a-4f91-bbe6-6f146ff27c69"},
+ "bi-05": {"title": "Визуализация данных и BI 101 · 05 · Как читатель понимает рисунок — практикум с ментором", "url": "https://notebook.google.com/notebook/b94d21a5-091b-43fb-b9a2-1db2e224c0df"},
+ "bi-06": {"title": "Визуализация данных и BI 101 · 06 · Как устроены данные отчёта — практикум с ментором", "url": "https://notebook.google.com/notebook/eda8c712-1776-4a9a-bcbd-4e47d5244ac2"},
+ "bi-07": {"title": "Визуализация данных и BI 101 · 07 · Как договориться о показателях — практикум с ментором", "url": "https://notebook.google.com/notebook/d6c12cc0-b6b2-40b9-aaa8-45efdd2f1ee1"},
+ "bi-08": {"title": "Визуализация данных и BI 101 · 08 · Фильтры и переходы — практикум с ментором", "url": "https://notebook.google.com/notebook/c1736763-efb0-4bd4-afdf-6c1f1a7479aa"},
+ "bi-09": {"title": "Визуализация данных и BI 101 · 09 · Проектируем дашборд — практикум с ментором", "url": "https://notebook.google.com/notebook/18d83c38-44b6-4960-ace3-74d4da44dfcc"},
+ "bi-10": {"title": "Визуализация данных и BI 101 · 10 · Можно ли доверять отчёту — практикум с ментором", "url": "https://notebook.google.com/notebook/c4e79f02-7d52-478c-92ff-046f902e7ee1"},
+ "bi-11": {"title": "Визуализация данных и BI 101 · 11 · Жизнь отчёта после публикации — практикум с ментором", "url": "https://notebook.google.com/notebook/129ba26a-f847-4232-9306-86c34ff5d844"},
+ "bi-12": {"title": "Визуализация данных и BI 101 · 12 · Итоговый проект. Утро управляющего — практикум с ментором", "url": "https://notebook.google.com/notebook/713ebae1-0dde-404e-8ba2-a01674d42ea2"}
 }

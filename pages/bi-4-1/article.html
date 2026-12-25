@@ -1,0 +1,94 @@
+<p class="eyebrow">BI · Тема 04 · <b>Честное сравнение</b></p>
+<h1>Вчера, неделю назад или по&nbsp;плану</h1>
+<p class="lead">В&nbsp;воскресенье было 120 заказов, в&nbsp;понедельник 80. Достаточно ли падения на&nbsp;треть, чтобы убрать сотрудника из&nbsp;понедельничной смены?</p>
+<div class="meta-row"><span class="pill">≈ 21&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>У&nbsp;понедельника три соседа</h2>
+<p>Закончился понедельник, 15 июня. В&nbsp;вечерней записке у&nbsp;управляющего три числа. За&nbsp;день поступило на&nbsp;40 заказов меньше, чем вчера, на&nbsp;восемь больше, чем неделю назад, и&nbsp;на&nbsp;восемь меньше, чем ждали. Все три строки описывают один магазин и&nbsp;одни 80 заказов.</p>
+<div class="scene" id="scene" aria-label="Вчера, неделю назад или по плану"></div>
+<p class="scene-hint">Понедельник 15 июня остаётся на&nbsp;месте. Следите за&nbsp;соседней строкой и&nbsp;за&nbsp;тем, сколько часов магазин принимал заказы.</p>
+<p>В&nbsp;этой главе начнём новый условный пример учебной сети. Пункт «Берег» принимает заказы только в&nbsp;часы работы. Считаем каждое оформление один раз в&nbsp;день поступления, независимо от&nbsp;последующей оплаты. На&nbsp;этот раз речь о&nbsp;нагрузке сотрудников. Отменённый позже заказ тоже требовал их времени.</p>
+<p>Каждому вопросу нужна своя <span class="term" tabindex="0" data-g="t1">база сравнения</span>. Если диспетчер разбирает, сколько заявок перешло из&nbsp;вчерашней очереди, пригодятся соседние дни и&nbsp;остаток очереди. Если составляет расписание на&nbsp;следующий понедельник, ему полезнее знать историю понедельников. Для&nbsp;проверки запланированной нагрузки сравним результат с&nbsp;планом.</p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Почему стало на&nbsp;сорок меньше</h2>
+<p>С&nbsp;понедельника по&nbsp;субботу «Берег» открыт с&nbsp;08:00 до&nbsp;16:00. В&nbsp;воскресенье пункт принимает заказы до&nbsp;20:00. Обеденного перерыва нет. В&nbsp;таблице приведены также утренние заказы до&nbsp;полудня. Они уже вошли в&nbsp;дневные суммы.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Дата или ориентир</th><th>До&nbsp;12:00</th><th>За&nbsp;день</th><th>Часов за&nbsp;день</th></tr>
+<tr><td>Пн, 8 июня</td><td>24</td><td>72</td><td>8</td></tr>
+<tr><td>Вс, 14 июня</td><td>36</td><td>120</td><td>12</td></tr>
+<tr><td>Пн, 15 июня</td><td>28</td><td>80</td><td>8</td></tr>
+<tr><td>План на&nbsp;15 июня</td><td>32</td><td>88</td><td>8</td></tr>
+</table></div>
+<p>Разница с&nbsp;воскресеньем равна 80 − 120 = −40. Делим на&nbsp;воскресные 120 и&nbsp;получаем снижение на&nbsp;треть. С&nbsp;прошлым понедельником результат иной. Тогда было 72 заказа. Прибавка восьми к&nbsp;72 равна примерно 11,1%. Если считать отклонение от&nbsp;плана, те же восемь заказов теперь составляют недобор около 9,1% от&nbsp;88.</p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>До&nbsp;полудня и&nbsp;до&nbsp;закрытия</h2>
+<p>Перенесёмся в&nbsp;полдень понедельника. Зададим <span class="term" tabindex="0" data-g="t2">отсечение</span> ровно в&nbsp;12:00. Заказ, принятый в&nbsp;этот момент, войдёт в&nbsp;следующую часть дня. Для&nbsp;остальных дат тоже берём только первые четыре часа. Иначе вся вторая половина вчерашней смены окажется в&nbsp;сравнении с&nbsp;ещё пустыми часами сегодняшней. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>До&nbsp;полудня число заказов выросло с&nbsp;24 в&nbsp;прошлый понедельник до&nbsp;28 в&nbsp;текущий. Против утреннего плана не&nbsp;хватает четырёх. Делить дневной план пополам было бы ошибкой. Для&nbsp;утра менеджер отдельно записал 32 заказа, хотя половина от&nbsp;88 равна 44.</p>
+<h3 class="sub-h">Сколько приходится на&nbsp;час</h3>
+<p>За&nbsp;полное воскресенье и&nbsp;полный понедельник <span class="term" tabindex="0" data-g="t3">интенсивность</span> одна и&nbsp;та же. Делим 120 на&nbsp;12 и&nbsp;80 на&nbsp;восемь. Получается по&nbsp;десять заказов за&nbsp;час. Утром поток различался. До&nbsp;полудня в&nbsp;воскресенье было девять заказов за&nbsp;час, в&nbsp;понедельник семь. По&nbsp;среднему за&nbsp;день этого уже не&nbsp;видно.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Как сравнить незавершённый месяц</h2>
+<p>К&nbsp;полудню 15 июня в&nbsp;месячной сводке доступны две полные недели и&nbsp;часть текущего дня. Для&nbsp;отчёта о&nbsp;закрытых днях зафиксируем начало 15 июня и&nbsp;возьмём 1–14 июня включительно. Такой же отрезок мая тоже содержит 14 дней. В&nbsp;каждом окне два понедельника, два вторника и&nbsp;по&nbsp;два остальных дня недели.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Период</th><th>Заказы</th></tr>
+<tr><td>1–7 мая</td><td>490</td></tr>
+<tr><td>8–14 мая</td><td>490</td></tr>
+<tr><td>15–31 мая</td><td>1&nbsp;275</td></tr>
+<tr><td>1–7 июня</td><td>490</td></tr>
+<tr><td>8–14 июня</td><td>560</td></tr>
+</table></div>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>В&nbsp;мае за&nbsp;первые две недели принято 980 заказов. В&nbsp;июне за&nbsp;тот же по&nbsp;длине отрезок набралось 1&nbsp;050. Прибавка равна 70, или около 7,14%. Если взять все 31 сутки мая, получим 2&nbsp;255 заказов и&nbsp;сделаем противоположный вывод. В&nbsp;майском итоге окажутся лишние семнадцать дней.</p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Когда одинаковой длины мало</h2>
+<p>Даже окна по&nbsp;14 дней могут различаться праздниками и&nbsp;внеплановыми закрытиями. Поэтому проверьте фактические часы работы. В&nbsp;этом примере пункт открывался по&nbsp;расписанию, каждый сравниваемый отрезок содержит 120&nbsp;часов. При&nbsp;разной длине смен делите общее количество заказов на&nbsp;общее число часов. Простое среднее дневных интенсивностей дало бы восьмичасовой и&nbsp;двенадцатичасовой смене одинаковый вес. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+<p>Если подозреваете <span class="term" tabindex="0" data-g="t4">календарный эффект</span>, уточните состав периода в&nbsp;подписи. Для&nbsp;решения о&nbsp;персонале понадобятся и&nbsp;сведения о&nbsp;времени обработки заказа. Даже при&nbsp;одинаковом количестве заявок за&nbsp;час покупатели могут ждать дольше, если заказы стали сложнее. Одного понедельника мало для&nbsp;пересмотра постоянного расписания.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Проверка на&nbsp;четырёх строках</h2>
+<p>В&nbsp;<code class="bi-mono">days.csv</code> столбцы <code class="bi-mono">morning</code> и&nbsp;<code class="bi-mono">full</code> содержат заказы за&nbsp;утро и&nbsp;полный день, <code class="bi-mono">hours</code> показывает продолжительность всей смены. Код по&nbsp;очереди ставит рядом с&nbsp;понедельником три базы. Выберите строку для&nbsp;управленческого вопроса до&nbsp;чтения знака разницы.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Столбец разницы в&nbsp;расчёте всегда устроен одинаково. Из&nbsp;значения за&nbsp;15 июня вычитаем ориентир. Для&nbsp;процентов делим именно на&nbsp;ориентир. Если бы он был нулевым, сохранили бы разность в&nbsp;заказах и&nbsp;оставили процент без значения.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Восстановите письмо на&nbsp;начало 8 июня по&nbsp;завершённым дням с&nbsp;начала месяца. Замените сравнение с&nbsp;полным маем на&nbsp;одинаковые по&nbsp;длине начальные окна. Назовите обе даты отсечения, число дней, суммы, изменение и&nbsp;одно ограничение.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>Берём 1–7 мая до&nbsp;00:00 8 мая и&nbsp;1–7 июня до&nbsp;00:00 8 июня. В&nbsp;каждом окне семь дней и&nbsp;490 заказов. Изменение нулевое. Совпадение недельной суммы ничего не&nbsp;говорит об&nbsp;очередях внутри дня.</div><pre><code>Месяц 5 дней 7 заказов 490
+Месяц 6 дней 7 заказов 490
+Изменение 0</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Честное сравнение» <span class="nlm-state"></span></p>
+<ol class="nlm-steps">
+  <li>Откройте блокнот <span class="nlm-open"></span>.</li>
+  <li>Задайте свой вопрос или скопируйте в&nbsp;чат один из&nbsp;запросов ниже.</li>
+  <li>Нажмите на&nbsp;номер источника в&nbsp;ответе и&nbsp;сверьте объяснение с&nbsp;текстом урока.</li>
+</ol>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework" target="_blank" rel="noopener">Government Data Quality Framework</a>. Полнота, согласованность и&nbsp;своевременность данных</li>
+<li id="src-2"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/" target="_blank" rel="noopener">Kimball Group. Additive, Semi-Additive, and Non-Additive Facts</a>. Почему для&nbsp;расчёта общей доли нужны её исходные составляющие</li>
+</ol></section>

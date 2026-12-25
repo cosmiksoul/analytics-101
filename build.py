@@ -133,6 +133,9 @@ def build(pid):
     css = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('base.css', 'extra.css'))
     if (d / 'page.css').exists():
         css += '\n/* ===== Стили страницы ===== */\n' + (d / 'page.css').read_text(encoding='utf-8')
+    if block['key'] == 'bi' and 'BICharts.' in page_js:
+        css += '\n' + (ROOT / 'engine' / 'bi-charts.css').read_text(encoding='utf-8')
+        page_js = (ROOT / 'engine' / 'bi-charts.js').read_text(encoding='utf-8') + '\n' + page_js
     if block['key'] == 'ai' and 'AIPlots.' in page_js:
         css += '\n' + (ROOT / 'engine' / 'ai-diagrams.css').read_text(encoding='utf-8')
         page_js = (ROOT / 'engine' / 'ai-diagrams.js').read_text(encoding='utf-8') + '\n' + page_js

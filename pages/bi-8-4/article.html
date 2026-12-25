@@ -1,0 +1,82 @@
+<p class="eyebrow">BI · Тема 08 · <b>Фильтры и&nbsp;переходы</b> · На выбор</p>
+<h1>Параметр сценария и&nbsp;реальные данные</h1>
+<p class="lead">Перед следующей ярмаркой управляющий обсуждает скидку 10% на&nbsp;крупные заказы. Сколько стоила бы такая акция при&nbsp;прежних покупках? Сохраните рядом сумму, которую люди действительно заплатили.</p>
+<div class="meta-row"><span class="pill">≈ 19&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Две суммы для&nbsp;одной корзины</h2>
+<p>На&nbsp;апрельской ярмарке покупатель заплатил за&nbsp;кофе 1&nbsp;000&nbsp;₽. Управляющий пробует новое правило. При&nbsp;сумме от&nbsp;тысячи включительно весь заказ станет дешевле на&nbsp;10%. Если бы корзина осталась прежней, этот покупатель отдал бы 900&nbsp;₽. В&nbsp;журнале кассы по-прежнему стоит тысяча.</p>
+<div class="scene" id="scene" aria-label="Параметр сценария и реальные данные"></div>
+<p class="scene-hint">Посмотрите на&nbsp;два чека ровно по&nbsp;1&nbsp;000&nbsp;₽. Когда порог пересечёт эту отметку, изменятся сразу две строки.</p>
+<p>Назовём сумму для&nbsp;допуска к&nbsp;скидке <span class="term" tabindex="0" data-g="t1">параметром</span>. Он подставляется в&nbsp;формулу при&nbsp;каждом пересчёте. Выбор покупателей действует иначе. Если оставить только тех, кто купил впервые, из&nbsp;обеих сумм исчезнут повторные покупки. Читателю нужно отличать изменение состава заказов от&nbsp;пересчёта тех же корзин по&nbsp;новым правилам. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+<p>Заголовок второй суммы начнём со&nbsp;слов «При&nbsp;прежних корзинах». Этот <span class="term" tabindex="0" data-g="t2">сценарий</span> отвечает на&nbsp;узкий вопрос о&nbsp;стоимости скидок. Прогноз на&nbsp;будущую ярмарку потребовал бы ещё предположений о&nbsp;том, сколько человек придёт и&nbsp;какие товары они выберут.</p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Кому полагалась бы скидка</h2>
+<p>Возьмём те же восемь условных заказов за&nbsp;16–17 апреля. Все оплачены на&nbsp;начало 18 апреля по&nbsp;Минску. Скидок тогда не&nbsp;было. Теперь используем дополнительную отметку на&nbsp;момент покупки. «Новый» означает первую покупку в&nbsp;сети, «повторный»&nbsp;— у&nbsp;покупателя уже были заказы.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Группа</th><th>Номер и&nbsp;сумма заказа в&nbsp;рублях</th><th>Всего, ₽</th></tr>
+<tr><td>Новые</td><td>81&nbsp;— 600, 84&nbsp;— 500, 86&nbsp;— 1&nbsp;000, 88&nbsp;— 500</td><td>2&nbsp;600</td></tr>
+<tr><td>Повторные</td><td>82&nbsp;— 400, 83&nbsp;— 1&nbsp;000, 85&nbsp;— 1&nbsp;500, 87&nbsp;— 500</td><td>3&nbsp;400</td></tr>
+</table></div>
+<p><span class="term" tabindex="0" data-g="t3">Порог</span> проверяем на&nbsp;каждом чеке до&nbsp;скидки. Два чека по&nbsp;500&nbsp;₽ сами по&nbsp;себе не&nbsp;дадут права на&nbsp;скидку от&nbsp;тысячи. Скидка распространяется на&nbsp;всю сумму подходящего заказа. Если бы она касалась только превышения, то у&nbsp;чека на&nbsp;1&nbsp;500&nbsp;₽ экономия составила бы всего 50&nbsp;₽ вместо 150&nbsp;₽.</p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Подвинем границу на&nbsp;рубль</h2>
+<p>Оставьте все заказы и&nbsp;начните с&nbsp;тысячи. Отметьте покупки на&nbsp;границе и&nbsp;выше. Затем увеличьте порог всего на&nbsp;рубль. Попробуйте заранее определить, на&nbsp;сколько изменится сумма к&nbsp;оплате, если никто не&nbsp;поменяет корзину.</p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>При&nbsp;тысяче скидки по&nbsp;№&nbsp;83, 85 и&nbsp;86 равны 100, 150 и&nbsp;100&nbsp;₽. От&nbsp;6&nbsp;000&nbsp;₽ остаётся 5&nbsp;650&nbsp;₽. При&nbsp;1&nbsp;001&nbsp;₽ подходит только №&nbsp;85. Получается 5&nbsp;850&nbsp;₽. На&nbsp;старых чеках хорошо видна <span class="term" tabindex="0" data-g="t4">чувствительность</span> расчёта к&nbsp;границе. Между 1&nbsp;001 и&nbsp;1&nbsp;500&nbsp;₽ нет других сумм, поэтому в&nbsp;этом интервале расчёт не&nbsp;изменится.</p>
+<p>Оставьте только новых покупателей. При&nbsp;тысяче их сумма уменьшается с&nbsp;2&nbsp;600 до&nbsp;2&nbsp;500&nbsp;₽. Смена группы меняет и&nbsp;фактическую сумму. Нажмите «Сбросить» и&nbsp;сверьтесь с&nbsp;исходными 6&nbsp;000&nbsp;₽.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Если покупатель добавит товар</h2>
+<p>У&nbsp;заказа №&nbsp;81 до&nbsp;тысячи не&nbsp;хватает 400&nbsp;₽. Допустим, покупатель заметил акцию и&nbsp;взял ещё пачку чая. Для&nbsp;второго опыта зафиксируем порог в&nbsp;тысячу и&nbsp;изменим только одну корзину. Семь остальных заказов сохраним. Цена дополнительного товара здесь тоже условна.</p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>При&nbsp;добавке ровно на&nbsp;400&nbsp;₽ покупатель отдаст 900&nbsp;₽ за&nbsp;всю корзину, на&nbsp;300&nbsp;₽ больше факта. В&nbsp;сети получится 5&nbsp;950&nbsp;₽. Дополнительная продажа почти возместила скидки по&nbsp;трём крупным чекам. При&nbsp;добавке на&nbsp;500&nbsp;₽ этот же расчёт даст 6&nbsp;040&nbsp;₽. Даже знак разницы зависит от&nbsp;предположения о&nbsp;поведении одного человека.</p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Что можно обещать управляющему</h2>
+<p>Покажите на&nbsp;экране условия рядом с&nbsp;расчётом. Если начальник сохранил картинку без переключателя, ему всё равно должны быть видны группа покупателей, размер скидки и&nbsp;порог. Отдельно укажите, меняли ли состав корзин. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+<p>Наблюдений о&nbsp;реакции на&nbsp;эту акцию у&nbsp;магазина пока нет. Для&nbsp;проверки понадобятся результаты сопоставимых групп с&nbsp;разными условиями предложения. Прибыль тоже остаётся неизвестной. Дополнительный чай пришлось закупить, и&nbsp;один рост поступлений ещё ничего не&nbsp;говорит об&nbsp;окупаемости.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Как перепроверить порог</h2>
+<p>В&nbsp;<code class="bi-mono">orders.csv</code> найдите строки с&nbsp;<code class="bi-mono">amount</code> от&nbsp;тысячи включительно. Сложите их и&nbsp;разделите на&nbsp;десять. Для&nbsp;нашего набора все цены кратны десяти рублям, поэтому результат целый. В&nbsp;коде скидка считается отдельно для&nbsp;каждого заказа.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Знак <code class="bi-mono">&gt;=</code> оставляет оба граничных чека. Целочисленное деление на&nbsp;десять подходит для&nbsp;учебных цен. Когда в&nbsp;заказах появятся копейки, придётся узнать у&nbsp;кассы точное правило округления и&nbsp;повторить его на&nbsp;том же уровне.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Оставьте повторные покупки и&nbsp;установите порог 500&nbsp;₽. Подпишите итог кассы и&nbsp;расчёт при&nbsp;тех же корзинах. Что изменится при&nbsp;переходе к&nbsp;1&nbsp;001&nbsp;₽? Объясните, почему это не&nbsp;прогноз.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>Повторные покупки 16–17 апреля принесли 3&nbsp;400&nbsp;₽. При&nbsp;прежних корзинах и&nbsp;скидке 10% от&nbsp;500&nbsp;₽ вышло бы 3&nbsp;100&nbsp;₽. Подходят №&nbsp;83, 85 и&nbsp;87. При&nbsp;пороге 1&nbsp;001&nbsp;₽ останется скидка 150&nbsp;₽ по&nbsp;№&nbsp;85, расчёт вырастет до&nbsp;3&nbsp;250&nbsp;₽. Реакцию покупателей мы не&nbsp;наблюдали.</div><pre><code>500 Факт 3400 Сценарий 3100 Скидки 300
+1001 Факт 3400 Сценарий 3250 Скидки 150</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Фильтры и&nbsp;переходы» <span class="nlm-state"></span></p>
+<ol class="nlm-steps">
+  <li>Откройте блокнот <span class="nlm-open"></span>.</li>
+  <li>Задайте свой вопрос или скопируйте в&nbsp;чат один из&nbsp;запросов ниже.</li>
+  <li>Нажмите на&nbsp;номер источника в&nbsp;ответе и&nbsp;сверьте объяснение с&nbsp;текстом урока.</li>
+</ol>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-what-if" target="_blank" rel="noopener">Microsoft Learn. Параметры сценария</a>. Пример пересчёта суммы со&nbsp;скидкой при&nbsp;изменении значения в&nbsp;формуле</li>
+<li id="src-2"><a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-building-and-managing-dashboards/" target="_blank" rel="noopener">UK Analysis Function. Создание и сопровождение дашбордов</a>. Выбор формата, работа с&nbsp;читателями и&nbsp;проверка отчёта</li>
+</ol></section>

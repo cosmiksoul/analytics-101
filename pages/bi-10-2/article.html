@@ -1,0 +1,88 @@
+<p class="eyebrow">BI · Тема 10 · <b>Можно ли доверять отчёту</b></p>
+<h1>Что означает «обновлено сегодня»</h1>
+<p class="lead">В&nbsp;девять утра на&nbsp;экране появилась отметка «Обновлено сегодня». Управляющий собирается обсуждать вчерашние продажи. Почему последний полный день в&nbsp;отчёте всё ещё позавчера?</p>
+<div class="meta-row"><span class="pill">≈ 21&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Четыре отметки на&nbsp;часах</h2>
+<p>Заказ №&nbsp;206 оформили на&nbsp;Юге 15 июня в&nbsp;21:40. Файл с&nbsp;ним поступил только в&nbsp;09:10 следующего утра. К&nbsp;этому часу утренний отчёт уже успел пройти один расчёт, и&nbsp;управляющий уже открыл страницу. К&nbsp;какому моменту привязано слово «обновлено»?</p>
+<div class="scene" id="scene" aria-label="Что означает «обновлено сегодня»"></div>
+<p class="scene-hint">Обратите внимание на&nbsp;промежуток между получением южного файла и&nbsp;следующим расчётом. Знает ли экран о&nbsp;новых заказах?</p>
+<p>Для&nbsp;продажи нужно знать <span class="term" tabindex="0" data-g="t1">время события</span>. Для&nbsp;восстановления того, что видел управляющий, пригодится <span class="term" tabindex="0" data-g="t2">время поступления</span>. Далее в&nbsp;журнале стоят окончание расчёта и&nbsp;открытие страницы. Последнее легко меняется при&nbsp;каждом визите, даже когда цифры остаются прежними.</p>
+<p>Поэтому <span class="term" tabindex="0" data-g="t3">свежесть</span> отчёта оценивают с&nbsp;учётом задачи. К&nbsp;девяти утра управляющий ждёт проверенные результаты за&nbsp;предыдущий день. Без одного из&nbsp;двух магазинов сравнение опоздало, сколько бы раз ни открывали страницу. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Сколько файлов мы ждём</h2>
+<p>Это условная сеть из&nbsp;предыдущего урока. Вернёмся на&nbsp;час раньше сверенной версии и&nbsp;добавим новый журнал поставок. Весь пример идёт по&nbsp;минскому времени 16 июня 2026 года. За&nbsp;14 июня получены и&nbsp;проверены обе точки, Север на&nbsp;400&nbsp;₽ и&nbsp;Юг на&nbsp;600&nbsp;₽.</p>
+<div class="tbl bi-data"><table>
+<tr><th>Продажи за&nbsp;15 июня</th><th>Заказы</th><th>Сумма, ₽</th><th>Файл получен 16 июня</th></tr>
+<tr><td>Север</td><td>203 и&nbsp;205</td><td>1&nbsp;200</td><td>07:30</td></tr>
+<tr><td>Юг</td><td>204 и&nbsp;206</td><td>800</td><td>09:10</td></tr>
+</table></div>
+<p>Для&nbsp;каждой точки ожидаем отдельный файл за&nbsp;день. Даже если заказов нет, магазин присылает подтверждение нулевых продаж. В&nbsp;примере все полученные файлы проходят проверку. Расчёты выполняются в&nbsp;08:40, 09:30 и&nbsp;10:00. Условимся, что они мгновенные и&nbsp;включают всё полученное к&nbsp;указанной минуте.</p>
+<p><span class="term" tabindex="0" data-g="t4">Полный день</span> появится на&nbsp;экране, только когда <span class="term" tabindex="0" data-g="t5">пересчёт</span> учтёт оба магазина. Сам факт доставки второй части ещё не&nbsp;меняет готовый результат. На&nbsp;странице остаётся последняя рассчитанная версия. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Что видит управляющий в&nbsp;09:20</h2>
+<p>В&nbsp;первом опыте передвиньте поступление Юга относительно расчётов. Потом измените только момент открытия. Назовите отдельно число полученных файлов и&nbsp;число файлов, которые вошли в&nbsp;показанную сумму.</p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>Пусть Юг присылает файл в&nbsp;09:10. В&nbsp;09:00 доступен один файл и&nbsp;в&nbsp;расчёте тоже один. В&nbsp;09:20 в&nbsp;хранилище уже оба, а&nbsp;экран пока знает только о&nbsp;Севере. В&nbsp;09:35 после второго расчёта обе точки наконец входят в&nbsp;результат. Теперь можно заменить отметку «Полностью по&nbsp;14 июня» на&nbsp;«Полностью по&nbsp;15 июня».</p>
+<p>Нельзя просто прибавлять 800&nbsp;₽ к&nbsp;каждому следующему утреннему отчёту. Версия в&nbsp;09:30 содержит и&nbsp;прежние 1&nbsp;200&nbsp;₽, и&nbsp;новые 800&nbsp;₽. Для&nbsp;одного дня старая версия уступает место новой. Сложение версий учло бы Север дважды.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Как сообщить о&nbsp;задержке</h2>
+<p>Для&nbsp;встречи оставим на&nbsp;первом месте последний полный день. Дежурному отдельно покажем сумму уже обработанных заказов и&nbsp;недостающий магазин. Он поймёт, за&nbsp;каким файлом следить. Если загрузка завершена, сообщение должно смениться, даже если проверенный итог ещё не&nbsp;готов. <a class="ref" href="#src-3" data-ref="src-3">3</a></p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>Сравните сообщения в&nbsp;09:00 и&nbsp;09:20. В&nbsp;первом случае нужно дождаться Юга. Во&nbsp;втором повторно просить файл уже незачем. Нужен следующий расчёт и&nbsp;контроль его результата. Отметьте время следующей проверки. Не&nbsp;обещайте, что задержка точно закончится к&nbsp;этой минуте.</p>
+<div class="callout"><p><b>Сообщение для&nbsp;встречи.</b> На&nbsp;09:20 полностью проверено 14 июня, сумма за&nbsp;этот день 1&nbsp;000&nbsp;₽. За&nbsp;15 июня оба файла получены. В&nbsp;расчёт 08:40 вошёл только Север. Сравнение точек отложено до&nbsp;проверки расчёта в&nbsp;09:30.</p></div>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Как убедиться, что отчёт восстановился</h2>
+<p>Проверьте по&nbsp;очереди дату в&nbsp;заголовке, обе точки, номера и&nbsp;сумму. После 09:30 должны появиться четыре заказа на&nbsp;2&nbsp;000&nbsp;₽. Убедитесь, что предупреждение о&nbsp;пропуске исчезло и&nbsp;соседний день сохранил свои 1&nbsp;000&nbsp;₽.</p>
+<p>Эта полнота касается оговорённой поставки. Завтрашняя отмена всё ещё может изменить историю оплаченных заказов. Если файлы иногда приходят повреждёнными или дважды, простого счёта «получено два» мало. Сверяйте названия точек, даты и&nbsp;состав записей, как при&nbsp;обычной сверке.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Повторите утренние версии</h2>
+<p>В&nbsp;<code class="bi-mono">arrivals.csv</code> указаны минуты поступления в&nbsp;записи с&nbsp;часами и&nbsp;минутами. Все отметки относятся к&nbsp;одному дню, часы всегда записаны двумя цифрами. Поэтому их можно сопоставить по&nbsp;порядку строковых значений. Для&nbsp;каждого открытия возьмём последний уже прошедший расчёт.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Переменная <code class="bi-mono">ready</code> учитывает файлы к&nbsp;моменту просмотра, <code class="bi-mono">used</code>&nbsp;— к&nbsp;расчёту. Сравните их длину в&nbsp;09:20. Для&nbsp;журнала нескольких суток к&nbsp;каждой отметке понадобятся ещё полная дата и&nbsp;согласованная часовая зона.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Передвиньте поступление Юга на&nbsp;09:40. Напишите короткое предупреждение на&nbsp;09:35 с&nbsp;последним полным днём и&nbsp;следующим сроком проверки. В&nbsp;10:05 проверьте восстановление, назовите сумму и&nbsp;номера заказов за&nbsp;15 июня.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>В&nbsp;09:35 полностью проверено 14 июня на&nbsp;1&nbsp;000&nbsp;₽. За&nbsp;15 июня в&nbsp;расчёте 09:30 один Север на&nbsp;1&nbsp;200&nbsp;₽. Ждём Юг, сравнение отложено. Следующая проверка в&nbsp;10:00. В&nbsp;10:05 видны обе точки, №&nbsp;203, 204, 205, 206 на&nbsp;2&nbsp;000&nbsp;₽. Можно показать 15 июня как полный день и&nbsp;снять предупреждение.</div><pre><code>09:00 Расчёт 08:40 Есть 1 Вошло 1 За 15-е 1200 Полный день 14
+09:20 Расчёт 08:40 Есть 1 Вошло 1 За 15-е 1200 Полный день 14
+09:35 Расчёт 09:30 Есть 1 Вошло 1 За 15-е 1200 Полный день 14
+10:05 Расчёт 10:00 Есть 2 Вошло 2 За 15-е 2000 Полный день 15
+Заказы последней версии [&#x27;203&#x27;, &#x27;204&#x27;, &#x27;205&#x27;, &#x27;206&#x27;]</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Можно ли доверять отчёту» <span class="nlm-state"></span></p>
+<ol class="nlm-steps">
+  <li>Откройте блокнот <span class="nlm-open"></span>.</li>
+  <li>Задайте свой вопрос или скопируйте в&nbsp;чат один из&nbsp;запросов ниже.</li>
+  <li>Нажмите на&nbsp;номер источника в&nbsp;ответе и&nbsp;сверьте объяснение с&nbsp;текстом урока.</li>
+</ol>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework" target="_blank" rel="noopener">Government Data Quality Framework</a>. Полнота, согласованность и&nbsp;своевременность данных</li>
+<li id="src-2"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/periodic-snapshot-fact-table/" target="_blank" rel="noopener">Kimball Group. Periodic Snapshot Fact Tables</a>. Как определить, что именно описывает строка периодического снимка</li>
+<li id="src-3"><a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-building-and-managing-dashboards/" target="_blank" rel="noopener">UK Analysis Function. Создание и сопровождение дашбордов</a>. Выбор формата, работа с&nbsp;читателями и&nbsp;проверка отчёта</li>
+</ol></section>

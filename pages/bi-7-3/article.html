@@ -1,0 +1,92 @@
+<p class="eyebrow">BI · Тема 07 · <b>Как договориться о&nbsp;показателях</b></p>
+<h1>Вычисление в&nbsp;строке и&nbsp;в&nbsp;группе</h1>
+<p class="lead">По&nbsp;условиям акции покупатель получает 10% скидки за&nbsp;чек от&nbsp;1&nbsp;000&nbsp;₽. Три аналитика посчитали расходы на&nbsp;акцию и&nbsp;получили 0, 220 и&nbsp;310&nbsp;₽. Как восстановить порядок действий каждого?</p>
+<div class="meta-row"><span class="pill">≈ 24&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Две строки по&nbsp;шестьсот</h2>
+<p>Покупатель подходит к&nbsp;кассе с&nbsp;товарами на&nbsp;1&nbsp;200&nbsp;₽. Кассир проводит две позиции по&nbsp;600&nbsp;₽. Если проверить условие акции после каждого движения сканера отдельно, покупатель останется без скидки. А&nbsp;в&nbsp;объявлении над&nbsp;кассой крупно написано «от&nbsp;1&nbsp;000&nbsp;₽ за&nbsp;чек».</p>
+<div class="scene" id="scene" aria-label="Вычисление в строке и в группе"></div>
+<p class="scene-hint">Следите за&nbsp;№&nbsp;802. В&nbsp;какой момент покупки из&nbsp;соседнего чека помогают ему получить лишние 90&nbsp;₽?</p>
+<p>Проверим новую условную акцию на&nbsp;трёх корзинах из&nbsp;примера с&nbsp;июньскими заказами. Возьмём №&nbsp;801, №&nbsp;802 и&nbsp;№&nbsp;804 по&nbsp;их исходной стоимости. Для&nbsp;опыта добавим состав корзин и&nbsp;названия магазинов. Рассчитаем, сколько стоила бы скидка, если бы акция действовала на&nbsp;эти заказы. Исторические платежи в&nbsp;примере с&nbsp;кассиром останутся прежними.</p>
+<p>Скидка положена на&nbsp;всю стоимость подходящего чека. Тысяча рублей ровно даёт право на&nbsp;неё. Любые товары участвуют в&nbsp;акции, возвратов и&nbsp;других скидок нет. Все стоимости в&nbsp;этом наборе кратны десяти рублям, поэтому 10% всегда составляют целое число рублей.</p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Чему равна позиция</h2>
+<p>Сначала прочитайте две первые строки. В&nbsp;одной две единицы товара по&nbsp;300&nbsp;₽, в&nbsp;другой одна за&nbsp;600&nbsp;₽. У&nbsp;каждой позиции есть количество и&nbsp;цена. Найти стоимость этой части заказа можно сразу. Это <span class="term" tabindex="0" data-g="t1">вычисление в&nbsp;строке</span>. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+<div class="tbl bi-data"><table>
+<tr><th>Магазин</th><th>Заказ</th><th>Строка</th><th>Штук</th><th>Цена, ₽</th><th>Стоимость, ₽</th></tr>
+<tr><td>Север</td><td>801</td><td>1</td><td>2</td><td>300</td><td>600</td></tr>
+<tr><td>Север</td><td>801</td><td>2</td><td>1</td><td>600</td><td>600</td></tr>
+<tr><td>Север</td><td>802</td><td>1</td><td>1</td><td>900</td><td>900</td></tr>
+<tr><td>Юг</td><td>804</td><td>1</td><td>1</td><td>700</td><td>700</td></tr>
+<tr><td>Юг</td><td>804</td><td>2</td><td>1</td><td>300</td><td>300</td></tr>
+</table></div>
+<p>Для&nbsp;решения о&nbsp;скидке сведений одной позиции недостаточно. Потребуется <span class="term" tabindex="0" data-g="t2">группировка</span> по&nbsp;номеру заказа. Оба значения для&nbsp;№&nbsp;801 окажутся вместе и&nbsp;дадут 1&nbsp;200&nbsp;₽. №&nbsp;802 состоит из&nbsp;одной строки на&nbsp;900&nbsp;₽. В&nbsp;№&nbsp;804 сложим 700 и&nbsp;300&nbsp;₽, чтобы получить ровно 1&nbsp;000&nbsp;₽.</p>
+<p>Теперь к&nbsp;каждому из&nbsp;трёх чисел примените условие «больше или равно 1&nbsp;000». В&nbsp;двух подходящих заказах возьмите десятую часть суммы. Получаются 120, 0 и&nbsp;100&nbsp;₽. На&nbsp;все три заказа по&nbsp;акции пришлось бы 220&nbsp;₽.</p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Один порог на&nbsp;трёх уровнях</h2>
+<p>Как получить крайние ответы из&nbsp;начала урока? Попробуйте проверять порог то у&nbsp;каждой позиции, то у&nbsp;чека, то один раз у&nbsp;магазина. Меняйте только место проверки, сохранив размер скидки. Для&nbsp;начала возьмите все три покупки.</p>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>У&nbsp;каждой позиции стоимость меньше тысячи. Если применять правило отдельно, получим нулевую скидку везде. У&nbsp;Севера общий оборот 2&nbsp;100&nbsp;₽, у&nbsp;Юга 1&nbsp;000&nbsp;₽. Сравнение на&nbsp;уровне магазина даст право на&nbsp;скидку обеим точкам. Сумма 210 + 100 = 310&nbsp;₽.</p>
+<p>Найдите деньги, которых не&nbsp;было в&nbsp;правильной версии. На&nbsp;Севере №&nbsp;802 сам по&nbsp;себе даёт только 900&nbsp;₽. Когда объединили все покупки магазина, порог для&nbsp;него оказался преодолён за&nbsp;счёт соседнего заказа. Разница между 310 и&nbsp;220&nbsp;₽ в&nbsp;точности равна 10% от&nbsp;900&nbsp;₽.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Что должна делать итоговая строка</h2>
+<p>В&nbsp;отчёте <span class="term" tabindex="0" data-g="t3">мера</span> «Расходы на&nbsp;скидку» должна сначала вычислять право на&nbsp;скидку по&nbsp;каждому чеку. После этого сами скидки можно складывать по&nbsp;магазинам и&nbsp;по&nbsp;сети. <span class="term" tabindex="0" data-g="t4">Промежуточный итог</span> Севера равен 120&nbsp;₽. Разверните его до&nbsp;двух чеков, затем снова сверните. Сумма должна сохраниться.</p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p>Рассмотрите другой столбец отчёта, «Доля скидки в&nbsp;стоимости корзин». На&nbsp;Севере это 120 из&nbsp;2&nbsp;100&nbsp;₽, около 5,71%. На&nbsp;Юге 100 из&nbsp;1&nbsp;000&nbsp;₽, ровно 10%. Для&nbsp;сети разделите 220 на&nbsp;3&nbsp;100. Получится примерно 7,10%. Складывать проценты двух точек или брать их простое среднее здесь нельзя. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+<p>Так при&nbsp;одном переходе от&nbsp;магазинов к&nbsp;сети выполняются два разных действия. Рубли уже рассчитанных скидок складываются. Для&nbsp;общей доли нужны заново собранные числитель и&nbsp;знаменатель. Уточните в&nbsp;описании показателя, на&nbsp;каком уровне выполняется каждое действие.</p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Как поймать ошибку до&nbsp;запуска акции</h2>
+<p>Подберите <span class="term" tabindex="0" data-g="t5">контрольный пример</span>, в&nbsp;котором два порядка точно разойдутся. Две позиции по&nbsp;600&nbsp;₽ дают такую проверку. Добавьте чек на&nbsp;900&nbsp;₽ в&nbsp;том же магазине, чтобы обнаружить расчёт по&nbsp;обороту. Для&nbsp;проверки границы нужен ещё чек ровно на&nbsp;тысячу.</p>
+<p>Есть и&nbsp;полезное изменение исходных данных. Разбейте первую позицию №&nbsp;801 на&nbsp;две строки по&nbsp;300&nbsp;₽. Количество строк вырастет, сумма чека останется прежней. Если вместе с&nbsp;разбиением изменилась скидка, проверьте, где именно в&nbsp;формуле применяется условие.</p>
+<p>Когда покупатель возвращает одну позицию, сумма оставшихся товаров может стать ниже порога. Сохраняет ли он право на&nbsp;скидку? Ответ нужен от&nbsp;автора акции. Из&nbsp;условий для&nbsp;первоначальной покупки это не&nbsp;следует.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Проверка пяти строк</h2>
+<p>В&nbsp;<code class="bi-mono">promo.csv</code> каждая строка содержит магазин, номер заказа, номер позиции, количество и&nbsp;цену. Сначала соберём стоимость чеков в&nbsp;словаре. Второй проход запишет каждому чеку его скидку. Порядок исходных позиций значения не&nbsp;имеет.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Деление на&nbsp;десять без дробной части здесь допустимо из-за специально выбранных цен. Для&nbsp;реальной акции с&nbsp;копейками надо согласовать точность и&nbsp;момент округления. Проверка равенства порогу остаётся отдельной от&nbsp;этих решений.</p>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Увеличьте порог до&nbsp;1&nbsp;100&nbsp;₽. Дайте правильный ответ по&nbsp;чекам, магазинам и&nbsp;сети. Какую скидку ошибочно даст проверка оборота магазина? Сформулируйте тест, который обнаружит такую ошибку в&nbsp;итоговой строке.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>Только №&nbsp;801 преодолел 1&nbsp;100&nbsp;₽. Его скидка 120&nbsp;₽, у&nbsp;№&nbsp;802 и&nbsp;№&nbsp;804 ноль. Север даёт 120&nbsp;₽, Юг ноль, сеть 120&nbsp;₽. Проверка по&nbsp;обороту магазинов даст Северу 210&nbsp;₽ и&nbsp;Югу ноль. В&nbsp;тесте сравните свёрнутый Север с&nbsp;суммой 120 + 0 из&nbsp;двух чеков. Лишние 90&nbsp;₽ укажут на&nbsp;повторную проверку порога уже после объединения.</div><pre><code>Север 801 1200 120
+Север 802 900 0
+Юг 804 1000 0
+Скидки, ₽ 120
+Север по чекам 120 по магазину 210
+Юг по чекам 0 по магазину 0</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Как договориться о&nbsp;показателях» <span class="nlm-state"></span></p>
+<ol class="nlm-steps">
+  <li>Откройте блокнот <span class="nlm-open"></span>.</li>
+  <li>Задайте свой вопрос или скопируйте в&nbsp;чат один из&nbsp;запросов ниже.</li>
+  <li>Нажмите на&nbsp;номер источника в&nbsp;ответе и&nbsp;сверьте объяснение с&nbsp;текстом урока.</li>
+</ol>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/" target="_blank" rel="noopener">Kimball Group. Dimensional Modeling Techniques</a>. О&nbsp;фактах, измерениях, детализации и&nbsp;связях между таблицами</li>
+<li id="src-2"><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/" target="_blank" rel="noopener">Kimball Group. Additive, Semi-Additive, and Non-Additive Facts</a>. Почему для&nbsp;расчёта общей доли нужны её исходные составляющие</li>
+</ol></section>

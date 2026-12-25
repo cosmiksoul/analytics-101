@@ -1,0 +1,85 @@
+<p class="eyebrow">BI · Тема 12 · <b>Итоговый проект. Утро управляющего</b></p>
+<h1>Что решаем к&nbsp;восьми утра</h1>
+<p class="lead">До&nbsp;планёрки полчаса. Управляющий просит назвать магазин, в&nbsp;который ему стоит позвонить первым. Прежде чем рисовать график, проверьте, как он понимает слово «продажи».</p>
+<div class="meta-row"><span class="pill">≈ 28&nbsp;минут</span><span class="pill">анимация из&nbsp;8&nbsp;шагов</span><span class="pill">2&nbsp;интерактива и&nbsp;проект</span><span class="pill">проверка на&nbsp;Python</span><span class="pill">5&nbsp;вопросов</span></div>
+<section data-sec="idea" data-title="Идея">
+<h2 id="idea"><span class="sn">01</span>Письмо в&nbsp;половине восьмого</h2>
+<p>«К&nbsp;восьми скажите, в&nbsp;какой магазин звонить первым. Как прошло воскресенье по&nbsp;сравнению с&nbsp;прошлым? Хочу знать, на&nbsp;какую сумму покупатели ещё ждут оплаченные заказы. Если с&nbsp;файлом что-то не&nbsp;так, сразу предупредите». Сегодня понедельник, 25 мая 2026 года. Впереди три коротких этапа работы с&nbsp;этим письмом.</p>
+<div class="scene" id="scene" aria-label="Что решаем к восьми утра"></div>
+<p class="scene-hint">Попробуйте выбрать филиал до&nbsp;третьего шага. Затем проверьте, поменяется ли ответ, если одна из&nbsp;оплат уже отменена.</p>
+<p>Для&nbsp;проекта магазин подготовил отдельный учебный набор за&nbsp;четыре воскресенья мая. В&nbsp;нём нет частичных возвратов и&nbsp;выданных заказов. Время минское. Состояние всех записей известно на&nbsp;07:30 понедельника. В&nbsp;конце урока вы сохраните собственное описание задачи. По&nbsp;нему коллега сможет проверить готовый экран, даже если вы уйдёте с&nbsp;совещания раньше. <a class="ref" href="#src-1" data-ref="src-1">1</a></p>
+</section>
+<section data-sec="task" data-title="Задача">
+<h2 id="task"><span class="sn">02</span>Договоримся о&nbsp;первом звонке</h2>
+<p>Управляющий уточняет, что его интересуют заказы, оформленные за&nbsp;день, даже если деньги пришли позже. Звонить он будет туда, где сильнее всего сократилась сумма в&nbsp;рублях. Значит, наша <span class="term" tabindex="0" data-g="t1">база сравнения</span>&nbsp;— воскресенье 17 мая. Для&nbsp;24 мая и&nbsp;для&nbsp;17-го мы возьмём состояние заказов на&nbsp;одно и&nbsp;то же утро.</p>
+<p>Эти заказы успели прожить разное время. У&nbsp;более ранней группы было на&nbsp;неделю больше возможностей дождаться оплаты или отмены. Отчёт поможет выбрать, с&nbsp;какого филиала начать проверку. Для&nbsp;оценки работы смен при&nbsp;равных условиях пришлось бы восстановить для&nbsp;каждого воскресенья своё утро понедельника. Этой истории в&nbsp;первом файле нет.</p>
+</section>
+<section data-sec="method" data-title="Практикум">
+<h2 id="method"><span class="sn">03</span>Одна строка и&nbsp;три даты</h2>
+<p>В&nbsp;таблице <code class="bi-mono">base.csv</code> <span class="term" tabindex="0" data-g="t2">единица наблюдения</span>&nbsp;— заказ. У&nbsp;него есть номер, филиал, сумма, статус, день создания и&nbsp;день первой оплаты. Третья дата общая для&nbsp;файла. Заглянем в&nbsp;три строки, для&nbsp;которых выбор правила особенно существенен. <a class="ref" href="#src-2" data-ref="src-2">2</a></p>
+<div class="tbl bi-data"><table>
+<tr><th>Номер</th><th>Создан</th><th>Оплачен</th><th>Состояние</th><th>Рубли</th></tr>
+<tr><td>241</td><td>24 мая</td><td>25 мая</td><td>Оплачен</td><td>2&nbsp;000</td></tr>
+<tr><td>243</td><td>24 мая</td><td>24 мая</td><td>Отменён</td><td>3&nbsp;000</td></tr>
+<tr><td>247</td><td>24 мая</td><td>—</td><td>Ждёт оплаты</td><td>500</td></tr>
+</table></div>
+<div class="check" data-q="q1"></div>
+<div class="block wide bi-lab" data-w="lab"></div>
+<p>По&nbsp;письму управляющего заказ №&nbsp;241 добавит воскресенью две тысячи. Заказ №&nbsp;243 был оплачен, но&nbsp;его больше не&nbsp;ждут. №&nbsp;247 пока не&nbsp;оплачен. Второй и&nbsp;третий заказы останутся в&nbsp;числе оформленных, когда будем проверять долю оплат.</p>
+</section>
+<section data-sec="details" data-title="Нюансы">
+<h2 id="details"><span class="sn">04</span>Проверим себя на&nbsp;четырёх воскресеньях</h2>
+<p>В&nbsp;<code class="bi-mono">expected.csv</code> на&nbsp;каждый день приходится одна строка. Дежурный независимо выписал из&nbsp;журнала оформления, сколько заказов должны прислать филиалы. Сначала сгруппируйте файл заказов по&nbsp;дню создания. Соединять результат с&nbsp;журналом можно по&nbsp;этому дню. Если присоединить ожидаемое количество к&nbsp;каждой покупке и&nbsp;сложить, семь воскресных заказов превратятся в&nbsp;сорок девять.</p>
+<div class="block wide bi-lab" data-w="test"></div>
+<p><span class="term" tabindex="0" data-g="t3">Контрольный итог</span> за&nbsp;24 мая равен семи заказам. Сверяем его до&nbsp;отбора оплаченных строк. Проверьте также, что каждый номер встречается только раз. Даже эти две проверки вместе не&nbsp;заметят замены одного номера другим, поэтому для&nbsp;следующих поставок сохраним исходный список. <a class="ref" href="#src-3" data-ref="src-3">3</a></p>
+</section>
+<section data-sec="limits" data-title="Ограничения">
+<h2 id="limits"><span class="sn">05</span>Что зафиксировать до&nbsp;вёрстки</h2>
+<p>У&nbsp;«Парка» две действующие оплаты на&nbsp;две тысячи и&nbsp;одну тысячу. Неделю назад было пять тысяч. У&nbsp;«Реки» снижение меньше, а&nbsp;у&nbsp;«Сада» прирост. Предскажите общую сумму, сложив вклады филиалов. Запишите отдельно, с&nbsp;чем будете сравнивать долю после выбора «Парка».</p>
+<p>Сформулируйте правило на&nbsp;случай опоздания файла. В&nbsp;этом проекте при&nbsp;недостаче хотя бы одного заказа управляющий должен видеть время последней полной версии и&nbsp;предупреждение о&nbsp;задержке. Переход на&nbsp;новую версию разрешим только после сверки. Это решение пригодится в&nbsp;третьей части.</p>
+</section>
+<section data-sec="code" data-title="Код">
+<h2 id="code"><span class="sn">06</span>Передадим условия коллеге</h2>
+<p>Скрипт ниже проверяет число записей до&nbsp;фильтрации и&nbsp;считает суммы по&nbsp;дню создания. Статус <code class="bi-mono">paid</code> обозначает действующую оплату. Слово <code class="bi-mono">paid</code> в&nbsp;заголовке столбца с&nbsp;датой означает день первого платежа. У&nbsp;отменённого заказа эта дата сохраняется.</p>
+<div class="block wide" data-code="demo"></div>
+<p>Под&nbsp;примером есть бланк. Настройте правила, напишите, с&nbsp;чего начнёте проверку, и&nbsp;скачайте условия. Для&nbsp;общей сверки дальше используем вариант из&nbsp;письма. Если вы выбрали другое определение, сохраните его рядом и&nbsp;объясните, на&nbsp;какой вопрос оно отвечает.</p>
+<div class="block wide" data-w="project"></div>
+<h3 class="sub-h bi-prompt">Самостоятельная работа</h3>
+<p class="bi-assignment">Передайте описание двух таблиц, даты и&nbsp;правило остановки. Сравните 24 и&nbsp;17 мая по&nbsp;сумме действующих оплат, затем включите отмены. Укажите, кому позвонят в&nbsp;каждом варианте. Сохраните исходные условия.</p>
+<details class="bi-explain"><summary>Сверить своё решение</summary><div>По&nbsp;заказам на&nbsp;утро 25 мая, 07:30, сеть перешла с&nbsp;12&nbsp;000 на&nbsp;10&nbsp;000&nbsp;₽. Сначала проверяют «Парк» с&nbsp;потерей 2&nbsp;000&nbsp;₽. С&nbsp;отменами получим 13&nbsp;000&nbsp;₽ за&nbsp;24 мая, у&nbsp;«Парка» рост, остаётся звонить в&nbsp;«Реку». В&nbsp;файле заказов строка описывает покупку, в&nbsp;журнале&nbsp;— день. По&nbsp;дню сравниваем количество всех заказов. При&nbsp;недостаче сохраняем старую версию с&nbsp;предупреждением.</div><pre><code>(&#x27;paid&#x27;,) {&#x27;Парк&#x27;: -2000, &#x27;Река&#x27;: -500, &#x27;Сад&#x27;: 500}
+Первый звонок: Парк
+(&#x27;paid&#x27;, &#x27;void&#x27;) {&#x27;Парк&#x27;: 1000, &#x27;Река&#x27;: -500, &#x27;Сад&#x27;: 500}
+Первый звонок: Река</code></pre></details>
+</section>
+<section data-sec="check" data-title="Проверь себя">
+<h2 id="check"><span class="sn">07</span>Проверь себя</h2>
+<div class="check" data-q="q2"></div>
+<div class="check" data-q="q3"></div>
+<div class="check" data-q="q4"></div>
+<div class="check" data-q="q5"></div>
+</section>
+<section data-sec="glossary" data-title="Глоссарий">
+<h2 id="glossary"><span class="sn">08</span>Глоссарий</h2>
+<p>По ссылке под определением можно вернуться к первому упоминанию термина в уроке.</p>
+<dl class="gloss wide" id="gloss"></dl>
+</section>
+<section data-sec="materials" data-title="Материалы">
+<h2 id="materials"><span class="sn">09</span>Материалы и&nbsp;работа с&nbsp;ИИ</h2>
+<p>Для&nbsp;всех заданий достаточно браузера. Чтобы повторить расчёт на&nbsp;Python, распакуйте архив и&nbsp;откройте терминал в&nbsp;папке с&nbsp;файлами. Хватит стандартной библиотеки Python. Запустите <code class="bi-mono">python example.py</code>. Условия задания и&nbsp;файлы для&nbsp;проверки лежат рядом.</p>
+<div class="matlist wide" id="mat"></div>
+<h3 class="sub-h" id="nlm">Блокнот темы в&nbsp;NotebookLM</h3>
+<p>Для темы «Итоговый проект. Утро управляющего» <span class="nlm-state"></span></p>
+<ol class="nlm-steps">
+  <li>Откройте блокнот <span class="nlm-open"></span>.</li>
+  <li>Задайте свой вопрос или скопируйте в&nbsp;чат один из&nbsp;запросов ниже.</li>
+  <li>Нажмите на&nbsp;номер источника в&nbsp;ответе и&nbsp;сверьте объяснение с&nbsp;текстом урока.</li>
+</ol>
+<div class="prompts wide" id="prompts"></div>
+</section>
+<section class="sources" data-sec="sources" data-title="Источники">
+<h2 id="sources">Источники</h2>
+<ol>
+<li id="src-1"><a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-building-and-managing-dashboards/" target="_blank" rel="noopener">UK Analysis Function. Создание и сопровождение дашбордов</a>. Выбор формата, работа с&nbsp;читателями и&nbsp;проверка отчёта</li>
+<li id="src-2"><a href="https://cosmiksoul.github.io/analytics-101/de-15-1-sales-contract.html" target="_blank" rel="noopener">Учебный магазин. Как собирается витрина продаж</a>. Правило отбора заказов и&nbsp;отмен. Повторять модуль DE для&nbsp;работы с&nbsp;таблицей не&nbsp;требуется</li>
+<li id="src-3"><a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework" target="_blank" rel="noopener">Government Data Quality Framework</a>. Полнота, согласованность и&nbsp;своевременность данных</li>
+</ol></section>
