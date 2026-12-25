@@ -146,7 +146,8 @@
       $('sampleLink').hidden = !!section;
       if (target) {
         const label = target.closest('.subject').dataset.label;
-        const file = labels.get(target).file;
+        const path = typeof last.path === 'string' && Object.hasOwn(window.A101.studyStages, last.path) ? last.path : '';
+        const file = labels.get(target).file + (path ? '?path=' + path : '');
         $('restart').href = file;
         resume.href = file + (section ? '#' + section : '');
         resume.textContent = 'Продолжить · ' + label + ' ' + target.querySelector('.lesson-num').textContent

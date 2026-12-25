@@ -14,9 +14,11 @@ import os
 import re
 import sys
 from pathlib import Path
+from tools.learning_paths import compile_paths
 
 ROOT = Path(__file__).parent
 COURSE = json.loads((ROOT / 'engine' / 'course.json').read_text(encoding='utf-8'))
+STUDY_ROUTES, STUDY_LINKS = compile_paths(COURSE)
 NOTEBOOKS = json.loads((ROOT / 'engine' / 'notebooks.json').read_text(encoding='utf-8'))
 MAT_INDEX = ROOT / 'dist' / 'materials' / 'index.json'
 SITE_URL = 'https://cosmiksoul.github.io/analytics-101/'
@@ -155,6 +157,8 @@ def build(pid):
                                  ('sources', 'links', 'Все источники модуля')):
         more = f'<div class="more-guide"><a href="{block["key"]}-{kind}.html">{label} →</a></div>'
         article = re.sub(rf'(<h2 id="{section}">.*?)(</section>)', rf'\1{more}\2', article, count=1, flags=re.S)
+    # Ссылки из повторения открывают нужный разбор даже в длинном блоке самопроверки.
+    article = re.sub(r'<div class="check" data-q="(q\d+)">', r'<div class="check" data-q="\1" id="question-\1">', article)
     page_js = (d / 'page.js').read_text(encoding='utf-8')
     qn = len(re.findall(r'^\s{4}q\d+\s*:', page_js, re.M))
     shell = (ROOT / 'engine' / 'shell.html').read_text(encoding='utf-8')
@@ -188,6 +192,7 @@ def build(pid):
               'topics': [{'n': tp['n'], 'name': tp['name'], 'pages': [brief(p) for p in tp['pages'] if p.get('file')]}
                          for tp in block['topics'] if any(p.get('file') for p in tp['pages'])]}
     a101 = {'storageKey': COURSE['storageKey'], 'materials': materials_map(pid), 'page': brief(page), 'course': course,
+            'studyPaths': STUDY_LINKS.get(pid, {}),
             'prev': brief(ready[pos - 1]) if pos > 0 else None, 'next': brief(ready[pos + 1]) if pos + 1 < len(ready) else None,
             # «Предложить исправление»: репозиторий для issue и версия сборки (хеш коммита в CI, local — у себя)
             'repo': COURSE.get('repo', ''), 'build': (os.environ.get('GITHUB_SHA') or '')[:7] or 'local'}
