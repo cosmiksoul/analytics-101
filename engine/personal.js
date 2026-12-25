@@ -171,17 +171,24 @@
       dlg.showModal();
     }
   };
+  const showData = () => $('local-data').scrollIntoView({block:'start'});
   window.addEventListener('hashchange',()=>{
+    if(location.hash==='#local-data'){showData();return;}
     find.value='';filter.value='';limit=20;refresh();
     $('meHeading').focus({preventScroll:true});
     $('meTabs').scrollIntoView({block:'start'});
   });
   let timer;
   window.addEventListener('storage',()=>{clearTimeout(timer);timer=setTimeout(refresh,100);});
+  window.addEventListener('a101-local-cleared',()=>{
+    find.value='';filter.value='';limit=20;
+    history.replaceState(null,'','#local-data');
+  });
   window.addEventListener('a101-journal',refresh);
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
   try { localStorage.getItem(storageKey); }
   catch { warning('Браузер ограничил хранение данных. Для сохранения прогресса откройте курс в обычном режиме.'); }
   refresh();
-  if (location.hash) $('meTabs').scrollIntoView({block:'start'});
+  if (location.hash==='#local-data') showData();
+  else if (location.hash) $('meTabs').scrollIntoView({block:'start'});
 })();

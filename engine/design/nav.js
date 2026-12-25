@@ -117,7 +117,12 @@ customElements.define('course-nav',class extends HTMLElement{
      window.dispatchEvent(new Event('a101-theme-change'));
    };
    setTheme(document.documentElement.dataset.theme==='dark');
-   window.addEventListener('storage',e=>{if(e.key==='a101-theme')setTheme(e.newValue==='dark')});
+   window.addEventListener('storage',e=>{
+     if(e.key==='a101-theme')setTheme(e.newValue==='dark');
+     if(e.key===null){
+       try{setTheme(localStorage.getItem('a101-theme')==='dark')}catch{}
+     }
+   });
    $('theme').onclick=()=>{setTheme(document.documentElement.dataset.theme!=='dark');try{localStorage.setItem('a101-theme',document.documentElement.dataset.theme)}catch{}};
    let btn;
    const panel=b=>$(b.getAttribute('aria-controls'));

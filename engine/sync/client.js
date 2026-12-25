@@ -166,10 +166,33 @@ function startCourseSync(config) {
     if(profile)refresh(current().paused?'paused':conflict?'conflict':changed()?'pending':'ready');
   }
   window.addEventListener('storage',e=>{
+    if(e.key==='a101-clear-browser-v1'){
+      // Another tab is clearing all local profiles. Don't reopen a lesson and record it again.
+      changing=true;
+      clearTimeout(timer);
+      if(e.newValue===null){
+        try {
+          sessionStorage.removeItem('a101-program');
+          sessionStorage.removeItem('a101-context-link');
+        } catch { /* Tab storage can be disabled. */ }
+        if(document.querySelector('main.personal'))location.reload();
+        else location.replace('personal.html#local-data');
+      }
+      return;
+    }
     if(e.key===KEY||!e.key)onProfile();
   });
   window.addEventListener('pageshow',e=>{ if(e.persisted)onProfile(); });
   if(document.querySelector('main.personal')){
+    window.addEventListener('a101-local-cleared',()=>{
+      clearTimeout(timer);
+      const token=profile;
+      profile=undefined;
+      pending=conflict=null;
+      ui.status(null);
+      // Local erasure also works offline. Only try to revoke this device's session.
+      if(token && navigator.onLine)request('logout',{},token).catch(()=>{});
+    });
     ui=courseAccount({request,authenticate,cancel,connect,setting,sync,leave,pause,current,changed,
       conflict:()=>conflict});
     onProfile();

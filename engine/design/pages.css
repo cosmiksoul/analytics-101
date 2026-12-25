@@ -151,6 +151,8 @@ body[data-screen=personal] #syncEntry{min-height:42px}
 body[data-screen=personal] #syncBar{margin:0 0 22px}
 #loginNote{margin:0 0 21px}
 #loginNote button:hover{text-decoration:underline}
-body[data-screen=license] .wrap{padding-top:30px}
+body:is([data-screen=license],[data-screen=privacy]) .wrap{max-width:846px}
+body:is([data-screen=license],[data-screen=privacy]) .license-byline a{min-height:32px}
+body[data-screen=personal] #local-data{scroll-margin-top:12px}
 #practiceFilters .study-note{font-size:13px}
 @media(min-width:1080px){#practiceFilters{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 14px;padding:15px 19px}}

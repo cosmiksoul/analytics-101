@@ -469,6 +469,7 @@ pre.code { margin: 0; padding: 14px 16px; background: var(--sunk); font: 13.5px/
 
 /* Условия использования доступны и без JavaScript. */
 .rights { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; max-width: 700px; margin: 36px auto 0; color: var(--muted); font: 500 13px/1.5 var(--ui); }
+.rights > span { margin-right: auto; }
 .rights-link { display: inline-block; padding-block: 6px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
 .rights-link:hover, .rights-link:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
 .wrap > .rights { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; max-width: none; }

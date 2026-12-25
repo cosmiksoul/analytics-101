@@ -32,7 +32,8 @@ function courseAccount(api) {
              field('repeat','Повторите пароль','password','new-password','minlength="10"');
   const mail=field('email','Электронная почта','email','email');
   const otp=field('code','Код из письма','text','one-time-code','inputmode="numeric"');
-  const warn='<p class="sync-note">Ответы, заметки и история чтения остаются в этом браузере. С Supabase синхронизируются отметки уроков и заданий, закладки, маршрут и место чтения. При входе сервис также обрабатывает IP-адрес.</p>';
+  const privacy='<a href="privacy.html#cloud" target="_blank" rel="noopener">Конфиденциальность</a>';
+  const warn='<p class="sync-note">Ответы, заметки и история чтения остаются в этом браузере. С Supabase синхронизируются отметки уроков и заданий, закладки, маршрут и место чтения. При входе сервис также обрабатывает IP-адрес. '+privacy+'</p>';
   const nItems=data=>Object.keys(data).filter(k=>/^(done|mark|task|case|sql)\//.test(k)).length;
   function summary(title,data) {
     const n=p=>Object.keys(data).filter(k=>k.startsWith(p+'/')).length;
@@ -52,7 +53,7 @@ function courseAccount(api) {
     const user=api.current();
     if(key==='signin') screen(key,'Вход в кабинет',`<p>Войдите под тем же логином на другом устройстве, чтобы продолжить с места остановки.</p>
       ${login}${password}${submit('Войти')}${button('signup','Создать аккаунт')}${button('forgot','Забыли пароль?','plain')}
-      <p class="sync-note">Без входа прогресс остаётся на устройстве. На общем компьютере выйдите из аккаунта после занятия.</p>`);
+      <p class="sync-note">Без входа прогресс остаётся на устройстве. На общем компьютере после занятия удалите локальные данные курса. ${privacy}</p>`);
     if(key==='signup')screen(key,'Создать аккаунт',`<p>Придумайте псевдоним. Имя и почта не нужны.</p>
       ${login}<small>От 3 до 30 символов. Можно использовать русские и латинские буквы, цифры, дефис и подчёркивание.</small>
       ${field('password','Пароль','password','new-password','minlength="10"')}<small>Не меньше 10 символов.</small>
@@ -71,12 +72,12 @@ function courseAccount(api) {
       ${password}<label class="sync-check"><input type="checkbox" required>Понимаю, что отменить удаление нельзя</label>
       ${submit('Удалить аккаунт','danger ghost')}${button('settings','Отмена')}`);
     if(key==='rescue')screen(key,'Резервный код',`<p>Новый код заменит предыдущий. Сохраните его отдельно от пароля.</p>${password}${submit('Создать код')}${button('settings','Назад')}`);
-    if(key==='link')screen(key,'Почта для восстановления',`<p>На этот адрес придёт код подтверждения. Почта понадобится только для восстановления доступа. Для входа по-прежнему используйте логин.</p>${mail}${password}${submit('Отправить код')}${button('settings','Отмена')}`);
+    if(key==='link')screen(key,'Почта для восстановления',`<p>На этот адрес придёт код подтверждения. Почта понадобится только для восстановления доступа. Письмо отправим через Gmail. ${privacy}</p>${mail}${password}${submit('Отправить код')}${button('settings','Отмена')}`);
     if(key==='unlink')screen(key,'Отвязать почту?',`<p>После отвязки восстановить доступ можно будет только по резервному коду. Убедитесь, что сохранили его.</p>${password}${submit('Отвязать почту')}${button('settings','Отмена')}`);
     if(key==='forgot')screen(key,'Восстановить доступ',`<p>Введите логин и резервный код из настроек. Код работает один раз.</p>${login}
       ${field('code','Резервный код','text','off','spellcheck="false"')}${next}${submit('Изменить пароль')}
       ${emailEnabled?button('recover','Получить код по почте'):''}${button('signin','Вернуться ко входу','plain')}`);
-    if(key==='recover')screen(key,'Сброс по почте',`<p>Используйте ранее привязанный адрес.</p>${mail}${submit('Отправить код')}${button('signin','Отмена')}`);
+    if(key==='recover')screen(key,'Сброс по почте',`<p>Укажите привязанный адрес. Письмо придёт через Gmail. ${privacy}</p>${mail}${submit('Отправить код')}${button('signin','Отмена')}`);
     if(key==='conflict'){
       const c=api.conflict();
       const names=window.A101.paths;
@@ -178,6 +179,6 @@ function courseAccount(api) {
     $('syncStatus').textContent=statusLabel;
     now.textContent=status==='conflict'?'Выбрать маршрут':user.paused?'Настройки':'Обновить';
     now.disabled=status==='busy';
-    foot.innerHTML='Заметки, ответы и история чтения хранятся только в этом браузере. <a href="index.html#progress">Скачать полную копию</a>';
+    foot.innerHTML='Заметки, ответы и история чтения хранятся только в этом браузере. <a href="index.html#progress">Сохранить копию прогресса</a>';
   }};
 }

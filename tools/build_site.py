@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from build import (CREDIT, LICENSE_FOOTER, LICENSE_LINK, SITE_URL, FAVICON, FAVICON_TAG,  # noqa: E402
+from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVICON_TAG,  # noqa: E402
                    FONTS, SHARE_IMAGE, esc, share_meta, module_links)
 
 from tools import design  # noqa: E402
@@ -114,10 +114,12 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         css += '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
     data = {'storageKey': COURSE['storageKey']}
+    if cls in ('license', 'privacy'):
+        css += '\n' + (ROOT / 'engine' / 'license.css').read_text(encoding='utf-8')
+        js = ''
     if cls == 'license':
         data = {'url': SITE_URL, 'lessons': {p['id']: [p['title'], p['file']]
                                             for b in COURSE['blocks'] for p in ready_pages(b)}}
-        css += '\n' + (ROOT / 'engine' / 'license.css').read_text(encoding='utf-8')
         js = (ROOT / 'engine' / 'license.js').read_text(encoding='utf-8')
     if study_data is not None:
         data.update(study_data)
@@ -140,10 +142,11 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     if cls == 'personal':
         from tools.personal import dashboard
         data.update(dashboard(COURSE, progress_catalog()))
+        data['labs'] = lab_catalog()
         css += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                                      for f in ('journal.css', 'personal.css'))
         js = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
-                       for f in ('route.js', 'journal.js', 'personal.js'))
+                       for f in ('route.js', 'journal.js', 'personal.js', 'local-data.js'))
     if cls in ('home', 'personal', 'study paths'):
         js = (ROOT / 'engine/continuation.js').read_text(encoding='utf-8') + '\n' + js
     a101 = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
@@ -357,7 +360,7 @@ def index_html(vocabulary, tasks):
     template = Template((ROOT / 'engine' / 'home.html').read_text(encoding='utf-8'))
     main = template.substitute(
         first=pages[0]['file'] + '.html', sample=sp['file'] + '.html', hours=f'{round(total / 60)} ч',
-        program=program(vocabulary), venn=join_demo(sp), study=shortcuts(), credit=CREDIT, license=LICENSE_LINK,
+        program=program(vocabulary), venn=join_demo(sp), study=shortcuts(), credit=CREDIT, legal_links=LEGAL_LINKS,
         transfer=(ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8'))
     examples = [dict(key=c['key'], title=c['title'], short=c['short'], lead=c['lead'],
                      steps=[[step['lesson'], step['title']] for step in c['steps']]) for c in cases()]
@@ -475,10 +478,14 @@ def main():
         for kind, title, entries in [('glossary', 'Глоссарий', terms), ('links', 'Ссылки и литература', links)]:
             filename = f'{key}-{kind}.html'
             label = f'{title} · {name}'
-            content = guide_body(block, name, kind, entries, module_links(key, kind), CREDIT, LICENSE_LINK)
+            content = guide_body(block, name, kind, entries, module_links(key, kind), CREDIT, LEGAL_LINKS)
             built[filename] = page(f'{label} · {COURSE["title"]}', label, content,
                                    cls=f'guide {kind}-guide', share_path=filename)
     built['index.html'] = index_html(vocabulary, tasks)
+    built['privacy.html'] = page('Конфиденциальность · Аналитика 101',
+                                 'Какие данные остаются в браузере, что хранится в облаке и как удалить свои данные.',
+                                 (ROOT / 'engine' / 'privacy.html').read_text(encoding='utf-8'),
+                                 cls='privacy', share_path='privacy.html')
     built['license.html'] = page('Лицензия · Аналитика 101', 'Условия использования учебных материалов и кода курса.',
                                  (ROOT / 'engine' / 'license.html').read_text(encoding='utf-8'),
                                  cls='license', share_path='license.html')
@@ -520,7 +527,7 @@ def main():
         shutil.copytree(DIST / 'materials', SITE / 'materials', ignore=shutil.ignore_patterns('index.json'))
     size = sum(p.stat().st_size for p in SITE.rglob('*') if p.is_file())
     guides = sum(name.endswith(('-glossary.html', '-links.html')) for name in built)
-    print(f'site/: главная, оглавление, справочников {guides}, кабинет, лицензия, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
+    print(f'site/: главная, оглавление, справочников {guides}, кабинет, лицензия, конфиденциальность, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
           f'{size / 1048576:.1f} МБ')
 
 

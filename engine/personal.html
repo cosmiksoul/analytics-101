@@ -44,7 +44,26 @@
   </div>
   <div id="meRows"></div>
 </section>
-<footer class="me-foot">Отметки и заметки хранятся в этом браузере. Чтобы сохранить копию, <a href="index.html#progress">скачайте файл прогресса</a>.</footer>
+<section id="local-data" aria-labelledby="meDataTitle">
+  <h2 id="meDataTitle">Данные в браузере</h2>
+  <p class="me-foot">Здесь хранятся ваши отметки, ответы и заметки. Можно <a href="index.html#progress">сохранить копию прогресса</a> для переноса на другое устройство.</p>
+  <button type="button" class="btn ghost" id="clearLocal" aria-haspopup="dialog" hidden>Удалить локальные данные курса</button>
+  <p id="clearStatus" role="status" tabindex="-1"></p>
+</section>
+<dialog id="clearDialog" class="jn-dialog" aria-labelledby="clearTitle" aria-describedby="clearAbout clearLoss">
+  <form>
+    <h2 id="clearTitle">Удалить данные курса из этого браузера?</h2>
+    <p id="clearAbout">Удалятся гостевой прогресс, заметки, ответы, закладки, настройки и локальные копии всех аккаунтов курса в этом браузере. Все открытые вкладки курса вернутся в кабинет без входа в аккаунт.</p>
+    <p id="clearLoss">Аккаунт и прогресс в облаке сохранятся. Несинхронизированные изменения будут потеряны. Скачанные файлы и данные Warpbook останутся на месте.</p>
+    <a href="index.html#progress">Сначала сохранить текущий прогресс</a>
+    <label><input id="clearCheck" type="checkbox" required>Удалить данные всех профилей курса в этом браузере</label>
+    <p id="clearError" role="alert"></p>
+    <footer>
+      <button type="button" class="btn ghost" id="clearCancel" autofocus>Отмена</button>
+      <button type="submit" class="btn" id="clearConfirm" disabled>Удалить из браузера</button>
+    </footer>
+  </form>
+</dialog>
 <dialog id="meRemove" class="jn-dialog" aria-labelledby="meQuestion">
   <form method="dialog">
     <h2 id="meQuestion">Удалить заметку?</h2>

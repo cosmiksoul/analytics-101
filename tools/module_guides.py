@@ -157,7 +157,7 @@ def search_input(title, uid):
             f' aria-label="{esc(title)}" placeholder="{esc(title)}"></label>')
 
 
-def guide_body(block, name, kind, entries, nav, credit, license_link):
+def guide_body(block, name, kind, entries, nav, credit, legal_links):
     terms = kind == 'glossary'
     groups = term_sections(entries) if terms else link_sections(entries)
     title = 'Глоссарий' if terms else 'Ссылки и литература'
@@ -191,4 +191,4 @@ def guide_body(block, name, kind, entries, nav, credit, license_link):
 {jumps}
 <p class="empty" id="noEntries" hidden>Ничего не найдено. Измените запрос или выберите другую главу.</p>
 {"".join(body)}
-<footer class="foot"><span>{credit}</span><a href="course.html#{block['key']}">Оглавление модуля</a>{license_link}<a href="#top">К началу ↑</a></footer>'''
+<footer class="foot"><span>{credit}</span><a href="course.html#{block['key']}">Оглавление модуля</a>{legal_links}<a href="#top">К началу ↑</a></footer>'''
