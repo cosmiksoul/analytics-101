@@ -10513,12 +10513,12 @@
   "ai-1-1": {
    "file": "ai-1-1-delivery-evidence",
    "zip": "materials/ai-1-1-delivery-evidence.zip",
-   "zipBytes": 9359,
+   "zipBytes": 9306,
    "files": [
     {
      "path": "materials/ai-1-1-delivery-evidence/ai-1-1-delivery-evidence.md",
      "name": "ai-1-1-delivery-evidence.md",
-     "bytes": 19811,
+     "bytes": 19434,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10536,7 +10536,7 @@
     {
      "path": "materials/ai-1-1-delivery-evidence/practice.md",
      "name": "practice.md",
-     "bytes": 989,
+     "bytes": 1072,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10548,7 +10548,7 @@
     {
      "path": "materials/ai-1-1-delivery-evidence/solution.py",
      "name": "solution.py",
-     "bytes": 1039,
+     "bytes": 1104,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -10557,12 +10557,12 @@
   "ai-1-2": {
    "file": "ai-1-2-next-token",
    "zip": "materials/ai-1-2-next-token.zip",
-   "zipBytes": 8867,
+   "zipBytes": 8928,
    "files": [
     {
      "path": "materials/ai-1-2-next-token/ai-1-2-next-token.md",
      "name": "ai-1-2-next-token.md",
-     "bytes": 18182,
+     "bytes": 18269,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10574,7 +10574,7 @@
     {
      "path": "materials/ai-1-2-next-token/practice.md",
      "name": "practice.md",
-     "bytes": 918,
+     "bytes": 1103,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10586,7 +10586,7 @@
     {
      "path": "materials/ai-1-2-next-token/solution.py",
      "name": "solution.py",
-     "bytes": 895,
+     "bytes": 1113,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -10601,12 +10601,12 @@
   "ai-1-3": {
    "file": "ai-1-3-context-budget",
    "zip": "materials/ai-1-3-context-budget.zip",
-   "zipBytes": 9228,
+   "zipBytes": 9198,
    "files": [
     {
      "path": "materials/ai-1-3-context-budget/ai-1-3-context-budget.md",
      "name": "ai-1-3-context-budget.md",
-     "bytes": 19343,
+     "bytes": 19125,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10624,7 +10624,7 @@
     {
      "path": "materials/ai-1-3-context-budget/practice.md",
      "name": "practice.md",
-     "bytes": 1040,
+     "bytes": 1202,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10636,7 +10636,7 @@
     {
      "path": "materials/ai-1-3-context-budget/solution.py",
      "name": "solution.py",
-     "bytes": 840,
+     "bytes": 925,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -10645,12 +10645,12 @@
   "ai-2-1": {
    "file": "ai-2-1-message-roles",
    "zip": "materials/ai-2-1-message-roles.zip",
-   "zipBytes": 8112,
+   "zipBytes": 8227,
    "files": [
     {
      "path": "materials/ai-2-1-message-roles/ai-2-1-message-roles.md",
      "name": "ai-2-1-message-roles.md",
-     "bytes": 15405,
+     "bytes": 15582,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10668,7 +10668,7 @@
     {
      "path": "materials/ai-2-1-message-roles/practice.md",
      "name": "practice.md",
-     "bytes": 871,
+     "bytes": 1069,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10680,7 +10680,7 @@
     {
      "path": "materials/ai-2-1-message-roles/solution.py",
      "name": "solution.py",
-     "bytes": 761,
+     "bytes": 811,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -10689,12 +10689,12 @@
   "ai-2-2": {
    "file": "ai-2-2-json-contract",
    "zip": "materials/ai-2-2-json-contract.zip",
-   "zipBytes": 8371,
+   "zipBytes": 8512,
    "files": [
     {
      "path": "materials/ai-2-2-json-contract/ai-2-2-json-contract.md",
      "name": "ai-2-2-json-contract.md",
-     "bytes": 15857,
+     "bytes": 15940,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10712,7 +10712,7 @@
     {
      "path": "materials/ai-2-2-json-contract/practice.md",
      "name": "practice.md",
-     "bytes": 850,
+     "bytes": 963,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10724,7 +10724,7 @@
     {
      "path": "materials/ai-2-2-json-contract/solution.py",
      "name": "solution.py",
-     "bytes": 1177,
+     "bytes": 1311,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -10733,12 +10733,12 @@
   "ai-2-3": {
    "file": "ai-2-3-evidence-match",
    "zip": "materials/ai-2-3-evidence-match.zip",
-   "zipBytes": 7696,
+   "zipBytes": 7901,
    "files": [
     {
      "path": "materials/ai-2-3-evidence-match/ai-2-3-evidence-match.md",
      "name": "ai-2-3-evidence-match.md",
-     "bytes": 14436,
+     "bytes": 14619,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10756,7 +10756,7 @@
     {
      "path": "materials/ai-2-3-evidence-match/practice.md",
      "name": "practice.md",
-     "bytes": 765,
+     "bytes": 1034,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10768,7 +10768,7 @@
     {
      "path": "materials/ai-2-3-evidence-match/solution.py",
      "name": "solution.py",
-     "bytes": 654,
+     "bytes": 780,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -10777,12 +10777,12 @@
   "ai-2-4": {
    "file": "ai-2-4-exchange-cost",
    "zip": "materials/ai-2-4-exchange-cost.zip",
-   "zipBytes": 7452,
+   "zipBytes": 7654,
    "files": [
     {
      "path": "materials/ai-2-4-exchange-cost/ai-2-4-exchange-cost.md",
      "name": "ai-2-4-exchange-cost.md",
-     "bytes": 13874,
+     "bytes": 14333,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10800,7 +10800,7 @@
     {
      "path": "materials/ai-2-4-exchange-cost/practice.md",
      "name": "practice.md",
-     "bytes": 788,
+     "bytes": 994,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10812,7 +10812,7 @@
     {
      "path": "materials/ai-2-4-exchange-cost/solution.py",
      "name": "solution.py",
-     "bytes": 646,
+     "bytes": 703,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -10821,12 +10821,12 @@
   "ai-3-1": {
    "file": "ai-3-1-answer-rubric",
    "zip": "materials/ai-3-1-answer-rubric.zip",
-   "zipBytes": 7376,
+   "zipBytes": 7514,
    "files": [
     {
      "path": "materials/ai-3-1-answer-rubric/ai-3-1-answer-rubric.md",
      "name": "ai-3-1-answer-rubric.md",
-     "bytes": 14389,
+     "bytes": 14637,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10844,7 +10844,7 @@
     {
      "path": "materials/ai-3-1-answer-rubric/practice.md",
      "name": "practice.md",
-     "bytes": 800,
+     "bytes": 1007,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10856,7 +10856,7 @@
     {
      "path": "materials/ai-3-1-answer-rubric/solution.py",
      "name": "solution.py",
-     "bytes": 680,
+     "bytes": 758,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -10865,12 +10865,12 @@
   "ai-3-2": {
    "file": "ai-3-2-case-coverage",
    "zip": "materials/ai-3-2-case-coverage.zip",
-   "zipBytes": 7887,
+   "zipBytes": 8054,
    "files": [
     {
      "path": "materials/ai-3-2-case-coverage/ai-3-2-case-coverage.md",
      "name": "ai-3-2-case-coverage.md",
-     "bytes": 14651,
+     "bytes": 14718,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10888,7 +10888,7 @@
     {
      "path": "materials/ai-3-2-case-coverage/practice.md",
      "name": "practice.md",
-     "bytes": 841,
+     "bytes": 1057,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10900,7 +10900,7 @@
     {
      "path": "materials/ai-3-2-case-coverage/solution.py",
      "name": "solution.py",
-     "bytes": 888,
+     "bytes": 1082,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -10909,12 +10909,12 @@
   "ai-3-3": {
    "file": "ai-3-3-rater-agreement",
    "zip": "materials/ai-3-3-rater-agreement.zip",
-   "zipBytes": 7418,
+   "zipBytes": 7633,
    "files": [
     {
      "path": "materials/ai-3-3-rater-agreement/ai-3-3-rater-agreement.md",
      "name": "ai-3-3-rater-agreement.md",
-     "bytes": 14576,
+     "bytes": 14767,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10932,7 +10932,7 @@
     {
      "path": "materials/ai-3-3-rater-agreement/practice.md",
      "name": "practice.md",
-     "bytes": 760,
+     "bytes": 949,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10944,7 +10944,7 @@
     {
      "path": "materials/ai-3-3-rater-agreement/solution.py",
      "name": "solution.py",
-     "bytes": 609,
+     "bytes": 781,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -10953,12 +10953,12 @@
   "ai-3-4": {
    "file": "ai-3-4-group-holdout",
    "zip": "materials/ai-3-4-group-holdout.zip",
-   "zipBytes": 8218,
+   "zipBytes": 8435,
    "files": [
     {
      "path": "materials/ai-3-4-group-holdout/ai-3-4-group-holdout.md",
      "name": "ai-3-4-group-holdout.md",
-     "bytes": 15227,
+     "bytes": 15455,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -10976,7 +10976,7 @@
     {
      "path": "materials/ai-3-4-group-holdout/practice.md",
      "name": "practice.md",
-     "bytes": 756,
+     "bytes": 1037,
      "about": "Условие и данные для проверки"
     },
     {
@@ -10988,7 +10988,7 @@
     {
      "path": "materials/ai-3-4-group-holdout/solution.py",
      "name": "solution.py",
-     "bytes": 1319,
+     "bytes": 1562,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -10997,12 +10997,12 @@
   "ai-4-1": {
    "file": "ai-4-1-evaluation-run",
    "zip": "materials/ai-4-1-evaluation-run.zip",
-   "zipBytes": 8899,
+   "zipBytes": 9007,
    "files": [
     {
      "path": "materials/ai-4-1-evaluation-run/ai-4-1-evaluation-run.md",
      "name": "ai-4-1-evaluation-run.md",
-     "bytes": 15323,
+     "bytes": 15463,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11014,7 +11014,7 @@
     {
      "path": "materials/ai-4-1-evaluation-run/practice.md",
      "name": "practice.md",
-     "bytes": 832,
+     "bytes": 959,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11032,7 +11032,7 @@
     {
      "path": "materials/ai-4-1-evaluation-run/solution.py",
      "name": "solution.py",
-     "bytes": 1775,
+     "bytes": 1856,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11041,12 +11041,12 @@
   "ai-4-2": {
    "file": "ai-4-2-failure-trace",
    "zip": "materials/ai-4-2-failure-trace.zip",
-   "zipBytes": 7955,
+   "zipBytes": 8145,
    "files": [
     {
      "path": "materials/ai-4-2-failure-trace/ai-4-2-failure-trace.md",
      "name": "ai-4-2-failure-trace.md",
-     "bytes": 14960,
+     "bytes": 15121,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11058,7 +11058,7 @@
     {
      "path": "materials/ai-4-2-failure-trace/practice.md",
      "name": "practice.md",
-     "bytes": 737,
+     "bytes": 955,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11070,7 +11070,7 @@
     {
      "path": "materials/ai-4-2-failure-trace/solution.py",
      "name": "solution.py",
-     "bytes": 1153,
+     "bytes": 1228,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -11085,12 +11085,12 @@
   "ai-4-3": {
    "file": "ai-4-3-abstention-rate",
    "zip": "materials/ai-4-3-abstention-rate.zip",
-   "zipBytes": 7727,
+   "zipBytes": 7899,
    "files": [
     {
      "path": "materials/ai-4-3-abstention-rate/ai-4-3-abstention-rate.md",
      "name": "ai-4-3-abstention-rate.md",
-     "bytes": 14059,
+     "bytes": 14258,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11102,7 +11102,7 @@
     {
      "path": "materials/ai-4-3-abstention-rate/practice.md",
      "name": "practice.md",
-     "bytes": 775,
+     "bytes": 949,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11114,7 +11114,7 @@
     {
      "path": "materials/ai-4-3-abstention-rate/solution.py",
      "name": "solution.py",
-     "bytes": 1082,
+     "bytes": 1204,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -11129,12 +11129,12 @@
   "ai-4-4": {
    "file": "ai-4-4-paired-results",
    "zip": "materials/ai-4-4-paired-results.zip",
-   "zipBytes": 7679,
+   "zipBytes": 7946,
    "files": [
     {
      "path": "materials/ai-4-4-paired-results/ai-4-4-paired-results.md",
      "name": "ai-4-4-paired-results.md",
-     "bytes": 14291,
+     "bytes": 14509,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11152,7 +11152,7 @@
     {
      "path": "materials/ai-4-4-paired-results/practice.md",
      "name": "practice.md",
-     "bytes": 808,
+     "bytes": 1041,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11164,7 +11164,7 @@
     {
      "path": "materials/ai-4-4-paired-results/solution.py",
      "name": "solution.py",
-     "bytes": 921,
+     "bytes": 1151,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11173,12 +11173,12 @@
   "ai-4-5": {
    "file": "ai-4-5-paired-bootstrap",
    "zip": "materials/ai-4-5-paired-bootstrap.zip",
-   "zipBytes": 8264,
+   "zipBytes": 8459,
    "files": [
     {
      "path": "materials/ai-4-5-paired-bootstrap/ai-4-5-paired-bootstrap.md",
      "name": "ai-4-5-paired-bootstrap.md",
-     "bytes": 15437,
+     "bytes": 15774,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11196,7 +11196,7 @@
     {
      "path": "materials/ai-4-5-paired-bootstrap/practice.md",
      "name": "practice.md",
-     "bytes": 881,
+     "bytes": 1062,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11208,7 +11208,7 @@
     {
      "path": "materials/ai-4-5-paired-bootstrap/solution.py",
      "name": "solution.py",
-     "bytes": 1161,
+     "bytes": 1314,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11217,12 +11217,12 @@
   "ai-5-1": {
    "file": "ai-5-1-instruction-parts",
    "zip": "materials/ai-5-1-instruction-parts.zip",
-   "zipBytes": 8207,
+   "zipBytes": 8374,
    "files": [
     {
      "path": "materials/ai-5-1-instruction-parts/ai-5-1-instruction-parts.md",
      "name": "ai-5-1-instruction-parts.md",
-     "bytes": 15523,
+     "bytes": 15690,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11240,7 +11240,7 @@
     {
      "path": "materials/ai-5-1-instruction-parts/practice.md",
      "name": "practice.md",
-     "bytes": 834,
+     "bytes": 992,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11252,7 +11252,7 @@
     {
      "path": "materials/ai-5-1-instruction-parts/solution.py",
      "name": "solution.py",
-     "bytes": 1073,
+     "bytes": 1111,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11261,12 +11261,12 @@
   "ai-5-2": {
    "file": "ai-5-2-contrastive-examples",
    "zip": "materials/ai-5-2-contrastive-examples.zip",
-   "zipBytes": 7862,
+   "zipBytes": 8056,
    "files": [
     {
      "path": "materials/ai-5-2-contrastive-examples/ai-5-2-contrastive-examples.md",
      "name": "ai-5-2-contrastive-examples.md",
-     "bytes": 16012,
+     "bytes": 16576,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11278,7 +11278,7 @@
     {
      "path": "materials/ai-5-2-contrastive-examples/practice.md",
      "name": "practice.md",
-     "bytes": 855,
+     "bytes": 991,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11296,7 +11296,7 @@
     {
      "path": "materials/ai-5-2-contrastive-examples/solution.py",
      "name": "solution.py",
-     "bytes": 737,
+     "bytes": 791,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11305,12 +11305,12 @@
   "ai-5-3": {
    "file": "ai-5-3-prompt-regression",
    "zip": "materials/ai-5-3-prompt-regression.zip",
-   "zipBytes": 8005,
+   "zipBytes": 8071,
    "files": [
     {
      "path": "materials/ai-5-3-prompt-regression/ai-5-3-prompt-regression.md",
      "name": "ai-5-3-prompt-regression.md",
-     "bytes": 15234,
+     "bytes": 15371,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11328,7 +11328,7 @@
     {
      "path": "materials/ai-5-3-prompt-regression/practice.md",
      "name": "practice.md",
-     "bytes": 863,
+     "bytes": 1046,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11340,7 +11340,7 @@
     {
      "path": "materials/ai-5-3-prompt-regression/solution.py",
      "name": "solution.py",
-     "bytes": 1219,
+     "bytes": 1245,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11349,12 +11349,12 @@
   "ai-5-4": {
    "file": "ai-5-4-conversation-state",
    "zip": "materials/ai-5-4-conversation-state.zip",
-   "zipBytes": 7923,
+   "zipBytes": 8074,
    "files": [
     {
      "path": "materials/ai-5-4-conversation-state/ai-5-4-conversation-state.md",
      "name": "ai-5-4-conversation-state.md",
-     "bytes": 15091,
+     "bytes": 15196,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11372,7 +11372,7 @@
     {
      "path": "materials/ai-5-4-conversation-state/practice.md",
      "name": "practice.md",
-     "bytes": 884,
+     "bytes": 1024,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11384,7 +11384,7 @@
     {
      "path": "materials/ai-5-4-conversation-state/solution.py",
      "name": "solution.py",
-     "bytes": 1023,
+     "bytes": 1117,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11393,12 +11393,12 @@
   "ai-6-1": {
    "file": "ai-6-1-document-chunks",
    "zip": "materials/ai-6-1-document-chunks.zip",
-   "zipBytes": 9895,
+   "zipBytes": 10069,
    "files": [
     {
      "path": "materials/ai-6-1-document-chunks/ai-6-1-document-chunks.md",
      "name": "ai-6-1-document-chunks.md",
-     "bytes": 16494,
+     "bytes": 16717,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11422,7 +11422,7 @@
     {
      "path": "materials/ai-6-1-document-chunks/practice.md",
      "name": "practice.md",
-     "bytes": 1000,
+     "bytes": 1247,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11434,7 +11434,7 @@
     {
      "path": "materials/ai-6-1-document-chunks/solution.py",
      "name": "solution.py",
-     "bytes": 1028,
+     "bytes": 1201,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11443,12 +11443,12 @@
   "ai-6-2": {
    "file": "ai-6-2-words-and-vectors",
    "zip": "materials/ai-6-2-words-and-vectors.zip",
-   "zipBytes": 8684,
+   "zipBytes": 8816,
    "files": [
     {
      "path": "materials/ai-6-2-words-and-vectors/ai-6-2-words-and-vectors.md",
      "name": "ai-6-2-words-and-vectors.md",
-     "bytes": 15432,
+     "bytes": 15689,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11466,7 +11466,7 @@
     {
      "path": "materials/ai-6-2-words-and-vectors/practice.md",
      "name": "practice.md",
-     "bytes": 814,
+     "bytes": 1054,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11478,7 +11478,7 @@
     {
      "path": "materials/ai-6-2-words-and-vectors/solution.py",
      "name": "solution.py",
-     "bytes": 1123,
+     "bytes": 1257,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11487,12 +11487,12 @@
   "ai-6-3": {
    "file": "ai-6-3-eligible-records",
    "zip": "materials/ai-6-3-eligible-records.zip",
-   "zipBytes": 8403,
+   "zipBytes": 8558,
    "files": [
     {
      "path": "materials/ai-6-3-eligible-records/ai-6-3-eligible-records.md",
      "name": "ai-6-3-eligible-records.md",
-     "bytes": 16024,
+     "bytes": 16119,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11504,7 +11504,7 @@
     {
      "path": "materials/ai-6-3-eligible-records/practice.md",
      "name": "practice.md",
-     "bytes": 835,
+     "bytes": 1062,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11516,7 +11516,7 @@
     {
      "path": "materials/ai-6-3-eligible-records/solution.py",
      "name": "solution.py",
-     "bytes": 1050,
+     "bytes": 1157,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -11531,12 +11531,12 @@
   "ai-6-4": {
    "file": "ai-6-4-retrieval-depth",
    "zip": "materials/ai-6-4-retrieval-depth.zip",
-   "zipBytes": 8322,
+   "zipBytes": 8578,
    "files": [
     {
      "path": "materials/ai-6-4-retrieval-depth/ai-6-4-retrieval-depth.md",
      "name": "ai-6-4-retrieval-depth.md",
-     "bytes": 15068,
+     "bytes": 15461,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11554,7 +11554,7 @@
     {
      "path": "materials/ai-6-4-retrieval-depth/practice.md",
      "name": "practice.md",
-     "bytes": 952,
+     "bytes": 1182,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11572,7 +11572,7 @@
     {
      "path": "materials/ai-6-4-retrieval-depth/solution.py",
      "name": "solution.py",
-     "bytes": 1137,
+     "bytes": 1212,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11581,12 +11581,12 @@
   "ai-6-5": {
    "file": "ai-6-5-rank-fusion",
    "zip": "materials/ai-6-5-rank-fusion.zip",
-   "zipBytes": 8319,
+   "zipBytes": 8392,
    "files": [
     {
      "path": "materials/ai-6-5-rank-fusion/ai-6-5-rank-fusion.md",
      "name": "ai-6-5-rank-fusion.md",
-     "bytes": 14132,
+     "bytes": 14146,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11604,7 +11604,7 @@
     {
      "path": "materials/ai-6-5-rank-fusion/practice.md",
      "name": "practice.md",
-     "bytes": 984,
+     "bytes": 1109,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11622,7 +11622,7 @@
     {
      "path": "materials/ai-6-5-rank-fusion/solution.py",
      "name": "solution.py",
-     "bytes": 1392,
+     "bytes": 1532,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11631,12 +11631,12 @@
   "ai-7-1": {
    "file": "ai-7-1-supported-claims",
    "zip": "materials/ai-7-1-supported-claims.zip",
-   "zipBytes": 8304,
+   "zipBytes": 8340,
    "files": [
     {
      "path": "materials/ai-7-1-supported-claims/ai-7-1-supported-claims.md",
      "name": "ai-7-1-supported-claims.md",
-     "bytes": 15323,
+     "bytes": 15394,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11660,7 +11660,7 @@
     {
      "path": "materials/ai-7-1-supported-claims/practice.md",
      "name": "practice.md",
-     "bytes": 1000,
+     "bytes": 1136,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11672,7 +11672,7 @@
     {
      "path": "materials/ai-7-1-supported-claims/solution.py",
      "name": "solution.py",
-     "bytes": 900,
+     "bytes": 936,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11681,12 +11681,12 @@
   "ai-7-2": {
    "file": "ai-7-2-citation-check",
    "zip": "materials/ai-7-2-citation-check.zip",
-   "zipBytes": 9466,
+   "zipBytes": 9532,
    "files": [
     {
      "path": "materials/ai-7-2-citation-check/ai-7-2-citation-check.md",
      "name": "ai-7-2-citation-check.md",
-     "bytes": 15953,
+     "bytes": 15943,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11710,7 +11710,7 @@
     {
      "path": "materials/ai-7-2-citation-check/practice.md",
      "name": "practice.md",
-     "bytes": 1154,
+     "bytes": 1363,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11722,7 +11722,7 @@
     {
      "path": "materials/ai-7-2-citation-check/solution.py",
      "name": "solution.py",
-     "bytes": 1089,
+     "bytes": 1216,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11731,12 +11731,12 @@
   "ai-7-3": {
    "file": "ai-7-3-when-to-clarify",
    "zip": "materials/ai-7-3-when-to-clarify.zip",
-   "zipBytes": 7928,
+   "zipBytes": 8032,
    "files": [
     {
      "path": "materials/ai-7-3-when-to-clarify/ai-7-3-when-to-clarify.md",
      "name": "ai-7-3-when-to-clarify.md",
-     "bytes": 15493,
+     "bytes": 15368,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11754,7 +11754,7 @@
     {
      "path": "materials/ai-7-3-when-to-clarify/practice.md",
      "name": "practice.md",
-     "bytes": 894,
+     "bytes": 1110,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11766,7 +11766,7 @@
     {
      "path": "materials/ai-7-3-when-to-clarify/solution.py",
      "name": "solution.py",
-     "bytes": 840,
+     "bytes": 982,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11775,12 +11775,12 @@
   "ai-7-4": {
    "file": "ai-7-4-judge-bias",
    "zip": "materials/ai-7-4-judge-bias.zip",
-   "zipBytes": 8735,
+   "zipBytes": 8873,
    "files": [
     {
      "path": "materials/ai-7-4-judge-bias/ai-7-4-judge-bias.md",
      "name": "ai-7-4-judge-bias.md",
-     "bytes": 15697,
+     "bytes": 16019,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11804,7 +11804,7 @@
     {
      "path": "materials/ai-7-4-judge-bias/practice.md",
      "name": "practice.md",
-     "bytes": 1010,
+     "bytes": 1243,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11816,7 +11816,7 @@
     {
      "path": "materials/ai-7-4-judge-bias/solution.py",
      "name": "solution.py",
-     "bytes": 963,
+     "bytes": 1047,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11825,12 +11825,12 @@
   "ai-8-1": {
    "file": "ai-8-1-receipt-photo",
    "zip": "materials/ai-8-1-receipt-photo.zip",
-   "zipBytes": 9825,
+   "zipBytes": 9845,
    "files": [
     {
      "path": "materials/ai-8-1-receipt-photo/ai-8-1-receipt-photo.md",
      "name": "ai-8-1-receipt-photo.md",
-     "bytes": 15538,
+     "bytes": 15391,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11842,7 +11842,7 @@
     {
      "path": "materials/ai-8-1-receipt-photo/practice.md",
      "name": "practice.md",
-     "bytes": 1046,
+     "bytes": 1163,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11866,7 +11866,7 @@
     {
      "path": "materials/ai-8-1-receipt-photo/solution.py",
      "name": "solution.py",
-     "bytes": 1284,
+     "bytes": 1427,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -11875,12 +11875,12 @@
   "ai-8-2": {
    "file": "ai-8-2-table-cells",
    "zip": "materials/ai-8-2-table-cells.zip",
-   "zipBytes": 9716,
+   "zipBytes": 9822,
    "files": [
     {
      "path": "materials/ai-8-2-table-cells/ai-8-2-table-cells.md",
      "name": "ai-8-2-table-cells.md",
-     "bytes": 14975,
+     "bytes": 15064,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11904,7 +11904,7 @@
     {
      "path": "materials/ai-8-2-table-cells/practice.md",
      "name": "practice.md",
-     "bytes": 1063,
+     "bytes": 1230,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11916,7 +11916,7 @@
     {
      "path": "materials/ai-8-2-table-cells/solution.py",
      "name": "solution.py",
-     "bytes": 1142,
+     "bytes": 1231,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -11931,12 +11931,12 @@
   "ai-8-3": {
    "file": "ai-8-3-voice-intent",
    "zip": "materials/ai-8-3-voice-intent.zip",
-   "zipBytes": 9344,
+   "zipBytes": 9586,
    "files": [
     {
      "path": "materials/ai-8-3-voice-intent/ai-8-3-voice-intent.md",
      "name": "ai-8-3-voice-intent.md",
-     "bytes": 15696,
+     "bytes": 15998,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11948,7 +11948,7 @@
     {
      "path": "materials/ai-8-3-voice-intent/practice.md",
      "name": "practice.md",
-     "bytes": 1196,
+     "bytes": 1479,
      "about": "Условие и данные для проверки"
     },
     {
@@ -11966,7 +11966,7 @@
     {
      "path": "materials/ai-8-3-voice-intent/solution.py",
      "name": "solution.py",
-     "bytes": 1226,
+     "bytes": 1312,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -11987,12 +11987,12 @@
   "ai-8-4": {
    "file": "ai-8-4-source-conflicts",
    "zip": "materials/ai-8-4-source-conflicts.zip",
-   "zipBytes": 9450,
+   "zipBytes": 9505,
    "files": [
     {
      "path": "materials/ai-8-4-source-conflicts/ai-8-4-source-conflicts.md",
      "name": "ai-8-4-source-conflicts.md",
-     "bytes": 16255,
+     "bytes": 16228,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12010,7 +12010,7 @@
     {
      "path": "materials/ai-8-4-source-conflicts/practice.md",
      "name": "practice.md",
-     "bytes": 1094,
+     "bytes": 1271,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12022,7 +12022,7 @@
     {
      "path": "materials/ai-8-4-source-conflicts/solution.py",
      "name": "solution.py",
-     "bytes": 1323,
+     "bytes": 1350,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -12037,12 +12037,12 @@
   "ai-9-1": {
    "file": "ai-9-1-tool-choice",
    "zip": "materials/ai-9-1-tool-choice.zip",
-   "zipBytes": 8423,
+   "zipBytes": 8546,
    "files": [
     {
      "path": "materials/ai-9-1-tool-choice/ai-9-1-tool-choice.md",
      "name": "ai-9-1-tool-choice.md",
-     "bytes": 15495,
+     "bytes": 15818,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12060,7 +12060,7 @@
     {
      "path": "materials/ai-9-1-tool-choice/practice.md",
      "name": "practice.md",
-     "bytes": 837,
+     "bytes": 1073,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12072,7 +12072,7 @@
     {
      "path": "materials/ai-9-1-tool-choice/solution.py",
      "name": "solution.py",
-     "bytes": 1073,
+     "bytes": 1188,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -12087,12 +12087,12 @@
   "ai-9-2": {
    "file": "ai-9-2-tool-contract",
    "zip": "materials/ai-9-2-tool-contract.zip",
-   "zipBytes": 8875,
+   "zipBytes": 8943,
    "files": [
     {
      "path": "materials/ai-9-2-tool-contract/ai-9-2-tool-contract.md",
      "name": "ai-9-2-tool-contract.md",
-     "bytes": 15753,
+     "bytes": 15715,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12116,7 +12116,7 @@
     {
      "path": "materials/ai-9-2-tool-contract/practice.md",
      "name": "practice.md",
-     "bytes": 920,
+     "bytes": 1066,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12128,7 +12128,7 @@
     {
      "path": "materials/ai-9-2-tool-contract/solution.py",
      "name": "solution.py",
-     "bytes": 1410,
+     "bytes": 1467,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12137,12 +12137,12 @@
   "ai-9-3": {
    "file": "ai-9-3-tool-result",
    "zip": "materials/ai-9-3-tool-result.zip",
-   "zipBytes": 7659,
+   "zipBytes": 7895,
    "files": [
     {
      "path": "materials/ai-9-3-tool-result/ai-9-3-tool-result.md",
      "name": "ai-9-3-tool-result.md",
-     "bytes": 14286,
+     "bytes": 14457,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12160,7 +12160,7 @@
     {
      "path": "materials/ai-9-3-tool-result/practice.md",
      "name": "practice.md",
-     "bytes": 772,
+     "bytes": 995,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12172,7 +12172,7 @@
     {
      "path": "materials/ai-9-3-tool-result/solution.py",
      "name": "solution.py",
-     "bytes": 893,
+     "bytes": 1184,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12181,12 +12181,12 @@
   "ai-9-4": {
    "file": "ai-9-4-mcp-messages",
    "zip": "materials/ai-9-4-mcp-messages.zip",
-   "zipBytes": 8729,
+   "zipBytes": 8892,
    "files": [
     {
      "path": "materials/ai-9-4-mcp-messages/ai-9-4-mcp-messages.md",
      "name": "ai-9-4-mcp-messages.md",
-     "bytes": 15926,
+     "bytes": 15951,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12204,7 +12204,7 @@
     {
      "path": "materials/ai-9-4-mcp-messages/practice.md",
      "name": "practice.md",
-     "bytes": 795,
+     "bytes": 1011,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12216,7 +12216,7 @@
     {
      "path": "materials/ai-9-4-mcp-messages/solution.py",
      "name": "solution.py",
-     "bytes": 1411,
+     "bytes": 1470,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12225,12 +12225,12 @@
   "ai-10-1": {
    "file": "ai-10-1-choose-workflow",
    "zip": "materials/ai-10-1-choose-workflow.zip",
-   "zipBytes": 8053,
+   "zipBytes": 8315,
    "files": [
     {
      "path": "materials/ai-10-1-choose-workflow/ai-10-1-choose-workflow.md",
      "name": "ai-10-1-choose-workflow.md",
-     "bytes": 15288,
+     "bytes": 15534,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12248,7 +12248,7 @@
     {
      "path": "materials/ai-10-1-choose-workflow/practice.md",
      "name": "practice.md",
-     "bytes": 747,
+     "bytes": 961,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12260,7 +12260,7 @@
     {
      "path": "materials/ai-10-1-choose-workflow/solution.py",
      "name": "solution.py",
-     "bytes": 987,
+     "bytes": 1118,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12269,12 +12269,12 @@
   "ai-10-2": {
    "file": "ai-10-2-task-state",
    "zip": "materials/ai-10-2-task-state.zip",
-   "zipBytes": 8106,
+   "zipBytes": 8289,
    "files": [
     {
      "path": "materials/ai-10-2-task-state/ai-10-2-task-state.md",
      "name": "ai-10-2-task-state.md",
-     "bytes": 15183,
+     "bytes": 15437,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12292,7 +12292,7 @@
     {
      "path": "materials/ai-10-2-task-state/practice.md",
      "name": "practice.md",
-     "bytes": 853,
+     "bytes": 1060,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12304,7 +12304,7 @@
     {
      "path": "materials/ai-10-2-task-state/solution.py",
      "name": "solution.py",
-     "bytes": 1198,
+     "bytes": 1363,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12313,12 +12313,12 @@
   "ai-10-3": {
    "file": "ai-10-3-stop-search",
    "zip": "materials/ai-10-3-stop-search.zip",
-   "zipBytes": 8359,
+   "zipBytes": 8521,
    "files": [
     {
      "path": "materials/ai-10-3-stop-search/ai-10-3-stop-search.md",
      "name": "ai-10-3-stop-search.md",
-     "bytes": 16007,
+     "bytes": 16218,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12336,7 +12336,7 @@
     {
      "path": "materials/ai-10-3-stop-search/practice.md",
      "name": "practice.md",
-     "bytes": 914,
+     "bytes": 1167,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12348,7 +12348,7 @@
     {
      "path": "materials/ai-10-3-stop-search/solution.py",
      "name": "solution.py",
-     "bytes": 1254,
+     "bytes": 1284,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12357,12 +12357,12 @@
   "ai-10-4": {
    "file": "ai-10-4-second-review",
    "zip": "materials/ai-10-4-second-review.zip",
-   "zipBytes": 7808,
+   "zipBytes": 7949,
    "files": [
     {
      "path": "materials/ai-10-4-second-review/ai-10-4-second-review.md",
      "name": "ai-10-4-second-review.md",
-     "bytes": 15140,
+     "bytes": 15170,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12380,7 +12380,7 @@
     {
      "path": "materials/ai-10-4-second-review/practice.md",
      "name": "practice.md",
-     "bytes": 822,
+     "bytes": 1015,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12392,7 +12392,7 @@
     {
      "path": "materials/ai-10-4-second-review/solution.py",
      "name": "solution.py",
-     "bytes": 926,
+     "bytes": 1023,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12401,7 +12401,7 @@
   "ai-11-1": {
    "file": "ai-11-1-order-access",
    "zip": "materials/ai-11-1-order-access.zip",
-   "zipBytes": 8279,
+   "zipBytes": 8434,
    "files": [
     {
      "path": "materials/ai-11-1-order-access/access.json",
@@ -12412,7 +12412,7 @@
     {
      "path": "materials/ai-11-1-order-access/ai-11-1-order-access.md",
      "name": "ai-11-1-order-access.md",
-     "bytes": 15455,
+     "bytes": 15705,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12424,7 +12424,7 @@
     {
      "path": "materials/ai-11-1-order-access/practice.md",
      "name": "practice.md",
-     "bytes": 876,
+     "bytes": 1044,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12436,7 +12436,7 @@
     {
      "path": "materials/ai-11-1-order-access/solution.py",
      "name": "solution.py",
-     "bytes": 1639,
+     "bytes": 1673,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12445,12 +12445,12 @@
   "ai-11-2": {
    "file": "ai-11-2-document-authority",
    "zip": "materials/ai-11-2-document-authority.zip",
-   "zipBytes": 8111,
+   "zipBytes": 8286,
    "files": [
     {
      "path": "materials/ai-11-2-document-authority/ai-11-2-document-authority.md",
      "name": "ai-11-2-document-authority.md",
-     "bytes": 15822,
+     "bytes": 15952,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12468,7 +12468,7 @@
     {
      "path": "materials/ai-11-2-document-authority/practice.md",
      "name": "practice.md",
-     "bytes": 896,
+     "bytes": 1186,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12480,7 +12480,7 @@
     {
      "path": "materials/ai-11-2-document-authority/solution.py",
      "name": "solution.py",
-     "bytes": 1092,
+     "bytes": 1167,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12489,12 +12489,12 @@
   "ai-11-3": {
    "file": "ai-11-3-confirmed-change",
    "zip": "materials/ai-11-3-confirmed-change.zip",
-   "zipBytes": 8419,
+   "zipBytes": 8531,
    "files": [
     {
      "path": "materials/ai-11-3-confirmed-change/ai-11-3-confirmed-change.md",
      "name": "ai-11-3-confirmed-change.md",
-     "bytes": 16046,
+     "bytes": 16208,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12512,7 +12512,7 @@
     {
      "path": "materials/ai-11-3-confirmed-change/practice.md",
      "name": "practice.md",
-     "bytes": 889,
+     "bytes": 995,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12524,7 +12524,7 @@
     {
      "path": "materials/ai-11-3-confirmed-change/solution.py",
      "name": "solution.py",
-     "bytes": 1399,
+     "bytes": 1527,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12533,12 +12533,12 @@
   "ai-11-4": {
    "file": "ai-11-4-minimal-log",
    "zip": "materials/ai-11-4-minimal-log.zip",
-   "zipBytes": 8611,
+   "zipBytes": 8764,
    "files": [
     {
      "path": "materials/ai-11-4-minimal-log/ai-11-4-minimal-log.md",
      "name": "ai-11-4-minimal-log.md",
-     "bytes": 15860,
+     "bytes": 15822,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12556,7 +12556,7 @@
     {
      "path": "materials/ai-11-4-minimal-log/practice.md",
      "name": "practice.md",
-     "bytes": 811,
+     "bytes": 924,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12568,7 +12568,7 @@
     {
      "path": "materials/ai-11-4-minimal-log/solution.py",
      "name": "solution.py",
-     "bytes": 1076,
+     "bytes": 1290,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12577,12 +12577,12 @@
   "ai-12-1": {
    "file": "ai-12-1-model-benchmark",
    "zip": "materials/ai-12-1-model-benchmark.zip",
-   "zipBytes": 7947,
+   "zipBytes": 8135,
    "files": [
     {
      "path": "materials/ai-12-1-model-benchmark/ai-12-1-model-benchmark.md",
      "name": "ai-12-1-model-benchmark.md",
-     "bytes": 15293,
+     "bytes": 15580,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12600,7 +12600,7 @@
     {
      "path": "materials/ai-12-1-model-benchmark/practice.md",
      "name": "practice.md",
-     "bytes": 874,
+     "bytes": 1116,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12612,7 +12612,7 @@
     {
      "path": "materials/ai-12-1-model-benchmark/solution.py",
      "name": "solution.py",
-     "bytes": 977,
+     "bytes": 1172,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12621,12 +12621,12 @@
   "ai-12-2": {
    "file": "ai-12-2-hosting-cost",
    "zip": "materials/ai-12-2-hosting-cost.zip",
-   "zipBytes": 8264,
+   "zipBytes": 8405,
    "files": [
     {
      "path": "materials/ai-12-2-hosting-cost/ai-12-2-hosting-cost.md",
      "name": "ai-12-2-hosting-cost.md",
-     "bytes": 15586,
+     "bytes": 15828,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12644,7 +12644,7 @@
     {
      "path": "materials/ai-12-2-hosting-cost/practice.md",
      "name": "practice.md",
-     "bytes": 901,
+     "bytes": 1127,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12656,7 +12656,7 @@
     {
      "path": "materials/ai-12-2-hosting-cost/solution.py",
      "name": "solution.py",
-     "bytes": 1201,
+     "bytes": 1310,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12665,12 +12665,12 @@
   "ai-12-3": {
    "file": "ai-12-3-weight-precision",
    "zip": "materials/ai-12-3-weight-precision.zip",
-   "zipBytes": 8421,
+   "zipBytes": 8594,
    "files": [
     {
      "path": "materials/ai-12-3-weight-precision/ai-12-3-weight-precision.md",
      "name": "ai-12-3-weight-precision.md",
-     "bytes": 15259,
+     "bytes": 15353,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12688,7 +12688,7 @@
     {
      "path": "materials/ai-12-3-weight-precision/practice.md",
      "name": "practice.md",
-     "bytes": 915,
+     "bytes": 1060,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12700,7 +12700,7 @@
     {
      "path": "materials/ai-12-3-weight-precision/solution.py",
      "name": "solution.py",
-     "bytes": 1177,
+     "bytes": 1294,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -12715,12 +12715,12 @@
   "ai-12-4": {
    "file": "ai-12-4-adapt-or-retrieve",
    "zip": "materials/ai-12-4-adapt-or-retrieve.zip",
-   "zipBytes": 9078,
+   "zipBytes": 9260,
    "files": [
     {
      "path": "materials/ai-12-4-adapt-or-retrieve/ai-12-4-adapt-or-retrieve.md",
      "name": "ai-12-4-adapt-or-retrieve.md",
-     "bytes": 15757,
+     "bytes": 16059,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12744,7 +12744,7 @@
     {
      "path": "materials/ai-12-4-adapt-or-retrieve/practice.md",
      "name": "practice.md",
-     "bytes": 1116,
+     "bytes": 1341,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12756,7 +12756,7 @@
     {
      "path": "materials/ai-12-4-adapt-or-retrieve/solution.py",
      "name": "solution.py",
-     "bytes": 1127,
+     "bytes": 1229,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -12771,12 +12771,12 @@
   "ai-13-1": {
    "file": "ai-13-1-chat-queue",
    "zip": "materials/ai-13-1-chat-queue.zip",
-   "zipBytes": 7824,
+   "zipBytes": 7920,
    "files": [
     {
      "path": "materials/ai-13-1-chat-queue/ai-13-1-chat-queue.md",
      "name": "ai-13-1-chat-queue.md",
-     "bytes": 14547,
+     "bytes": 14840,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12794,7 +12794,7 @@
     {
      "path": "materials/ai-13-1-chat-queue/practice.md",
      "name": "practice.md",
-     "bytes": 891,
+     "bytes": 1141,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12806,7 +12806,7 @@
     {
      "path": "materials/ai-13-1-chat-queue/solution.py",
      "name": "solution.py",
-     "bytes": 884,
+     "bytes": 987,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12815,12 +12815,12 @@
   "ai-13-2": {
    "file": "ai-13-2-resolution-cost",
    "zip": "materials/ai-13-2-resolution-cost.zip",
-   "zipBytes": 7631,
+   "zipBytes": 7779,
    "files": [
     {
      "path": "materials/ai-13-2-resolution-cost/ai-13-2-resolution-cost.md",
      "name": "ai-13-2-resolution-cost.md",
-     "bytes": 14052,
+     "bytes": 14148,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12832,7 +12832,7 @@
     {
      "path": "materials/ai-13-2-resolution-cost/practice.md",
      "name": "practice.md",
-     "bytes": 740,
+     "bytes": 979,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12850,7 +12850,7 @@
     {
      "path": "materials/ai-13-2-resolution-cost/solution.py",
      "name": "solution.py",
-     "bytes": 1205,
+     "bytes": 1372,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12859,12 +12859,12 @@
   "ai-13-3": {
    "file": "ai-13-3-reuse-boundary",
    "zip": "materials/ai-13-3-reuse-boundary.zip",
-   "zipBytes": 8031,
+   "zipBytes": 8210,
    "files": [
     {
      "path": "materials/ai-13-3-reuse-boundary/ai-13-3-reuse-boundary.md",
      "name": "ai-13-3-reuse-boundary.md",
-     "bytes": 15408,
+     "bytes": 15567,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12882,7 +12882,7 @@
     {
      "path": "materials/ai-13-3-reuse-boundary/practice.md",
      "name": "practice.md",
-     "bytes": 861,
+     "bytes": 1097,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12894,7 +12894,7 @@
     {
      "path": "materials/ai-13-3-reuse-boundary/solution.py",
      "name": "solution.py",
-     "bytes": 858,
+     "bytes": 996,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12903,12 +12903,12 @@
   "ai-13-4": {
    "file": "ai-13-4-model-routing",
    "zip": "materials/ai-13-4-model-routing.zip",
-   "zipBytes": 7738,
+   "zipBytes": 7988,
    "files": [
     {
      "path": "materials/ai-13-4-model-routing/ai-13-4-model-routing.md",
      "name": "ai-13-4-model-routing.md",
-     "bytes": 14435,
+     "bytes": 14834,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12926,7 +12926,7 @@
     {
      "path": "materials/ai-13-4-model-routing/practice.md",
      "name": "practice.md",
-     "bytes": 826,
+     "bytes": 1123,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12938,7 +12938,7 @@
     {
      "path": "materials/ai-13-4-model-routing/solution.py",
      "name": "solution.py",
-     "bytes": 862,
+     "bytes": 1210,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12947,12 +12947,12 @@
   "ai-14-1": {
    "file": "ai-14-1-retry-budget",
    "zip": "materials/ai-14-1-retry-budget.zip",
-   "zipBytes": 7591,
+   "zipBytes": 7743,
    "files": [
     {
      "path": "materials/ai-14-1-retry-budget/ai-14-1-retry-budget.md",
      "name": "ai-14-1-retry-budget.md",
-     "bytes": 14447,
+     "bytes": 14579,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12970,7 +12970,7 @@
     {
      "path": "materials/ai-14-1-retry-budget/practice.md",
      "name": "practice.md",
-     "bytes": 802,
+     "bytes": 1017,
      "about": "Условие и данные для проверки"
     },
     {
@@ -12982,7 +12982,7 @@
     {
      "path": "materials/ai-14-1-retry-budget/solution.py",
      "name": "solution.py",
-     "bytes": 842,
+     "bytes": 1062,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -12991,12 +12991,12 @@
   "ai-14-2": {
    "file": "ai-14-2-service-fallback",
    "zip": "materials/ai-14-2-service-fallback.zip",
-   "zipBytes": 7919,
+   "zipBytes": 8132,
    "files": [
     {
      "path": "materials/ai-14-2-service-fallback/ai-14-2-service-fallback.md",
      "name": "ai-14-2-service-fallback.md",
-     "bytes": 15316,
+     "bytes": 15550,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13014,7 +13014,7 @@
     {
      "path": "materials/ai-14-2-service-fallback/practice.md",
      "name": "practice.md",
-     "bytes": 857,
+     "bytes": 1081,
      "about": "Условие и данные для проверки"
     },
     {
@@ -13026,7 +13026,7 @@
     {
      "path": "materials/ai-14-2-service-fallback/solution.py",
      "name": "solution.py",
-     "bytes": 831,
+     "bytes": 890,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -13035,12 +13035,12 @@
   "ai-14-3": {
    "file": "ai-14-3-release-manifest",
    "zip": "materials/ai-14-3-release-manifest.zip",
-   "zipBytes": 7997,
+   "zipBytes": 8165,
    "files": [
     {
      "path": "materials/ai-14-3-release-manifest/ai-14-3-release-manifest.md",
      "name": "ai-14-3-release-manifest.md",
-     "bytes": 14868,
+     "bytes": 15101,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13052,7 +13052,7 @@
     {
      "path": "materials/ai-14-3-release-manifest/practice.md",
      "name": "practice.md",
-     "bytes": 845,
+     "bytes": 1043,
      "about": "Условие и данные для проверки"
     },
     {
@@ -13070,7 +13070,7 @@
     {
      "path": "materials/ai-14-3-release-manifest/solution.py",
      "name": "solution.py",
-     "bytes": 995,
+     "bytes": 1114,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -13079,12 +13079,12 @@
   "ai-14-4": {
    "file": "ai-14-4-canary",
    "zip": "materials/ai-14-4-canary.zip",
-   "zipBytes": 7824,
+   "zipBytes": 7998,
    "files": [
     {
      "path": "materials/ai-14-4-canary/ai-14-4-canary.md",
      "name": "ai-14-4-canary.md",
-     "bytes": 15443,
+     "bytes": 15611,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13096,7 +13096,7 @@
     {
      "path": "materials/ai-14-4-canary/practice.md",
      "name": "practice.md",
-     "bytes": 840,
+     "bytes": 1059,
      "about": "Условие и данные для проверки"
     },
     {
@@ -13108,7 +13108,7 @@
     {
      "path": "materials/ai-14-4-canary/solution.py",
      "name": "solution.py",
-     "bytes": 852,
+     "bytes": 986,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -13123,12 +13123,12 @@
   "ai-15-1": {
    "file": "ai-15-1-delayed-reviews",
    "zip": "materials/ai-15-1-delayed-reviews.zip",
-   "zipBytes": 7724,
+   "zipBytes": 7879,
    "files": [
     {
      "path": "materials/ai-15-1-delayed-reviews/ai-15-1-delayed-reviews.md",
      "name": "ai-15-1-delayed-reviews.md",
-     "bytes": 14325,
+     "bytes": 14837,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13146,7 +13146,7 @@
     {
      "path": "materials/ai-15-1-delayed-reviews/practice.md",
      "name": "practice.md",
-     "bytes": 836,
+     "bytes": 1031,
      "about": "Условие и данные для проверки"
     },
     {
@@ -13158,7 +13158,7 @@
     {
      "path": "materials/ai-15-1-delayed-reviews/solution.py",
      "name": "solution.py",
-     "bytes": 714,
+     "bytes": 774,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -13167,12 +13167,12 @@
   "ai-15-2": {
    "file": "ai-15-2-case-mix",
    "zip": "materials/ai-15-2-case-mix.zip",
-   "zipBytes": 7613,
+   "zipBytes": 7745,
    "files": [
     {
      "path": "materials/ai-15-2-case-mix/ai-15-2-case-mix.md",
      "name": "ai-15-2-case-mix.md",
-     "bytes": 14451,
+     "bytes": 14636,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13190,7 +13190,7 @@
     {
      "path": "materials/ai-15-2-case-mix/practice.md",
      "name": "practice.md",
-     "bytes": 838,
+     "bytes": 1013,
      "about": "Условие и данные для проверки"
     },
     {
@@ -13202,7 +13202,7 @@
     {
      "path": "materials/ai-15-2-case-mix/solution.py",
      "name": "solution.py",
-     "bytes": 898,
+     "bytes": 1001,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -13211,12 +13211,12 @@
   "ai-15-3": {
    "file": "ai-15-3-incident-trace",
    "zip": "materials/ai-15-3-incident-trace.zip",
-   "zipBytes": 7991,
+   "zipBytes": 8183,
    "files": [
     {
      "path": "materials/ai-15-3-incident-trace/ai-15-3-incident-trace.md",
      "name": "ai-15-3-incident-trace.md",
-     "bytes": 15008,
+     "bytes": 15092,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13228,7 +13228,7 @@
     {
      "path": "materials/ai-15-3-incident-trace/practice.md",
      "name": "practice.md",
-     "bytes": 798,
+     "bytes": 1028,
      "about": "Условие и данные для проверки"
     },
     {
@@ -13240,7 +13240,7 @@
     {
      "path": "materials/ai-15-3-incident-trace/solution.py",
      "name": "solution.py",
-     "bytes": 1065,
+     "bytes": 1266,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -13255,12 +13255,12 @@
   "ai-15-4": {
    "file": "ai-15-4-regression-suite",
    "zip": "materials/ai-15-4-regression-suite.zip",
-   "zipBytes": 8217,
+   "zipBytes": 8317,
    "files": [
     {
      "path": "materials/ai-15-4-regression-suite/ai-15-4-regression-suite.md",
      "name": "ai-15-4-regression-suite.md",
-     "bytes": 14777,
+     "bytes": 14673,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13278,7 +13278,7 @@
     {
      "path": "materials/ai-15-4-regression-suite/practice.md",
      "name": "practice.md",
-     "bytes": 901,
+     "bytes": 1088,
      "about": "Условие и данные для проверки"
     },
     {
@@ -13290,7 +13290,7 @@
     {
      "path": "materials/ai-15-4-regression-suite/solution.py",
      "name": "solution.py",
-     "bytes": 1144,
+     "bytes": 1389,
      "about": "Решение самостоятельной работы с пояснением"
     }
    ],
@@ -13299,24 +13299,24 @@
   "ai-16-1": {
    "file": "ai-16-1-delivery-brief",
    "zip": "materials/ai-16-1-delivery-brief.zip",
-   "zipBytes": 17955,
+   "zipBytes": 19215,
    "files": [
     {
      "path": "materials/ai-16-1-delivery-brief/ai-16-1-delivery-brief.md",
      "name": "ai-16-1-delivery-brief.md",
-     "bytes": 14669,
+     "bytes": 14569,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
      "path": "materials/ai-16-1-delivery-brief/brief.md",
      "name": "brief.md",
-     "bytes": 6341,
+     "bytes": 8495,
      "about": "Условия, команды и ограничения стенда"
     },
     {
      "path": "materials/ai-16-1-delivery-brief/defense.md",
      "name": "defense.md",
-     "bytes": 961,
+     "bytes": 2594,
      "about": "Форма протокола защиты"
     },
     {
@@ -13352,7 +13352,7 @@
     {
      "path": "materials/ai-16-1-delivery-brief/practice.md",
      "name": "practice.md",
-     "bytes": 1452,
+     "bytes": 1588,
      "about": "Условие и данные для проверки"
     },
     {
@@ -13376,7 +13376,7 @@
     {
      "path": "materials/ai-16-1-delivery-brief/solution.py",
      "name": "solution.py",
-     "bytes": 677,
+     "bytes": 864,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -13391,18 +13391,18 @@
   "ai-16-2": {
    "file": "ai-16-2-model-defense",
    "zip": "materials/ai-16-2-model-defense.zip",
-   "zipBytes": 19331,
+   "zipBytes": 21088,
    "files": [
     {
      "path": "materials/ai-16-2-model-defense/ai-16-2-model-defense.md",
      "name": "ai-16-2-model-defense.md",
-     "bytes": 14897,
+     "bytes": 16283,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
      "path": "materials/ai-16-2-model-defense/brief.md",
      "name": "brief.md",
-     "bytes": 6341,
+     "bytes": 8495,
      "about": "Условия, команды и ограничения стенда"
     },
     {
@@ -13414,7 +13414,7 @@
     {
      "path": "materials/ai-16-2-model-defense/defense.md",
      "name": "defense.md",
-     "bytes": 961,
+     "bytes": 2594,
      "about": "Форма протокола защиты"
     },
     {
@@ -13450,7 +13450,7 @@
     {
      "path": "materials/ai-16-2-model-defense/practice.md",
      "name": "practice.md",
-     "bytes": 1647,
+     "bytes": 1983,
      "about": "Условие и данные для проверки"
     },
     {
@@ -13474,7 +13474,7 @@
     {
      "path": "materials/ai-16-2-model-defense/solution.py",
      "name": "solution.py",
-     "bytes": 1342,
+     "bytes": 1556,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
@@ -13489,24 +13489,24 @@
   "ai-16-3": {
    "file": "ai-16-3-shift-recovery",
    "zip": "materials/ai-16-3-shift-recovery.zip",
-   "zipBytes": 20564,
+   "zipBytes": 21860,
    "files": [
     {
      "path": "materials/ai-16-3-shift-recovery/ai-16-3-shift-recovery.md",
      "name": "ai-16-3-shift-recovery.md",
-     "bytes": 15364,
+     "bytes": 15806,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
      "path": "materials/ai-16-3-shift-recovery/brief.md",
      "name": "brief.md",
-     "bytes": 6341,
+     "bytes": 8495,
      "about": "Условия, команды и ограничения стенда"
     },
     {
      "path": "materials/ai-16-3-shift-recovery/defense.md",
      "name": "defense.md",
-     "bytes": 961,
+     "bytes": 2594,
      "about": "Форма протокола защиты"
     },
     {
@@ -13542,13 +13542,13 @@
     {
      "path": "materials/ai-16-3-shift-recovery/practice.md",
      "name": "practice.md",
-     "bytes": 1851,
+     "bytes": 2020,
      "about": "Условие и данные для проверки"
     },
     {
      "path": "materials/ai-16-3-shift-recovery/README.md",
      "name": "README.md",
-     "bytes": 2110,
+     "bytes": 2120,
      "about": ""
     },
     {
@@ -13579,7 +13579,7 @@
      "path": "materials/ai-16-3-shift-recovery/shift-rules.json",
      "name": "shift-rules.json",
      "bytes": 345,
-     "about": "Расписание с новой редакцией П3"
+     "about": "Правила хранения с новой редакцией P3"
     },
     {
      "path": "materials/ai-16-3-shift-recovery/shift.py",
@@ -13590,7 +13590,7 @@
     {
      "path": "materials/ai-16-3-shift-recovery/solution.py",
      "name": "solution.py",
-     "bytes": 934,
+     "bytes": 1053,
      "about": "Решение самостоятельной работы с пояснением"
     },
     {
