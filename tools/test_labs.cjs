@@ -1,0 +1,120 @@
+// node tools/test_labs.cjs после полной сборки
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const { pathToFileURL } = require('node:url');
+const path = require('node:path');
+const cases = require('../engine/labs/cases.json');
+const {tasks} = require('../site/warpbook.json');
+const course = require('../engine/course.json');
+const chapters = course.blocks.flatMap(b => b.topics).filter(t => t.pages.some(p => p.file));
+const dir = pathToFileURL(path.resolve(__dirname, '../site') + path.sep).href;
+const errors = [];
+
+async function run(browser, width) {
+  const page = await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce'});
+  page.setDefaultTimeout(16000);
+  await page.route('https://**', r => r.abort());
+  page.on('pageerror', e => errors.push(e.message));
+  const el = selector => page.locator(selector);
+  const go = file => page.goto(dir + file);
+  async function fit(name) {
+    const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(scroll <= width+1, name+' '+width+' overflow '+scroll);
+  }
+  await go('index.html');
+  assert.equal(await el('.program .lab-nav a').count(), 3);
+  await el('.lab-nav a[href="sql.html"]').click();
+  await page.waitForURL('**/sql.html');
+  await el('#launch').waitFor();
+  await fit('SQL');
+  assert.equal(await el('.tasks a').count(), tasks.length);
+  for (const task of tasks) {
+    const target = el('.tasks [data-task="'+task.id+'"]');
+    const summary = target.locator('..').locator('summary');
+    if (!await target.isVisible()) await summary.click();
+    await target.click();
+    assert.equal(await el('#task h2').innerText(),task.title);
+    assert.equal(await el('#launch').getAttribute('href'),'https://cosmiksoul.github.io/warpbook/?course=analytics-101&task='+task.id);
+    await el('.task-note summary').last().click();
+    await fit('query '+task.id);
+  }
+  await go('da-3-2-join.html');
+  await el('.lab-related a[href^="map.html"]').evaluate(a => a.click());
+  await page.waitForURL('**/map.html?lesson=da-3-2');
+  await fit('map');
+  assert.equal(await el('.station').count(),chapters.length);
+  assert.match(await el('.map-lesson.marked').innerText(),/JOIN/);
+  const checkLines = async () => {
+    const paths = await el('#connections path').count();
+    assert.equal(paths,await el('.station.related').count());
+    assert.ok(paths > 0);
+    assert.equal(await el('#connections path[d*="NaN"]').count(),0);
+  };
+  await checkLines();
+  if (width===320 || width===1366) {
+    // Every station opens the relevant lessons; links are allowed to be added later for new chapters.
+    const empty = await page.evaluate(() => {
+      const bad = [];
+      for (const station of document.querySelectorAll('.station')) {
+        station.click();
+        if (!document.querySelector('.map-lesson') || station.getAttribute('aria-pressed') !== 'true') bad.push(station.dataset.unit);
+      }
+      return bad;
+    });
+    assert.deepEqual(empty,[]);
+  }
+  await el('#map-find').fill('qwertyxx');
+  assert.equal(await el('#map-hits button').count(),0);
+  await el('#map-find').fill('вероятность');
+  await el('#map-find').press('Enter');
+  await checkLines();
+  const related = el('.map-relations [data-go]').first();
+  const id = await related.getAttribute('data-go');
+  await related.click();
+  assert.ok(page.url().endsWith('?lesson='+id));
+  await page.goBack();
+  assert.ok(!page.url().endsWith('?lesson='+id));
+  await fit('relations');
+  await go('cases.html');
+  await fit('case list');
+  assert.equal(await el('.case-entry').count(),cases.length);
+  for (const c of (width===320||width===1366 ? cases : cases.slice(0,1))) {
+    await el('[data-case="'+c.key+'"]').click();
+    await el('#case-work h2').waitFor();
+    for (let i=0;i<c.steps.length;i++) {
+      const s=c.steps[i], button=el('.case-answer button');
+      assert.equal((await el('#case-work h2').innerText()).replaceAll('\u00a0',' '),s.title);
+      assert.ok(await el('.step-nav button').nth(i+1).isDisabled());
+      if (s.options) {
+        await el('input[name=answer]').nth(s.options.findIndex(o=>o[1])).check();
+      } else {
+        await el('input[name=answer]').fill('99999');
+      }
+      await button.click();
+      assert.equal(await el('#feedback.again').count(),1);
+      assert.ok(await el('.step-nav button').nth(i+1).isDisabled());
+      if (s.options) await el('input[name=answer]').nth(s.options.findIndex(o=>!o[1])).check();
+      else await el('input[name=answer]').fill(String(s.answer));
+      await button.click();
+      assert.equal(await el('#feedback.correct').count(),1);
+      await fit(c.key+' '+i);
+      await button.click();
+      if (i===0) await page.reload();
+    }
+    await el('.case-report summary').click();
+    assert.equal(await el('.case-report .lab-lesson').count(),c.steps.length);
+    await fit('report');
+    await el('.case-report .btn').click();
+    await el('#case-list').waitFor();
+    assert.match(await el('[data-case="'+c.key+'"]').innerText(),/✓ Разбор/);
+  }
+  console.log(width,'OK');
+  await page.close();
+}
+(async()=>{
+  const browser=await chromium.launch();
+  try {
+    for(const width of [320,390,768,1366]) await run(browser,width);
+    assert.deepEqual(errors,[]);
+  } finally {await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

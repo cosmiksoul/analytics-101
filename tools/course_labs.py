@@ -1,0 +1,121 @@
+"""Связанные разделы курса. Сборка не обращается к Warpbook и не требует Node."""
+import html
+import json
+from functools import lru_cache
+
+from tools.lab_data import LAB, workbook
+from tools.lab_sql import TASKS
+
+TITLES = {'sql': 'SQL в Warpbook', 'cases': 'Сквозные кейсы', 'map': 'Карта знаний'}
+ICONS = {
+    'sql': 'M3 5l6 5-6 5M10 16h7',
+    'cases': 'M2 5h6l2 2h8v10H2zM5 5V3h9v4',
+    'map': 'M7 5L2 7v11l5-2 6 2 5-2V5l-5 2zM7 5v11m6 2V7',
+}
+
+
+def contents(name):
+    return (LAB / name).read_text(encoding='utf-8')
+
+
+@lru_cache(maxsize=1)
+def cases():
+    return json.loads(contents('cases.json'))
+
+
+def icon(kind):
+    return f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{ICONS[kind]}"/></svg>'
+
+
+def lab_nav(current=''):
+    links = []
+    for key, title in TITLES.items():
+        name = title if current else {'sql': 'SQL в Warpbook', 'cases': 'Кейсы', 'map': 'Карта знаний'}[key]
+        active = ' aria-current="page"' if key == current else ''
+        links.append(f'<a href="{key}.html"{active}>{icon(key)}{name}</a>')
+    return '<nav aria-label="Практика и связи" class="lab-nav">' + ''.join(links) + '</nav>'
+
+
+def lesson_labs(pid):
+    links = [f'<a href="map.html?lesson={pid}">На карте знаний</a>']
+    task = next((t for t in TASKS if t['lesson'] == pid), None)
+    if task:
+        links.insert(0, f'<a href="sql.html?task={task["id"]}">SQL в Warpbook</a>')
+    for case in cases():
+        if any(s['lesson'] == pid for s in case['steps']):
+            links.append(f'<a href="cases.html?case={case["key"]}">Кейс «{html.escape(case["title"])}»</a>')
+    return '<ul class="toc lab-related">' + ''.join('<li>' + a + '</li>' for a in links) + '</ul>'
+
+
+def build_labs(course, head, social):
+    lessons, chapters, modules = {}, {}, {}
+    for block in course['blocks']:
+        key = block['key']
+        for topic in block['topics']:
+            pages = [p for p in topic['pages'] if p.get('file')]
+            if not pages:
+                continue
+            unit = f"{key}-{int(topic['n'])}"
+            modules[key] = block['name']
+            chapters[unit] = dict(name=topic['name'], n=topic['n'], mod=key, lessons=[p['id'] for p in pages])
+            for p in pages:
+                lessons[p['id']] = dict(title=p['title'], num=p['num'], url=p['file'] + '.html', unit=unit,
+                                        mod=key, optional=bool(p.get('optional')))
+    edges = [s.split(' ', 2) for s in contents('connections.txt').splitlines() if s.strip()]
+    seen = set()
+    for a, b, text in edges:
+        pair = tuple(sorted((a, b)))
+        if pair in seen or not text or lessons[a]['mod'] == lessons[b]['mod']:
+            raise ValueError(f'Некорректная связь {pair}')
+        seen.add(pair)
+    tasks = {t['id']: t for t in TASKS}
+    if len(tasks) != len(TASKS) or any(t['lesson'] not in lessons for t in TASKS):
+        raise ValueError('Проверьте уроки и коды заданий SQL')
+    for case in cases():
+        for step in case['steps']:
+            if step['lesson'] not in lessons or ('task' in step and step['task'] not in tasks):
+                raise ValueError(step['title'])
+            if 'options' in step and sum(not opt[1] for opt in step['options']) != 1:
+                raise ValueError(step['title'])
+    # Если опубликованы рекомендации к урокам, добавим к выбранному уроку
+    # его прямые переходы. Редакторские пояснения имеют приоритет.
+    path = LAB.parent / 'lesson-links.json'
+    suggestions = json.loads(path.read_text(encoding='utf8')) if path.exists() else {}
+    extra = {}
+    for pid, row in suggestions.items():
+        if pid not in lessons:
+            continue
+        related = {other: kind for kind in ('before', 'after') for other in row[kind]
+                   if other in lessons and lessons[other]['mod'] != lessons[pid]['mod']
+                   and tuple(sorted((pid, other))) not in seen}
+        if related:
+            extra[pid] = related
+    data = {
+        'map': dict(chapters=chapters, edges=edges, modules=modules, storage=course['storageKey'], extra=extra),
+        'cases': dict(cases=cases()),
+        'sql': dict(tasks=TASKS),
+    }
+    out = {'warpbook.json': json.dumps(workbook([dict(t) for t in TASKS]), ensure_ascii=False, separators=(',', ':'))}
+    include = {'map': set(lessons), 'sql': {t['lesson'] for t in TASKS},
+               'cases': {s['lesson'] for c in cases() for s in c['steps']}}
+    for key, title in TITLES.items():
+        filename = key + '.html'
+        name = title + ' · ' + course['title']
+        ids = {k: v for k, v in lessons.items() if k in include[key]}
+        payload = json.dumps(dict(lessons=ids, **data[key]), ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+        out[filename] = f'''<!doctype html>
+<html lang="ru" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{html.escape(name)}</title>{social(filename, name, title)}{head}
+<style>{contents('labs.css')}</style></head>
+<body class="lab-page lab-{key}">
+<header class="lab-head"><div class="lab-wrap"><a class="brand" href="index.html">{html.escape(course['title'])}</a>
+{lab_nav(key)}<a class="back-home" href="index.html#program">Программа</a></div></header>
+<main id="lab" class="lab-wrap">{contents(key + '.html')}</main>
+<script type="application/json" id="lab-data">{payload}</script>
+<script>(() => {{
+'use strict';
+{contents('common.js')}
+{contents(key + '.js')}
+}})();</script></body></html>'''
+    return out

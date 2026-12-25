@@ -15,6 +15,8 @@ import re
 import sys
 from pathlib import Path
 
+from tools.course_labs import lesson_labs
+
 ROOT = Path(__file__).parent
 COURSE = json.loads((ROOT / 'engine' / 'course.json').read_text(encoding='utf-8'))
 NOTEBOOKS = json.loads((ROOT / 'engine' / 'notebooks.json').read_text(encoding='utf-8'))
@@ -162,6 +164,7 @@ def build(pid):
                  .replace('{{QN}}', str(qn)).replace('{{BLOCKS}}', blocks)
                  .replace('{{TOC_ANCHOR}}', f'{block["key"]}-{topic["n"]}').replace('{{NLM_ITEM}}', nlm_item)
                  .replace('{{MODULE_LINKS}}', module_links(block['key']))
+                 .replace('{{LAB_RELATED}}', lesson_labs(pid))
                  .replace('{{TOC}}', '\n'.join(toc)).replace('{{ARTICLE}}', article))
     css = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('base.css', 'extra.css'))
     if (d / 'page.css').exists():
