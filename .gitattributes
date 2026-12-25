@@ -2,3 +2,6 @@
 pages/de-*/materials/** -text whitespace=cr-at-eol
 dist/materials/de-*/** -text whitespace=cr-at-eol
 dist/materials/de-*.zip binary
+pages/ml-*/materials/** -text whitespace=cr-at-eol
+dist/materials/ml-*/** -text whitespace=cr-at-eol
+dist/materials/ml-*.zip binary

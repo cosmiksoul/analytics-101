@@ -1,0 +1,30 @@
+[
+  {
+    "id": "R1",
+    "zone": "east",
+    "km": 4,
+    "unit": "km",
+    "route_ms": 70
+  },
+  {
+    "id": "R2",
+    "zone": "new",
+    "km": 4,
+    "unit": "km",
+    "route_ms": 70
+  },
+  {
+    "id": "R3",
+    "zone": "east",
+    "km": 4,
+    "unit": "km",
+    "route_ms": 110
+  },
+  {
+    "id": "R4",
+    "zone": "east",
+    "km": 4,
+    "unit": "km",
+    "route_ms": 130
+  }
+]

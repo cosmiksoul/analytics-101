@@ -1,0 +1,21 @@
+{
+  "version": "line-01",
+  "km_unit": "km",
+  "zones": [
+    "east",
+    "west"
+  ],
+  "columns": [
+    "km",
+    "rush",
+    "west"
+  ],
+  "slope": [
+    4.121083998,
+    5.9964975626,
+    1.0371566511
+  ],
+  "base": 15.9722030401,
+  "round": "python-round",
+  "cutoff": "2026-03-08T00:00"
+}

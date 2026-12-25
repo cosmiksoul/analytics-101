@@ -1,0 +1,78 @@
+.scene .sc-info,.scene .sc-hud,.scene .sc-leg{display:none}
+.scene .sc-foot{justify-content:center}
+.scene .sc-html{inset:0 0 56px;padding:8px 8px 0}
+.scene .sc-html svg{width:100%;height:100%;display:block;max-height:520px;overflow:visible}
+.scene .sc-html text{font:500 15px var(--ui);font-variant-numeric:tabular-nums;fill:var(--s-ink)}
+.scene .sc-html .big{font-size:30px;font-weight:650;letter-spacing:-.7px}
+.scene .sc-html .tiny{font:500 13px var(--mono);letter-spacing:.25px;fill:#b4c3dd}
+.scene .sc-html .hi{fill:#63e8ce}
+.scene .sc-html .lo{fill:#ffbc76}
+.scene .sc-html .label{font-weight:600}
+.scene .sc-html .ml-num{font:600 16px var(--mono)}
+.scene .sc-html .paper{fill:#121d30;stroke:#2c3b55;stroke-width:1}
+.scene.fs .sc-html{top:46px}
+.ml-eq .f{white-space:normal!important;text-wrap:balance;line-height:1.55}
+.ml-lab{font:400 16px/1.5 var(--ui);container-type:inline-size}
+.ml-lab .block-hd{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ml-lab .block-hd .t{font-weight:620;font-size:17px}
+.ml-lab .block-hd .t i{display:block;color:var(--accent);font:500 11px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.ml-lab .work{padding:18px 22px 22px}
+.article .ml-lab p{font:400 15px/1.5 var(--ui);margin:0 0 16px}
+.ml-lab .tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.ml-lab .tools .btn[aria-pressed=true]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.ml-lab .outcome{padding:13px 15px;border-radius:12px;font-size:15px;line-height:1.5;background:var(--sunk);margin-top:15px}
+.ml-lab .outcome.good{background:var(--good-soft);color:var(--good)}
+.ml-lab .outcome.warn{background:var(--warn-soft);color:var(--warn)}
+.ml-lab .taskbtn{white-space:normal;max-width:100%;text-align:left}
+.ml-lab button:focus-visible,.ml-lab input:focus-visible,.ml-lab select:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+.ml-lab .tools button:disabled{opacity:.6;cursor:default}
+.ml-lab .key{font-size:13px;color:var(--ink-2)}
+.ml-lab output,.ml-lab b{font-variant-numeric:tabular-nums}
+@container(max-width:480px){.ml-lab .work{padding:14px}.ml-lab .tools{gap:6px}.ml-lab .tools .btn{font-size:13px;padding:10px 12px}.ml-lab .outcome{padding:11px}}
+@container(max-width:380px){.scene .sc-stage{height:clamp(345px,116cqw,430px)}.scene .sc-html{padding:3px 4px 0;bottom:48px}.scene .sc-player{gap:4px}.scene .sc-foot{bottom:9px}}
+.ml-lab fieldset{margin:0 0 16px;padding:0;border:0;min-width:0}
+.ml-lab .ml-options legend{margin:0 0 6px;font-size:15px;line-height:1.35;color:var(--ink);font-weight:600;white-space:normal}
+.ml-lab .ml-options output{font:550 17px var(--mono);color:var(--accent);overflow-wrap:anywhere}
+.ml-lab .ml-choices{display:flex;flex-wrap:wrap;gap:7px}
+.ml-lab .ml-choices button,.ml-lab [data-pin]{white-space:normal;text-align:left;overflow-wrap:anywhere;line-height:1.35;max-width:100%;height:auto;min-height:36px;padding:8px 11px}
+.ml-lab .ml-choices button[aria-pressed=true]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.ml-lab input[type=range]{width:100%;accent-color:var(--accent);height:24px;display:block;margin:4px 0}
+.ml-ends{font:400 13px var(--mono);display:flex;justify-content:space-between;color:var(--ink-2)}
+.ml-figure{background-color:#0b0f19;background-image:radial-gradient(#1a2236 1px, transparent 1.2px);background-size:24px 24px;border-radius:14px;min-width:0;display:grid;align-content:center}
+.ml-chart{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;display:block;margin:auto;max-width:100%;height:auto;width:100%}
+.ml-lab .ml-chart{max-width:420px}
+.ml-lab .outcome{margin:14px 0;overflow-wrap:anywhere}
+.ml-lab .ml-saved:not([hidden]){display:grid;gap:8px;margin-top:12px}
+.ml-lab .ml-saved,.ml-lab .outcome span{font-size:15px;color:var(--ink-2);line-height:1.55}
+.ml-lab .outcome b,.ml-lab .ml-saved b{display:block;color:var(--ink);font-weight:650;font-size:18px;margin-bottom:4px}
+.ml-lab .ml-options,.ml-lab .block-hd .t,.ml-lab .work{min-width:0;overflow-wrap:anywhere}
+.ml-lab .block-hd .t{line-height:1.28;white-space:normal}
+.ml-lab .work .hint{color:var(--ink-2)}
+@container(min-width:650px){.ml-study{display:grid;align-items:center;gap:20px;grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr)}}
+@container(max-width:420px){.ml-lab .work{padding:10px}.ml-lab .ml-choices button{padding:9px;min-height:40px}}
+@container(max-width:380px){.scene .sc-stage{height:clamp(345px,116cqw,430px)}}
+.article .ml-mono{font:500 .89em/1.5 var(--mono);overflow-wrap:anywhere}
+.article .ml-prompt{margin-top:20px}
+.article .ml-assignment{border-left:3px solid var(--accent);padding-left:17px}
+.article .ml-data td,.article .ml-data th{max-width:350px;white-space:normal}
+.article .ml-lab .block-hd{flex-wrap:wrap}
+.ml-chart text{font-family:"Segoe UI",Arial,sans-serif}
+.ml-lab .block-hd .t{display:block;flex:1 1 270px;line-height:1.35}
+.ml-lab .block-hd .t i{display:block;width:fit-content;white-space:nowrap;line-height:1.35;margin-bottom:6px;border:0;padding:0}
+.ml-lab .ml-options legend{overflow-wrap:anywhere;max-width:100%}
+.ml-lab .ml-options button{cursor:pointer}
+.ml-lab .ml-figure{max-width:100%}
+.article .ml-mono{white-space:normal}
+.article h1,.article h2,.article h3,.article .lead,.article .term{hyphens:auto;overflow-wrap:anywhere}
+@media(max-width:450px){.article h1{font-size:clamp(26px,8.5vw,36px)}}
+.ml-vote{border:1px solid var(--line);border-radius:14px;min-width:0;margin:1.75rem 0;padding:1.2rem;font:500 1rem/1.6 var(--ui)}
+.ml-vote legend{font-weight:650;max-width:100%;padding:0 .45rem}
+.ml-vote label{display:block;padding:.45rem 0;cursor:pointer}
+.ml-vote button{margin-top:1rem}
+.ml-vote button:disabled{opacity:.55}
+.ml-vote [role=status]{font-weight:650;color:var(--accent);margin:1rem 0 .4rem}
+.ml-vote input{accent-color:var(--accent);margin-right:.4rem}
+.ml-explain{margin:1rem 0 2.5rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow-wrap:anywhere}
+.ml-explain>summary{cursor:pointer;font:600 1rem/1.5 var(--ui);color:var(--accent)}
+.ml-explain>div{margin-top:1rem}
+.ml-explain pre{max-width:100%;margin:1rem 0 0;padding:.85rem;overflow:auto;line-height:1.55;font-size:.86rem;background:var(--bg);border-radius:9px}

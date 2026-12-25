@@ -1,0 +1,9 @@
+order,attempt,state,end
+501,1,scan,540
+501,1,scan,541
+501,1,cancelled,550
+501,2,scan,560
+501,2,delivered,605
+502,1,scan,565
+502,1,delivered,585
+503,1,scan,575

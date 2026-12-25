@@ -4599,6 +4599,3662 @@
     }
    ],
    "shared": []
+  },
+  "ml-2-1": {
+   "file": "ml-2-1-one-attempt",
+   "zip": "materials/ml-2-1-one-attempt.zip",
+   "zipBytes": 10553,
+   "files": [
+    {
+     "path": "materials/ml-2-1-one-attempt/answer.md",
+     "name": "answer.md",
+     "bytes": 595,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-2-1-one-attempt/events.csv",
+     "name": "events.csv",
+     "bytes": 159,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-2-1-one-attempt/example.py",
+     "name": "example.py",
+     "bytes": 534,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-2-1-one-attempt/issues.csv",
+     "name": "issues.csv",
+     "bytes": 71,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-2-1-one-attempt/ml-2-1-one-attempt.md",
+     "name": "ml-2-1-one-attempt.md",
+     "bytes": 22334,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-2-1-one-attempt/practice.md",
+     "name": "practice.md",
+     "bytes": 707,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-2-1-one-attempt/README.md",
+     "name": "README.md",
+     "bytes": 1441,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-2-1-one-attempt/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 14,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-2-1-one-attempt/solution.py",
+     "name": "solution.py",
+     "bytes": 478,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-2-2": {
+   "file": "ml-2-2-history-at-dispatch",
+   "zip": "materials/ml-2-2-history-at-dispatch.zip",
+   "zipBytes": 10010,
+   "files": [
+    {
+     "path": "materials/ml-2-2-history-at-dispatch/answer.md",
+     "name": "answer.md",
+     "bytes": 525,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-2-2-history-at-dispatch/example.py",
+     "name": "example.py",
+     "bytes": 520,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-2-2-history-at-dispatch/history.csv",
+     "name": "history.csv",
+     "bytes": 102,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-2-2-history-at-dispatch/ml-2-2-history-at-dispatch.md",
+     "name": "ml-2-2-history-at-dispatch.md",
+     "bytes": 20896,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-2-2-history-at-dispatch/practice.md",
+     "name": "practice.md",
+     "bytes": 673,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-2-2-history-at-dispatch/README.md",
+     "name": "README.md",
+     "bytes": 1187,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-2-2-history-at-dispatch/solution.py",
+     "name": "solution.py",
+     "bytes": 764,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-2-3": {
+   "file": "ml-2-3-split-by-deployment",
+   "zip": "materials/ml-2-3-split-by-deployment.zip",
+   "zipBytes": 10246,
+   "files": [
+    {
+     "path": "materials/ml-2-3-split-by-deployment/answer.md",
+     "name": "answer.md",
+     "bytes": 507,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-2-3-split-by-deployment/calendar.csv",
+     "name": "calendar.csv",
+     "bytes": 150,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-2-3-split-by-deployment/example.py",
+     "name": "example.py",
+     "bytes": 599,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-2-3-split-by-deployment/ml-2-3-split-by-deployment.md",
+     "name": "ml-2-3-split-by-deployment.md",
+     "bytes": 22075,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-2-3-split-by-deployment/practice.md",
+     "name": "practice.md",
+     "bytes": 710,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-2-3-split-by-deployment/README.md",
+     "name": "README.md",
+     "bytes": 1197,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-2-3-split-by-deployment/solution.py",
+     "name": "solution.py",
+     "bytes": 589,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-2-4": {
+   "file": "ml-2-4-fit-the-pipeline",
+   "zip": "materials/ml-2-4-fit-the-pipeline.zip",
+   "zipBytes": 10802,
+   "files": [
+    {
+     "path": "materials/ml-2-4-fit-the-pipeline/answer.md",
+     "name": "answer.md",
+     "bytes": 472,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-2-4-fit-the-pipeline/example.py",
+     "name": "example.py",
+     "bytes": 781,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-2-4-fit-the-pipeline/ml-2-4-fit-the-pipeline.md",
+     "name": "ml-2-4-fit-the-pipeline.md",
+     "bytes": 22639,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-2-4-fit-the-pipeline/practice.md",
+     "name": "practice.md",
+     "bytes": 672,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-2-4-fit-the-pipeline/README.md",
+     "name": "README.md",
+     "bytes": 1371,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-2-4-fit-the-pipeline/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 47,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-2-4-fit-the-pipeline/routes.csv",
+     "name": "routes.csv",
+     "bytes": 49,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-2-4-fit-the-pipeline/solution.py",
+     "name": "solution.py",
+     "bytes": 1032,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-3-1": {
+   "file": "ml-3-1-minutes-per-kilometre",
+   "zip": "materials/ml-3-1-minutes-per-kilometre.zip",
+   "zipBytes": 9862,
+   "files": [
+    {
+     "path": "materials/ml-3-1-minutes-per-kilometre/answer.md",
+     "name": "answer.md",
+     "bytes": 490,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-3-1-minutes-per-kilometre/example.py",
+     "name": "example.py",
+     "bytes": 380,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-3-1-minutes-per-kilometre/five.csv",
+     "name": "five.csv",
+     "bytes": 36,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-3-1-minutes-per-kilometre/ml-3-1-minutes-per-kilometre.md",
+     "name": "ml-3-1-minutes-per-kilometre.md",
+     "bytes": 20135,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-3-1-minutes-per-kilometre/practice.md",
+     "name": "practice.md",
+     "bytes": 668,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-3-1-minutes-per-kilometre/README.md",
+     "name": "README.md",
+     "bytes": 1373,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-3-1-minutes-per-kilometre/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 33,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-3-1-minutes-per-kilometre/solution.py",
+     "name": "solution.py",
+     "bytes": 422,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-5-1": {
+   "file": "ml-5-1-first-split",
+   "zip": "materials/ml-5-1-first-split.zip",
+   "zipBytes": 9849,
+   "files": [
+    {
+     "path": "materials/ml-5-1-first-split/answer.md",
+     "name": "answer.md",
+     "bytes": 470,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-5-1-first-split/example.py",
+     "name": "example.py",
+     "bytes": 473,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-5-1-first-split/ml-5-1-first-split.md",
+     "name": "ml-5-1-first-split.md",
+     "bytes": 20446,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-5-1-first-split/practice.md",
+     "name": "practice.md",
+     "bytes": 611,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-5-1-first-split/README.md",
+     "name": "README.md",
+     "bytes": 1342,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-5-1-first-split/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 20,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-5-1-first-split/shift.csv",
+     "name": "shift.csv",
+     "bytes": 41,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-5-1-first-split/solution.py",
+     "name": "solution.py",
+     "bytes": 587,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-5-2": {
+   "file": "ml-5-2-forest-votes",
+   "zip": "materials/ml-5-2-forest-votes.zip",
+   "zipBytes": 13836,
+   "files": [
+    {
+     "path": "materials/ml-5-2-forest-votes/answer.md",
+     "name": "answer.md",
+     "bytes": 534,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-5-2-forest-votes/example.py",
+     "name": "example.py",
+     "bytes": 743,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-5-2-forest-votes/forest.py",
+     "name": "forest.py",
+     "bytes": 907,
+     "about": "Расчёт всех настроек практикума по десяти запускам"
+    },
+    {
+     "path": "materials/ml-5-2-forest-votes/ml-5-2-forest-votes.md",
+     "name": "ml-5-2-forest-votes.md",
+     "bytes": 22666,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-5-2-forest-votes/month.csv",
+     "name": "month.csv",
+     "bytes": 10020,
+     "about": "420 доставок за пять учебных недель"
+    },
+    {
+     "path": "materials/ml-5-2-forest-votes/practice.md",
+     "name": "practice.md",
+     "bytes": 644,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-5-2-forest-votes/README.md",
+     "name": "README.md",
+     "bytes": 1456,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-5-2-forest-votes/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 20,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-5-2-forest-votes/solution.py",
+     "name": "solution.py",
+     "bytes": 902,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-5-3": {
+   "file": "ml-5-3-residual-trees",
+   "zip": "materials/ml-5-3-residual-trees.zip",
+   "zipBytes": 10490,
+   "files": [
+    {
+     "path": "materials/ml-5-3-residual-trees/answer.md",
+     "name": "answer.md",
+     "bytes": 721,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-5-3-residual-trees/example.py",
+     "name": "example.py",
+     "bytes": 550,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-5-3-residual-trees/ml-5-3-residual-trees.md",
+     "name": "ml-5-3-residual-trees.md",
+     "bytes": 21571,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-5-3-residual-trees/pair.csv",
+     "name": "pair.csv",
+     "bytes": 63,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-5-3-residual-trees/practice.md",
+     "name": "practice.md",
+     "bytes": 699,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-5-3-residual-trees/README.md",
+     "name": "README.md",
+     "bytes": 1349,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-5-3-residual-trees/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 20,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-5-3-residual-trees/solution.py",
+     "name": "solution.py",
+     "bytes": 888,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-6-1": {
+   "file": "ml-6-1-district-errors",
+   "zip": "materials/ml-6-1-district-errors.zip",
+   "zipBytes": 10273,
+   "files": [
+    {
+     "path": "materials/ml-6-1-district-errors/answer.md",
+     "name": "answer.md",
+     "bytes": 917,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-6-1-district-errors/areas.csv",
+     "name": "areas.csv",
+     "bytes": 575,
+     "about": "22 рейса с районом, часом выдачи, длительностью и двумя прогнозами в минутах."
+    },
+    {
+     "path": "materials/ml-6-1-district-errors/example.py",
+     "name": "example.py",
+     "bytes": 435,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-6-1-district-errors/ml-6-1-district-errors.md",
+     "name": "ml-6-1-district-errors.md",
+     "bytes": 20782,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-6-1-district-errors/practice.md",
+     "name": "practice.md",
+     "bytes": 751,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-6-1-district-errors/README.md",
+     "name": "README.md",
+     "bytes": 1439,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-6-1-district-errors/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 14,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-6-1-district-errors/solution.py",
+     "name": "solution.py",
+     "bytes": 392,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-6-2": {
+   "file": "ml-6-2-paired-bootstrap",
+   "zip": "materials/ml-6-2-paired-bootstrap.zip",
+   "zipBytes": 10365,
+   "files": [
+    {
+     "path": "materials/ml-6-2-paired-bootstrap/answer.md",
+     "name": "answer.md",
+     "bytes": 624,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-6-2-paired-bootstrap/example.py",
+     "name": "example.py",
+     "bytes": 424,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-6-2-paired-bootstrap/ml-6-2-paired-bootstrap.md",
+     "name": "ml-6-2-paired-bootstrap.md",
+     "bytes": 21243,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-6-2-paired-bootstrap/practice.md",
+     "name": "practice.md",
+     "bytes": 683,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-6-2-paired-bootstrap/README.md",
+     "name": "README.md",
+     "bytes": 1415,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-6-2-paired-bootstrap/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 13,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-6-2-paired-bootstrap/shifts.csv",
+     "name": "shifts.csv",
+     "bytes": 549,
+     "about": "Восемь смен по шесть рейсов, факты и два прогноза в минутах."
+    },
+    {
+     "path": "materials/ml-6-2-paired-bootstrap/solution.py",
+     "name": "solution.py",
+     "bytes": 336,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-6-3": {
+   "file": "ml-6-3-feature-effects",
+   "zip": "materials/ml-6-3-feature-effects.zip",
+   "zipBytes": 9948,
+   "files": [
+    {
+     "path": "materials/ml-6-3-feature-effects/answer.md",
+     "name": "answer.md",
+     "bytes": 499,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-6-3-feature-effects/example.py",
+     "name": "example.py",
+     "bytes": 448,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-6-3-feature-effects/ml-6-3-feature-effects.md",
+     "name": "ml-6-3-feature-effects.md",
+     "bytes": 21361,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-6-3-feature-effects/practice.md",
+     "name": "practice.md",
+     "bytes": 563,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-6-3-feature-effects/README.md",
+     "name": "README.md",
+     "bytes": 1439,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-6-3-feature-effects/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 13,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-6-3-feature-effects/roads.csv",
+     "name": "roads.csv",
+     "bytes": 43,
+     "about": "Маршруты четырёх рейсов, индикатор дождя и фактическая длительность."
+    },
+    {
+     "path": "materials/ml-6-3-feature-effects/solution.py",
+     "name": "solution.py",
+     "bytes": 308,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-6-4": {
+   "file": "ml-6-4-delivery-window",
+   "zip": "materials/ml-6-4-delivery-window.zip",
+   "zipBytes": 10179,
+   "files": [
+    {
+     "path": "materials/ml-6-4-delivery-window/answer.md",
+     "name": "answer.md",
+     "bytes": 597,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-6-4-delivery-window/cal.csv",
+     "name": "cal.csv",
+     "bytes": 66,
+     "about": "Девять поездок для выбора границы ошибки."
+    },
+    {
+     "path": "materials/ml-6-4-delivery-window/example.py",
+     "name": "example.py",
+     "bytes": 444,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-6-4-delivery-window/ml-6-4-delivery-window.md",
+     "name": "ml-6-4-delivery-window.md",
+     "bytes": 21415,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-6-4-delivery-window/practice.md",
+     "name": "practice.md",
+     "bytes": 578,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-6-4-delivery-window/README.md",
+     "name": "README.md",
+     "bytes": 1335,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-6-4-delivery-window/solution.py",
+     "name": "solution.py",
+     "bytes": 526,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-6-4-delivery-window/week.csv",
+     "name": "week.csv",
+     "bytes": 195,
+     "about": "Независимая от настройки таблица проверки с указанием района."
+    }
+   ],
+   "shared": []
+  },
+  "ml-7-1": {
+   "file": "ml-7-1-kmeans-zones",
+   "zip": "materials/ml-7-1-kmeans-zones.zip",
+   "zipBytes": 9720,
+   "files": [
+    {
+     "path": "materials/ml-7-1-kmeans-zones/answer.md",
+     "name": "answer.md",
+     "bytes": 565,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-7-1-kmeans-zones/example.py",
+     "name": "example.py",
+     "bytes": 380,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-7-1-kmeans-zones/hubs.csv",
+     "name": "hubs.csv",
+     "bytes": 38,
+     "about": "Координаты восьми учебных пунктов выдачи в километрах. Строки идут от А до З."
+    },
+    {
+     "path": "materials/ml-7-1-kmeans-zones/ml-7-1-kmeans-zones.md",
+     "name": "ml-7-1-kmeans-zones.md",
+     "bytes": 20284,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-7-1-kmeans-zones/practice.md",
+     "name": "practice.md",
+     "bytes": 637,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-7-1-kmeans-zones/README.md",
+     "name": "README.md",
+     "bytes": 1437,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-7-1-kmeans-zones/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 33,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-7-1-kmeans-zones/solution.py",
+     "name": "solution.py",
+     "bytes": 326,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-7-2": {
+   "file": "ml-7-2-roads-dbscan",
+   "zip": "materials/ml-7-2-roads-dbscan.zip",
+   "zipBytes": 9814,
+   "files": [
+    {
+     "path": "materials/ml-7-2-roads-dbscan/answer.md",
+     "name": "answer.md",
+     "bytes": 656,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-7-2-roads-dbscan/example.py",
+     "name": "example.py",
+     "bytes": 331,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-7-2-roads-dbscan/ml-7-2-roads-dbscan.md",
+     "name": "ml-7-2-roads-dbscan.md",
+     "bytes": 21128,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-7-2-roads-dbscan/practice.md",
+     "name": "practice.md",
+     "bytes": 721,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-7-2-roads-dbscan/README.md",
+     "name": "README.md",
+     "bytes": 1415,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-7-2-roads-dbscan/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 47,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-7-2-roads-dbscan/solution.py",
+     "name": "solution.py",
+     "bytes": 375,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-7-2-roads-dbscan/streets.csv",
+     "name": "streets.csv",
+     "bytes": 52,
+     "about": "Две дороги по пять домов, аптека и склад. Координаты в километрах."
+    }
+   ],
+   "shared": []
+  },
+  "ml-10-1": {
+   "file": "ml-10-1-relay-neurons",
+   "zip": "materials/ml-10-1-relay-neurons.zip",
+   "zipBytes": 9543,
+   "files": [
+    {
+     "path": "materials/ml-10-1-relay-neurons/answer.md",
+     "name": "answer.md",
+     "bytes": 428,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-10-1-relay-neurons/example.py",
+     "name": "example.py",
+     "bytes": 383,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-10-1-relay-neurons/ml-10-1-relay-neurons.md",
+     "name": "ml-10-1-relay-neurons.md",
+     "bytes": 20036,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-10-1-relay-neurons/practice.md",
+     "name": "practice.md",
+     "bytes": 623,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-10-1-relay-neurons/README.md",
+     "name": "README.md",
+     "bytes": 1387,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-10-1-relay-neurons/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 14,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-10-1-relay-neurons/routes.csv",
+     "name": "routes.csv",
+     "bytes": 19,
+     "about": "Три маршрута А, Б и В в порядке разбора."
+    },
+    {
+     "path": "materials/ml-10-1-relay-neurons/solution.py",
+     "name": "solution.py",
+     "bytes": 463,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-10-2": {
+   "file": "ml-10-2-backward-step",
+   "zip": "materials/ml-10-2-backward-step.zip",
+   "zipBytes": 9966,
+   "files": [
+    {
+     "path": "materials/ml-10-2-backward-step/answer.md",
+     "name": "answer.md",
+     "bytes": 460,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-10-2-backward-step/example.py",
+     "name": "example.py",
+     "bytes": 512,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-10-2-backward-step/ml-10-2-backward-step.md",
+     "name": "ml-10-2-backward-step.md",
+     "bytes": 20505,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-10-2-backward-step/practice.md",
+     "name": "practice.md",
+     "bytes": 598,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-10-2-backward-step/README.md",
+     "name": "README.md",
+     "bytes": 1359,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-10-2-backward-step/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 14,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-10-2-backward-step/solution.py",
+     "name": "solution.py",
+     "bytes": 560,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-10-2-backward-step/trip.csv",
+     "name": "trip.csv",
+     "bytes": 16,
+     "about": "Учебные наблюдения для расчёта"
+    }
+   ],
+   "shared": []
+  },
+  "ml-10-3": {
+   "file": "ml-10-3-batch-loop",
+   "zip": "materials/ml-10-3-batch-loop.zip",
+   "zipBytes": 10677,
+   "files": [
+    {
+     "path": "materials/ml-10-3-batch-loop/answer.md",
+     "name": "answer.md",
+     "bytes": 483,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-10-3-batch-loop/example.py",
+     "name": "example.py",
+     "bytes": 537,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-10-3-batch-loop/ml-10-3-batch-loop.md",
+     "name": "ml-10-3-batch-loop.md",
+     "bytes": 21136,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-10-3-batch-loop/practice.md",
+     "name": "practice.md",
+     "bytes": 615,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-10-3-batch-loop/README.md",
+     "name": "README.md",
+     "bytes": 1586,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-10-3-batch-loop/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 14,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-10-3-batch-loop/shifts.csv",
+     "name": "shifts.csv",
+     "bytes": 149,
+     "about": "Две смены по шесть рейсов и шесть более поздних поездок для проверки."
+    },
+    {
+     "path": "materials/ml-10-3-batch-loop/shifts.py",
+     "name": "shifts.py",
+     "bytes": 698,
+     "about": "Чтение таблицы, преобразования, сеть с восемью скрытыми узлами и расчёт MAE."
+    },
+    {
+     "path": "materials/ml-10-3-batch-loop/solution.py",
+     "name": "solution.py",
+     "bytes": 360,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-10-4": {
+   "file": "ml-10-4-restore-network",
+   "zip": "materials/ml-10-4-restore-network.zip",
+   "zipBytes": 11467,
+   "files": [
+    {
+     "path": "materials/ml-10-4-restore-network/answer.md",
+     "name": "answer.md",
+     "bytes": 678,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-10-4-restore-network/example.py",
+     "name": "example.py",
+     "bytes": 596,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-10-4-restore-network/ml-10-4-restore-network.md",
+     "name": "ml-10-4-restore-network.md",
+     "bytes": 21469,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-10-4-restore-network/practice.md",
+     "name": "practice.md",
+     "bytes": 719,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-10-4-restore-network/README.md",
+     "name": "README.md",
+     "bytes": 1594,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-10-4-restore-network/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 34,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-10-4-restore-network/shifts.csv",
+     "name": "shifts.csv",
+     "bytes": 149,
+     "about": "Две смены по шесть рейсов и шесть более поздних поездок для проверки."
+    },
+    {
+     "path": "materials/ml-10-4-restore-network/shifts.py",
+     "name": "shifts.py",
+     "bytes": 698,
+     "about": "Чтение таблицы, преобразования, сеть с восемью скрытыми узлами и расчёт MAE."
+    },
+    {
+     "path": "materials/ml-10-4-restore-network/solution.py",
+     "name": "solution.py",
+     "bytes": 1325,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-10-5": {
+   "file": "ml-10-5-reuse-features",
+   "zip": "materials/ml-10-5-reuse-features.zip",
+   "zipBytes": 10985,
+   "files": [
+    {
+     "path": "materials/ml-10-5-reuse-features/answer.md",
+     "name": "answer.md",
+     "bytes": 776,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-10-5-reuse-features/cards.csv",
+     "name": "cards.csv",
+     "bytes": 307,
+     "about": "Флаги полей и допуск по правилам двух отделов."
+    },
+    {
+     "path": "materials/ml-10-5-reuse-features/cards.py",
+     "name": "cards.py",
+     "bytes": 792,
+     "about": "Локальное обучение исходной основы, сброс головы и функция настройки."
+    },
+    {
+     "path": "materials/ml-10-5-reuse-features/example.py",
+     "name": "example.py",
+     "bytes": 439,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-10-5-reuse-features/ml-10-5-reuse-features.md",
+     "name": "ml-10-5-reuse-features.md",
+     "bytes": 22202,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-10-5-reuse-features/practice.md",
+     "name": "practice.md",
+     "bytes": 650,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-10-5-reuse-features/README.md",
+     "name": "README.md",
+     "bytes": 1548,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-10-5-reuse-features/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 14,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-10-5-reuse-features/solution.py",
+     "name": "solution.py",
+     "bytes": 618,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-3-2": {
+   "file": "ml-3-2-cost-of-a-minute",
+   "zip": "materials/ml-3-2-cost-of-a-minute.zip",
+   "zipBytes": 10134,
+   "files": [
+    {
+     "path": "materials/ml-3-2-cost-of-a-minute/answer.md",
+     "name": "answer.md",
+     "bytes": 593,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-3-2-cost-of-a-minute/example.py",
+     "name": "example.py",
+     "bytes": 593,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-3-2-cost-of-a-minute/ml-3-2-cost-of-a-minute.md",
+     "name": "ml-3-2-cost-of-a-minute.md",
+     "bytes": 21309,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-3-2-cost-of-a-minute/practice.md",
+     "name": "practice.md",
+     "bytes": 787,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-3-2-cost-of-a-minute/README.md",
+     "name": "README.md",
+     "bytes": 1188,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-3-2-cost-of-a-minute/shifts.csv",
+     "name": "shifts.csv",
+     "bytes": 64,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-3-2-cost-of-a-minute/solution.py",
+     "name": "solution.py",
+     "bytes": 527,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-3-3": {
+   "file": "ml-3-3-gradient-steps",
+   "zip": "materials/ml-3-3-gradient-steps.zip",
+   "zipBytes": 10231,
+   "files": [
+    {
+     "path": "materials/ml-3-3-gradient-steps/answer.md",
+     "name": "answer.md",
+     "bytes": 587,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-3-3-gradient-steps/example.py",
+     "name": "example.py",
+     "bytes": 535,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-3-3-gradient-steps/ml-3-3-gradient-steps.md",
+     "name": "ml-3-3-gradient-steps.md",
+     "bytes": 21025,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-3-3-gradient-steps/practice.md",
+     "name": "practice.md",
+     "bytes": 671,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-3-3-gradient-steps/README.md",
+     "name": "README.md",
+     "bytes": 1373,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-3-3-gradient-steps/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 33,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-3-3-gradient-steps/solution.py",
+     "name": "solution.py",
+     "bytes": 555,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-3-3-gradient-steps/steps.csv",
+     "name": "steps.csv",
+     "bytes": 36,
+     "about": "Учебные наблюдения для расчёта"
+    }
+   ],
+   "shared": []
+  },
+  "ml-3-4": {
+   "file": "ml-3-4-complexity-and-penalties",
+   "zip": "materials/ml-3-4-complexity-and-penalties.zip",
+   "zipBytes": 11616,
+   "files": [
+    {
+     "path": "materials/ml-3-4-complexity-and-penalties/answer.md",
+     "name": "answer.md",
+     "bytes": 671,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-3-4-complexity-and-penalties/example.py",
+     "name": "example.py",
+     "bytes": 937,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-3-4-complexity-and-penalties/ml-3-4-complexity-and-penalties.md",
+     "name": "ml-3-4-complexity-and-penalties.md",
+     "bytes": 22586,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-3-4-complexity-and-penalties/practice.md",
+     "name": "practice.md",
+     "bytes": 758,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-3-4-complexity-and-penalties/README.md",
+     "name": "README.md",
+     "bytes": 1372,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-3-4-complexity-and-penalties/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 33,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-3-4-complexity-and-penalties/solution.py",
+     "name": "solution.py",
+     "bytes": 1394,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-3-4-complexity-and-penalties/weeks.csv",
+     "name": "weeks.csv",
+     "bytes": 278,
+     "about": "Учебные наблюдения для расчёта"
+    }
+   ],
+   "shared": []
+  },
+  "ml-5-4": {
+   "file": "ml-5-4-districts",
+   "zip": "materials/ml-5-4-districts.zip",
+   "zipBytes": 14373,
+   "files": [
+    {
+     "path": "materials/ml-5-4-districts/answer.md",
+     "name": "answer.md",
+     "bytes": 609,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-5-4-districts/compare.py",
+     "name": "compare.py",
+     "bytes": 1168,
+     "about": "Сравнение обработки категорий и отдельных индикаторов"
+    },
+    {
+     "path": "materials/ml-5-4-districts/example.py",
+     "name": "example.py",
+     "bytes": 876,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-5-4-districts/ml-5-4-districts.md",
+     "name": "ml-5-4-districts.md",
+     "bytes": 22340,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-5-4-districts/month.csv",
+     "name": "month.csv",
+     "bytes": 10020,
+     "about": "35 учебных дней и новый район с 29-го дня"
+    },
+    {
+     "path": "materials/ml-5-4-districts/practice.md",
+     "name": "practice.md",
+     "bytes": 633,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-5-4-districts/README.md",
+     "name": "README.md",
+     "bytes": 1476,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-5-4-districts/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 37,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-5-4-districts/solution.py",
+     "name": "solution.py",
+     "bytes": 1151,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-5-5": {
+   "file": "ml-5-5-selection",
+   "zip": "materials/ml-5-5-selection.zip",
+   "zipBytes": 15391,
+   "files": [
+    {
+     "path": "materials/ml-5-5-selection/answer.md",
+     "name": "answer.md",
+     "bytes": 712,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-5-5-selection/example.py",
+     "name": "example.py",
+     "bytes": 346,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-5-5-selection/ml-5-5-selection.md",
+     "name": "ml-5-5-selection.md",
+     "bytes": 22372,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-5-5-selection/month.csv",
+     "name": "month.csv",
+     "bytes": 10020,
+     "about": "Журнал учебного магазина, версия на 35 дней"
+    },
+    {
+     "path": "materials/ml-5-5-selection/practice.md",
+     "name": "practice.md",
+     "bytes": 610,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-5-5-selection/README.md",
+     "name": "README.md",
+     "bytes": 1705,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-5-5-selection/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 20,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-5-5-selection/runs.txt",
+     "name": "runs.txt",
+     "bytes": 1261,
+     "about": "Параметры, ошибки, длины и длительность опытов в мс"
+    },
+    {
+     "path": "materials/ml-5-5-selection/search.py",
+     "name": "search.py",
+     "bytes": 1929,
+     "about": "Разбиения, настройка и повторный замер времени"
+    },
+    {
+     "path": "materials/ml-5-5-selection/solution.py",
+     "name": "solution.py",
+     "bytes": 350,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-5-5-selection/weather.py",
+     "name": "weather.py",
+     "bytes": 1111,
+     "about": "Ошибки при разной погоде и сравнение обещаний в целых минутах"
+    }
+   ],
+   "shared": []
+  },
+  "ml-7-3": {
+   "file": "ml-7-3-anomaly-queue",
+   "zip": "materials/ml-7-3-anomaly-queue.zip",
+   "zipBytes": 11141,
+   "files": [
+    {
+     "path": "materials/ml-7-3-anomaly-queue/answer.md",
+     "name": "answer.md",
+     "bytes": 515,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-7-3-anomaly-queue/checked.csv",
+     "name": "checked.csv",
+     "bytes": 40,
+     "about": "Результаты семи проверок. Единица означает подтверждённую ошибку записи."
+    },
+    {
+     "path": "materials/ml-7-3-anomaly-queue/example.py",
+     "name": "example.py",
+     "bytes": 533,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-7-3-anomaly-queue/ml-7-3-anomaly-queue.md",
+     "name": "ml-7-3-anomaly-queue.md",
+     "bytes": 21729,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-7-3-anomaly-queue/past.csv",
+     "name": "past.csv",
+     "bytes": 618,
+     "about": "120 исторических поездок для обучения леса."
+    },
+    {
+     "path": "materials/ml-7-3-anomaly-queue/practice.md",
+     "name": "practice.md",
+     "bytes": 727,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-7-3-anomaly-queue/README.md",
+     "name": "README.md",
+     "bytes": 1652,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-7-3-anomaly-queue/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 33,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-7-3-anomaly-queue/solution.py",
+     "name": "solution.py",
+     "bytes": 459,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-7-3-anomaly-queue/today.csv",
+     "name": "today.csv",
+     "bytes": 72,
+     "about": "12 рейсов для отбора. Номер равен позиции строки с единицы."
+    }
+   ],
+   "shared": []
+  },
+  "ml-7-4": {
+   "file": "ml-7-4-projection-neighbours",
+   "zip": "materials/ml-7-4-projection-neighbours.zip",
+   "zipBytes": 14697,
+   "files": [
+    {
+     "path": "materials/ml-7-4-projection-neighbours/answer.md",
+     "name": "answer.md",
+     "bytes": 512,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/example.py",
+     "name": "example.py",
+     "bytes": 633,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/ml-7-4-projection-neighbours.md",
+     "name": "ml-7-4-projection-neighbours.md",
+     "bytes": 21845,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/orders.csv",
+     "name": "orders.csv",
+     "bytes": 745,
+     "about": "36 заказов с четырьмя численными признаками. Номер равен позиции строки с единицы."
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/pca11.csv",
+     "name": "pca11.csv",
+     "bytes": 684,
+     "about": "Две координаты каждого заказа после проекции pca11. Порядок как в orders.csv."
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/pca72.csv",
+     "name": "pca72.csv",
+     "bytes": 684,
+     "about": "Две координаты каждого заказа после проекции pca72. Порядок как в orders.csv."
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/practice.md",
+     "name": "practice.md",
+     "bytes": 673,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/README.md",
+     "name": "README.md",
+     "bytes": 2486,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/rebuild.py",
+     "name": "rebuild.py",
+     "bytes": 844,
+     "about": "Построение всех шести карт. Первый запуск UMAP может занять больше времени."
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 72,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/solution.py",
+     "name": "solution.py",
+     "bytes": 387,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/tsne11.csv",
+     "name": "tsne11.csv",
+     "bytes": 718,
+     "about": "Две координаты каждого заказа после проекции tsne11. Порядок как в orders.csv."
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/tsne72.csv",
+     "name": "tsne72.csv",
+     "bytes": 767,
+     "about": "Две координаты каждого заказа после проекции tsne72. Порядок как в orders.csv."
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/umap11.csv",
+     "name": "umap11.csv",
+     "bytes": 680,
+     "about": "Две координаты каждого заказа после проекции umap11. Порядок как в orders.csv."
+    },
+    {
+     "path": "materials/ml-7-4-projection-neighbours/umap72.csv",
+     "name": "umap72.csv",
+     "bytes": 677,
+     "about": "Две координаты каждого заказа после проекции umap72. Порядок как в orders.csv."
+    }
+   ],
+   "shared": []
+  },
+  "ml-11-1": {
+   "file": "ml-11-1-ticket-vocabulary",
+   "zip": "materials/ml-11-1-ticket-vocabulary.zip",
+   "zipBytes": 11148,
+   "files": [
+    {
+     "path": "materials/ml-11-1-ticket-vocabulary/answer.md",
+     "name": "answer.md",
+     "bytes": 743,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-11-1-ticket-vocabulary/example.py",
+     "name": "example.py",
+     "bytes": 770,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-11-1-ticket-vocabulary/ml-11-1-ticket-vocabulary.md",
+     "name": "ml-11-1-ticket-vocabulary.md",
+     "bytes": 22594,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-11-1-ticket-vocabulary/practice.md",
+     "name": "practice.md",
+     "bytes": 657,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-11-1-ticket-vocabulary/README.md",
+     "name": "README.md",
+     "bytes": 1443,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-11-1-ticket-vocabulary/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 20,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-11-1-ticket-vocabulary/solution.py",
+     "name": "solution.py",
+     "bytes": 875,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-11-1-ticket-vocabulary/tickets.csv",
+     "name": "tickets.csv",
+     "bytes": 691,
+     "about": "Двенадцать жалоб для обучения и восемь для проверки. 0 — задержка, 1 — повреждение."
+    }
+   ],
+   "shared": []
+  },
+  "ml-11-2": {
+   "file": "ml-11-2-role-vectors",
+   "zip": "materials/ml-11-2-role-vectors.zip",
+   "zipBytes": 9996,
+   "files": [
+    {
+     "path": "materials/ml-11-2-role-vectors/answer.md",
+     "name": "answer.md",
+     "bytes": 545,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-11-2-role-vectors/example.py",
+     "name": "example.py",
+     "bytes": 404,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-11-2-role-vectors/ml-11-2-role-vectors.md",
+     "name": "ml-11-2-role-vectors.md",
+     "bytes": 21174,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-11-2-role-vectors/practice.md",
+     "name": "practice.md",
+     "bytes": 515,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-11-2-role-vectors/README.md",
+     "name": "README.md",
+     "bytes": 1494,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-11-2-role-vectors/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 33,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-11-2-role-vectors/roles.csv",
+     "name": "roles.csv",
+     "bytes": 229,
+     "about": "Роли по сторонам глагола. 0 — курьер, 1 — покупатель. Последний столбец содержит метку по смыслу."
+    },
+    {
+     "path": "materials/ml-11-2-role-vectors/solution.py",
+     "name": "solution.py",
+     "bytes": 515,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-11-3": {
+   "file": "ml-11-3-long-memory",
+   "zip": "materials/ml-11-3-long-memory.zip",
+   "zipBytes": 10785,
+   "files": [
+    {
+     "path": "materials/ml-11-3-long-memory/answer.md",
+     "name": "answer.md",
+     "bytes": 527,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-11-3-long-memory/example.py",
+     "name": "example.py",
+     "bytes": 217,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-11-3-long-memory/ml-11-3-long-memory.md",
+     "name": "ml-11-3-long-memory.md",
+     "bytes": 22544,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-11-3-long-memory/nextword.py",
+     "name": "nextword.py",
+     "bytes": 1445,
+     "about": "Словарь, счётчик триграмм, небольшие LSTM и GRU на процессоре."
+    },
+    {
+     "path": "materials/ml-11-3-long-memory/phrases.txt",
+     "name": "phrases.txt",
+     "bytes": 980,
+     "about": "18 фраз по шесть слов, по одной на строку."
+    },
+    {
+     "path": "materials/ml-11-3-long-memory/practice.md",
+     "name": "practice.md",
+     "bytes": 584,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-11-3-long-memory/README.md",
+     "name": "README.md",
+     "bytes": 1527,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-11-3-long-memory/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 14,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-11-3-long-memory/solution.py",
+     "name": "solution.py",
+     "bytes": 312,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-11-4": {
+   "file": "ml-11-4-attention-row",
+   "zip": "materials/ml-11-4-attention-row.zip",
+   "zipBytes": 10148,
+   "files": [
+    {
+     "path": "materials/ml-11-4-attention-row/answer.md",
+     "name": "answer.md",
+     "bytes": 403,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-11-4-attention-row/attention.csv",
+     "name": "attention.csv",
+     "bytes": 25,
+     "about": "Запросы, ключи и значения для трёх слов по порядку."
+    },
+    {
+     "path": "materials/ml-11-4-attention-row/example.py",
+     "name": "example.py",
+     "bytes": 733,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-11-4-attention-row/ml-11-4-attention-row.md",
+     "name": "ml-11-4-attention-row.md",
+     "bytes": 21090,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-11-4-attention-row/practice.md",
+     "name": "practice.md",
+     "bytes": 610,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-11-4-attention-row/README.md",
+     "name": "README.md",
+     "bytes": 1393,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-11-4-attention-row/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 14,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-11-4-attention-row/solution.py",
+     "name": "solution.py",
+     "bytes": 554,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-3-5": {
+   "file": "ml-3-5-support-vectors",
+   "zip": "materials/ml-3-5-support-vectors.zip",
+   "zipBytes": 10667,
+   "files": [
+    {
+     "path": "materials/ml-3-5-support-vectors/answer.md",
+     "name": "answer.md",
+     "bytes": 633,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-3-5-support-vectors/example.py",
+     "name": "example.py",
+     "bytes": 534,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-3-5-support-vectors/ml-3-5-support-vectors.md",
+     "name": "ml-3-5-support-vectors.md",
+     "bytes": 21759,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-3-5-support-vectors/practice.md",
+     "name": "practice.md",
+     "bytes": 683,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-3-5-support-vectors/README.md",
+     "name": "README.md",
+     "bytes": 1383,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-3-5-support-vectors/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 33,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-3-5-support-vectors/solution.py",
+     "name": "solution.py",
+     "bytes": 666,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-3-5-support-vectors/traffic.csv",
+     "name": "traffic.csv",
+     "bytes": 68,
+     "about": "Учебные наблюдения для расчёта"
+    }
+   ],
+   "shared": []
+  },
+  "ml-4-1": {
+   "file": "ml-4-1-probability-of-delay",
+   "zip": "materials/ml-4-1-probability-of-delay.zip",
+   "zipBytes": 10216,
+   "files": [
+    {
+     "path": "materials/ml-4-1-probability-of-delay/answer.md",
+     "name": "answer.md",
+     "bytes": 419,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-4-1-probability-of-delay/delay.csv",
+     "name": "delay.csv",
+     "bytes": 71,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-4-1-probability-of-delay/example.py",
+     "name": "example.py",
+     "bytes": 502,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-4-1-probability-of-delay/ml-4-1-probability-of-delay.md",
+     "name": "ml-4-1-probability-of-delay.md",
+     "bytes": 20607,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-4-1-probability-of-delay/practice.md",
+     "name": "practice.md",
+     "bytes": 623,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-4-1-probability-of-delay/README.md",
+     "name": "README.md",
+     "bytes": 1375,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-4-1-probability-of-delay/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 33,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-4-1-probability-of-delay/solution.py",
+     "name": "solution.py",
+     "bytes": 545,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-8-1": {
+   "file": "ml-8-1-hourly-demand",
+   "zip": "materials/ml-8-1-hourly-demand.zip",
+   "zipBytes": 11046,
+   "files": [
+    {
+     "path": "materials/ml-8-1-hourly-demand/answer.md",
+     "name": "answer.md",
+     "bytes": 486,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-8-1-hourly-demand/example.py",
+     "name": "example.py",
+     "bytes": 589,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-8-1-hourly-demand/hours.csv",
+     "name": "hours.csv",
+     "bytes": 4371,
+     "about": "188 закрытых часовых отчётов в UTC. Один из 189 ожидаемых часов отсутствует."
+    },
+    {
+     "path": "materials/ml-8-1-hourly-demand/ml-8-1-hourly-demand.md",
+     "name": "ml-8-1-hourly-demand.md",
+     "bytes": 21391,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-8-1-hourly-demand/practice.md",
+     "name": "practice.md",
+     "bytes": 646,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-8-1-hourly-demand/README.md",
+     "name": "README.md",
+     "bytes": 1433,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-8-1-hourly-demand/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 14,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-8-1-hourly-demand/solution.py",
+     "name": "solution.py",
+     "bytes": 510,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-8-2": {
+   "file": "ml-8-2-smoothing-demand",
+   "zip": "materials/ml-8-2-smoothing-demand.zip",
+   "zipBytes": 9877,
+   "files": [
+    {
+     "path": "materials/ml-8-2-smoothing-demand/answer.md",
+     "name": "answer.md",
+     "bytes": 771,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-8-2-smoothing-demand/evenings.csv",
+     "name": "evenings.csv",
+     "bytes": 112,
+     "about": "Восемь вечерних часов в двух сценариях и общая недельная опора."
+    },
+    {
+     "path": "materials/ml-8-2-smoothing-demand/example.py",
+     "name": "example.py",
+     "bytes": 556,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-8-2-smoothing-demand/ml-8-2-smoothing-demand.md",
+     "name": "ml-8-2-smoothing-demand.md",
+     "bytes": 21145,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-8-2-smoothing-demand/practice.md",
+     "name": "practice.md",
+     "bytes": 700,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-8-2-smoothing-demand/README.md",
+     "name": "README.md",
+     "bytes": 1264,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-8-2-smoothing-demand/solution.py",
+     "name": "solution.py",
+     "bytes": 355,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-8-3": {
+   "file": "ml-8-3-schedule-features",
+   "zip": "materials/ml-8-3-schedule-features.zip",
+   "zipBytes": 11283,
+   "files": [
+    {
+     "path": "materials/ml-8-3-schedule-features/answer.md",
+     "name": "answer.md",
+     "bytes": 531,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-8-3-schedule-features/example.py",
+     "name": "example.py",
+     "bytes": 550,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-8-3-schedule-features/features.csv",
+     "name": "features.csv",
+     "bytes": 3515,
+     "about": "240 последовательных часов. t — номер часа, y — отправки, plan — акция, forecast — прогноз дождя, rain — наблюдение."
+    },
+    {
+     "path": "materials/ml-8-3-schedule-features/ml-8-3-schedule-features.md",
+     "name": "ml-8-3-schedule-features.md",
+     "bytes": 20725,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-8-3-schedule-features/practice.md",
+     "name": "practice.md",
+     "bytes": 672,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-8-3-schedule-features/README.md",
+     "name": "README.md",
+     "bytes": 1503,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-8-3-schedule-features/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 34,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-8-3-schedule-features/solution.py",
+     "name": "solution.py",
+     "bytes": 599,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-11-5": {
+   "file": "ml-11-5-ticket-encoder",
+   "zip": "materials/ml-11-5-ticket-encoder.zip",
+   "zipBytes": 12506,
+   "files": [
+    {
+     "path": "materials/ml-11-5-ticket-encoder/answer.md",
+     "name": "answer.md",
+     "bytes": 624,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-11-5-ticket-encoder/encoder.py",
+     "name": "encoder.py",
+     "bytes": 2082,
+     "about": "Три локальные модели и общая проверка."
+    },
+    {
+     "path": "materials/ml-11-5-ticket-encoder/example.py",
+     "name": "example.py",
+     "bytes": 348,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-11-5-ticket-encoder/fresh.csv",
+     "name": "fresh.csv",
+     "bytes": 202,
+     "about": "Шесть фраз для отдельной проверки."
+    },
+    {
+     "path": "materials/ml-11-5-ticket-encoder/limits.csv",
+     "name": "limits.csv",
+     "bytes": 35,
+     "about": "Условные задержки p95 на учебном стенде, мс."
+    },
+    {
+     "path": "materials/ml-11-5-ticket-encoder/ml-11-5-ticket-encoder.md",
+     "name": "ml-11-5-ticket-encoder.md",
+     "bytes": 23383,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-11-5-ticket-encoder/practice.md",
+     "name": "practice.md",
+     "bytes": 600,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-11-5-ticket-encoder/README.md",
+     "name": "README.md",
+     "bytes": 1623,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-11-5-ticket-encoder/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 34,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-11-5-ticket-encoder/solution.py",
+     "name": "solution.py",
+     "bytes": 358,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-11-5-ticket-encoder/tickets.csv",
+     "name": "tickets.csv",
+     "bytes": 691,
+     "about": "Данные из начала главы."
+    }
+   ],
+   "shared": []
+  },
+  "ml-14-1": {
+   "file": "ml-14-1-repeat-run",
+   "zip": "materials/ml-14-1-repeat-run.zip",
+   "zipBytes": 10845,
+   "files": [
+    {
+     "path": "materials/ml-14-1-repeat-run/a.csv",
+     "name": "a.csv",
+     "bytes": 27,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-14-1-repeat-run/answer.md",
+     "name": "answer.md",
+     "bytes": 353,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-14-1-repeat-run/b.csv",
+     "name": "b.csv",
+     "bytes": 27,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-14-1-repeat-run/example.py",
+     "name": "example.py",
+     "bytes": 784,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-14-1-repeat-run/fit.py",
+     "name": "fit.py",
+     "bytes": 327,
+     "about": "Вспомогательный код практикума"
+    },
+    {
+     "path": "materials/ml-14-1-repeat-run/ml-14-1-repeat-run.md",
+     "name": "ml-14-1-repeat-run.md",
+     "bytes": 22353,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-14-1-repeat-run/practice.md",
+     "name": "practice.md",
+     "bytes": 702,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-14-1-repeat-run/probe.csv",
+     "name": "probe.csv",
+     "bytes": 21,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-14-1-repeat-run/README.md",
+     "name": "README.md",
+     "bytes": 1399,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-14-1-repeat-run/solution.py",
+     "name": "solution.py",
+     "bytes": 324,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-4-2": {
+   "file": "ml-4-2-which-delays-were-missed",
+   "zip": "materials/ml-4-2-which-delays-were-missed.zip",
+   "zipBytes": 11204,
+   "files": [
+    {
+     "path": "materials/ml-4-2-which-delays-were-missed/alerts.csv",
+     "name": "alerts.csv",
+     "bytes": 3657,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-4-2-which-delays-were-missed/answer.md",
+     "name": "answer.md",
+     "bytes": 450,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-4-2-which-delays-were-missed/example.py",
+     "name": "example.py",
+     "bytes": 457,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-4-2-which-delays-were-missed/ml-4-2-which-delays-were-missed.md",
+     "name": "ml-4-2-which-delays-were-missed.md",
+     "bytes": 21371,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-4-2-which-delays-were-missed/practice.md",
+     "name": "practice.md",
+     "bytes": 684,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-4-2-which-delays-were-missed/README.md",
+     "name": "README.md",
+     "bytes": 1358,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-4-2-which-delays-were-missed/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 34,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-4-2-which-delays-were-missed/solution.py",
+     "name": "solution.py",
+     "bytes": 397,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-8-4": {
+   "file": "ml-8-4-rolling-shifts",
+   "zip": "materials/ml-8-4-rolling-shifts.zip",
+   "zipBytes": 10348,
+   "files": [
+    {
+     "path": "materials/ml-8-4-rolling-shifts/answer.md",
+     "name": "answer.md",
+     "bytes": 710,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-8-4-rolling-shifts/example.py",
+     "name": "example.py",
+     "bytes": 439,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-8-4-rolling-shifts/ml-8-4-rolling-shifts.md",
+     "name": "ml-8-4-rolling-shifts.md",
+     "bytes": 21664,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-8-4-rolling-shifts/practice.md",
+     "name": "practice.md",
+     "bytes": 746,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-8-4-rolling-shifts/README.md",
+     "name": "README.md",
+     "bytes": 1456,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-8-4-rolling-shifts/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 27,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-8-4-rolling-shifts/solution.py",
+     "name": "solution.py",
+     "bytes": 429,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-8-4-rolling-shifts/weeks.csv",
+     "name": "weeks.csv",
+     "bytes": 197,
+     "about": "Шесть недель понедельников и суббот с фактическими отправками в 16, 17 и 18 часов."
+    }
+   ],
+   "shared": []
+  },
+  "ml-9-1": {
+   "file": "ml-9-1-missing-interactions",
+   "zip": "materials/ml-9-1-missing-interactions.zip",
+   "zipBytes": 10675,
+   "files": [
+    {
+     "path": "materials/ml-9-1-missing-interactions/answer.md",
+     "name": "answer.md",
+     "bytes": 508,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-9-1-missing-interactions/events.csv",
+     "name": "events.csv",
+     "bytes": 479,
+     "about": "Время в минутах от выдачи. show — показ, click — переход с полки, buy — оплата из любого раздела."
+    },
+    {
+     "path": "materials/ml-9-1-missing-interactions/example.py",
+     "name": "example.py",
+     "bytes": 494,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-9-1-missing-interactions/ml-9-1-missing-interactions.md",
+     "name": "ml-9-1-missing-interactions.md",
+     "bytes": 22338,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-9-1-missing-interactions/practice.md",
+     "name": "practice.md",
+     "bytes": 684,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-9-1-missing-interactions/README.md",
+     "name": "README.md",
+     "bytes": 1605,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-9-1-missing-interactions/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 14,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-9-1-missing-interactions/solution.py",
+     "name": "solution.py",
+     "bytes": 394,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-9-1-missing-interactions/stock.csv",
+     "name": "stock.csv",
+     "bytes": 328,
+     "about": "Наличие каждого товара при выдаче конкретному покупателю."
+    }
+   ],
+   "shared": []
+  },
+  "ml-12-1": {
+   "file": "ml-12-1-fold-filter",
+   "zip": "materials/ml-12-1-fold-filter.zip",
+   "zipBytes": 10128,
+   "files": [
+    {
+     "path": "materials/ml-12-1-fold-filter/answer.md",
+     "name": "answer.md",
+     "bytes": 658,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-12-1-fold-filter/example.py",
+     "name": "example.py",
+     "bytes": 379,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-12-1-fold-filter/fold.ppm",
+     "name": "fold.ppm",
+     "bytes": 236,
+     "about": "Текстовый цветной растр PPM, пять на пять пикселей."
+    },
+    {
+     "path": "materials/ml-12-1-fold-filter/ml-12-1-fold-filter.md",
+     "name": "ml-12-1-fold-filter.md",
+     "bytes": 21139,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-12-1-fold-filter/practice.md",
+     "name": "practice.md",
+     "bytes": 590,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-12-1-fold-filter/README.md",
+     "name": "README.md",
+     "bytes": 1394,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-12-1-fold-filter/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 46,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-12-1-fold-filter/solution.py",
+     "name": "solution.py",
+     "bytes": 569,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-12-2": {
+   "file": "ml-12-2-parcel-split",
+   "zip": "materials/ml-12-2-parcel-split.zip",
+   "zipBytes": 11455,
+   "files": [
+    {
+     "path": "materials/ml-12-2-parcel-split/answer.md",
+     "name": "answer.md",
+     "bytes": 549,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-12-2-parcel-split/boxes.py",
+     "name": "boxes.py",
+     "bytes": 2030,
+     "about": "Построение учебных растров, две схемы обучения свёрточной сети."
+    },
+    {
+     "path": "materials/ml-12-2-parcel-split/example.py",
+     "name": "example.py",
+     "bytes": 405,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-12-2-parcel-split/ml-12-2-parcel-split.md",
+     "name": "ml-12-2-parcel-split.md",
+     "bytes": 21971,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-12-2-parcel-split/parcels.csv",
+     "name": "parcels.csv",
+     "bytes": 263,
+     "about": "Состав обучения и двух камер. Метка 1 означает разрыв."
+    },
+    {
+     "path": "materials/ml-12-2-parcel-split/practice.md",
+     "name": "practice.md",
+     "bytes": 630,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-12-2-parcel-split/README.md",
+     "name": "README.md",
+     "bytes": 1541,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-12-2-parcel-split/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 60,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-12-2-parcel-split/solution.py",
+     "name": "solution.py",
+     "bytes": 520,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-14-2": {
+   "file": "ml-14-2-serving",
+   "zip": "materials/ml-14-2-serving.zip",
+   "zipBytes": 11121,
+   "files": [
+    {
+     "path": "materials/ml-14-2-serving/answer.md",
+     "name": "answer.md",
+     "bytes": 600,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-14-2-serving/client.py",
+     "name": "client.py",
+     "bytes": 269,
+     "about": "Клиент для локальной демонстрации"
+    },
+    {
+     "path": "materials/ml-14-2-serving/example.py",
+     "name": "example.py",
+     "bytes": 271,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-14-2-serving/ml-14-2-serving.md",
+     "name": "ml-14-2-serving.md",
+     "bytes": 21822,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-14-2-serving/orders.json",
+     "name": "orders.json",
+     "bytes": 384,
+     "about": "Данные для примера"
+    },
+    {
+     "path": "materials/ml-14-2-serving/practice.md",
+     "name": "practice.md",
+     "bytes": 748,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-14-2-serving/README.md",
+     "name": "README.md",
+     "bytes": 1356,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-14-2-serving/service.py",
+     "name": "service.py",
+     "bytes": 1502,
+     "about": "Входной контракт, выбор ответа и локальный сервер"
+    },
+    {
+     "path": "materials/ml-14-2-serving/solution.py",
+     "name": "solution.py",
+     "bytes": 584,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-14-3": {
+   "file": "ml-14-3-delayed-monitoring",
+   "zip": "materials/ml-14-3-delayed-monitoring.zip",
+   "zipBytes": 10431,
+   "files": [
+    {
+     "path": "materials/ml-14-3-delayed-monitoring/answer.md",
+     "name": "answer.md",
+     "bytes": 624,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-14-3-delayed-monitoring/example.py",
+     "name": "example.py",
+     "bytes": 584,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-14-3-delayed-monitoring/facts.csv",
+     "name": "facts.csv",
+     "bytes": 83,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-14-3-delayed-monitoring/ml-14-3-delayed-monitoring.md",
+     "name": "ml-14-3-delayed-monitoring.md",
+     "bytes": 21775,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-14-3-delayed-monitoring/practice.md",
+     "name": "practice.md",
+     "bytes": 749,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-14-3-delayed-monitoring/README.md",
+     "name": "README.md",
+     "bytes": 1263,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-14-3-delayed-monitoring/shown.csv",
+     "name": "shown.csv",
+     "bytes": 122,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-14-3-delayed-monitoring/solution.py",
+     "name": "solution.py",
+     "bytes": 666,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-4-3": {
+   "file": "ml-4-3-call-queue",
+   "zip": "materials/ml-4-3-call-queue.zip",
+   "zipBytes": 10449,
+   "files": [
+    {
+     "path": "materials/ml-4-3-call-queue/answer.md",
+     "name": "answer.md",
+     "bytes": 469,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-4-3-call-queue/example.py",
+     "name": "example.py",
+     "bytes": 741,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-4-3-call-queue/ml-4-3-call-queue.md",
+     "name": "ml-4-3-call-queue.md",
+     "bytes": 22861,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-4-3-call-queue/practice.md",
+     "name": "practice.md",
+     "bytes": 756,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-4-3-call-queue/queue.csv",
+     "name": "queue.csv",
+     "bytes": 256,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-4-3-call-queue/README.md",
+     "name": "README.md",
+     "bytes": 1172,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-4-3-call-queue/solution.py",
+     "name": "solution.py",
+     "bytes": 755,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-4-4": {
+   "file": "ml-4-4-reliability-of-risk",
+   "zip": "materials/ml-4-4-reliability-of-risk.zip",
+   "zipBytes": 10663,
+   "files": [
+    {
+     "path": "materials/ml-4-4-reliability-of-risk/answer.md",
+     "name": "answer.md",
+     "bytes": 562,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-4-4-reliability-of-risk/example.py",
+     "name": "example.py",
+     "bytes": 591,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-4-4-reliability-of-risk/ml-4-4-reliability-of-risk.md",
+     "name": "ml-4-4-reliability-of-risk.md",
+     "bytes": 22525,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-4-4-reliability-of-risk/practice.md",
+     "name": "practice.md",
+     "bytes": 730,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-4-4-reliability-of-risk/README.md",
+     "name": "README.md",
+     "bytes": 1370,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-4-4-reliability-of-risk/reliability.csv",
+     "name": "reliability.csv",
+     "bytes": 20814,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-4-4-reliability-of-risk/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 34,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-4-4-reliability-of-risk/solution.py",
+     "name": "solution.py",
+     "bytes": 633,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-9-2": {
+   "file": "ml-9-2-item-candidates",
+   "zip": "materials/ml-9-2-item-candidates.zip",
+   "zipBytes": 10607,
+   "files": [
+    {
+     "path": "materials/ml-9-2-item-candidates/answer.md",
+     "name": "answer.md",
+     "bytes": 605,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-9-2-item-candidates/baskets.csv",
+     "name": "baskets.csv",
+     "bytes": 78,
+     "about": "Девять исторических чеков. Коды товаров разделены пробелом."
+    },
+    {
+     "path": "materials/ml-9-2-item-candidates/catalog.csv",
+     "name": "catalog.csv",
+     "bytes": 143,
+     "about": "Коды, теги и признак доступности на момент отбора."
+    },
+    {
+     "path": "materials/ml-9-2-item-candidates/example.py",
+     "name": "example.py",
+     "bytes": 676,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-9-2-item-candidates/ml-9-2-item-candidates.md",
+     "name": "ml-9-2-item-candidates.md",
+     "bytes": 21316,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-9-2-item-candidates/next.csv",
+     "name": "next.csv",
+     "bytes": 18,
+     "about": "Отложенный чек для проверки полноты."
+    },
+    {
+     "path": "materials/ml-9-2-item-candidates/practice.md",
+     "name": "practice.md",
+     "bytes": 663,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-9-2-item-candidates/README.md",
+     "name": "README.md",
+     "bytes": 1422,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-9-2-item-candidates/solution.py",
+     "name": "solution.py",
+     "bytes": 804,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-9-3": {
+   "file": "ml-9-3-latent-ranking",
+   "zip": "materials/ml-9-3-latent-ranking.zip",
+   "zipBytes": 10360,
+   "files": [
+    {
+     "path": "materials/ml-9-3-latent-ranking/answer.md",
+     "name": "answer.md",
+     "bytes": 552,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-9-3-latent-ranking/example.py",
+     "name": "example.py",
+     "bytes": 435,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-9-3-latent-ranking/ml-9-3-latent-ranking.md",
+     "name": "ml-9-3-latent-ranking.md",
+     "bytes": 21542,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-9-3-latent-ranking/opens.csv",
+     "name": "opens.csv",
+     "bytes": 112,
+     "about": "Число визитов с открытием пяти карточек для каждого из пяти покупателей."
+    },
+    {
+     "path": "materials/ml-9-3-latent-ranking/practice.md",
+     "name": "practice.md",
+     "bytes": 693,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-9-3-latent-ranking/README.md",
+     "name": "README.md",
+     "bytes": 1461,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-9-3-latent-ranking/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 27,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-9-3-latent-ranking/solution.py",
+     "name": "solution.py",
+     "bytes": 426,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-12-3": {
+   "file": "ml-12-3-defect-overlap",
+   "zip": "materials/ml-12-3-defect-overlap.zip",
+   "zipBytes": 10139,
+   "files": [
+    {
+     "path": "materials/ml-12-3-defect-overlap/answer.md",
+     "name": "answer.md",
+     "bytes": 486,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-12-3-defect-overlap/boxes.csv",
+     "name": "boxes.csv",
+     "bytes": 42,
+     "about": "Координаты двух рамок и их оценки."
+    },
+    {
+     "path": "materials/ml-12-3-defect-overlap/example.py",
+     "name": "example.py",
+     "bytes": 353,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-12-3-defect-overlap/masks.csv",
+     "name": "masks.csv",
+     "bytes": 47,
+     "about": "Маски внутри рамки А по строкам слева направо."
+    },
+    {
+     "path": "materials/ml-12-3-defect-overlap/ml-12-3-defect-overlap.md",
+     "name": "ml-12-3-defect-overlap.md",
+     "bytes": 21160,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-12-3-defect-overlap/practice.md",
+     "name": "practice.md",
+     "bytes": 617,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-12-3-defect-overlap/README.md",
+     "name": "README.md",
+     "bytes": 1460,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-12-3-defect-overlap/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 34,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-12-3-defect-overlap/solution.py",
+     "name": "solution.py",
+     "bytes": 527,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-12-4": {
+   "file": "ml-12-4-conveyor-frames",
+   "zip": "materials/ml-12-4-conveyor-frames.zip",
+   "zipBytes": 9876,
+   "files": [
+    {
+     "path": "materials/ml-12-4-conveyor-frames/answer.md",
+     "name": "answer.md",
+     "bytes": 631,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-12-4-conveyor-frames/example.py",
+     "name": "example.py",
+     "bytes": 120,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-12-4-conveyor-frames/frames.csv",
+     "name": "frames.csv",
+     "bytes": 128,
+     "about": "Шесть фрагментов по восемь решений, с номерами смен и камер."
+    },
+    {
+     "path": "materials/ml-12-4-conveyor-frames/ml-12-4-conveyor-frames.md",
+     "name": "ml-12-4-conveyor-frames.md",
+     "bytes": 21033,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-12-4-conveyor-frames/practice.md",
+     "name": "practice.md",
+     "bytes": 619,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-12-4-conveyor-frames/README.md",
+     "name": "README.md",
+     "bytes": 1344,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-12-4-conveyor-frames/solution.py",
+     "name": "solution.py",
+     "bytes": 108,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-12-4-conveyor-frames/stream.py",
+     "name": "stream.py",
+     "bytes": 797,
+     "about": "Расчёт первого подтверждённого сигнала по каждой коробке."
+    }
+   ],
+   "shared": []
+  },
+  "ml-13-1": {
+   "file": "ml-13-1-window-spectrum",
+   "zip": "materials/ml-13-1-window-spectrum.zip",
+   "zipBytes": 10477,
+   "files": [
+    {
+     "path": "materials/ml-13-1-window-spectrum/answer.md",
+     "name": "answer.md",
+     "bytes": 558,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-13-1-window-spectrum/example.py",
+     "name": "example.py",
+     "bytes": 569,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-13-1-window-spectrum/ml-13-1-window-spectrum.md",
+     "name": "ml-13-1-window-spectrum.md",
+     "bytes": 22173,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-13-1-window-spectrum/practice.md",
+     "name": "practice.md",
+     "bytes": 715,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-13-1-window-spectrum/README.md",
+     "name": "README.md",
+     "bytes": 1456,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-13-1-window-spectrum/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 13,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-13-1-window-spectrum/samples.csv",
+     "name": "samples.csv",
+     "bytes": 164,
+     "about": "Учебные числа с индексами от 0 до 31. Принятая шкала — один отсчёт в миллисекунду."
+    },
+    {
+     "path": "materials/ml-13-1-window-spectrum/solution.py",
+     "name": "solution.py",
+     "bytes": 562,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-14-4": {
+   "file": "ml-14-4-launch-test",
+   "zip": "materials/ml-14-4-launch-test.zip",
+   "zipBytes": 9943,
+   "files": [
+    {
+     "path": "materials/ml-14-4-launch-test/answer.md",
+     "name": "answer.md",
+     "bytes": 880,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-14-4-launch-test/example.py",
+     "name": "example.py",
+     "bytes": 361,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-14-4-launch-test/ml-14-4-launch-test.md",
+     "name": "ml-14-4-launch-test.md",
+     "bytes": 22129,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-14-4-launch-test/pairs.csv",
+     "name": "pairs.csv",
+     "bytes": 144,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-14-4-launch-test/practice.md",
+     "name": "practice.md",
+     "bytes": 762,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-14-4-launch-test/README.md",
+     "name": "README.md",
+     "bytes": 1186,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-14-4-launch-test/solution.py",
+     "name": "solution.py",
+     "bytes": 357,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-4-5": {
+   "file": "ml-4-5-rare-delays",
+   "zip": "materials/ml-4-5-rare-delays.zip",
+   "zipBytes": 12616,
+   "files": [
+    {
+     "path": "materials/ml-4-5-rare-delays/answer.md",
+     "name": "answer.md",
+     "bytes": 802,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-4-5-rare-delays/example.py",
+     "name": "example.py",
+     "bytes": 767,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-4-5-rare-delays/ml-4-5-rare-delays.md",
+     "name": "ml-4-5-rare-delays.md",
+     "bytes": 23550,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-4-5-rare-delays/practice.md",
+     "name": "practice.md",
+     "bytes": 702,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-4-5-rare-delays/rare.csv",
+     "name": "rare.csv",
+     "bytes": 3661,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-4-5-rare-delays/README.md",
+     "name": "README.md",
+     "bytes": 1362,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-4-5-rare-delays/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 33,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-4-5-rare-delays/solution.py",
+     "name": "solution.py",
+     "bytes": 931,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-9-4": {
+   "file": "ml-9-4-shelf-ranking-metrics",
+   "zip": "materials/ml-9-4-shelf-ranking-metrics.zip",
+   "zipBytes": 10679,
+   "files": [
+    {
+     "path": "materials/ml-9-4-shelf-ranking-metrics/answer.md",
+     "name": "answer.md",
+     "bytes": 773,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-9-4-shelf-ranking-metrics/example.py",
+     "name": "example.py",
+     "bytes": 751,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-9-4-shelf-ranking-metrics/ml-9-4-shelf-ranking-metrics.md",
+     "name": "ml-9-4-shelf-ranking-metrics.md",
+     "bytes": 22075,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-9-4-shelf-ranking-metrics/practice.md",
+     "name": "practice.md",
+     "bytes": 666,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-9-4-shelf-ranking-metrics/README.md",
+     "name": "README.md",
+     "bytes": 1285,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-9-4-shelf-ranking-metrics/solution.py",
+     "name": "solution.py",
+     "bytes": 751,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-9-4-shelf-ranking-metrics/visits.csv",
+     "name": "visits.csv",
+     "bytes": 111,
+     "about": "Пять отложенных визитов. bought — коды покупок, personal и popular — полные порядки товаров."
+    }
+   ],
+   "shared": []
+  },
+  "ml-13-2": {
+   "file": "ml-13-2-device-split",
+   "zip": "materials/ml-13-2-device-split.zip",
+   "zipBytes": 10700,
+   "files": [
+    {
+     "path": "materials/ml-13-2-device-split/answer.md",
+     "name": "answer.md",
+     "bytes": 467,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-13-2-device-split/compare.py",
+     "name": "compare.py",
+     "bytes": 913,
+     "about": "Три схемы разбиения и поиск одного соседа по каждой паре."
+    },
+    {
+     "path": "materials/ml-13-2-device-split/example.py",
+     "name": "example.py",
+     "bytes": 226,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-13-2-device-split/features.csv",
+     "name": "features.csv",
+     "bytes": 1223,
+     "about": "48 строк с группами, двумя парами признаков и меткой постоянного шума."
+    },
+    {
+     "path": "materials/ml-13-2-device-split/ml-13-2-device-split.md",
+     "name": "ml-13-2-device-split.md",
+     "bytes": 22130,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-13-2-device-split/practice.md",
+     "name": "practice.md",
+     "bytes": 575,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-13-2-device-split/README.md",
+     "name": "README.md",
+     "bytes": 1547,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-13-2-device-split/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 20,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-13-2-device-split/solution.py",
+     "name": "solution.py",
+     "bytes": 165,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-13-3": {
+   "file": "ml-13-3-order-transcript",
+   "zip": "materials/ml-13-3-order-transcript.zip",
+   "zipBytes": 11187,
+   "files": [
+    {
+     "path": "materials/ml-13-3-order-transcript/answer.md",
+     "name": "answer.md",
+     "bytes": 604,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-13-3-order-transcript/example.py",
+     "name": "example.py",
+     "bytes": 436,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-13-3-order-transcript/ml-13-3-order-transcript.md",
+     "name": "ml-13-3-order-transcript.md",
+     "bytes": 22630,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-13-3-order-transcript/orders.csv",
+     "name": "orders.csv",
+     "bytes": 517,
+     "about": "Эталоны и гипотезы для шести вымышленных обращений с условной уверенностью."
+    },
+    {
+     "path": "materials/ml-13-3-order-transcript/practice.md",
+     "name": "practice.md",
+     "bytes": 693,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-13-3-order-transcript/quality.py",
+     "name": "quality.py",
+     "bytes": 1508,
+     "about": "Токены, правила обработки чисел, извлечение кода и подсчёт правок."
+    },
+    {
+     "path": "materials/ml-13-3-order-transcript/README.md",
+     "name": "README.md",
+     "bytes": 1406,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-13-3-order-transcript/solution.py",
+     "name": "solution.py",
+     "bytes": 423,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-14-5": {
+   "file": "ml-14-5-serving-budget",
+   "zip": "materials/ml-14-5-serving-budget.zip",
+   "zipBytes": 10466,
+   "files": [
+    {
+     "path": "materials/ml-14-5-serving-budget/answer.md",
+     "name": "answer.md",
+     "bytes": 707,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-14-5-serving-budget/bench.py",
+     "name": "bench.py",
+     "bytes": 705,
+     "about": "Вспомогательный код практикума"
+    },
+    {
+     "path": "materials/ml-14-5-serving-budget/example.py",
+     "name": "example.py",
+     "bytes": 234,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-14-5-serving-budget/measure.csv",
+     "name": "measure.csv",
+     "bytes": 334,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-14-5-serving-budget/ml-14-5-serving-budget.md",
+     "name": "ml-14-5-serving-budget.md",
+     "bytes": 21479,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-14-5-serving-budget/practice.md",
+     "name": "practice.md",
+     "bytes": 737,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-14-5-serving-budget/README.md",
+     "name": "README.md",
+     "bytes": 1252,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-14-5-serving-budget/solution.py",
+     "name": "solution.py",
+     "bytes": 415,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-14-6": {
+   "file": "ml-14-6-rollback",
+   "zip": "materials/ml-14-6-rollback.zip",
+   "zipBytes": 11388,
+   "files": [
+    {
+     "path": "materials/ml-14-6-rollback/answer.md",
+     "name": "answer.md",
+     "bytes": 456,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-14-6-rollback/bad.csv",
+     "name": "bad.csv",
+     "bytes": 42,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-14-6-rollback/example.py",
+     "name": "example.py",
+     "bytes": 467,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-14-6-rollback/good.csv",
+     "name": "good.csv",
+     "bytes": 39,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-14-6-rollback/hold.csv",
+     "name": "hold.csv",
+     "bytes": 39,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-14-6-rollback/ml-14-6-rollback.md",
+     "name": "ml-14-6-rollback.md",
+     "bytes": 22572,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-14-6-rollback/practice.md",
+     "name": "practice.md",
+     "bytes": 717,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-14-6-rollback/README.md",
+     "name": "README.md",
+     "bytes": 1397,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-14-6-rollback/release.py",
+     "name": "release.py",
+     "bytes": 1735,
+     "about": "Вспомогательный код практикума"
+    },
+    {
+     "path": "materials/ml-14-6-rollback/solution.py",
+     "name": "solution.py",
+     "bytes": 617,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-15-1": {
+   "file": "ml-15-1-project-contract",
+   "zip": "materials/ml-15-1-project-contract.zip",
+   "zipBytes": 15025,
+   "files": [
+    {
+     "path": "materials/ml-15-1-project-contract/answer.md",
+     "name": "answer.md",
+     "bytes": 511,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-15-1-project-contract/brief.md",
+     "name": "brief.md",
+     "bytes": 1940,
+     "about": "Шаблон записки на три урока"
+    },
+    {
+     "path": "materials/ml-15-1-project-contract/dev.csv",
+     "name": "dev.csv",
+     "bytes": 8053,
+     "about": "Доступные признаки 240 выдач"
+    },
+    {
+     "path": "materials/ml-15-1-project-contract/dev_labels.csv",
+     "name": "dev_labels.csv",
+     "bytes": 6019,
+     "about": "Вручения и время их поступления"
+    },
+    {
+     "path": "materials/ml-15-1-project-contract/example.py",
+     "name": "example.py",
+     "bytes": 289,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-15-1-project-contract/ml-15-1-project-contract.md",
+     "name": "ml-15-1-project-contract.md",
+     "bytes": 21349,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-15-1-project-contract/practice.md",
+     "name": "practice.md",
+     "bytes": 754,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-15-1-project-contract/README.md",
+     "name": "README.md",
+     "bytes": 1373,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-15-1-project-contract/sample.py",
+     "name": "sample.py",
+     "bytes": 1516,
+     "about": "Сборка выборки и показатели"
+    },
+    {
+     "path": "materials/ml-15-1-project-contract/solution.py",
+     "name": "solution.py",
+     "bytes": 336,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
+  },
+  "ml-15-2": {
+   "file": "ml-15-2-project-defense",
+   "zip": "materials/ml-15-2-project-defense.zip",
+   "zipBytes": 19841,
+   "files": [
+    {
+     "path": "materials/ml-15-2-project-defense/answer.md",
+     "name": "answer.md",
+     "bytes": 664,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/brief.md",
+     "name": "brief.md",
+     "bytes": 1940,
+     "about": "Шаблон записки на три урока"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/check.py",
+     "name": "check.py",
+     "bytes": 754,
+     "about": "Контроль после выбора кандидата"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/dev.csv",
+     "name": "dev.csv",
+     "bytes": 8053,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/dev_labels.csv",
+     "name": "dev_labels.csv",
+     "bytes": 6019,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/exam.csv",
+     "name": "exam.csv",
+     "bytes": 2438,
+     "about": "Учебные наблюдения для расчёта"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/exam_labels.csv",
+     "name": "exam_labels.csv",
+     "bytes": 1819,
+     "about": "Контрольные метки, открыть после выбора"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/example.py",
+     "name": "example.py",
+     "bytes": 564,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/ml-15-2-project-defense.md",
+     "name": "ml-15-2-project-defense.md",
+     "bytes": 21910,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/models.py",
+     "name": "models.py",
+     "bytes": 1576,
+     "about": "Модели и запись выбранной версии"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/practice.md",
+     "name": "practice.md",
+     "bytes": 755,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/README.md",
+     "name": "README.md",
+     "bytes": 2066,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/requirements.txt",
+     "name": "requirements.txt",
+     "bytes": 20,
+     "about": "Версии библиотек для Python 3.11"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/sample.py",
+     "name": "sample.py",
+     "bytes": 1516,
+     "about": "Сборка выборки и показатели"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/solution.py",
+     "name": "solution.py",
+     "bytes": 442,
+     "about": "Код для проверки решения"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/timing.csv",
+     "name": "timing.csv",
+     "bytes": 144,
+     "about": "Условные задержки вызовов в мс"
+    },
+    {
+     "path": "materials/ml-15-2-project-defense/validation.csv",
+     "name": "validation.csv",
+     "bytes": 2194,
+     "about": "Поездки и ошибки трёх вариантов за 8–10 марта"
+    }
+   ],
+   "shared": []
+  },
+  "ml-15-3": {
+   "file": "ml-15-3-project-failure",
+   "zip": "materials/ml-15-3-project-failure.zip",
+   "zipBytes": 14654,
+   "files": [
+    {
+     "path": "materials/ml-15-3-project-failure/answer.md",
+     "name": "answer.md",
+     "bytes": 1039,
+     "about": "Разбор и контрольные числа"
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/brief.md",
+     "name": "brief.md",
+     "bytes": 1940,
+     "about": "Шаблон итоговой записки"
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/example.py",
+     "name": "example.py",
+     "bytes": 344,
+     "about": "Код из урока"
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/line-01.json",
+     "name": "line-01.json",
+     "bytes": 294,
+     "about": "Прямая и порядок признаков из 15.2"
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/ml-15-3-project-failure.md",
+     "name": "ml-15-3-project-failure.md",
+     "bytes": 21472,
+     "about": "Текст урока в Markdown"
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/practice.md",
+     "name": "practice.md",
+     "bytes": 845,
+     "about": "Самостоятельное задание"
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/README.md",
+     "name": "README.md",
+     "bytes": 1546,
+     "about": ""
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/rollout.csv",
+     "name": "rollout.csv",
+     "bytes": 2433,
+     "about": "Три пробные смены"
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/rollout_labels.csv",
+     "name": "rollout_labels.csv",
+     "bytes": 1819,
+     "about": "Время вручения и получение меток"
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/sample.py",
+     "name": "sample.py",
+     "bytes": 1516,
+     "about": "Вспомогательный код практикума"
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/show.py",
+     "name": "show.py",
+     "bytes": 2086,
+     "about": "Повтор запроса, смены и аудита"
+    },
+    {
+     "path": "materials/ml-15-3-project-failure/solution.py",
+     "name": "solution.py",
+     "bytes": 556,
+     "about": "Код для проверки решения"
+    }
+   ],
+   "shared": []
   }
  },
  "data": {
