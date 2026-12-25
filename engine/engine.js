@@ -104,7 +104,14 @@
     btns.forEach((b, i) => b.addEventListener('click', () => { if (ANS[id] !== undefined) return; ANS[id] = i; store.set(answerKey, ANS); settle(i); qprog(); box.querySelector('[data-ask] span').textContent = 'Разобрать с ИИ'; }));
     box.querySelector('[data-ask]').addEventListener('click', () => copyPrompt(qPrompt(id), ANS[id] === undefined ? 'с подсказкой к вопросу' : 'с разбором вопроса'));
   }
-  function qprog() { const n = Object.keys(ANS).length, ok = Object.entries(ANS).filter(([k, v]) => QS[k] && QS[k].opts[v][1]).length; const el = $('progQ'); if (el) el.textContent = `Вопросы: ${n} из ${QN}${n ? ` · верно ${ok}` : ''}`; }
+  function qprog() {
+    const link = $('myMistakes');
+    if (link) link.hidden = !Object.entries(ANS).some(([k,i]) => !QS[k].opts[i][1]);
+    const n = Object.keys(ANS).length;
+    const ok = Object.entries(ANS).filter(([k, v]) => QS[k].opts[v][1]).length;
+    const el = $('progQ');
+    if (el) el.textContent = 'Вопросы: ' + n + ' из ' + QN + (n ? ' · верно ' + ok : '');
+  }
 
   /* ---------- навигация ---------- */
   const secs = [...document.querySelectorAll('section[data-sec]')];
@@ -112,6 +119,9 @@
   $('onpage').innerHTML = secs.map(s => `<li><a href="#${s.querySelector('h2').id}" data-s="${s.dataset.sec}">${esc(s.dataset.title)}</a></li>`).join('');
   const ai = { refresh() { const n = $('aiSecName'); if (n && curSec) n.textContent = curSec.dataset.sec === 'watch' && scene ? `Анимация, шаг ${scene.current().n} из ${scene.current().total}` : `Раздел «${curSec.dataset.title}»`; } };
   const setCur = s => { curSec = s; document.querySelectorAll('#onpage a').forEach(a => a.classList.toggle('on', a.dataset.s === s.dataset.sec)); ai.refresh(); };
+  const params = new URLSearchParams(location.search);
+  const studyKey = params.get('path');
+  const studyPath = studyKey && Object.hasOwn(window.A101.studyPaths || {}, studyKey) ? window.A101.studyPaths[studyKey] : null;
   function trackReading() {
     const headings = secs.map(s => s.querySelector('h2'));
     let lastSection, pending = false;
@@ -127,12 +137,13 @@
       if (target > i && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) i = target;
       if (secs[i] !== curSec) setCur(secs[i]);
       // Ссылка из справочника открывает определение, сохраняя исходное место чтения.
-      if (/^(term-|src-)/.test(hash) && store.get(LAST_KEY, null)) return;
+      if (params.get('from') === 'review' || (/^(term-|src-)/.test(hash) && store.get(LAST_KEY, null))) return;
       const section = scrollY > 24 ? headings[i].id : '';
       if (lastSection === section) return;
       lastSection = section;
       const current = { id: PG.id, file: PG.file, num: PG.num, title: PG.title };
       if (section) current.section = section;
+      if (studyPath) current.path = studyKey;
       store.set(LAST_KEY, current);
     }
     const queue = () => {
@@ -277,6 +288,7 @@
       const all = MAT && MAT.zip ? `<div class="acts mat-all"><a class="btn small accent" href="${MAT.zip}" download>Скачать всё архивом · ${size(MAT.zipBytes)}</a>${shared ? '<span class="hint">Общие данные темы — отдельным архивом в списке: распакуйте его рядом с папкой страницы.</span>' : ''}</div>` : '';
       box.innerHTML = `${all}<ul class="files">${(P.materials || []).map(([f, d]) => `<li><span><code>${esc(f)}</code><small>${esc(d)}</small></span>${link(f)}</li>`).join('')}</ul>
 <div class="acts"><button type="button" class="btn small" id="mdCopy">Скопировать страницу в Markdown</button><span class="hint">Текст, код, вопросы и глоссарий одним куском — для заметок или своего чата с ИИ.</span></div>`;
+      box.insertAdjacentHTML('afterbegin', '<p class="hint"><a href="practice.html#' + P.id + '">Открыть задание в каталоге практики</a></p>');
       $('mdCopy').addEventListener('click', () => copy(pageMd(true), 'Страница в Markdown скопирована'));
     }
     const pr = $('prompts');
@@ -406,7 +418,7 @@
 <div class="prog-body">
 <section class="prog-page"><p class="eyebrow">Эта страница</p><h4>${esc(PG.num)} ${esc(PG.title)}</h4>
 <div class="acts"><button type="button" class="btn small done-btn" data-done="${PG.id}"></button><button type="button" class="btn ghost small" data-mark="${PG.id}"></button></div>
-<p class="hint" id="progQ"></p></section>
+<p class="hint" id="progQ"></p><p class="hint"><a href="review.html">Повторить ошибки</a> · <a href="practice.html#${PG.id}">Практика урока</a></p></section>
 <section><p class="eyebrow">Модуль «${esc(CR.name)}»</p>${routeChoice}<div class="bar" id="progBar"><i></i></div><p class="hint" id="progCnt"></p>
 <p class="hint"><a href="index.html#progress">Перенести прогресс на другое устройство</a></p></section>
 <section><p class="eyebrow">Закладки</p><ul class="prog-list" id="progMarks"></ul></section>
@@ -417,12 +429,29 @@ ${CR.topics.map(t => `<details class="prog-t"${t.pages.some(p => p.id === PG.id)
 </div>`;
     const nav = document.createElement('nav'); nav.className = 'page-end'; nav.setAttribute('aria-label', 'Соседние страницы');
     const pos = PAGES.findIndex(p => p.id === PG.id);
+    if (studyPath) {
+      const trail = document.createElement('a');
+      trail.className = 'lesson-path';
+      trail.href = 'paths.html#' + studyKey;
+      trail.textContent = studyPath.title + ' · Этап ' + (studyPath.stage + 1) + '. ' + studyPath.step;
+      $('article').prepend(trail);
+    }
     function updateRoute() {
       const prev = PAGES.slice(0, pos).reverse().find(onRoute);
       const next = PAGES.slice(pos + 1).find(onRoute);
       nav.innerHTML = `${prev ? `<a class="pe prev" href="${prev.file}.html"><small>← Предыдущая</small><span>${esc(prev.num)} ${esc(prev.title)}</span></a>` : '<span></span>'}
 <button type="button" class="btn done-btn" data-done="${PG.id}"></button>
 ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая →</small><span>${esc(next.num)} ${esc(next.title)}</span></a>` : `<a class="pe next" href="course.html#${CR.key}"><small>Дальше →</small><span>Оглавление курса</span></a>`}`;
+      if (studyPath) {
+        const { prev, next, stage } = studyPath;
+        const start = store.get('a101-path-starts', {})?.[studyKey] || 0;
+        const pathLink = (item, cls, text) => '<a class="pe ' + cls + '" href="'
+          + (item ? item.file + '.html?path=' + studyKey : 'paths.html#' + studyKey) + '"><small>' + text
+          + '</small><span>' + esc(item ? item.title : studyPath.title) + '</span></a>';
+        const back = prev && !(stage === start && prev.stage < start) ? prev : null;
+        nav.firstElementChild.outerHTML = pathLink(back, 'prev', back ? '← Назад по маршруту' : '← К маршруту');
+        nav.lastElementChild.outerHTML = pathLink(next, 'next', next ? 'Дальше по маршруту →' : 'Итоги маршрута →');
+      }
       for (const li of document.querySelectorAll('.toc [data-unit]')) {
         const unit = CR.topics.find(t => String(t.n) === li.dataset.unit);
         const first = unit.pages.find(onRoute);
@@ -610,6 +639,9 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
   const tst = $('toast');
   tst.addEventListener('pointerenter', () => clearTimeout(tt));
   tst.addEventListener('pointerleave', () => { tt = setTimeout(() => { tst.hidden = true; }, 2500); });
+  const checks = document.querySelectorAll('.check[data-q]');
+  if (checks.length) checks[checks.length - 1].insertAdjacentHTML('afterend',
+    '<a id="myMistakes" class="btn ghost" hidden href="review.html">Поработать над ошибками</a>');
   qprog(); setCur(secs[0]);
   if (P.start) P.start(API);
   if (CR && secs.length) trackReading();

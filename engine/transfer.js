@@ -20,10 +20,25 @@
   const validSection = ({ id, section }) => typeof section === 'string'
     && Object.hasOwn(catalog[id].sections, section);
   const validList = x => Array.isArray(x) && x.every(id => pages.has(id));
+  const stages = window.A101.studyStages;
+  const isPath = id => typeof id === 'string' && Object.hasOwn(stages,id);
+  function validStudy(data) {
+    if (data === undefined) return true; // файл, скачанный до появления учебных разделов
+    return record(data) && validList(data.practice) && record(data.repeats) && record(data.starts)
+      && (data.path === '' || isPath(data.path))
+      && Object.entries(data.starts).every(([k,i]) => isPath(k) && Number.isInteger(i) && i >= 0 && i < stages[k])
+      && Object.entries(data.repeats).every(([key,v]) => {
+        const [id,q] = key.split(':');
+        return key === id + ':' + q && pages.has(id) && Object.hasOwn(catalog[id].choices,q)
+          && record(v) && Number.isInteger(v.step) && v.step >= 0 && v.step <= 5
+          && Number.isInteger(v.due) && v.due > 0 && v.due < 100000;
+      });
+  }
   function valid(data) {
-    if (!record(data) || data.format !== format || data.version !== version
+    if (!record(data) || !validStudy(data.study) || data.format !== format || data.version !== version
       || !validList(data.completed) || !validList(data.bookmarks) || !record(data.answers)) return false;
     if (data.last !== null && (!record(data.last) || !pages.has(data.last.id)
+      || (data.last.path !== undefined && !isPath(data.last.path))
       || (data.last.section !== undefined && !validSection(data.last)))) return false;
     return Object.entries(data.answers).every(([id, answers]) => pages.has(id) && record(answers)
       && Object.entries(answers).every(([q, i]) => validAnswer(id, q, i)));
@@ -42,10 +57,13 @@
     let last = null;
     if (saved && pages.has(saved.id)) {
       last = { id: saved.id };
+      if (isPath(saved.path)) last.path = saved.path;
       if (validSection(saved)) last.section = saved.section;
     }
     const known = list => [...new Set(list.filter(id => pages.has(id)))];
-    return { format, version, completed: known(completed), bookmarks: known(bookmarks), answers, last };
+    const study = { practice:known(get('a101-practice', [])), repeats:get('a101-repeats', {}),
+      starts:get('a101-path-starts', {}), path:get('a101-path', '') };
+    return { format, version, completed: known(completed), bookmarks: known(bookmarks), answers, last, study };
   }
   function additions(local, incoming) {
     const extra = (list, saved) => [...new Set(list)].filter(id => !saved.includes(id));
@@ -60,11 +78,29 @@
         else if (previous !== value) conflicts++;
       }
     }
-    return { completed, bookmarks, answers, conflicts };
+    const study = {practice:[], repeats:{}, starts:{}, path:''};
+    if (incoming.study) {
+      study.practice = extra(incoming.study.practice, local.study.practice);
+      if (!local.study.path) study.path = incoming.study.path;
+      for (const [k,i] of Object.entries(incoming.study.starts)) {
+        if (!Object.hasOwn(local.study.starts,k)) study.starts[k] = i;
+      }
+      for (const [k,v] of Object.entries(incoming.study.repeats)) {
+        const [id,q] = k.split(':');
+        const original = incoming.answers[id]?.[q];
+        if (original !== undefined && (local.answers[id]?.[q] ?? original) === original && !Object.hasOwn(local.study.repeats,k)) {
+          study.repeats[k] = {step:v.step, due:v.due};
+        }
+      }
+    }
+    return { completed, bookmarks, answers, conflicts, study };
   }
   const count = data => Object.values(data.answers).reduce((n, row) => n + Object.keys(row).length, 0);
   const stats = data => 'Уроков\u00a0—\u00a0' + data.completed.length + ' · Закладок\u00a0—\u00a0'
-    + data.bookmarks.length + ' · Ответов\u00a0—\u00a0' + count(data);
+    + data.bookmarks.length + ' · Ответов\u00a0—\u00a0' + count(data)
+    + (data.study.practice.length ? ' · Заданий — ' + data.study.practice.length : '')
+    + (Object.keys(data.study.repeats).length ? ' · Повторений — ' + Object.keys(data.study.repeats).length : '')
+    + (data.study.path || Object.keys(data.study.starts).length ? ' · Выбор маршрута' : '');
   const message = (text, error = false) => {
     $('importMessage').textContent = text;
     $('importMessage').classList.toggle('error', error);
@@ -170,9 +206,14 @@
         const key = id + '-answers';
         write(key, { ...get(key, {}), ...row });
       }
+      const {practice, repeats, starts, path} = delta.study;
+      if (practice.length) write('a101-practice', [...get('a101-practice', []), ...practice]);
+      if (Object.keys(repeats).length) write('a101-repeats', {...get('a101-repeats', {}), ...repeats});
+      if (Object.keys(starts).length) write('a101-path-starts', {...get('a101-path-starts', {}), ...starts});
+      if (path) write('a101-path', path);
       if (incoming.last && $('takeLast').checked) {
-        const {id, section} = incoming.last;
-        write('a101-last', { ...pages.get(id), section });
+        const {id, section, path} = incoming.last;
+        write('a101-last', { ...pages.get(id), section, path });
       }
       window.A101.personalTransfer.changes(incoming.personal, write);
       reset();

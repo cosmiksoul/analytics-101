@@ -1,0 +1,166 @@
+(() => {
+  'use strict';
+  const { quizzes, lessons, study } = window.A101;
+  const { $, esc, read, save, subjects, count, label, sync, button, focus } = study;
+  const key = 'a101-repeats';
+  const intervals = [1,3,7,30];
+  // Местные календарные дни. Перевод часов не меняет интервал повторения.
+  const day = () => {
+    const d = new Date();
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+  };
+  const date = n => new Date(n * 86400000).toLocaleDateString('ru-RU', {day:'numeric', month:'long', timeZone:'UTC'});
+  const amount = n => count(n, ['вопрос','вопроса','вопросов']);
+  const module = $('reviewModule'), topic = $('reviewTopic'), filter = $('dueFilter');
+  let session = [], attempt = 0, right = 0, due = [], visible = [], limit = 20;
+  const state = (row, saved) => {
+    const v = saved[row.key];
+    if (v && Number.isInteger(v.step) && v.step >= 0 && v.step <= 5 && Number.isInteger(v.due)) return v;
+    return {step:0, due:0};
+  };
+  const status = v => v.step === 5 ? 'done' : v.due > day() ? 'later' : 'due';
+  const when = v => ({done:'Закреплено', later:'Повторить ' + date(v.due), due:'Пора повторить'})[status(v)];
+  function collect() {
+    const stats = new Map(), mistakes = [], saved = read(key, {});
+    for (const [id, questions] of Object.entries(quizzes)) {
+      const p = lessons[id], answers = read(id + '-answers', {});
+      for (const [k, q] of Object.entries(questions)) {
+        const a = answers[k];
+        if (!Number.isInteger(a) || a < 0 || a >= q.options.length) continue;
+        if (!stats.has(p.topic)) stats.set(p.topic, {p, n:0, wrong:0, due:0, done:0});
+        const s = stats.get(p.topic);
+        s.n++;
+        if (a === q.correct) continue;
+        const row = {p, q, key:id + ':' + k};
+        row.v = state(row,saved);
+        mistakes.push(row);
+        s.wrong++;
+        if (status(row.v) === 'due') s.due++;
+        if (status(row.v) === 'done') s.done++;
+      }
+    }
+    return {stats, mistakes};
+  }
+  function showList() {
+    $('reviewResults').textContent = visible.length ? amount(visible.length) : 'В этой группе нет вопросов.';
+    $('reviewList').innerHTML = visible.slice(0,limit).map(({p,q,v},i) =>
+      '<article class="mistake"><div><a href="' + p.file + '.html?from=review#' + q.section[0] + '">' + esc(label(p))
+      + ' · ' + esc(p.title) + '</a><p>' + esc(q.text) + '</p><small>' + when(v) + '</small></div>'
+      + '<button type="button" class="btn ghost small" data-retry="' + i + '">Повторить</button></article>').join('');
+    $('moreErrors').hidden = limit >= visible.length;
+  }
+  function render() {
+    if (!$('training').hidden) return;
+    const {stats, mistakes} = collect();
+    $('reviewScope').hidden = !stats.size;
+    subjects(module,topic,[...stats.values()].map(s => s.p));
+    const matches = p => (!module.value || p.module === module.value) && (!topic.value || p.topic === topic.value);
+    const rows = mistakes.filter(r => matches(r.p));
+    const groups = [...stats.values()].filter(s => matches(s.p));
+    const answered = groups.reduce((sum,s) => sum + s.n,0);
+    due = rows.filter(r => status(r.v) === 'due').sort((a,b) => a.v.due - b.v.due);
+    const later = rows.filter(r => status(r.v) === 'later').sort((a,b) => a.v.due - b.v.due);
+    const done = rows.length - due.length - later.length;
+    $('planTitle').textContent = due.length ? 'Пора повторить ' + amount(due.length) :
+      later.length ? 'На сегодня всё' : done ? 'Все вопросы закреплены' : answered ? 'Пока без ошибок' : 'Здесь появятся вопросы из уроков';
+    $('planNote').textContent = !answered ? 'Откройте любой урок и ответьте на вопросы в разделе «Проверь себя».'
+      : !rows.length ? 'Вы ответили верно на все вопросы в этой подборке.'
+      : (later.length ? 'Ближайшее повторение — ' + date(later[0].v.due) + '. ' : '')
+        + 'После каждого верного ответа интервал растёт от одного дня до трёх, семи и тридцати дней. При ошибке отсчёт начинается заново.';
+    $('reviewStart').hidden = !due.length;
+    $('tryLesson').hidden = !!rows.length;
+    $('trainingSize').hidden = due.length <= 5;
+    $('trainingSize').options[1].textContent = amount(Math.min(10,due.length));
+    $('startReview').textContent = due.length <= 5 ? 'Начать повторение' : 'Начать';
+    $('reviewCalendar').innerHTML = rows.length
+      ? [['Сейчас', due.length], ['Позже',later.length], ['Закреплено',done]].map(([name,n]) =>
+          '<div><b>' + n + '</b>' + name + '</div>').join('') : '';
+    $('reviewStats').hidden = !stats.size;
+    $('chapterStats').innerHTML = groups.map(s => '<div><b>' + esc(window.A101.modules[s.p.module])
+      + ' · ' + esc(s.p.name) + '</b><span>Верно с первого раза — ' + (s.n - s.wrong) + ' из ' + s.n
+      + '. К повторению — ' + s.due + '. Закреплено — ' + s.done + '.</span></div>').join('');
+    $('mistakes').hidden = !rows.length;
+    visible = rows.filter(r => filter.value === 'all' || status(r.v) === filter.value);
+    showList();
+  }
+  function begin(items) {
+    if (!items.length) return;
+    session = items;
+    attempt = right = 0;
+    document.querySelector('.study-title').hidden = true;
+    $('reviewHome').hidden = true;
+    $('training').hidden = false;
+    ask();
+  }
+  function finish() {
+    $('training').hidden = true;
+    document.querySelector('.study-title').hidden = false;
+    $('reviewHome').hidden = false;
+    session = [];
+    render();
+    focus($('planTitle'));
+  }
+  function schedule(item, correct) {
+    const all = read(key, {}), v = state(item, all);
+    // Внеплановая попытка не сокращает интервал. Первые ответы в уроках не перезаписываем.
+    if (correct && status(v) !== 'due') return when(v);
+    const step = correct ? v.step + 1 : 0;
+    const next = {step, due: day() + (intervals[step - 1] || 0)};
+    all[item.key] = next;
+    if (!save(key, all)) return 'Ответ не сохранён';
+    return correct ? when(next) : 'Вернёмся к вопросу в следующей тренировке';
+  }
+  function ask() {
+    const body = $('reviewBody');
+    $('sessionBar').max = session.length;
+    $('sessionBar').value = attempt;
+    if (attempt === session.length) {
+      $('sessionProgress').textContent = 'Тренировка завершена';
+      body.innerHTML = '<h2 tabindex="-1">Верных ответов — ' + right + ' из ' + attempt + '</h2>'
+        + '<p>Расписание повторений обновлено.</p><button class="btn accent" type="button">К результатам</button>';
+      body.querySelector('button').onclick = finish;
+      focus(body.querySelector('h2'));
+      return;
+    }
+    const item = session[attempt], {q, p} = item;
+    $('sessionProgress').textContent = 'Вопрос ' + (attempt + 1) + ' из ' + session.length;
+    body.innerHTML = '<p class="study-context">' + esc(label(p)) + ' · ' + esc(p.title) + '</p>'
+      + '<h2 tabindex="-1">' + esc(q.text) + '</h2>' + (q.code ? '<pre><code>' + esc(q.code) + '</code></pre>' : '')
+      + '<div class="study-choices">' + q.options.map(button).join('') + '</div>'
+      + '<a href="' + p.file + '.html?from=review#idea" target="_blank" rel="noopener">Открыть условие урока в новой вкладке</a>'
+      + '<div id="reviewFeedback" role="status"></div>';
+    focus(body.querySelector('h2'));
+    const choices = [...body.querySelectorAll('[data-choice]')];
+    for (const option of choices) option.onclick = () => {
+      const correct = Number(option.dataset.choice) === q.correct;
+      if (correct) right++;
+      choices.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.correct) b.classList.add('correct');
+        else if (option === b) b.classList.add('incorrect');
+      });
+      const note = schedule(item,correct);
+      const feedback = $('reviewFeedback');
+      feedback.innerHTML = '<div class="review-answer"><b>' + (correct ? 'Верно' :
+        'Правильный ответ — «' + esc(q.options[q.correct]) + '»') + '</b><p>' + esc(q.why) + '</p>'
+        + '<a href="' + p.file + '.html?from=review#' + q.section[0] + '" target="_blank" rel="noopener">Раздел «'
+        + esc(q.section[1]) + '» в уроке</a><p>' + esc(note) + '.</p></div>'
+        + '<button type="button" class="btn accent">' + (attempt + 1 === session.length ? 'Посмотреть итог' : 'Дальше') + '</button>';
+      feedback.querySelector('button').onclick = () => { attempt++; ask(); };
+      $('sessionBar').value = attempt + 1;
+      feedback.tabIndex = -1;
+      focus(feedback);
+    };
+  }
+  $('planTitle').tabIndex = -1;
+  $('moreErrors').onclick = () => { limit += 20; showList(); };
+  for (const c of [module,topic,filter,$('trainingSize')]) c.onchange = () => { limit = 20; render(); };
+  $('reviewList').onclick = e => {
+    const btn = e.target.closest('[data-retry]');
+    if (btn) begin([visible[Number(btn.dataset.retry)]]);
+  };
+  $('startReview').onclick = () => begin(due.slice(0,Number($('trainingSize').value)));
+  $('stopReview').onclick = finish;
+  render();
+  sync(render);
+})();

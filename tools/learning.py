@@ -1,0 +1,159 @@
+"""Сборка трёх учебных страниц. Все пути, темы и тексты берём из учебника."""
+import html
+import json
+import re
+import subprocess
+from functools import lru_cache
+from pathlib import Path
+
+from tools.learning_paths import PATHS, compile_paths
+
+ROOT = Path(__file__).resolve().parents[1]
+ENGINE = ROOT / 'engine'
+MATERIALS = ROOT / 'dist' / 'materials'
+esc = html.escape
+TITLES = {'paths': 'Маршруты', 'review': 'Повторение', 'practice': 'Практика'}
+ICONS = {
+    'paths': '<circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="5" r="2.5"/>'
+             '<path d="M7.5 18H16a3.3 3.3 0 0 0 0-6.6H8a3.2 3.2 0 0 1 0-6.4h8.5"/>',
+    'review': '<path d="M3 10a9 9 0 1 1 1 7M3 4v6h6M9 13l2 2 5-6"/>',
+    'practice': '<path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/>',
+}
+
+
+def read(path):
+    return path.read_text(encoding='utf-8')
+
+
+def shortcuts(active=''):
+    out = []
+    for key, title in TITLES.items():
+        attr = ' aria-current="page"' if key == active else ''
+        out.append(f'<a href="{key}.html"{attr}><svg aria-hidden="true" viewBox="0 0 24 24">{ICONS[key]}</svg>{title}</a>')
+    return '<nav class="study-nav" aria-label="Учебные разделы">' + ''.join(out) + '</nav>'
+
+
+def catalog(course):
+    return {p['id']: dict(id=p['id'], file=p['file'], title=p['title'], num=p['num'], minutes=p['minutes'],
+                          module=b['key'], topic=b['key'] + '-' + t['n'], name=t['name'])
+            for b in course['blocks'] for t in b['topics'] for p in t['pages'] if p.get('file')}
+
+
+@lru_cache(maxsize=1)
+def question_bank(ids):
+    # Скрипт использует только встроенные модули Node. В вопросах встречаются результаты расчётов JS.
+    result = subprocess.run(['node', str(ROOT / 'tools' / 'lesson_questions.cjs')],
+                            input=json.dumps(ids).encode(), stdout=subprocess.PIPE, check=True)
+    return json.loads(result.stdout)
+
+
+def quizzes(lessons, article):
+    bank = question_bank(tuple(lessons))
+    result = {}
+    for pid in lessons:
+        markup = article(pid)
+        sections = {s: [anchor, html.unescape(title)] for s, title, anchor in re.findall(
+            r'<section [^>]*data-sec="([^"]*)"[^>]*data-title="([^"]*)"[^>]*>\s*<h2 id="([^"]+)"', markup)}
+        if set(bank[pid]) != set(re.findall(r'data-q="([^"]+)"', markup)):
+            raise ValueError(f'{pid}: проверьте список вопросов')
+        quiz = {}
+        for key, q in bank[pid].items():
+            correct = [i for i, opt in enumerate(q['opts']) if len(opt) > 1 and opt[1]]
+            if len(correct) != 1 or q['sec'] not in sections:
+                raise ValueError(f'{pid}, {key}: проверьте ответ и раздел')
+            anchor, title = sections[q['sec']]
+            if q['sec'] == 'check':
+                anchor = 'question-' + key
+                title += ', вопрос ' + key[1:]
+            quiz[key] = dict(text=q['q'], options=[opt[0] for opt in q['opts']], correct=correct[0],
+                             section=[anchor, title], why=q['why'], code=q.get('code', ''))
+        result[pid] = quiz
+    return result
+
+
+# Время на задание без установки программ. Каждая позиция соответствует уроку главы.
+# 1 — короткая проверка, 2 — самостоятельный расчёт, 3 — разбор случая, 4 — проект.
+WORKLOAD = {
+    'da': '1122 1223 12223 112 112 12222 123 1122 2222 223 22323',
+    'bi': '111 1111 11121 1122 1122 1223 1222 1222 1223 1222 1222 344',
+    'de': '12 1222 12223 1222 12223 1222 1223 12223 1223 1223 1223 1223 1223 1223 344',
+    'ml': '111 1222 12223 12223 12223 1223 1223 1223 1223 12223 12223 1223 123 122233 344',
+    'ai': '111 1222 1222 12223 1222 12223 1223 1223 1223 1223 1223 1223 1223 1223 1223 344',
+}
+
+
+def workload(p):
+    chapter, lesson = map(int, p['num'].split('.'))
+    rows = WORKLOAD.get(p['module'], '').split()
+    if chapter > len(rows) or lesson > len(rows[chapter - 1]):
+        return 2
+    return int(rows[chapter - 1][lesson - 1])
+
+
+def paragraphs(text):
+    """Текст из practice.md без HTML. Ответы держим под отдельным раскрытием."""
+    def inline(line):
+        return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', re.sub(r'`([^`]+)`', r'<code>\1</code>', esc(line)))
+    result = []
+    for line in text.splitlines():
+        if line.startswith('## '):
+            result.append('<h4>' + inline(line[3:]) + '</h4>')
+        elif line.strip():
+            result.append('<p>' + inline(re.sub(r'^- ', '• ', line)) + '</p>')
+    return ''.join(result)
+
+
+def practice(lessons):
+    materials = json.loads(read(MATERIALS / 'index.json'))
+    da = {}
+    for line in read(ENGINE / 'da-practice.tsv').splitlines():
+        num, filename, task = line.split('\t')
+        da[num] = (filename, task)
+    tasks = {}
+    for pid, p in lessons.items():
+        entry = materials['pages'][pid]
+        names = [f['name'] for f in entry['files']]
+        if 'practice.md' in names:
+            body = read(MATERIALS / p['file'] / 'practice.md').split('\n', 1)[1].strip()
+        elif p['module'] == 'da' and p['num'] in da:
+            filename, task = da[p['num']]
+            if not any(n == filename or n.startswith(filename + '/') for n in names):
+                raise ValueError(f'{pid}: не найден файл для практики {filename}')
+            body = task + f'\n\nНачните с `{filename}` в архиве урока. Инструкция по запуску есть в `README.md`.'
+        else:
+            continue
+        parts = re.split(r'^## (?:Разбор|Решение)\s*$', body, maxsplit=1, flags=re.M)
+        content = paragraphs(parts[0])
+        if len(parts) == 2:
+            content += '<details class="solution"><summary>Показать разбор</summary>' + paragraphs(parts[1]) + '</details>'
+        extensions = {Path(f).suffix for f in names}
+        tools = [label for label, ext in [('SQL', {'.sql', '.sqlite'}), ('Python', {'.py', '.ipynb'}),
+                                          ('Jupyter', {'.ipynb'}), ('CSV', {'.csv'}), ('JSON', {'.json'})]
+                 if extensions & ext]
+        downloads = [['Скачать файлы урока', entry['zip']]]
+        for data in entry.get('shared', []):
+            downloads.append(['Общие данные · ' + data, materials['data'][data]['zip']])
+        tasks[pid] = dict(body=content, files=names, tools=tools, downloads=downloads, level=workload(p))
+    return tasks
+
+
+def study_pages(course, page, article):
+    lessons = catalog(course)
+    modules = {b['key']: b['name'] for b in course['blocks']}
+    data = dict(paths={'routes': compile_paths(course)[0]},
+                review={'quizzes': quizzes(lessons, article)}, practice={'tasks': practice(lessons)})
+    pages = {}
+    for key, extra in data.items():
+        body = shortcuts(key) + read(ENGINE / (key + '.html'))
+        title = {'paths': 'Персональные маршруты', 'review': 'Работа над ошибками',
+                 'practice': 'Каталог практики'}[key]
+        filename = key + '.html'
+        pages[filename] = page(f'{title} · {course["title"]}', title, body,
+                               nav='<a class="back" href="index.html#program">Программа курса</a>',
+                               cls='study ' + key, share_path=filename,
+                               study_data=dict(modules=modules, lessons=lessons, **extra))
+    return pages
+
+
+def stage_counts():
+    return {k: len(v[2]) for k, v in PATHS.items()}
