@@ -25,7 +25,7 @@
   "da-6-5": {"before": ["da-6-1"], "after": ["bi-3-5"]},
   "da-7-1": {"before": ["da-2-1"], "after": ["bi-6-2"]},
   "da-7-2": {"before": ["da-7-1", "da-2-3"], "after": ["bi-3-4", "ml-7-3"]},
-  "da-7-3": {"before": ["da-7-2", "da-6-5"], "after": ["ml-6-1"]},
+  "da-7-3": {"before": ["da-7-2"], "after": ["da-6-5", "ml-6-1"]},
   "da-8-1": {"before": ["da-7-1"], "after": ["bi-2-1"]},
   "da-8-2": {"before": ["da-8-1"], "after": ["bi-3-1"]},
   "da-8-3": {"before": ["da-8-2"], "after": ["bi-8-3"]},

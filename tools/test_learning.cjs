@@ -13,7 +13,9 @@ const html = name => fs.readFileSync(path.join(root, name+'.html'), 'utf8');
 const data = source => JSON.parse(source.match(/<script>window\.A101 = (.+?);<\/script>/s)[1]);
 const { routes } = data(html('paths'));
 const { quizzes } = data(html('review'));
+const prerequisites = require('../engine/lesson-links.json');
 const { tasks } = data(html('practice'));
+const personal = data(html('personal')).lessons;
 const errors = [];
 
 function coverage() {
@@ -25,6 +27,10 @@ function coverage() {
     assert.ok(new Set(ids).size === ids.length && ids.length > 0);
     ids.forEach((id,i)=>{
       assert.ok(byId[id] && !byId[id].optional);
+      // Внешние ссылки остаются подсказками. Внутри маршрута основа должна идти первой.
+      for (const prior of prerequisites[id].before) {
+        assert.ok(ids.indexOf(prior) < i, `${k}: ${id} требует ещё не пройденный ${prior}`);
+      }
       (starts[id] ??= {})[k] = [byId[ids[i-1]]?.file,byId[ids[i+1]]?.file];
     });
   }
@@ -42,11 +48,37 @@ function coverage() {
     }
     for(const [key,q] of Object.entries(quizzes[id])){
       assert.ok(q.options[q.correct] && q.why && q.text && q.section[1]);
+      assert.equal(q.correctId, personal[id].questions[key][0], id+' '+key+' · кабинет и повторение');
+      assert.equal(new Set(q.options).size, q.options.length, id+' '+key+' · повтор варианта');
       assert.ok(source.includes('data-q="'+key+'"') && source.includes('id="'+q.section[0]+'"'), id + ' ' + key);
       count++;
     }
   }
   console.log(all.length,'заданий,',links,'архивов,',count,'вопросов, все связи маршрутов проверены');
+}
+
+// Ищем подсказки для угадывания, не фиксируя буквы отдельных ответов.
+function checkDABank() {
+  const groups = new Map();
+  for (const [id,questions] of Object.entries(quizzes)) {
+    if (!id.startsWith('da-')) continue;
+    const keys = new Set();
+    for (const {options,correct} of Object.values(questions)) {
+      const n = options.length;
+      if (!groups.has(n)) groups.set(n,{counts:Array(n).fill(0), longest:0});
+      const group = groups.get(n);
+      keys.add(correct);
+      group.counts[correct]++;
+      if (options.every((o,i) => i===correct || o.trim().length < options[correct].trim().length)) group.longest++;
+    }
+    assert.ok(keys.size>1, id+' · все ответы на одной позиции');
+  }
+  for (const [n,{counts,longest}] of groups) {
+    const total = counts.reduce((x,y)=>x+y,0);
+    // Допускаем изменение отдельных вопросов, ловим заметный перекос в банке.
+    assert.ok(Math.max(...counts) <= total/n + Math.sqrt(total), 'Позиции DA: '+counts);
+    assert.ok(longest <= total/n + Math.sqrt(total), 'Слишком часто верен длинный вариант: '+longest+'/'+total);
+  }
 }
 
 async function browserTest(browser,width){
@@ -61,6 +93,25 @@ async function browserTest(browser,width){
   await go('index.html');
   assert.equal(await el('.study-nav a').count(),3);
   await fit();
+  // До редакции в DA 3.1 верные варианты всех семи вопросов имели индекс 1.
+  const key = 'da-3-1-answers', sql = quizzes['da-3-1'];
+  await page.evaluate(k=>localStorage.setItem(k, JSON.stringify({q2:1, q3:0})),key);
+  await go(byId['da-3-1'].file+'.html');
+  const box = k => el(`.check[data-q="${k}"]`);
+  assert.equal(await box('q2').locator('.choice.right').count(),1);
+  assert.equal(await box('q3').locator('.choice.wrong').count(),1);
+  await box('q4').locator('.choice').nth(sql.q4.correct).click();
+  assert.deepEqual(await read(key),{q2:1,q3:0,q4:1},'Ответы хранят исходные номера');
+  await page.reload();
+  assert.equal(await el('.choice.right').count(),2);
+  await go('review.html');
+  assert.equal(await el('.mistake').count(),1);
+  await el('[data-retry="0"]').click();
+  await el(`[data-choice="${sql.q3.correct}"]`).click();
+  assert.equal(await el('.study-option.correct').count(),1);
+  assert.equal(await el('.study-option.incorrect').count(),0);
+  await page.evaluate(k=>{localStorage.removeItem(k);localStorage.removeItem('a101-repeats');},key);
+  await go('index.html');
   await el('.study-nav a[href="review.html"]').click();
   await el('#tryLesson').waitFor();
   await fit();
@@ -104,7 +155,7 @@ async function browserTest(browser,width){
   await page.evaluate(()=>{
     for(const [id,bank] of Object.entries(A101.quizzes).slice(0,3)){
       const row={};
-      for(const [q,item] of Object.entries(bank)) row[q]=(item.correct+1)%item.options.length;
+      for(const [q,item] of Object.entries(bank)) row[q]=(item.correctId+1)%item.options.length;
       localStorage.setItem(id+'-answers',JSON.stringify(row));
     }
   });
@@ -206,6 +257,7 @@ async function browserTest(browser,width){
 }
 (async()=>{
   coverage();
+  checkDABank();
   const browser=await chromium.launch();
   try{
     for(const w of [320,1366]) await browserTest(browser,w);

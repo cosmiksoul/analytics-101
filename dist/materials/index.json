@@ -3,7 +3,7 @@
   "da-1-1": {
    "file": "da-1-1-jupyter-kernel",
    "zip": "materials/da-1-1-jupyter-kernel.zip",
-   "zipBytes": 13556,
+   "zipBytes": 13543,
    "files": [
     {
      "path": "materials/da-1-1-jupyter-kernel/LICENSE.txt",
@@ -20,7 +20,7 @@
     {
      "path": "materials/da-1-1-jupyter-kernel/da-1-1-jupyter-kernel.md",
      "name": "da-1-1-jupyter-kernel.md",
-     "bytes": 32462,
+     "bytes": 32314,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -47,7 +47,7 @@
   "da-1-2": {
    "file": "da-1-2-types-collections",
    "zip": "materials/da-1-2-types-collections.zip",
-   "zipBytes": 29391,
+   "zipBytes": 29302,
    "files": [
     {
      "path": "materials/da-1-2-types-collections/LICENSE.txt",
@@ -64,7 +64,7 @@
     {
      "path": "materials/da-1-2-types-collections/da-1-2-types-collections.md",
      "name": "da-1-2-types-collections.md",
-     "bytes": 44507,
+     "bytes": 44117,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -103,7 +103,7 @@
   "da-1-3": {
    "file": "da-1-3-loops-functions",
    "zip": "materials/da-1-3-loops-functions.zip",
-   "zipBytes": 44404,
+   "zipBytes": 44371,
    "files": [
     {
      "path": "materials/da-1-3-loops-functions/LICENSE.txt",
@@ -120,7 +120,7 @@
     {
      "path": "materials/da-1-3-loops-functions/da-1-3-loops-functions.md",
      "name": "da-1-3-loops-functions.md",
-     "bytes": 48603,
+     "bytes": 48380,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -201,7 +201,7 @@
   "da-1-4": {
    "file": "da-1-4-files-exceptions",
    "zip": "materials/da-1-4-files-exceptions.zip",
-   "zipBytes": 28127,
+   "zipBytes": 28099,
    "files": [
     {
      "path": "materials/da-1-4-files-exceptions/LICENSE.txt",
@@ -218,7 +218,7 @@
     {
      "path": "materials/da-1-4-files-exceptions/da-1-4-files-exceptions.md",
      "name": "da-1-4-files-exceptions.md",
-     "bytes": 45053,
+     "bytes": 44859,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -263,7 +263,7 @@
   "da-10-1": {
    "file": "da-10-1-cac-arpu-margin",
    "zip": "materials/da-10-1-cac-arpu-margin.zip",
-   "zipBytes": 21165,
+   "zipBytes": 21125,
    "files": [
     {
      "path": "materials/da-10-1-cac-arpu-margin/LICENSE.txt",
@@ -292,7 +292,7 @@
     {
      "path": "materials/da-10-1-cac-arpu-margin/da-10-1-cac-arpu-margin.md",
      "name": "da-10-1-cac-arpu-margin.md",
-     "bytes": 53923,
+     "bytes": 53629,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -309,7 +309,7 @@
   "da-10-2": {
    "file": "da-10-2-ltv-retention",
    "zip": "materials/da-10-2-ltv-retention.zip",
-   "zipBytes": 85067,
+   "zipBytes": 85023,
    "files": [
     {
      "path": "materials/da-10-2-ltv-retention/LICENSE.txt",
@@ -326,7 +326,7 @@
     {
      "path": "materials/da-10-2-ltv-retention/da-10-2-ltv-retention.md",
      "name": "da-10-2-ltv-retention.md",
-     "bytes": 60920,
+     "bytes": 60764,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -349,7 +349,7 @@
   "da-10-3": {
    "file": "da-10-3-cohort-payback",
    "zip": "materials/da-10-3-cohort-payback.zip",
-   "zipBytes": 31777,
+   "zipBytes": 31773,
    "files": [
     {
      "path": "materials/da-10-3-cohort-payback/LICENSE.txt",
@@ -366,7 +366,7 @@
     {
      "path": "materials/da-10-3-cohort-payback/da-10-3-cohort-payback.md",
      "name": "da-10-3-cohort-payback.md",
-     "bytes": 66210,
+     "bytes": 66061,
      "about": "Текст урока в Markdown с примерами кода, вопросами и глоссарием"
     },
     {
@@ -389,7 +389,7 @@
   "da-11-1": {
    "file": "da-11-1-why-experiment",
    "zip": "materials/da-11-1-why-experiment.zip",
-   "zipBytes": 23842,
+   "zipBytes": 23808,
    "files": [
     {
      "path": "materials/da-11-1-why-experiment/LICENSE.txt",
@@ -406,7 +406,7 @@
     {
      "path": "materials/da-11-1-why-experiment/da-11-1-why-experiment.md",
      "name": "da-11-1-why-experiment.md",
-     "bytes": 44290,
+     "bytes": 44118,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -435,7 +435,7 @@
   "da-11-2": {
    "file": "da-11-2-test-design",
    "zip": "materials/da-11-2-test-design.zip",
-   "zipBytes": 24321,
+   "zipBytes": 24219,
    "files": [
     {
      "path": "materials/da-11-2-test-design/LICENSE.txt",
@@ -452,7 +452,7 @@
     {
      "path": "materials/da-11-2-test-design/da-11-2-test-design.md",
      "name": "da-11-2-test-design.md",
-     "bytes": 45172,
+     "bytes": 44792,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -475,7 +475,7 @@
   "da-11-3": {
    "file": "da-11-3-analysis",
    "zip": "materials/da-11-3-analysis.zip",
-   "zipBytes": 26122,
+   "zipBytes": 26143,
    "files": [
     {
      "path": "materials/da-11-3-analysis/LICENSE.txt",
@@ -504,7 +504,7 @@
     {
      "path": "materials/da-11-3-analysis/da-11-3-analysis.md",
      "name": "da-11-3-analysis.md",
-     "bytes": 47306,
+     "bytes": 47440,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -521,7 +521,7 @@
   "da-11-4": {
    "file": "da-11-4-pitfalls",
    "zip": "materials/da-11-4-pitfalls.zip",
-   "zipBytes": 32962,
+   "zipBytes": 32921,
    "files": [
     {
      "path": "materials/da-11-4-pitfalls/LICENSE.txt",
@@ -538,7 +538,7 @@
     {
      "path": "materials/da-11-4-pitfalls/da-11-4-pitfalls.md",
      "name": "da-11-4-pitfalls.md",
-     "bytes": 50842,
+     "bytes": 50578,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в Markdown"
     },
     {
@@ -561,7 +561,7 @@
   "da-11-5": {
    "file": "da-11-5-cuped-sequential",
    "zip": "materials/da-11-5-cuped-sequential.zip",
-   "zipBytes": 26557,
+   "zipBytes": 26574,
    "files": [
     {
      "path": "materials/da-11-5-cuped-sequential/LICENSE.txt",
@@ -590,7 +590,7 @@
     {
      "path": "materials/da-11-5-cuped-sequential/da-11-5-cuped-sequential.md",
      "name": "da-11-5-cuped-sequential.md",
-     "bytes": 50281,
+     "bytes": 50098,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в Markdown"
     },
     {
@@ -613,7 +613,7 @@
   "da-2-1": {
    "file": "da-2-1-dataframe-inside",
    "zip": "materials/da-2-1-dataframe-inside.zip",
-   "zipBytes": 844530,
+   "zipBytes": 844490,
    "files": [
     {
      "path": "materials/da-2-1-dataframe-inside/LICENSE.txt",
@@ -630,7 +630,7 @@
     {
      "path": "materials/da-2-1-dataframe-inside/da-2-1-dataframe-inside.md",
      "name": "da-2-1-dataframe-inside.md",
-     "bytes": 49767,
+     "bytes": 49604,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в Markdown"
     },
     {
@@ -663,7 +663,7 @@
   "da-2-2": {
    "file": "da-2-2-loading",
    "zip": "materials/da-2-2-loading.zip",
-   "zipBytes": 34646,
+   "zipBytes": 34609,
    "files": [
     {
      "path": "materials/da-2-2-loading/LICENSE.txt",
@@ -686,7 +686,7 @@
     {
      "path": "materials/da-2-2-loading/da-2-2-loading.md",
      "name": "da-2-2-loading.md",
-     "bytes": 48966,
+     "bytes": 48775,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -755,7 +755,7 @@
   "da-2-3": {
    "file": "da-2-3-cleaning",
    "zip": "materials/da-2-3-cleaning.zip",
-   "zipBytes": 32117,
+   "zipBytes": 32036,
    "files": [
     {
      "path": "materials/da-2-3-cleaning/LICENSE.txt",
@@ -784,7 +784,7 @@
     {
      "path": "materials/da-2-3-cleaning/da-2-3-cleaning.md",
      "name": "da-2-3-cleaning.md",
-     "bytes": 47793,
+     "bytes": 47318,
      "about": "Текст урока, код, вопросы и глоссарий в формате Markdown"
     },
     {
@@ -811,7 +811,7 @@
   "da-2-4": {
    "file": "da-2-4-groupby-pivot-merge",
    "zip": "materials/da-2-4-groupby-pivot-merge.zip",
-   "zipBytes": 63520,
+   "zipBytes": 63511,
    "files": [
     {
      "path": "materials/da-2-4-groupby-pivot-merge/LICENSE.txt",
@@ -828,7 +828,7 @@
     {
      "path": "materials/da-2-4-groupby-pivot-merge/da-2-4-groupby-pivot-merge.md",
      "name": "da-2-4-groupby-pivot-merge.md",
-     "bytes": 44968,
+     "bytes": 44916,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -867,7 +867,7 @@
   "da-3-1": {
    "file": "da-3-1-select-order",
    "zip": "materials/da-3-1-select-order.zip",
-   "zipBytes": 18495,
+   "zipBytes": 18443,
    "files": [
     {
      "path": "materials/da-3-1-select-order/LICENSE.txt",
@@ -884,7 +884,7 @@
     {
      "path": "materials/da-3-1-select-order/da-3-1-select-order.md",
      "name": "da-3-1-select-order.md",
-     "bytes": 43290,
+     "bytes": 43028,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в Markdown"
     },
     {
@@ -931,7 +931,7 @@
   "da-3-2": {
    "file": "da-3-2-join",
    "zip": "materials/da-3-2-join.zip",
-   "zipBytes": 21584,
+   "zipBytes": 21540,
    "files": [
     {
      "path": "materials/da-3-2-join/LICENSE.txt",
@@ -948,7 +948,7 @@
     {
      "path": "materials/da-3-2-join/da-3-2-join.md",
      "name": "da-3-2-join.md",
-     "bytes": 45393,
+     "bytes": 45167,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -977,7 +977,7 @@
   "da-3-3": {
    "file": "da-3-3-aggregates",
    "zip": "materials/da-3-3-aggregates.zip",
-   "zipBytes": 17784,
+   "zipBytes": 17792,
    "files": [
     {
      "path": "materials/da-3-3-aggregates/LICENSE.txt",
@@ -1000,7 +1000,7 @@
     {
      "path": "materials/da-3-3-aggregates/da-3-3-aggregates.md",
      "name": "da-3-3-aggregates.md",
-     "bytes": 41074,
+     "bytes": 41058,
      "about": "Текст урока, код запросов, вопросы и глоссарий в формате Markdown"
     },
     {
@@ -1023,7 +1023,7 @@
   "da-3-4": {
    "file": "da-3-4-cte-null-types",
    "zip": "materials/da-3-4-cte-null-types.zip",
-   "zipBytes": 19677,
+   "zipBytes": 19633,
    "files": [
     {
      "path": "materials/da-3-4-cte-null-types/LICENSE.txt",
@@ -1040,7 +1040,7 @@
     {
      "path": "materials/da-3-4-cte-null-types/da-3-4-cte-null-types.md",
      "name": "da-3-4-cte-null-types.md",
-     "bytes": 44650,
+     "bytes": 44411,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1069,7 +1069,7 @@
   "da-3-5": {
    "file": "da-3-5-window-functions",
    "zip": "materials/da-3-5-window-functions.zip",
-   "zipBytes": 19793,
+   "zipBytes": 19782,
    "files": [
     {
      "path": "materials/da-3-5-window-functions/LICENSE.txt",
@@ -1086,7 +1086,7 @@
     {
      "path": "materials/da-3-5-window-functions/da-3-5-window-functions.md",
      "name": "da-3-5-window-functions.md",
-     "bytes": 48110,
+     "bytes": 48068,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1115,7 +1115,7 @@
   "da-4-1": {
    "file": "da-4-1-vectors-numpy",
    "zip": "materials/da-4-1-vectors-numpy.zip",
-   "zipBytes": 35848,
+   "zipBytes": 35796,
    "files": [
     {
      "path": "materials/da-4-1-vectors-numpy/LICENSE.txt",
@@ -1138,7 +1138,7 @@
     {
      "path": "materials/da-4-1-vectors-numpy/da-4-1-vectors-numpy.md",
      "name": "da-4-1-vectors-numpy.md",
-     "bytes": 48941,
+     "bytes": 48696,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1162,7 +1162,7 @@
   "da-4-2": {
    "file": "da-4-2-matrix-transforms",
    "zip": "materials/da-4-2-matrix-transforms.zip",
-   "zipBytes": 26419,
+   "zipBytes": 26409,
    "files": [
     {
      "path": "materials/da-4-2-matrix-transforms/LICENSE.txt",
@@ -1179,7 +1179,7 @@
     {
      "path": "materials/da-4-2-matrix-transforms/da-4-2-matrix-transforms.md",
      "name": "da-4-2-matrix-transforms.md",
-     "bytes": 54062,
+     "bytes": 53925,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в Markdown"
     },
     {
@@ -1202,7 +1202,7 @@
   "da-4-3": {
    "file": "da-4-3-derivative-gradient",
    "zip": "materials/da-4-3-derivative-gradient.zip",
-   "zipBytes": 21400,
+   "zipBytes": 21396,
    "files": [
     {
      "path": "materials/da-4-3-derivative-gradient/LICENSE.txt",
@@ -1219,7 +1219,7 @@
     {
      "path": "materials/da-4-3-derivative-gradient/da-4-3-derivative-gradient.md",
      "name": "da-4-3-derivative-gradient.md",
-     "bytes": 51334,
+     "bytes": 51212,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1248,7 +1248,7 @@
   "da-5-1": {
    "file": "da-5-1-conditional-bayes",
    "zip": "materials/da-5-1-conditional-bayes.zip",
-   "zipBytes": 23028,
+   "zipBytes": 23016,
    "files": [
     {
      "path": "materials/da-5-1-conditional-bayes/LICENSE.txt",
@@ -1271,7 +1271,7 @@
     {
      "path": "materials/da-5-1-conditional-bayes/da-5-1-conditional-bayes.md",
      "name": "da-5-1-conditional-bayes.md",
-     "bytes": 45204,
+     "bytes": 44974,
      "about": "Текст урока, код, вопросы и глоссарий в Markdown"
     },
     {
@@ -1288,7 +1288,7 @@
   "da-5-2": {
    "file": "da-5-2-distributions",
    "zip": "materials/da-5-2-distributions.zip",
-   "zipBytes": 20405,
+   "zipBytes": 20337,
    "files": [
     {
      "path": "materials/da-5-2-distributions/LICENSE.txt",
@@ -1305,7 +1305,7 @@
     {
      "path": "materials/da-5-2-distributions/da-5-2-distributions.md",
      "name": "da-5-2-distributions.md",
-     "bytes": 50852,
+     "bytes": 50626,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1328,7 +1328,7 @@
   "da-5-3": {
    "file": "da-5-3-lln-clt",
    "zip": "materials/da-5-3-lln-clt.zip",
-   "zipBytes": 21209,
+   "zipBytes": 21082,
    "files": [
     {
      "path": "materials/da-5-3-lln-clt/LICENSE.txt",
@@ -1351,7 +1351,7 @@
     {
      "path": "materials/da-5-3-lln-clt/da-5-3-lln-clt.md",
      "name": "da-5-3-lln-clt.md",
-     "bytes": 53983,
+     "bytes": 53430,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в формате Markdown"
     },
     {
@@ -1368,7 +1368,7 @@
   "da-6-1": {
    "file": "da-6-1-sampling-bias",
    "zip": "materials/da-6-1-sampling-bias.zip",
-   "zipBytes": 23648,
+   "zipBytes": 23610,
    "files": [
     {
      "path": "materials/da-6-1-sampling-bias/LICENSE.txt",
@@ -1385,7 +1385,7 @@
     {
      "path": "materials/da-6-1-sampling-bias/da-6-1-sampling-bias.md",
      "name": "da-6-1-sampling-bias.md",
-     "bytes": 49341,
+     "bytes": 49042,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1408,7 +1408,7 @@
   "da-6-2": {
    "file": "da-6-2-intervals-bootstrap",
    "zip": "materials/da-6-2-intervals-bootstrap.zip",
-   "zipBytes": 24620,
+   "zipBytes": 24564,
    "files": [
     {
      "path": "materials/da-6-2-intervals-bootstrap/LICENSE.txt",
@@ -1425,7 +1425,7 @@
     {
      "path": "materials/da-6-2-intervals-bootstrap/da-6-2-intervals-bootstrap.md",
      "name": "da-6-2-intervals-bootstrap.md",
-     "bytes": 49499,
+     "bytes": 49128,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1448,7 +1448,7 @@
   "da-6-3": {
    "file": "da-6-3-p-value",
    "zip": "materials/da-6-3-p-value.zip",
-   "zipBytes": 21048,
+   "zipBytes": 21120,
    "files": [
     {
      "path": "materials/da-6-3-p-value/LICENSE.txt",
@@ -1465,7 +1465,7 @@
     {
      "path": "materials/da-6-3-p-value/da-6-3-p-value.md",
      "name": "da-6-3-p-value.md",
-     "bytes": 47162,
+     "bytes": 47274,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1488,7 +1488,7 @@
   "da-6-4": {
    "file": "da-6-4-which-test",
    "zip": "materials/da-6-4-which-test.zip",
-   "zipBytes": 24133,
+   "zipBytes": 24128,
    "files": [
     {
      "path": "materials/da-6-4-which-test/LICENSE.txt",
@@ -1505,7 +1505,7 @@
     {
      "path": "materials/da-6-4-which-test/da-6-4-which-test.md",
      "name": "da-6-4-which-test.md",
-     "bytes": 53490,
+     "bytes": 53409,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1529,7 +1529,7 @@
   "da-6-5": {
    "file": "da-6-5-correlation-causation",
    "zip": "materials/da-6-5-correlation-causation.zip",
-   "zipBytes": 32020,
+   "zipBytes": 32094,
    "files": [
     {
      "path": "materials/da-6-5-correlation-causation/LICENSE.txt",
@@ -1558,7 +1558,7 @@
     {
      "path": "materials/da-6-5-correlation-causation/da-6-5-correlation-causation.md",
      "name": "da-6-5-correlation-causation.md",
-     "bytes": 53609,
+     "bytes": 53755,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в формате Markdown"
     }
    ],
@@ -1570,7 +1570,7 @@
   "da-7-1": {
    "file": "da-7-1-first-look",
    "zip": "materials/da-7-1-first-look.zip",
-   "zipBytes": 41957,
+   "zipBytes": 41995,
    "files": [
     {
      "path": "materials/da-7-1-first-look/LICENSE.txt",
@@ -1587,7 +1587,7 @@
     {
      "path": "materials/da-7-1-first-look/da-7-1-first-look.md",
      "name": "da-7-1-first-look.md",
-     "bytes": 55206,
+     "bytes": 55211,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1616,7 +1616,7 @@
   "da-7-2": {
    "file": "da-7-2-distributions-outliers",
    "zip": "materials/da-7-2-distributions-outliers.zip",
-   "zipBytes": 26623,
+   "zipBytes": 26544,
    "files": [
     {
      "path": "materials/da-7-2-distributions-outliers/LICENSE.txt",
@@ -1639,7 +1639,7 @@
     {
      "path": "materials/da-7-2-distributions-outliers/da-7-2-distributions-outliers.md",
      "name": "da-7-2-distributions-outliers.md",
-     "bytes": 49743,
+     "bytes": 49352,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1656,7 +1656,7 @@
   "da-7-3": {
    "file": "da-7-3-relationships",
    "zip": "materials/da-7-3-relationships.zip",
-   "zipBytes": 25945,
+   "zipBytes": 26375,
    "files": [
     {
      "path": "materials/da-7-3-relationships/LICENSE.txt",
@@ -1673,7 +1673,7 @@
     {
      "path": "materials/da-7-3-relationships/da-7-3-relationships.md",
      "name": "da-7-3-relationships.md",
-     "bytes": 51617,
+     "bytes": 53096,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1696,7 +1696,7 @@
   "da-8-1": {
    "file": "da-8-1-matplotlib-anatomy",
    "zip": "materials/da-8-1-matplotlib-anatomy.zip",
-   "zipBytes": 446428,
+   "zipBytes": 446423,
    "files": [
     {
      "path": "materials/da-8-1-matplotlib-anatomy/LICENSE.txt",
@@ -1713,7 +1713,7 @@
     {
      "path": "materials/da-8-1-matplotlib-anatomy/da-8-1-matplotlib-anatomy.md",
      "name": "da-8-1-matplotlib-anatomy.md",
-     "bytes": 51074,
+     "bytes": 50987,
      "about": "Текст урока с примерами кода, вопросами и глоссарием"
     },
     {
@@ -1731,7 +1731,7 @@
   "da-8-2": {
    "file": "da-8-2-chart-types",
    "zip": "materials/da-8-2-chart-types.zip",
-   "zipBytes": 134578,
+   "zipBytes": 134570,
    "files": [
     {
      "path": "materials/da-8-2-chart-types/LICENSE.txt",
@@ -1754,7 +1754,7 @@
     {
      "path": "materials/da-8-2-chart-types/da-8-2-chart-types.md",
      "name": "da-8-2-chart-types.md",
-     "bytes": 43054,
+     "bytes": 42998,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1771,7 +1771,7 @@
   "da-8-3": {
    "file": "da-8-3-plotly",
    "zip": "materials/da-8-3-plotly.zip",
-   "zipBytes": 37939,
+   "zipBytes": 37867,
    "files": [
     {
      "path": "materials/da-8-3-plotly/LICENSE.txt",
@@ -1788,7 +1788,7 @@
     {
      "path": "materials/da-8-3-plotly/da-8-3-plotly.md",
      "name": "da-8-3-plotly.md",
-     "bytes": 46868,
+     "bytes": 46546,
      "about": "Текст урока, примеры кода, вопросы и глоссарий в Markdown"
     },
     {
@@ -1805,7 +1805,7 @@
   "da-8-4": {
    "file": "da-8-4-chart-argument",
    "zip": "materials/da-8-4-chart-argument.zip",
-   "zipBytes": 192257,
+   "zipBytes": 192193,
    "files": [
     {
      "path": "materials/da-8-4-chart-argument/LICENSE.txt",
@@ -1828,7 +1828,7 @@
     {
      "path": "materials/da-8-4-chart-argument/da-8-4-chart-argument.md",
      "name": "da-8-4-chart-argument.md",
-     "bytes": 43341,
+     "bytes": 43131,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1845,7 +1845,7 @@
   "da-9-1": {
    "file": "da-9-1-event-model",
    "zip": "materials/da-9-1-event-model.zip",
-   "zipBytes": 23835,
+   "zipBytes": 23770,
    "files": [
     {
      "path": "materials/da-9-1-event-model/LICENSE.txt",
@@ -1862,7 +1862,7 @@
     {
      "path": "materials/da-9-1-event-model/da-9-1-event-model.md",
      "name": "da-9-1-event-model.md",
-     "bytes": 47665,
+     "bytes": 47322,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1891,7 +1891,7 @@
   "da-9-2": {
    "file": "da-9-2-funnels",
    "zip": "materials/da-9-2-funnels.zip",
-   "zipBytes": 45840,
+   "zipBytes": 45731,
    "files": [
     {
      "path": "materials/da-9-2-funnels/LICENSE.txt",
@@ -1908,7 +1908,7 @@
     {
      "path": "materials/da-9-2-funnels/da-9-2-funnels.md",
      "name": "da-9-2-funnels.md",
-     "bytes": 42444,
+     "bytes": 42059,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1931,7 +1931,7 @@
   "da-9-3": {
    "file": "da-9-3-retention-cohorts",
    "zip": "materials/da-9-3-retention-cohorts.zip",
-   "zipBytes": 34959,
+   "zipBytes": 34883,
    "files": [
     {
      "path": "materials/da-9-3-retention-cohorts/LICENSE.txt",
@@ -1954,7 +1954,7 @@
     {
      "path": "materials/da-9-3-retention-cohorts/da-9-3-retention-cohorts.md",
      "name": "da-9-3-retention-cohorts.md",
-     "bytes": 48962,
+     "bytes": 48656,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -1971,7 +1971,7 @@
   "da-9-4": {
    "file": "da-9-4-metric-tree",
    "zip": "materials/da-9-4-metric-tree.zip",
-   "zipBytes": 21625,
+   "zipBytes": 21624,
    "files": [
     {
      "path": "materials/da-9-4-metric-tree/LICENSE.txt",
@@ -1994,7 +1994,7 @@
     {
      "path": "materials/da-9-4-metric-tree/da-9-4-metric-tree.md",
      "name": "da-9-4-metric-tree.md",
-     "bytes": 45680,
+     "bytes": 45741,
      "about": "Страница целиком в Markdown: текст, код, вопросы и глоссарий"
     },
     {
@@ -7133,7 +7133,7 @@
   "ml-11-4": {
    "file": "ml-11-4-attention-row",
    "zip": "materials/ml-11-4-attention-row.zip",
-   "zipBytes": 12426,
+   "zipBytes": 12486,
    "files": [
     {
      "path": "materials/ml-11-4-attention-row/LICENSE.txt",
@@ -7162,7 +7162,7 @@
     {
      "path": "materials/ml-11-4-attention-row/ml-11-4-attention-row.md",
      "name": "ml-11-4-attention-row.md",
-     "bytes": 21613,
+     "bytes": 21810,
      "about": "Текст урока в Markdown"
     },
     {
@@ -13065,7 +13065,7 @@
   "ai-7-1": {
    "file": "ai-7-1-supported-claims",
    "zip": "materials/ai-7-1-supported-claims.zip",
-   "zipBytes": 10588,
+   "zipBytes": 10615,
    "files": [
     {
      "path": "materials/ai-7-1-supported-claims/LICENSE.txt",
@@ -13076,7 +13076,7 @@
     {
      "path": "materials/ai-7-1-supported-claims/ai-7-1-supported-claims.md",
      "name": "ai-7-1-supported-claims.md",
-     "bytes": 16142,
+     "bytes": 16257,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -15273,7 +15273,7 @@
   "da-12-1": {
    "file": "da-12-1-audit-orders",
    "zip": "materials/da-12-1-audit-orders.zip",
-   "zipBytes": 20677,
+   "zipBytes": 20663,
    "files": [
     {
      "path": "materials/da-12-1-audit-orders/LICENSE.txt",
@@ -15284,7 +15284,7 @@
     {
      "path": "materials/da-12-1-audit-orders/da-12-1-audit-orders.md",
      "name": "da-12-1-audit-orders.md",
-     "bytes": 25530,
+     "bytes": 25511,
      "about": "Текст урока, код и вопросы"
     },
     {
@@ -15335,7 +15335,7 @@
   "da-12-2": {
    "file": "da-12-2-revenue-mix",
    "zip": "materials/da-12-2-revenue-mix.zip",
-   "zipBytes": 19538,
+   "zipBytes": 19546,
    "files": [
     {
      "path": "materials/da-12-2-revenue-mix/LICENSE.txt",
@@ -15346,7 +15346,7 @@
     {
      "path": "materials/da-12-2-revenue-mix/da-12-2-revenue-mix.md",
      "name": "da-12-2-revenue-mix.md",
-     "bytes": 24440,
+     "bytes": 24416,
      "about": "Текст урока, код и вопросы"
     },
     {
@@ -15403,7 +15403,7 @@
   "da-12-3": {
    "file": "da-12-3-delivery-decision",
    "zip": "materials/da-12-3-delivery-decision.zip",
-   "zipBytes": 24122,
+   "zipBytes": 24115,
    "files": [
     {
      "path": "materials/da-12-3-delivery-decision/LICENSE.txt",
@@ -15414,7 +15414,7 @@
     {
      "path": "materials/da-12-3-delivery-decision/da-12-3-delivery-decision.md",
      "name": "da-12-3-delivery-decision.md",
-     "bytes": 24363,
+     "bytes": 24391,
      "about": "Текст урока, код и вопросы"
     },
     {

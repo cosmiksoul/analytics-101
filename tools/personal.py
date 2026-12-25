@@ -1,6 +1,6 @@
 """Данные страницы «Моё обучение». Подписи и результаты берутся из текущих уроков."""
 from tools import design
-from tools.learning import question_bank, compact_paths
+from tools.learning import question_bank, compact_paths, saved_option_id
 
 
 def dashboard(course, catalog):
@@ -17,7 +17,7 @@ def dashboard(course, catalog):
             correct = [i for i, o in enumerate(q['opts']) if len(o) > 1 and o[1]]
             if len(correct) != 1 or len(q['opts']) != catalog[pid]['choices'][key]:
                 raise ValueError(f'Проверьте варианты {pid} {key}')
-            row['questions'][key] = [correct[0], len(q['opts']), q['sec']]
+            row['questions'][key] = [saved_option_id(q, correct[0]), len(q['opts']), q['sec']]
         if row['questions'].keys() != catalog[pid]['choices'].keys():
             raise ValueError(f'Вопросы из материалов не совпали с уроком {pid}')
     return dict(lessons=lessons, modules=modules, paths=compact_paths(course))
