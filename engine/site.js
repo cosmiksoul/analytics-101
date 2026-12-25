@@ -227,16 +227,6 @@
       try { sessionStorage.setItem(key, JSON.stringify({ids: initial || expanded(), query: query.value, saved: inFavorites()})); }
       catch (e) { /* состояние останется до ухода со страницы */ }
     });
-    for (const button of document.querySelectorAll('[data-join]')) {
-      button.onclick = () => {
-        for (const other of document.querySelectorAll('[data-join]')) other.setAttribute('aria-pressed', String(other === button));
-        const left = button.dataset.join === 'left';
-        $('nina').hidden = !left;
-        $('explain').textContent = left
-          ? 'LEFT JOIN сохраняет всех клиентов. У Нины нет заказов, поэтому в двух полях стоит NULL.'
-          : 'INNER JOIN оставляет только клиентов с заказами. Аня попала в отчёт дважды, по строке на каждый заказ.';
-      };
-    }
     $('programTools').hidden = false;
     const reload = () => { done = load(); syncHome(); render(); };
     window.addEventListener('a101-route-change', syncHome);
@@ -393,34 +383,6 @@
     window.addEventListener('load', () => { if ($(`t-${location.hash.slice(1)}`)) show(); });
     show();
   }
-  // Главная: превью сцены 3.2 рядом с примером страницы. Шаги идут по кругу, вид шага задаёт CSS по data-k;
-  // крутится, только пока блок на экране, при prefers-reduced-motion стоит на INNER JOIN.
-  const vn = $('vennDemo');
-  if (vn) {
-    const STEPS = [
-      ['ключ customer_id', 'Ключи раскладываются по кругам', 'Общих ключей три: 105, 106 и 114. У клиента 106 три заказа, а ключ в круге один', '—', '—'],
-      ['INNER JOIN', 'Пересечение: только пары', 'В круге три ключа, а строк пять: клиент 106 размножился на три заказа', '5', '0'],
-      ['LEFT JOIN', 'Весь левый круг', 'Клиенты 110 и 116 без заказов остаются в результате, вместо заказа — NULL', '7', '2'],
-      ['RIGHT JOIN', 'Весь правый круг', 'Зеркало левого: заказы клиентов 108 и 111 остаются, вместо клиента — NULL', '7', '2'],
-      ['FULL JOIN', 'Оба круга', 'Девять строк: пять пар, два клиента без заказов и два заказа без клиента', '9', '4'],
-    ];
-    const el = { kind: $('vnKind'), title: $('vnTitle'), note: $('vnNote'), rows: $('vnRows'), nul: $('vnNull') };
-    const show = k => {
-      const s = STEPS[k];
-      vn.dataset.k = String(k);
-      el.kind.textContent = s[0]; el.title.textContent = s[1]; el.note.textContent = s[2]; el.rows.textContent = s[3]; el.nul.textContent = s[4];
-    };
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) show(1);
-    else {
-      let k = 0, timer = null;
-      const start = () => { if (!timer) timer = setInterval(() => { k = (k + 1) % STEPS.length; show(k); }, 2800); };
-      const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
-      if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? start() : stop())), { threshold: .3 }).observe(vn);
-      else start();
-      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (vn.getBoundingClientRect().top < innerHeight) start(); });
-    }
-  }
-
   window.addEventListener('a101-route-change', render);
   if (route) route.refresh();
   else render();

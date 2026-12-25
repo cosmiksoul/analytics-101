@@ -35,33 +35,8 @@ $program
   </div>
 </section>
 
-<section class="example" id="sample">
-  <div class="wrap split">
-    <div>
-      <a class="sampleLabel" href="$sample">Урок 3.2 <span>·</span> SQL для анализа</a>
-      <h2>Как устроен урок</h2>
-      <p>Сначала вы видите, как работает приём. Затем меняете условия, повторяете пример в&nbsp;коде и&nbsp;проверяете себя.</p>
-      <p>Например, у&nbsp;Нины нет заказов. Смените тип соединения таблиц и&nbsp;посмотрите, останется ли она в&nbsp;отчёте.</p>
-      <a class="textLink" id="sampleLink" href="$sample">Открыть урок про JOIN <i data-icon="right"></i></a>
-    </div>
-    <div class="worked"><div class="demo">
-      <div class="demohead"><b>Клиенты и заказы</b><div class="switch" aria-label="Тип соединения" role="group">
-        <button aria-pressed="true" data-join="inner">INNER</button><button aria-pressed="false" data-join="left">LEFT</button>
-      </div></div>
-      <table><thead><tr><th>Клиент</th><th>Заказ</th><th>Сумма</th></tr></thead>
-        <tbody>
-        <tr><td>Аня</td><td>701</td><td>1 200 ₽</td></tr>
-        <tr><td>Аня</td><td>702</td><td>800 ₽</td></tr>
-        <tr><td>Илья</td><td>703</td><td>600 ₽</td></tr>
-        <tr id="nina" hidden><td>Нина</td><td>NULL</td><td>NULL</td></tr>
-        </tbody>
-      </table>
-      <div class="explain" aria-live="polite" id="explain">INNER JOIN оставляет только клиентов с заказами. Аня попала в отчёт дважды, по строке на каждый заказ.</div>
-    </div>
-      <details class="diagram"><summary>Четыре типа JOIN на диаграмме <i data-icon="down"></i></summary>$venn</details>
-    </div>
-  </div>
-</section>
+$join_demo
+
 <section id="faq" class="wrap info">
   <h2>О курсе</h2>
   <div>

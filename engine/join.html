@@ -1,0 +1,153 @@
+<section class="join-example" id="sample" aria-labelledby="sampleTitle">
+  <div class="wrap join-layout">
+    <div class="join-lead">
+      <a class="sampleLabel" href="$sample">Урок $sample_num <span>·</span> Как работает JOIN в SQL</a>
+      <h2 id="sampleTitle">Куда пропала Нина?</h2>
+      <p>Соединим таблицы клиентов и заказов. У Ани два заказа, у Ильи&nbsp;— один. Нина пока ничего не купила, а&nbsp;заказ №704 оформил гость.</p>
+    </div>
+
+    <div class="join-board join-static" data-mode="inner" id="vennDemo">
+      <!-- Одни и те же персонажи на схеме и в результате запроса. -->
+      <svg class="join-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+        <defs>
+          <symbol id="join-anya" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="31" fill="#ffdfae"/>
+            <path fill="#9e3820" d="M12 43c9-8-2-31 16-33 10-4 24 2 23 18 0 8 4 11 5 15-3 6-40 8-44 0Z"/>
+            <path fill="#ff8150" d="M11 55q4-13 21-13t21 13a31 31 0 0 1-42 0Z"/>
+            <path stroke="#ad381d" stroke-width="2" fill="none" d="M21 60v-7m22 7v-7"/>
+            <path fill="#ffbf8f" d="M27 37h10v9q-5 7-10 0Z"/>
+            <path fill="#e6906e" d="M27 37h10v5l-10 3Z"/>
+            <path fill="#ffd1aa" d="M19 26q0-12 13-12t13 12v4q0 12-13 12T19 30Z"/>
+            <path fill="#c14522" d="M16 27c0-12 5-18 17-18s16 10 15 18q-10 0-13-10-5 9-19 10Z"/>
+            <path stroke="#ff9764" stroke-width="2" stroke-linecap="round" fill="none" d="M21 19q2-5 9-6"/>
+            <path stroke="#372035" stroke-linecap="round" stroke-width="2.4" d="M26 28v2m12-2v2"/>
+            <path stroke="#a34834" stroke-linecap="round" stroke-width="1.7" fill="none" d="M29 35q3 3 6 0"/>
+            <path stroke="#ff9a79" stroke-width="2.7" stroke-linecap="round" d="M22 33h2m16 0h2"/>
+          </symbol>
+          <symbol id="join-ilya" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="31" fill="#adf0df"/>
+            <path fill="#008b82" d="M10 54q5-12 22-12t22 12a31 31 0 0 1-44 0Z"/>
+            <path fill="#ffbc86" d="M27 37h10v8l-5 4-5-4Z"/>
+            <path fill="#e28c5f" d="m27 38 10-1v6l-10 2Z"/>
+            <path fill="#ffc599" d="M18 28q0-13 14-13t14 13q6-1 3 5l-4 1q-2 9-13 9t-13-9l-4-1q-3-6 3-5Z"/>
+            <path fill="#1e2947" d="M18 30q-5-6-2-11-3-6 4-7 1-6 9-4 6-6 12 1 9-2 8 7 4 6-3 14l-2-9q-5 3-12-2-4 4-12 3Z"/>
+            <path fill="none" stroke="#1e2947" stroke-width="1.8" d="M19.5 29a5.6 5.6 0 1 0 11.2 0 5.6 5.6 0 1 0-11.2 0m14 0a5.6 5.6 0 1 0 11.2 0 5.6 5.6 0 1 0-11.2 0M30 28h4"/>
+            <path stroke="#202a44" stroke-width="2.3" stroke-linecap="round" d="M26 28v2m12-2v2"/>
+            <path fill="none" stroke="#9e513c" stroke-width="1.65" stroke-linecap="round" d="M29 36q3 3 6 0"/>
+            <path fill="#5edbc8" d="m26 42 6 7-7 2-4-7Zm12 0-6 7 7 2 4-7Z"/>
+          </symbol>
+          <symbol id="join-nina" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="31" fill="#d7ddff"/>
+            <path fill="#333059" d="M33 14c-7-10 9-17 13-6q1 7-6 10Z"/>
+            <path fill="#35325f" d="M16 30Q11 12 31 12t17 18l-3 7H20Z"/>
+            <path fill="#6153ce" d="M11 55q4-12 21-12t21 12a31 31 0 0 1-42 0Z"/>
+            <path fill="#ffe2cb" d="m24 44 8 5-3 5-8-9Zm16 0-8 5 3 5 8-9Z"/>
+            <path fill="#eda27d" d="M27 37h10v9l-5 4-5-4Z"/>
+            <path fill="#ffbc97" d="M18 29q0-13 14-13t14 13c6-1 4 7-1 6q-3 9-13 9t-13-9c-5 0-7-8-1-6Z"/>
+            <path fill="#35325f" d="M17 29q-1-17 15-17t15 16q-10-1-14-10-4 8-16 11Z"/>
+            <path stroke="#3b2852" stroke-width="2.4" stroke-linecap="round" d="M26 29v2m12-2v2"/>
+            <path stroke="#a7434a" stroke-linecap="round" stroke-width="1.65" fill="none" d="M29 37q3 2 6 0"/>
+            <path stroke="#fc856f" stroke-linecap="round" stroke-width="2.8" d="M22 34h2m16 0h2"/>
+            <path stroke="#ffbd36" stroke-linecap="round" stroke-width="2.5" d="M18 35v2m28-2v2m-7-22 4 4"/>
+          </symbol>
+          <symbol id="join-ticket" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="31" fill="#ffe0cc"/>
+            <g transform="rotate(10 32 32)">
+              <path d="M16 11h32v43l-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3Z" fill="#fffdf8" stroke="#e95729" stroke-linejoin="round" stroke-width="2.2"/>
+              <path d="M22 20h15m-15 6h20m-20 6h12m5 0h3" stroke="#ef6230" stroke-linecap="round" stroke-width="2.6"/>
+              <path d="M22 39v6m4-6v6m3-6v6m5-6v6m3-6v6m4-6v6" stroke="#943319" stroke-width="1.7"/>
+            </g>
+          </symbol>
+          <symbol id="join-toggle" viewBox="0 0 20 20">
+            <path d="M4.5 10h11M10 4.5v11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </symbol>
+          <symbol id="join-tick" viewBox="0 0 20 20">
+            <path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          </symbol>
+        </defs>
+      </svg>
+
+      <div class="join-toolbar">
+        <div class="join-tabs" role="group" aria-label="Тип соединения таблиц">
+          <button type="button" disabled aria-pressed="true" data-join="inner" aria-label="INNER JOIN">INNER<span> JOIN</span></button>
+          <button type="button" disabled aria-pressed="false" data-join="left" aria-label="LEFT JOIN">LEFT<span> JOIN</span></button>
+          <button type="button" disabled aria-pressed="false" data-join="right" aria-label="RIGHT JOIN">RIGHT<span> JOIN</span></button>
+          <button type="button" disabled aria-pressed="false" data-join="full" aria-label="FULL JOIN">FULL<span> JOIN</span></button>
+        </div>
+        <button type="button" id="joinPlay" class="join-play" aria-label="Включить показ по шагам" hidden>
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="join-track" cx="20" cy="20" r="18" fill="none" stroke-width="2.5"/>
+            <circle class="join-clock" cx="20" cy="20" r="18" fill="none" pathLength="1" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 20 20)"/>
+            <path class="join-play-icon" d="M16 13.8q0-1.6 1.5-.8L28 19.2q1.2.8 0 1.6L17.5 27q-1.5.8-1.5-.8Z" fill="currentColor"/>
+            <path class="join-pause-icon" d="M16.8 14v12m6.4-12v12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="join-body">
+        <div class="join-visual">
+          <div class="join-sets" role="group" aria-label="Клиенты слева, заказы справа. В пересечении Аня с двумя заказами и Илья с одним.">
+            <div class="join-names" aria-hidden="true"><span>Клиенты</span><span>Заказы</span></div>
+            <svg class="join-venn" viewBox="0 0 520 322" aria-hidden="true">
+              <defs>
+                <linearGradient id="join-core" x1="0" y1="0" x2=".8" y2="1">
+                  <stop stop-color="#557aff"/><stop offset=".54" stop-color="#354fea"/><stop offset="1" stop-color="#2338b8"/>
+                </linearGradient>
+                <pattern id="join-weave" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+                  <path d="M0 0V14M0 0H14" stroke="#fff" stroke-opacity=".19" stroke-width="1.2"/>
+                </pattern>
+                <clipPath id="join-lens"><circle cx="344" cy="161" r="154"/></clipPath>
+              </defs>
+              <circle class="join-disc join-left" cx="176" cy="161" r="154"/>
+              <circle class="join-disc join-right" cx="344" cy="161" r="154"/>
+              <g clip-path="url(#join-lens)">
+                <circle cx="176" cy="161" r="154" fill="url(#join-core)"/>
+                <circle cx="176" cy="161" r="154" fill="url(#join-weave)"/>
+              </g>
+            </svg>
+            <button type="button" disabled class="join-slot join-client" data-side="left" aria-pressed="false" aria-label="Нина без заказа в отчёте" aria-controls="joinTable">
+              <span class="join-face">
+                <svg aria-hidden="true"><use href="#join-nina"/></svg>
+                <span class="join-sign"><svg aria-hidden="true"><use href="#join-toggle"/><use href="#join-tick"/></svg></span>
+              </span>
+              <b>Нина</b><span>без заказа</span>
+            </button>
+            <div class="join-pairs" aria-hidden="true">
+              <div><svg><use href="#join-anya"/></svg><b>Аня <span>×2</span></b></div>
+              <div><svg><use href="#join-ilya"/></svg><b>Илья <span>×1</span></b></div>
+            </div>
+            <button type="button" disabled class="join-slot join-order" data-side="right" aria-pressed="false" aria-label="Заказ №704 без клиента в отчёте" aria-controls="joinTable">
+              <span class="join-face">
+                <svg aria-hidden="true"><use href="#join-ticket"/></svg>
+                <span class="join-sign"><svg aria-hidden="true"><use href="#join-toggle"/><use href="#join-tick"/></svg></span>
+              </span>
+              <b>№704</b><span>без клиента</span>
+            </button>
+          </div>
+          <div class="join-hint" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 10V7a3 3 0 0 1 6 0v5l1-1a2 2 0 0 1 3 .5 2 2 0 0 1 3 1 2 2 0 0 1 3 1.8v1A10 10 0 0 1 18 22H9c-1-2-4-5-6-7a2 2 0 0 1 3-2l2 2V7M3 3 1 1m12 2 2-2"/></svg>
+            <span>Нажмите на Нину или на заказ №704</span>
+          </div>
+        </div>
+        <div class="join-result">
+          <div class="join-head"><h3>В отчёте</h3><span id="joinCount">3 строки</span></div>
+          <table id="joinTable" aria-label="Результат соединения клиентов и заказов">
+            <thead><tr><th scope="col">Клиент</th><th scope="col">Заказ</th><th scope="col">Сумма</th></tr></thead>
+            <tbody>
+              <tr><td><svg aria-hidden="true"><use href="#join-anya"/></svg>Аня</td><td>701</td><td>1&nbsp;200&nbsp;₽</td></tr>
+              <tr><td><svg aria-hidden="true"><use href="#join-anya"/></svg>Аня</td><td>702</td><td>800&nbsp;₽</td></tr>
+              <tr><td><svg aria-hidden="true"><use href="#join-ilya"/></svg>Илья</td><td>703</td><td>600&nbsp;₽</td></tr>
+              <tr id="nina" hidden><td><svg aria-hidden="true"><use href="#join-nina"/></svg>Нина</td><td><code>NULL</code></td><td><code>NULL</code></td></tr>
+              <tr id="guestOrder" hidden><td><code>NULL</code></td><td>704<svg aria-hidden="true"><use href="#join-ticket"/></svg></td><td>900&nbsp;₽</td></tr>
+            </tbody>
+          </table>
+          <div class="join-answer" id="explain" aria-live="polite" aria-atomic="true">
+            <b>Только совпадения</b>
+            <p>У Ани два заказа, поэтому в отчёте две строки с её именем. Нина и заказ №704 остались без пары и в отчёт не попали.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="textLink join-more" id="sampleLink" href="$sample">Открыть урок про JOIN <i data-icon="right"></i></a>
+  </div>
+</section>

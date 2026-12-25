@@ -47,10 +47,39 @@ async function check(browser, width) {
   assert.equal(await find(trigger).getAttribute('aria-expanded'), 'false');
   await click('course-nav #theme');
   assert.equal(await find('html').getAttribute('data-theme'), 'dark');
-  await click('[data-join="left"]');
-  await show('#nina');
-  await click('[data-join="inner"]');
-  assert(await find('#nina').isHidden());
+  // Соединение можно менять как по названию, так и с самой диаграммы.
+  const checkJoin = async (mode, left, right) => {
+    const n = 3 + Number(left) + Number(right);
+    assert.equal(await find('#vennDemo').getAttribute('data-mode'), mode);
+    assert.equal(await find('[data-join][aria-pressed=true]').getAttribute('data-join'), mode);
+    assert.equal(await find('[data-side=left]').getAttribute('aria-pressed'), String(left));
+    assert.equal(await find('[data-side=right]').getAttribute('aria-pressed'), String(right));
+    assert.equal(await find('#nina').isVisible(), left);
+    assert.equal(await find('#guestOrder').isVisible(), right);
+    assert.equal(await find('#joinTable tbody tr:visible').count(), n);
+    assert.equal(await find('#joinCount').textContent(), n === 5 ? '5 строк' : n + ' строки');
+    assert.equal(await find('#joinPlay').getAttribute('data-auto'), 'false');
+  };
+  await checkJoin('inner', false, false);
+  assert.deepEqual(await find('#joinTable tbody tr:visible td:first-child').allTextContents(), ['Аня', 'Аня', 'Илья']);
+  await click('[data-join=left]');
+  await checkJoin('left', true, false);
+  assert.deepEqual(await find('#nina td').allTextContents(), ['Нина', 'NULL', 'NULL']);
+  await click('[data-side=right]');
+  await checkJoin('full', true, true);
+  assert.deepEqual(await find('#guestOrder td').allTextContents(), ['NULL', '704', '900\u00a0₽']);
+  await click('[data-side=left]');
+  await checkJoin('right', false, true);
+  await find('[data-side=right]').press('Space');
+  await checkJoin('inner', false, false);
+  await click('#joinPlay');
+  assert.equal(await find('#joinPlay').getAttribute('data-auto'), 'true');
+  await click('[data-join=right]');
+  await checkJoin('right', false, true);
+  await click('[data-join=full]');
+  await checkJoin('full', true, true);
+  await click('[data-join=inner]');
+  await checkJoin('inner', false, false);
 
   await page.keyboard.press('/');
   assert(await find('#programQuery:focus').count());

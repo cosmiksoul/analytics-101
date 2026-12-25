@@ -27,18 +27,19 @@ def install(folder):
 def head(screen):
     styles = ['font', 'shared']
     if screen == 'home':
-        styles.append('home')
+        styles.extend(['home', 'join'])
     styles += ['pages', 'reading', 'responsive']
     scripts = ['nav']
     if screen in ('home', 'practice', 'paths', 'review', 'personal', 'sql', 'cases', 'map'):
         scripts.append('drawings')
     if screen == 'home':
         scripts.append('book')
+    deferred = ['pages', 'join'] if screen == 'home' else ['pages']
     return ('<script>try{if(localStorage.getItem("a101-theme")==="dark")'
             'document.documentElement.dataset.theme="dark"}catch{}</script>\n'
             + ''.join(f'<link rel="stylesheet" href="design/{s}.css">\n' for s in styles)
             + ''.join(f'<script src="design/{s}.js"></script>\n' for s in scripts)
-            + '<script src="design/pages.js" defer></script>\n')
+            + ''.join(f'<script src="design/{s}.js" defer></script>\n' for s in deferred))
 
 
 def intro(screen, header):
