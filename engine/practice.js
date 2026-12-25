@@ -9,14 +9,25 @@
   for (const f of features) controls.tool.add(new Option(f,f));
   const size = 20;
   const levelNames = ['', 'Базовая', 'Средняя', 'Продвинутая'];
-  const norm = s => s.toLowerCase().replace(/ё/g,'е').replace(/[\s‑–—-]+/g,' ').trim();
-  const rows = Object.entries(tasks).map(([id,t]) => {
-    const p = lessons[id];
-    const text = document.createElement('div');
-    text.innerHTML = t.body;
-    return {p,t, level:Math.min(t.level,3), minutes:t.level*15,
-      terms:norm([label(p), p.module, p.title, p.name, t.files.join(' '), t.tools.join(' '), text.textContent].join(' '))};
-  });
+  const rows = Object.entries(tasks).map(([id,t]) =>
+    ({p:lessons[id], t, level:Math.min(t.level,3), minutes:t.level*15}));
+  let search;
+  function find(query) {
+    if (!search) {
+      const {terms, labels, cases} = window.A101.search;
+      const records = rows.map(row => {
+        const {p,t} = row;
+        const text = document.createElement('div');
+        text.innerHTML = t.body;
+        return {...row, mod:p.module, chapter:p.name, label:labels[p.module] + ' ' + window.A101.modules[p.module],
+          terms:terms[p.id] || [], task:text.textContent, files:[...t.files,...t.tools].join(' ')};
+      });
+      search = window.A101.searchIndex(records, cases);
+    }
+    const {hits, correction} = search(query);
+    return {ranked:hits.filter(h => h.row).map(h => h.step ? {...h.row, step:h.step} : h.row),
+      cases:hits.filter(h => h.item).map(h => h.item), correction};
+  }
   const available = rows.map(r => r.p);
   const target = () => location.hash.slice(1);
   let saved = ids(storage), limit = size;
@@ -25,13 +36,14 @@
   // Без явного path каталог остаётся самостоятельным, даже если на главной выбран маршрут.
   const lessonLink = () => window.A101.continuation(lessons, new Set(), key || '').href;
   let href = lessonLink();
-  function task({p,t,minutes,level}) {
+  function task({p,t,minutes,level,step}) {
     const section = at.startsWith(p.id + '.') ? at.slice(p.id.length + 1) : '';
     const url = href(p, section);
     const done = saved.has(p.id);
     return '<details class="task' + (done ? ' done' : '') + '" data-task="' + p.id + '"><summary>'
       + CourseUI.volume(p.module) + '<span class="task-info"><small>' + (done ? '✓ Выполнено · ' : '') + esc(label(p)) + '</small>'
-      + '<b>' + esc(p.title) + '</b></span><span class="difficulty">' + levelNames[level]
+      + '<b>' + esc(p.title) + '</b>' + (step ? '<small>В кейсе · ' + esc(step) + '</small>' : '')
+      + '</span><span class="difficulty">' + levelNames[level]
       + '</span><span class="task-meta">' + (minutes === 60 ? 'от часа' : '≈ ' + minutes + ' мин')
       + '</span>' + CourseUI.icon('down') + '</summary>'
       + '<div class="task-content"><p class="task-files">' + esc(t.tools.join(' · ')) + '</p>' + t.body + '<div class="study-actions">'
@@ -42,23 +54,31 @@
       + '<a href="' + url + '">Перейти к уроку</a></div></div></details>';
   }
   function render() {
-    const words = norm(controls.q.value).split(' ');
+    const query = controls.q.value.trim();
     const {module,topic,level,time,tool,status} = controls;
-    const matches = rows.filter(r => (!module.value || r.p.module === module.value)
+    const filtered = [module,topic,level,time,tool,status].some(c => c.value);
+    const {ranked, cases, correction} = query ? find(query) : {ranked:rows, cases:[]};
+    const matches = ranked.filter(r => (!module.value || r.p.module === module.value)
       && (!topic.value || r.p.topic === topic.value)
       && (!level.value || r.level === Number(level.value))
       && (!time.value || (time.value === '60' ? r.minutes >= 60 : r.minutes <= Number(time.value)))
       && (!tool.value || r.t.tools.includes(tool.value))
-      && (!status.value || saved.has(r.p.id) === (status.value === 'done'))
-      && words.every(w => r.terms.includes(w)));
+      && (!status.value || saved.has(r.p.id) === (status.value === 'done')));
     const n = matches.filter(r => saved.has(r.p.id)).length;
-    $('taskCount').textContent = count(matches.length,['задание','задания','заданий']) + ' · Выполнено ' + n;
-    $('resetTasks').hidden = !Object.values(controls).some(c => c.value);
+    $('taskCount').textContent = count(matches.length,['задание','задания','заданий']) + ' · Выполнено ' + n
+      + (correction && ranked.length ? ' · По запросу «' + correction + '»' : '');
+    $('resetTasks').hidden = !query && !filtered;
+    $('resetTasks').textContent = !query ? 'Сбросить фильтры' : filtered ? 'Сбросить всё' : 'Очистить поиск';
     const index = matches.findIndex(r => r.p.id === target());
     if (index >= limit) limit = Math.ceil((index+1)/size)*size;
     const open = new Set([...document.querySelectorAll('.task[open]')].map(e => e.dataset.task));
-    $('taskList').innerHTML = matches.length ? matches.slice(0,limit).map(task).join('')
-      : '<p class="study-empty">Заданий с такими условиями нет. Попробуйте убрать один из фильтров.</p>';
+    const related = filtered ? '' : cases.map(c => '<a class="task-case" href="cases.html?case='
+      + esc(c.key) + '">Кейс · ' + esc(c.title) + '</a>').join('');
+    const empty = filtered && ranked.length
+      ? 'Нет заданий с такими фильтрами. <button type="button" class="study-link" id="dropTaskFilters">Снять фильтры</button>'
+      : 'Задание не найдено. Попробуйте номер урока, например «ML 2.2», или название темы.';
+    $('taskList').innerHTML = related + (matches.length ? matches.slice(0,limit).map(task).join('')
+      : '<p class="study-empty">' + empty + '</p>');
     for (const el of document.querySelectorAll('.task')) el.open = open.has(el.dataset.task) || el.dataset.task === target();
     $('moreTasks').hidden = limit >= matches.length;
   }
@@ -90,12 +110,14 @@
     render();
   }
   for (const c of Object.values(controls)) c.addEventListener(c === controls.q ? 'input' : 'change',filter);
-  $('resetTasks').onclick = () => {
-    Object.values(controls).forEach(c => { c.value = ''; });
+  function reset(keepQuery) {
+    for (const c of Object.values(controls)) if (c !== controls.q || !keepQuery) c.value = '';
     filter();
     controls.q.focus();
-  };
+  }
+  $('resetTasks').onclick = () => reset(false);
   $('taskList').addEventListener('click', e => {
+    if (e.target.id === 'dropTaskFilters') return reset(true);
     const d = e.target.closest('.task > summary')?.parentElement;
     if (d) address(d.open ? '' : d.dataset.task);
   });

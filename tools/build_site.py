@@ -147,6 +147,8 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
                                      for f in ('journal.css', 'personal.css'))
         js = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                        for f in ('route.js', 'journal.js', 'personal.js', 'local-data.js'))
+    if cls in ('home', 'study practice'):
+        js = (ROOT / 'engine/search.js').read_text(encoding='utf-8') + '\n' + js
     if cls in ('home', 'personal', 'study paths', 'study practice'):
         js = (ROOT / 'engine/continuation.js').read_text(encoding='utf-8') + '\n' + js
     a101 = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
@@ -338,7 +340,7 @@ def program(vocabulary):
 </section>'''
 
 
-def index_html(vocabulary, tasks):
+def index_html(vocabulary, tasks, examples):
     pages = [p for b in COURSE['blocks'] for p in ready_pages(b)]
     total = sum(p.get('minutes') or 0 for p in pages)
     sp = next(p for p in pages if p['id'] == SAMPLE_PAGE)
@@ -351,8 +353,6 @@ def index_html(vocabulary, tasks):
         join_demo=demo.substitute(sample=sp['file'] + '.html', sample_num=sp['num']),
         program=program(vocabulary), study=shortcuts(), credit=CREDIT, legal_links=LEGAL_LINKS,
         transfer=(ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8'))
-    examples = [dict(key=c['key'], title=c['title'], short=c['short'], lead=c['lead'],
-                     steps=[[step['lesson'], step['title']] for step in c['steps']]) for c in cases()]
     return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', intro, main, cls='home', share_path='',
                 search_data=dict(tasks=task_prompts(tasks), cases=examples))
 
@@ -451,8 +451,6 @@ def main():
     with_materials = '--no-materials' not in sys.argv[1:]
     built = {'course.html': course_html(), '404.html': lost_html()}
     tasks = practice(catalog(COURSE))
-    study = study_pages(COURSE, page, article, progress_catalog(), tasks)
-    print('Учебные разделы: ' + ', '.join(study))
     vocabulary = {}
     for block in COURSE['blocks']:
         if not block['ready'] or not ready_pages(block):
@@ -470,7 +468,14 @@ def main():
             content = guide_body(block, name, kind, entries, module_links(key, kind), CREDIT, LEGAL_LINKS)
             built[filename] = page(f'{label} · {COURSE["title"]}', label, content,
                                    cls=f'guide {kind}-guide', share_path=filename)
-    built['index.html'] = index_html(vocabulary, tasks)
+    examples = [dict(key=c['key'], title=c['title'], short=c['short'], lead=c['lead'],
+                     steps=[[step['lesson'], step['title']] for step in c['steps']]) for c in cases()]
+    # Для поиска среди заданий достаточно названий терминов без ссылок на определения.
+    terms = {pid: [entry[:2] for entry in entries] for pid, entries in vocabulary.items()}
+    search = dict(terms=terms, cases=examples, labels={b['key']: b['name'] for b in COURSE['blocks']})
+    study = study_pages(COURSE, page, article, progress_catalog(), tasks, search)
+    print('Учебные разделы: ' + ', '.join(study))
+    built['index.html'] = index_html(vocabulary, tasks, examples)
     built['privacy.html'] = page('Конфиденциальность · Аналитика 101',
                                  'Какие данные остаются в браузере, что хранится в облаке и как удалить свои данные.',
                                  (ROOT / 'engine' / 'privacy.html').read_text(encoding='utf-8'),

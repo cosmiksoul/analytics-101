@@ -99,6 +99,7 @@ body:has(.study) .top-in { max-width:1080px; margin:auto; padding:0 28px; min-he
 .task-search { margin-bottom:16px; }
 .task-tally { margin-top:20px; min-height:40px; }
 .task-tally span { font-weight:600; }
+.task-case { display:block; padding:10px 0 14px; line-height:1.45; text-underline-offset:3px; }
 #taskList, #moreErrors, #moreTasks { margin-top:20px; }
 .task summary { grid-template-columns:minmax(0,1fr) auto 16px; }
 .task-info { display:grid; gap:4px; }

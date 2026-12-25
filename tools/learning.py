@@ -171,11 +171,12 @@ def task_prompts(tasks):
     return prompts
 
 
-def study_pages(course, page, article, progress, tasks):
+def study_pages(course, page, article, progress, tasks, search):
     lessons = catalog(course)
     modules = {b['key']: design.short_name(b) for b in course['blocks']}
     data = dict(paths={'routes': compile_paths(course)[0]},
-                review={'quizzes': quizzes(lessons, article)}, practice={'tasks': tasks, 'paths': compact_paths(course)})
+                review={'quizzes': quizzes(lessons, article)},
+                practice={'tasks': tasks, 'paths': compact_paths(course), 'search': search})
     pages = {}
     for key, extra in data.items():
         body = read(ENGINE / (key + '.html'))
