@@ -11,3 +11,6 @@ dist/materials/bi-*.zip binary
 pages/ai-*/materials/** -text whitespace=cr-at-eol
 dist/materials/ai-*/** -text whitespace=cr-at-eol
 dist/materials/ai-*.zip binary
+pages/da-12-*/materials/** -text whitespace=cr-at-eol
+dist/materials/da-12-*/** -text whitespace=cr-at-eol
+dist/materials/da-12-*.zip binary

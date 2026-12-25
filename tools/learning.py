@@ -149,7 +149,7 @@ def study_pages(course, page, article):
                  'practice': 'Каталог практики'}[key]
         filename = key + '.html'
         pages[filename] = page(f'{title} · {course["title"]}', title, body,
-                               nav='<a class="back" href="index.html#program">Программа курса</a>',
+                               nav='<a class="back" href="personal.html">Моё обучение</a>',
                                cls='study ' + key, share_path=filename,
                                study_data=dict(modules=modules, lessons=lessons, **extra))
     return pages

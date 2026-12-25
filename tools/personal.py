@@ -1,9 +1,6 @@
 """Данные страницы «Моё обучение». Подписи и результаты берутся из текущих уроков."""
-import json
-from pathlib import Path
-import subprocess
-
-ROOT = Path(__file__).resolve().parents[1]
+from tools.learning import question_bank
+from tools.learning_paths import compile_paths
 
 
 def dashboard(course, catalog):
@@ -12,18 +9,10 @@ def dashboard(course, catalog):
                              mod=b['key'], topic=t['name'], minutes=p.get('minutes') or 0,
                              optional=bool(p.get('optional')))
                for b in course['blocks'] for t in b['topics'] for p in t['pages'] if p.get('file')}
-    paths = {}
-    if (ROOT / 'tools' / 'learning.py').is_file():
-        from tools.learning import question_bank
-        from tools.learning_paths import compile_paths
-        bank = question_bank(tuple(lessons))
-        routes, _ = compile_paths(course)
-        for key, route in routes.items():
-            paths[key] = dict(title=route['title'], stages=[s['ids'] for s in route['stages']])
-    else:
-        raw = subprocess.check_output(['node', str(ROOT / 'tools' / 'extract_page.js'), '--questions'],
-                                      input=json.dumps(list(lessons)).encode())
-        bank = json.loads(raw)
+    bank = question_bank(tuple(lessons))
+    routes, _ = compile_paths(course)
+    paths = {key: dict(title=route['title'], stages=[s['ids'] for s in route['stages']])
+             for key, route in routes.items()}
     for pid, row in lessons.items():
         row['sections'] = catalog[pid]['sections']
         row['questions'] = {}

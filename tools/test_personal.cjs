@@ -7,13 +7,14 @@ const {chromium}=require('playwright');
 const course=require('../engine/course.json');
 const links=require('../engine/lesson-links.json');
 const lessons=course.blocks.flatMap(b=>b.topics.flatMap(t=>t.pages)).filter(p=>p.file);
-const url=name=>pathToFileURL(path.resolve(__dirname,'../site',name)).href;
+const base=process.env.A101_TEST_URL || pathToFileURL(path.resolve(__dirname,'../site')+path.sep).href;
+const url=name=>new URL(name,base).href;
 const file=id=>lessons.find(p=>p.id===id).file+'.html';
 const errors=[];
 async function open(browser,width) {
   const page=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce',acceptDownloads:true});
   page.setDefaultTimeout(15000);
-  await page.route('https://**',r=>r.abort());
+  await page.route('https://**',r=>r.request().url().startsWith(base) ? r.continue() : r.abort());
   page.on('pageerror',err=>errors.push(err.message));
   return page;
 }
@@ -180,6 +181,32 @@ async function personal(browser,width) {
   await locator('[data-action=delete]').click();
   await locator('#meRemove [value=delete]').click();
   await locator('.me-empty').waitFor();
+  // Ученик начал маршрут с последнего этапа. В кабинете должны остаться три урока проекта.
+  const pathInfo=await dest.evaluate(()=>{
+    const route=window.A101.paths.analyst;
+    const i=route.stages.length-1;
+    localStorage.setItem('a101-path',JSON.stringify('analyst'));
+    localStorage.setItem('a101-path-starts',JSON.stringify({analyst:i}));
+    return {title:route.title,ids:route.stages[i]};
+  });
+  assert.deepEqual(pathInfo.ids,['da-12-1','da-12-2','da-12-3']);
+  await dest.goto(url('personal.html'));
+  await dest.reload();
+  assert.equal(await locator('#meRoute').textContent(),pathInfo.title);
+  assert.equal(await locator('#meDone').textContent(),'Пройдено 0 из 3');
+  assert.equal(await locator('#meResume').getAttribute('href'),file('da-12-1')+'?path=analyst');
+  await fit(dest);
+  for(const [sel,target] of [['#meChoose','paths.html#analyst'],['review','review.html'],['practice','practice.html']]){
+    if(sel!=='#meChoose') await locator('#meTabs a[href="#'+sel+'"]').click();
+    const jump=locator(sel==='#meChoose'?sel:'#meMore');
+    await jump.waitFor({state:'visible'});
+    assert.equal(await jump.getAttribute('href'),target);
+    await jump.click();
+    await dest.waitForURL(url(target));
+    await fit(dest);
+    await locator('.top a[href="personal.html"]').click();
+    await dest.waitForURL(url('personal.html'));
+  }
   await dest.close();
   console.log(width,'кабинет, заметки, закладки, практика, перенос и удаление OK');
 }
