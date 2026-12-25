@@ -155,12 +155,18 @@ async function personal(browser,width) {
     assert.ok((await el('.me-row > a').first().getAttribute('href')).startsWith(file(id)));
     await fit(page);
   }
+  // Один файл объединяет и записи кабинета, и результаты двух практикумов.
+  await page.evaluate(()=>{
+    localStorage.setItem('a101-sql-ok-march','1');
+    localStorage.setItem('a101-case-payments','3');
+  });
   await el('.me-export').click();
   const promise=page.waitForEvent('download');
   await el('#downloadProgress').click();
   const data=JSON.parse(await fs.readFile(await (await promise).path(),'utf8'));
   assert.equal(data.personal.notes.length,1);
-  assert.ok((data.study||data.personal).practice.includes(id));
+  assert.ok(data.study.practice.includes(id));
+  assert.deepEqual(data.labs,{sql:['march'],cases:{payments:3}});
   await page.close();
 
   const dest=await open(browser,width), locator=s=>dest.locator(s);
@@ -175,6 +181,13 @@ async function personal(browser,width) {
     await locator('#mergeProgress').click();
   }
   await locator('#closeProgress').click();
+  const restored=await dest.evaluate(()=>({
+    sql:localStorage.getItem('a101-sql-ok-march'),
+    steps:localStorage.getItem('a101-case-payments'),
+    practice:JSON.parse(localStorage.getItem('a101-practice')),
+    marks:JSON.parse(localStorage.getItem('a101-marks'))
+  }));
+  assert.deepEqual(restored,{sql:'1',steps:'3',practice:[id],marks:[id]});
   await dest.goto(url('personal.html')+'#notes');
   assert.equal(await locator('.me-row').count(),1);
   assert.match(await locator('.me-row').textContent(),/Сверить строки/);
