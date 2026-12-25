@@ -5,6 +5,8 @@ import re
 
 
 def build(m):
+    m.take("practice.md")
+    m.take("weekly_sales.csv")
     m.use_data("events")
     m.versions = "Код проверен на PostgreSQL 16.15, Python 3.13, pandas 3.0, NumPy 2.5 и pyarrow 26."
     os.environ.update(PGHOST="/tmp", PGUSER="postgres", PGDATABASE="events")     # подключение песочницы

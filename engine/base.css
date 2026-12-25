@@ -147,6 +147,17 @@ h3 { font: 600 16px/1.35 var(--ui); margin: 0 0 6px; }
 .callout::before { content: ""; background: var(--accent); border-radius: 0 3px 3px 0; }
 .callout p { font: 15px/1.6 var(--ui) !important; margin: 0 !important; color: var(--ink-2); }
 .callout b { color: var(--ink); }
+
+/* Справочные фрагменты в учебных статьях. */
+.article details.deeper { margin-block: 12px 20px; border-block: 1px solid var(--line); }
+.article details.deeper > summary {
+  cursor: pointer; color: var(--accent); padding: 13px 0; font: 600 15px/1.5 var(--ui);
+}
+.article details.deeper > summary span { color: var(--ink); margin-left: .5em; font-weight: 500; }
+.article details.deeper[open] > summary { margin-bottom: 8px; }
+.article details.deeper > .sub-h:first-of-type { margin-top: 6px; }
+.article details.deeper .block { max-width: 100%; }
+.article .first-reading a { color: var(--accent); }
 .ask { display: inline-flex; align-items: center; gap: 6px; font: 500 12.5px/1 var(--ui); color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 999px; padding: 6px 10px; cursor: pointer; }
 .ask:hover { filter: brightness(.97); }
 .ask.quiet { background: transparent; color: var(--muted); border: 1px solid var(--line-2); }

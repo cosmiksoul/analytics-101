@@ -5,6 +5,8 @@ SVGS = ["highlight.svg", "labels.svg", "annotated.svg", "styled.svg"]
 
 
 def build(m):
+    m.take("practice.md")
+    m.take("receipts.csv")
     m.use_data("viz")
     m.versions = "Код проверен на Python 3.13, NumPy 2.5, pandas 3.0 и matplotlib 3.10."
     code = m.pdir / "data" / "code"

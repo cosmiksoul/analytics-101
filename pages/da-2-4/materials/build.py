@@ -7,6 +7,8 @@ def sha(p):
 
 
 def build(m):
+    m.take("practice.md")
+    m.take("managers_march.csv")
     # Данные лежат рядом со страницей: pages/da-2-4/data/
     src = m.pdir / "data"
     for name in ("orders.csv", "countries.csv", "managers.csv", "gen.py"):

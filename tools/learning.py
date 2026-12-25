@@ -75,7 +75,7 @@ def quizzes(lessons, article):
 # Время на задание без установки программ. Каждая позиция соответствует уроку главы.
 # 1 — короткая проверка, 2 — самостоятельный расчёт, 3 — разбор случая, 4 — проект.
 WORKLOAD = {
-    'da': '1122 1223 12223 112 112 12222 123 1122 2222 223 22323',
+    'da': '2122 1223 12223 112 112 12222 123 1123 2223 223 22323',
     'bi': '111 1111 11121 1122 1122 1223 1222 1222 1223 1222 1222 344',
     'de': '12 1222 12223 1222 12223 1222 1223 12223 1223 1223 1223 1223 1223 1223 344',
     'ml': '111 1222 12223 12223 12223 1223 1223 1223 1223 12223 12223 1223 123 122233 344',
@@ -124,7 +124,13 @@ def practice(lessons):
         else:
             continue
         parts = re.split(r'^## (?:Разбор|Решение)\s*$', body, maxsplit=1, flags=re.M)
-        content = paragraphs(parts[0])
+        # В задачах на постановку вопроса читатель сначала формулирует его сам.
+        start, reply, tail = parts[0].partition('\n## Ответ заказчика\n')
+        content = paragraphs(start)
+        if reply:
+            answer, next_heading, rest = tail.partition('\n## ')
+            content += '<details class="solution clarification"><summary>Прочитать ответ заказчика</summary>'
+            content += paragraphs(answer) + '</details>' + paragraphs(next_heading.lstrip() + rest)
         if len(parts) == 2:
             content += '<details class="solution"><summary>Показать разбор</summary>' + paragraphs(parts[1]) + '</details>'
         extensions = {Path(f).suffix for f in names}

@@ -366,6 +366,14 @@ tab10 (по умолчанию)  10 цветов, близких пар 4: #1f77
 серый + акцент         2 цветов, близких пар 0: —
 ```
 
+## Можно ли рассылать отчёт?
+
+Самостоятельная работа 2 · около 45 минут. За смену касса насчитала 2 600 ₽, а на экране управляющего появились 5 000 ₽. Он просит сделать для владельца магазина график роста выручки. У вас есть сведения только об этой смене.
+
+Уточните, что управляющий хочет сообщить владельцу. По файлу receipts.csv найдите источник расхождения. Подготовьте одну иллюстрацию с заголовком и напишите управляющему, как поступить с рассылкой.
+
+Открыть задание и сверить решение. В архиве урока есть условие и разбор в файле practice.md.
+
 ## Вопросы для самопроверки
 
 1. Во II квартале 2025 года выручка составила 90,3 млн ₽, в IV квартале — 121,3 млн ₽. Ось Y столбчатого графика начинается с 80 млн ₽. Во сколько раз столбец IV квартала выглядит выше столбца II квартала?
@@ -446,3 +454,9 @@ ax.plot(s.index, s.values, color=ACCENT if on else GREY,
 4. Cleveland W. S., McGill R. Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods. JASA, 1984, 79(387): 531–554. Почему длину глаз сравнивает точнее угла и площади. https://doi.org/10.1080/01621459.1984.10478080
 5. Matplotlib. Customizing Matplotlib with style sheets and rcParams и Annotations. Формат файла .mplstyle, style.use и style.context, аннотации со смешанными координатами. https://matplotlib.org/stable/users/explain/customizing.html https://matplotlib.org/stable/users/explain/text/annotations.html
 6. Machado G. M., Oliveira M. M., Fernandes L. A. F. A Physiologically-based Model for Simulation of Color Vision Deficiency. IEEE TVCG, 2009, 15(6): 1291–1298, doi:10.1109/TVCG.2009.113. Матрица симуляции дейтеранопии, которой проверены палитры в коде и сцене. https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html https://doi.org/10.1109/TVCG.2009.113
+
+---
+
+[«Как показать вывод на графике»](https://cosmiksoul.github.io/analytics-101/da-8-4-chart-argument.html) · «Аналитика 101» · © 2026 Kanstantsin Hupalau
+
+Материалы — [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Код — [MIT](https://cosmiksoul.github.io/analytics-101/LICENSES/MIT.txt).

@@ -310,6 +310,14 @@ ax.figure.savefig("revenue_by_channel.png", dpi=120)
 8  2026-03   реклама     8690
 ```
 
+## Какую выручку назвать на встрече?
+
+Самостоятельная работа 1 · около 45 минут. Бухгалтерия насчитала за квартал 79 430 ₽, отдел продаж — 89 270 ₽. Руководителю через час нужна разбивка по странам. Какие два вопроса вы ему зададите перед расчётом?
+
+Возьмите заказы из data/orders.csv и мартовскую копию справочника managers_march.csv. Восстановите оба итога и найдите заказы, на которых они расходятся. Пришлите руководителю таблицу и короткое объяснение.
+
+Открыть задание и сверить решение. В архиве урока есть условие и разбор в файле practice.md.
+
 ## Вопросы для самопроверки
 
 1. В таблице orders шесть заказов: один из Беларуси, один из Казахстана, три из России и один из Узбекистана. В managers есть по одной записи для BY и KZ, две для RU и ни одной для UZ. Сколько строк вернёт orders.merge(managers, on="country")?
@@ -399,3 +407,9 @@ paid["cohort"] = paid.groupby("customer_id")["month"].transform("min")
 9. pandas. pandas.merge. Параметры how, on, indicator, validate, suffixes и предупреждение о NaN в ключах. https://pandas.pydata.org/docs/reference/api/pandas.merge.html
 10. pandas. User Guide: Merge, join, concatenate and compare. Типы соединений и concat. https://pandas.pydata.org/docs/user_guide/merging.html
 11. pandas. pandas.DataFrame.groupby. Параметры sort, observed и dropna. https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html
+
+---
+
+[«Группировка, сводные таблицы и соединение данных»](https://cosmiksoul.github.io/analytics-101/da-2-4-groupby-pivot-merge.html) · «Аналитика 101» · © 2026 Kanstantsin Hupalau
+
+Материалы — [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Код — [MIT](https://cosmiksoul.github.io/analytics-101/LICENSES/MIT.txt).
