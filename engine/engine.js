@@ -78,10 +78,17 @@
   /* ---------- вопросы ---------- */
   const QS = P.questions || {}, QK = Object.keys(QS), QN = QK.length;
   const answerKey = P.id + '-answers';
+  // В хранилище и резервных копиях остаются исходные номера вариантов.
+  // Внутри урока ANS содержит позиции на экране, в том числе для подсказок.
   function loadAnswers() {
     const saved = store.get(answerKey, {}) || {};
     return Object.fromEntries(QK.filter(k => Number.isInteger(saved[k]) && saved[k] >= 0
-      && saved[k] < QS[k].opts.length).map(k => [k, saved[k]]));
+      && saved[k] < QS[k].opts.length)
+      .map(k => [k, QS[k].optionIds?.indexOf(saved[k]) ?? saved[k]]));
+  }
+  function saveAnswers() {
+    store.set(answerKey, Object.fromEntries(Object.entries(ANS)
+      .map(([k, i]) => [k, QS[k].optionIds?.[i] ?? i])));
   }
   let ANS = loadAnswers();
   function syncAnswers() {
@@ -101,7 +108,7 @@
       box.querySelector('.fbw').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><p><b>${ok ? 'Верно.' : `Верный ответ: «${esc(Q.opts.find(o => o[1])[0])}».`}</b> ${esc(Q.why)}</p></div>`;
     };
     if (done) settle(ANS[id]);
-    btns.forEach((b, i) => b.addEventListener('click', () => { if (ANS[id] !== undefined) return; ANS[id] = i; store.set(answerKey, ANS); settle(i); qprog(); box.querySelector('[data-ask] span').textContent = 'Разобрать с ИИ'; }));
+    btns.forEach((b, i) => b.addEventListener('click', () => { if (ANS[id] !== undefined) return; ANS[id] = i; saveAnswers(); settle(i); qprog(); box.querySelector('[data-ask] span').textContent = 'Разобрать с ИИ'; }));
     box.querySelector('[data-ask]').addEventListener('click', () => copyPrompt(qPrompt(id), ANS[id] === undefined ? 'с подсказкой к вопросу' : 'с разбором вопроса'));
   }
   function qprog() {

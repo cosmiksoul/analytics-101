@@ -30,7 +30,7 @@
         if (!stats.has(p.topic)) stats.set(p.topic, {p, n:0, wrong:0, due:0, done:0});
         const s = stats.get(p.topic);
         s.n++;
-        if (a === q.correct) continue;
+        if (a === q.correctId) continue;
         const row = {p, q, key:id + ':' + k};
         row.v = state(row,saved);
         mistakes.push(row);

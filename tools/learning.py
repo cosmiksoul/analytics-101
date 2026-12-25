@@ -48,6 +48,17 @@ def question_bank(ids):
     return json.loads(result.stdout)
 
 
+def saved_option_id(question, index):
+    # Редакторы могут менять порядок показа, сохраняя исходные номера в optionIds.
+    ids = question.get('optionIds')
+    if ids is None:
+        return index
+    if (not isinstance(ids, list) or not all(type(i) is int for i in ids)
+            or sorted(ids) != list(range(len(question['opts'])))):
+        raise ValueError(f"Неверные optionIds {ids} у вопроса {question['q']}")
+    return ids[index]
+
+
 def quizzes(lessons, article):
     bank = question_bank(tuple(lessons))
     result = {}
@@ -67,6 +78,7 @@ def quizzes(lessons, article):
                 anchor = 'question-' + key
                 title += ', вопрос ' + key[1:]
             quiz[key] = dict(text=q['q'], options=[opt[0] for opt in q['opts']], correct=correct[0],
+                             correctId=saved_option_id(q, correct[0]),
                              section=[anchor, title], why=q['why'], code=q.get('code', ''))
         result[pid] = quiz
     return result
