@@ -4441,7 +4441,7 @@
   "ml-1-1": {
    "file": "ml-1-1-prediction-time",
    "zip": "materials/ml-1-1-prediction-time.zip",
-   "zipBytes": 11828,
+   "zipBytes": 11833,
    "files": [
     {
      "path": "materials/ml-1-1-prediction-time/events.csv",
@@ -4464,7 +4464,7 @@
     {
      "path": "materials/ml-1-1-prediction-time/ml-1-1-prediction-time.md",
      "name": "ml-1-1-prediction-time.md",
-     "bytes": 27612,
+     "bytes": 27596,
      "about": "Текст урока в Markdown"
     },
     {
@@ -4476,7 +4476,7 @@
     {
      "path": "materials/ml-1-1-prediction-time/practice.md",
      "name": "practice.md",
-     "bytes": 1025,
+     "bytes": 1137,
      "about": "Задание на новых данных"
     },
     {
@@ -4497,7 +4497,7 @@
   "ml-1-2": {
    "file": "ml-1-2-delivery-model",
    "zip": "materials/ml-1-2-delivery-model.zip",
-   "zipBytes": 11237,
+   "zipBytes": 11336,
    "files": [
     {
      "path": "materials/ml-1-2-delivery-model/example1.py",
@@ -4514,13 +4514,13 @@
     {
      "path": "materials/ml-1-2-delivery-model/ml-1-2-delivery-model.md",
      "name": "ml-1-2-delivery-model.md",
-     "bytes": 25444,
+     "bytes": 25534,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-1-2-delivery-model/practice.md",
      "name": "practice.md",
-     "bytes": 998,
+     "bytes": 1080,
      "about": "Задание на новых данных"
     },
     {
@@ -4547,7 +4547,7 @@
   "ml-1-3": {
    "file": "ml-1-3-unseen-orders",
    "zip": "materials/ml-1-3-unseen-orders.zip",
-   "zipBytes": 11899,
+   "zipBytes": 11917,
    "files": [
     {
      "path": "materials/ml-1-3-unseen-orders/deliveries.csv",
@@ -4570,7 +4570,7 @@
     {
      "path": "materials/ml-1-3-unseen-orders/ml-1-3-unseen-orders.md",
      "name": "ml-1-3-unseen-orders.md",
-     "bytes": 26157,
+     "bytes": 25915,
      "about": "Текст урока в Markdown"
     },
     {
@@ -4582,7 +4582,7 @@
     {
      "path": "materials/ml-1-3-unseen-orders/practice.md",
      "name": "practice.md",
-     "bytes": 981,
+     "bytes": 1191,
      "about": "Задание на новых данных"
     },
     {
@@ -4603,12 +4603,12 @@
   "ml-2-1": {
    "file": "ml-2-1-one-attempt",
    "zip": "materials/ml-2-1-one-attempt.zip",
-   "zipBytes": 10553,
+   "zipBytes": 10739,
    "files": [
     {
      "path": "materials/ml-2-1-one-attempt/answer.md",
      "name": "answer.md",
-     "bytes": 595,
+     "bytes": 779,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -4632,13 +4632,13 @@
     {
      "path": "materials/ml-2-1-one-attempt/ml-2-1-one-attempt.md",
      "name": "ml-2-1-one-attempt.md",
-     "bytes": 22334,
+     "bytes": 22399,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-2-1-one-attempt/practice.md",
      "name": "practice.md",
-     "bytes": 707,
+     "bytes": 833,
      "about": "Самостоятельное задание"
     },
     {
@@ -4665,12 +4665,12 @@
   "ml-2-2": {
    "file": "ml-2-2-history-at-dispatch",
    "zip": "materials/ml-2-2-history-at-dispatch.zip",
-   "zipBytes": 10010,
+   "zipBytes": 10081,
    "files": [
     {
      "path": "materials/ml-2-2-history-at-dispatch/answer.md",
      "name": "answer.md",
-     "bytes": 525,
+     "bytes": 634,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -4688,13 +4688,13 @@
     {
      "path": "materials/ml-2-2-history-at-dispatch/ml-2-2-history-at-dispatch.md",
      "name": "ml-2-2-history-at-dispatch.md",
-     "bytes": 20896,
+     "bytes": 21046,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-2-2-history-at-dispatch/practice.md",
      "name": "practice.md",
-     "bytes": 673,
+     "bytes": 778,
      "about": "Самостоятельное задание"
     },
     {
@@ -4715,12 +4715,12 @@
   "ml-2-3": {
    "file": "ml-2-3-split-by-deployment",
    "zip": "materials/ml-2-3-split-by-deployment.zip",
-   "zipBytes": 10246,
+   "zipBytes": 10323,
    "files": [
     {
      "path": "materials/ml-2-3-split-by-deployment/answer.md",
      "name": "answer.md",
-     "bytes": 507,
+     "bytes": 681,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -4738,13 +4738,13 @@
     {
      "path": "materials/ml-2-3-split-by-deployment/ml-2-3-split-by-deployment.md",
      "name": "ml-2-3-split-by-deployment.md",
-     "bytes": 22075,
+     "bytes": 22068,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-2-3-split-by-deployment/practice.md",
      "name": "practice.md",
-     "bytes": 710,
+     "bytes": 863,
      "about": "Самостоятельное задание"
     },
     {
@@ -4765,12 +4765,12 @@
   "ml-2-4": {
    "file": "ml-2-4-fit-the-pipeline",
    "zip": "materials/ml-2-4-fit-the-pipeline.zip",
-   "zipBytes": 10802,
+   "zipBytes": 10940,
    "files": [
     {
      "path": "materials/ml-2-4-fit-the-pipeline/answer.md",
      "name": "answer.md",
-     "bytes": 472,
+     "bytes": 590,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -4782,13 +4782,13 @@
     {
      "path": "materials/ml-2-4-fit-the-pipeline/ml-2-4-fit-the-pipeline.md",
      "name": "ml-2-4-fit-the-pipeline.md",
-     "bytes": 22639,
+     "bytes": 22776,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-2-4-fit-the-pipeline/practice.md",
      "name": "practice.md",
-     "bytes": 672,
+     "bytes": 738,
      "about": "Самостоятельное задание"
     },
     {
@@ -4821,12 +4821,12 @@
   "ml-3-1": {
    "file": "ml-3-1-minutes-per-kilometre",
    "zip": "materials/ml-3-1-minutes-per-kilometre.zip",
-   "zipBytes": 9862,
+   "zipBytes": 9931,
    "files": [
     {
      "path": "materials/ml-3-1-minutes-per-kilometre/answer.md",
      "name": "answer.md",
-     "bytes": 490,
+     "bytes": 644,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -4844,13 +4844,13 @@
     {
      "path": "materials/ml-3-1-minutes-per-kilometre/ml-3-1-minutes-per-kilometre.md",
      "name": "ml-3-1-minutes-per-kilometre.md",
-     "bytes": 20135,
+     "bytes": 20126,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-3-1-minutes-per-kilometre/practice.md",
      "name": "practice.md",
-     "bytes": 668,
+     "bytes": 725,
      "about": "Самостоятельное задание"
     },
     {
@@ -4877,12 +4877,12 @@
   "ml-5-1": {
    "file": "ml-5-1-first-split",
    "zip": "materials/ml-5-1-first-split.zip",
-   "zipBytes": 9849,
+   "zipBytes": 10083,
    "files": [
     {
      "path": "materials/ml-5-1-first-split/answer.md",
      "name": "answer.md",
-     "bytes": 470,
+     "bytes": 810,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -4894,13 +4894,13 @@
     {
      "path": "materials/ml-5-1-first-split/ml-5-1-first-split.md",
      "name": "ml-5-1-first-split.md",
-     "bytes": 20446,
+     "bytes": 20601,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-5-1-first-split/practice.md",
      "name": "practice.md",
-     "bytes": 611,
+     "bytes": 689,
      "about": "Самостоятельное задание"
     },
     {
@@ -4933,12 +4933,12 @@
   "ml-5-2": {
    "file": "ml-5-2-forest-votes",
    "zip": "materials/ml-5-2-forest-votes.zip",
-   "zipBytes": 13836,
+   "zipBytes": 13871,
    "files": [
     {
      "path": "materials/ml-5-2-forest-votes/answer.md",
      "name": "answer.md",
-     "bytes": 534,
+     "bytes": 779,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -4956,7 +4956,7 @@
     {
      "path": "materials/ml-5-2-forest-votes/ml-5-2-forest-votes.md",
      "name": "ml-5-2-forest-votes.md",
-     "bytes": 22666,
+     "bytes": 22521,
      "about": "Текст урока в Markdown"
     },
     {
@@ -4968,7 +4968,7 @@
     {
      "path": "materials/ml-5-2-forest-votes/practice.md",
      "name": "practice.md",
-     "bytes": 644,
+     "bytes": 734,
      "about": "Самостоятельное задание"
     },
     {
@@ -4995,12 +4995,12 @@
   "ml-5-3": {
    "file": "ml-5-3-residual-trees",
    "zip": "materials/ml-5-3-residual-trees.zip",
-   "zipBytes": 10490,
+   "zipBytes": 10560,
    "files": [
     {
      "path": "materials/ml-5-3-residual-trees/answer.md",
      "name": "answer.md",
-     "bytes": 721,
+     "bytes": 879,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5012,7 +5012,7 @@
     {
      "path": "materials/ml-5-3-residual-trees/ml-5-3-residual-trees.md",
      "name": "ml-5-3-residual-trees.md",
-     "bytes": 21571,
+     "bytes": 21510,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5024,7 +5024,7 @@
     {
      "path": "materials/ml-5-3-residual-trees/practice.md",
      "name": "practice.md",
-     "bytes": 699,
+     "bytes": 754,
      "about": "Самостоятельное задание"
     },
     {
@@ -5051,12 +5051,12 @@
   "ml-6-1": {
    "file": "ml-6-1-district-errors",
    "zip": "materials/ml-6-1-district-errors.zip",
-   "zipBytes": 10273,
+   "zipBytes": 10320,
    "files": [
     {
      "path": "materials/ml-6-1-district-errors/answer.md",
      "name": "answer.md",
-     "bytes": 917,
+     "bytes": 1081,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5074,13 +5074,13 @@
     {
      "path": "materials/ml-6-1-district-errors/ml-6-1-district-errors.md",
      "name": "ml-6-1-district-errors.md",
-     "bytes": 20782,
+     "bytes": 20795,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-6-1-district-errors/practice.md",
      "name": "practice.md",
-     "bytes": 751,
+     "bytes": 786,
      "about": "Самостоятельное задание"
     },
     {
@@ -5107,12 +5107,12 @@
   "ml-6-2": {
    "file": "ml-6-2-paired-bootstrap",
    "zip": "materials/ml-6-2-paired-bootstrap.zip",
-   "zipBytes": 10365,
+   "zipBytes": 10404,
    "files": [
     {
      "path": "materials/ml-6-2-paired-bootstrap/answer.md",
      "name": "answer.md",
-     "bytes": 624,
+     "bytes": 767,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5124,13 +5124,13 @@
     {
      "path": "materials/ml-6-2-paired-bootstrap/ml-6-2-paired-bootstrap.md",
      "name": "ml-6-2-paired-bootstrap.md",
-     "bytes": 21243,
+     "bytes": 21191,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-6-2-paired-bootstrap/practice.md",
      "name": "practice.md",
-     "bytes": 683,
+     "bytes": 776,
      "about": "Самостоятельное задание"
     },
     {
@@ -5163,12 +5163,12 @@
   "ml-6-3": {
    "file": "ml-6-3-feature-effects",
    "zip": "materials/ml-6-3-feature-effects.zip",
-   "zipBytes": 9948,
+   "zipBytes": 10111,
    "files": [
     {
      "path": "materials/ml-6-3-feature-effects/answer.md",
      "name": "answer.md",
-     "bytes": 499,
+     "bytes": 743,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5180,13 +5180,13 @@
     {
      "path": "materials/ml-6-3-feature-effects/ml-6-3-feature-effects.md",
      "name": "ml-6-3-feature-effects.md",
-     "bytes": 21361,
+     "bytes": 21532,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-6-3-feature-effects/practice.md",
      "name": "practice.md",
-     "bytes": 563,
+     "bytes": 672,
      "about": "Самостоятельное задание"
     },
     {
@@ -5219,12 +5219,12 @@
   "ml-6-4": {
    "file": "ml-6-4-delivery-window",
    "zip": "materials/ml-6-4-delivery-window.zip",
-   "zipBytes": 10179,
+   "zipBytes": 10331,
    "files": [
     {
      "path": "materials/ml-6-4-delivery-window/answer.md",
      "name": "answer.md",
-     "bytes": 597,
+     "bytes": 893,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5242,13 +5242,13 @@
     {
      "path": "materials/ml-6-4-delivery-window/ml-6-4-delivery-window.md",
      "name": "ml-6-4-delivery-window.md",
-     "bytes": 21415,
+     "bytes": 21655,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-6-4-delivery-window/practice.md",
      "name": "practice.md",
-     "bytes": 578,
+     "bytes": 708,
      "about": "Самостоятельное задание"
     },
     {
@@ -5275,12 +5275,12 @@
   "ml-7-1": {
    "file": "ml-7-1-kmeans-zones",
    "zip": "materials/ml-7-1-kmeans-zones.zip",
-   "zipBytes": 9720,
+   "zipBytes": 9871,
    "files": [
     {
      "path": "materials/ml-7-1-kmeans-zones/answer.md",
      "name": "answer.md",
-     "bytes": 565,
+     "bytes": 752,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5298,13 +5298,13 @@
     {
      "path": "materials/ml-7-1-kmeans-zones/ml-7-1-kmeans-zones.md",
      "name": "ml-7-1-kmeans-zones.md",
-     "bytes": 20284,
+     "bytes": 20409,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-7-1-kmeans-zones/practice.md",
      "name": "practice.md",
-     "bytes": 637,
+     "bytes": 748,
      "about": "Самостоятельное задание"
     },
     {
@@ -5331,12 +5331,12 @@
   "ml-7-2": {
    "file": "ml-7-2-roads-dbscan",
    "zip": "materials/ml-7-2-roads-dbscan.zip",
-   "zipBytes": 9814,
+   "zipBytes": 9850,
    "files": [
     {
      "path": "materials/ml-7-2-roads-dbscan/answer.md",
      "name": "answer.md",
-     "bytes": 656,
+     "bytes": 772,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5348,13 +5348,13 @@
     {
      "path": "materials/ml-7-2-roads-dbscan/ml-7-2-roads-dbscan.md",
      "name": "ml-7-2-roads-dbscan.md",
-     "bytes": 21128,
+     "bytes": 21085,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-7-2-roads-dbscan/practice.md",
      "name": "practice.md",
-     "bytes": 721,
+     "bytes": 772,
      "about": "Самостоятельное задание"
     },
     {
@@ -5387,12 +5387,12 @@
   "ml-10-1": {
    "file": "ml-10-1-relay-neurons",
    "zip": "materials/ml-10-1-relay-neurons.zip",
-   "zipBytes": 9543,
+   "zipBytes": 9796,
    "files": [
     {
      "path": "materials/ml-10-1-relay-neurons/answer.md",
      "name": "answer.md",
-     "bytes": 428,
+     "bytes": 791,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5404,13 +5404,13 @@
     {
      "path": "materials/ml-10-1-relay-neurons/ml-10-1-relay-neurons.md",
      "name": "ml-10-1-relay-neurons.md",
-     "bytes": 20036,
+     "bytes": 20320,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-10-1-relay-neurons/practice.md",
      "name": "practice.md",
-     "bytes": 623,
+     "bytes": 672,
      "about": "Самостоятельное задание"
     },
     {
@@ -5443,12 +5443,12 @@
   "ml-10-2": {
    "file": "ml-10-2-backward-step",
    "zip": "materials/ml-10-2-backward-step.zip",
-   "zipBytes": 9966,
+   "zipBytes": 10053,
    "files": [
     {
      "path": "materials/ml-10-2-backward-step/answer.md",
      "name": "answer.md",
-     "bytes": 460,
+     "bytes": 703,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5460,13 +5460,13 @@
     {
      "path": "materials/ml-10-2-backward-step/ml-10-2-backward-step.md",
      "name": "ml-10-2-backward-step.md",
-     "bytes": 20505,
+     "bytes": 20392,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-10-2-backward-step/practice.md",
      "name": "practice.md",
-     "bytes": 598,
+     "bytes": 666,
      "about": "Самостоятельное задание"
     },
     {
@@ -5499,12 +5499,12 @@
   "ml-10-3": {
    "file": "ml-10-3-batch-loop",
    "zip": "materials/ml-10-3-batch-loop.zip",
-   "zipBytes": 10677,
+   "zipBytes": 10793,
    "files": [
     {
      "path": "materials/ml-10-3-batch-loop/answer.md",
      "name": "answer.md",
-     "bytes": 483,
+     "bytes": 630,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5516,13 +5516,13 @@
     {
      "path": "materials/ml-10-3-batch-loop/ml-10-3-batch-loop.md",
      "name": "ml-10-3-batch-loop.md",
-     "bytes": 21136,
+     "bytes": 21178,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-10-3-batch-loop/practice.md",
      "name": "practice.md",
-     "bytes": 615,
+     "bytes": 673,
      "about": "Самостоятельное задание"
     },
     {
@@ -5561,12 +5561,12 @@
   "ml-10-4": {
    "file": "ml-10-4-restore-network",
    "zip": "materials/ml-10-4-restore-network.zip",
-   "zipBytes": 11467,
+   "zipBytes": 11613,
    "files": [
     {
      "path": "materials/ml-10-4-restore-network/answer.md",
      "name": "answer.md",
-     "bytes": 678,
+     "bytes": 828,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5578,13 +5578,13 @@
     {
      "path": "materials/ml-10-4-restore-network/ml-10-4-restore-network.md",
      "name": "ml-10-4-restore-network.md",
-     "bytes": 21469,
+     "bytes": 21721,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-10-4-restore-network/practice.md",
      "name": "practice.md",
-     "bytes": 719,
+     "bytes": 788,
      "about": "Самостоятельное задание"
     },
     {
@@ -5623,12 +5623,12 @@
   "ml-10-5": {
    "file": "ml-10-5-reuse-features",
    "zip": "materials/ml-10-5-reuse-features.zip",
-   "zipBytes": 10985,
+   "zipBytes": 11110,
    "files": [
     {
      "path": "materials/ml-10-5-reuse-features/answer.md",
      "name": "answer.md",
-     "bytes": 776,
+     "bytes": 981,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5652,13 +5652,13 @@
     {
      "path": "materials/ml-10-5-reuse-features/ml-10-5-reuse-features.md",
      "name": "ml-10-5-reuse-features.md",
-     "bytes": 22202,
+     "bytes": 22235,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-10-5-reuse-features/practice.md",
      "name": "practice.md",
-     "bytes": 650,
+     "bytes": 706,
      "about": "Самостоятельное задание"
     },
     {
@@ -5685,12 +5685,12 @@
   "ml-3-2": {
    "file": "ml-3-2-cost-of-a-minute",
    "zip": "materials/ml-3-2-cost-of-a-minute.zip",
-   "zipBytes": 10134,
+   "zipBytes": 10210,
    "files": [
     {
      "path": "materials/ml-3-2-cost-of-a-minute/answer.md",
      "name": "answer.md",
-     "bytes": 593,
+     "bytes": 683,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5702,13 +5702,13 @@
     {
      "path": "materials/ml-3-2-cost-of-a-minute/ml-3-2-cost-of-a-minute.md",
      "name": "ml-3-2-cost-of-a-minute.md",
-     "bytes": 21309,
+     "bytes": 21441,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-3-2-cost-of-a-minute/practice.md",
      "name": "practice.md",
-     "bytes": 787,
+     "bytes": 894,
      "about": "Самостоятельное задание"
     },
     {
@@ -5735,12 +5735,12 @@
   "ml-3-3": {
    "file": "ml-3-3-gradient-steps",
    "zip": "materials/ml-3-3-gradient-steps.zip",
-   "zipBytes": 10231,
+   "zipBytes": 10352,
    "files": [
     {
      "path": "materials/ml-3-3-gradient-steps/answer.md",
      "name": "answer.md",
-     "bytes": 587,
+     "bytes": 689,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5752,13 +5752,13 @@
     {
      "path": "materials/ml-3-3-gradient-steps/ml-3-3-gradient-steps.md",
      "name": "ml-3-3-gradient-steps.md",
-     "bytes": 21025,
+     "bytes": 21119,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-3-3-gradient-steps/practice.md",
      "name": "practice.md",
-     "bytes": 671,
+     "bytes": 826,
      "about": "Самостоятельное задание"
     },
     {
@@ -5791,12 +5791,12 @@
   "ml-3-4": {
    "file": "ml-3-4-complexity-and-penalties",
    "zip": "materials/ml-3-4-complexity-and-penalties.zip",
-   "zipBytes": 11616,
+   "zipBytes": 11630,
    "files": [
     {
      "path": "materials/ml-3-4-complexity-and-penalties/answer.md",
      "name": "answer.md",
-     "bytes": 671,
+     "bytes": 762,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5808,13 +5808,13 @@
     {
      "path": "materials/ml-3-4-complexity-and-penalties/ml-3-4-complexity-and-penalties.md",
      "name": "ml-3-4-complexity-and-penalties.md",
-     "bytes": 22586,
+     "bytes": 22493,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-3-4-complexity-and-penalties/practice.md",
      "name": "practice.md",
-     "bytes": 758,
+     "bytes": 900,
      "about": "Самостоятельное задание"
     },
     {
@@ -5847,12 +5847,12 @@
   "ml-5-4": {
    "file": "ml-5-4-districts",
    "zip": "materials/ml-5-4-districts.zip",
-   "zipBytes": 14373,
+   "zipBytes": 14441,
    "files": [
     {
      "path": "materials/ml-5-4-districts/answer.md",
      "name": "answer.md",
-     "bytes": 609,
+     "bytes": 795,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5870,7 +5870,7 @@
     {
      "path": "materials/ml-5-4-districts/ml-5-4-districts.md",
      "name": "ml-5-4-districts.md",
-     "bytes": 22340,
+     "bytes": 22251,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5882,7 +5882,7 @@
     {
      "path": "materials/ml-5-4-districts/practice.md",
      "name": "practice.md",
-     "bytes": 633,
+     "bytes": 671,
      "about": "Самостоятельное задание"
     },
     {
@@ -5909,12 +5909,12 @@
   "ml-5-5": {
    "file": "ml-5-5-selection",
    "zip": "materials/ml-5-5-selection.zip",
-   "zipBytes": 15391,
+   "zipBytes": 15508,
    "files": [
     {
      "path": "materials/ml-5-5-selection/answer.md",
      "name": "answer.md",
-     "bytes": 712,
+     "bytes": 977,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -5926,7 +5926,7 @@
     {
      "path": "materials/ml-5-5-selection/ml-5-5-selection.md",
      "name": "ml-5-5-selection.md",
-     "bytes": 22372,
+     "bytes": 22418,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5938,7 +5938,7 @@
     {
      "path": "materials/ml-5-5-selection/practice.md",
      "name": "practice.md",
-     "bytes": 610,
+     "bytes": 736,
      "about": "Самостоятельное задание"
     },
     {
@@ -5983,12 +5983,12 @@
   "ml-7-3": {
    "file": "ml-7-3-anomaly-queue",
    "zip": "materials/ml-7-3-anomaly-queue.zip",
-   "zipBytes": 11141,
+   "zipBytes": 11289,
    "files": [
     {
      "path": "materials/ml-7-3-anomaly-queue/answer.md",
      "name": "answer.md",
-     "bytes": 515,
+     "bytes": 699,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6006,7 +6006,7 @@
     {
      "path": "materials/ml-7-3-anomaly-queue/ml-7-3-anomaly-queue.md",
      "name": "ml-7-3-anomaly-queue.md",
-     "bytes": 21729,
+     "bytes": 21745,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6018,7 +6018,7 @@
     {
      "path": "materials/ml-7-3-anomaly-queue/practice.md",
      "name": "practice.md",
-     "bytes": 727,
+     "bytes": 803,
      "about": "Самостоятельное задание"
     },
     {
@@ -6051,12 +6051,12 @@
   "ml-7-4": {
    "file": "ml-7-4-projection-neighbours",
    "zip": "materials/ml-7-4-projection-neighbours.zip",
-   "zipBytes": 14697,
+   "zipBytes": 14829,
    "files": [
     {
      "path": "materials/ml-7-4-projection-neighbours/answer.md",
      "name": "answer.md",
-     "bytes": 512,
+     "bytes": 727,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6068,7 +6068,7 @@
     {
      "path": "materials/ml-7-4-projection-neighbours/ml-7-4-projection-neighbours.md",
      "name": "ml-7-4-projection-neighbours.md",
-     "bytes": 21845,
+     "bytes": 21877,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6092,7 +6092,7 @@
     {
      "path": "materials/ml-7-4-projection-neighbours/practice.md",
      "name": "practice.md",
-     "bytes": 673,
+     "bytes": 826,
      "about": "Самостоятельное задание"
     },
     {
@@ -6149,12 +6149,12 @@
   "ml-11-1": {
    "file": "ml-11-1-ticket-vocabulary",
    "zip": "materials/ml-11-1-ticket-vocabulary.zip",
-   "zipBytes": 11148,
+   "zipBytes": 11348,
    "files": [
     {
      "path": "materials/ml-11-1-ticket-vocabulary/answer.md",
      "name": "answer.md",
-     "bytes": 743,
+     "bytes": 1078,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6166,13 +6166,13 @@
     {
      "path": "materials/ml-11-1-ticket-vocabulary/ml-11-1-ticket-vocabulary.md",
      "name": "ml-11-1-ticket-vocabulary.md",
-     "bytes": 22594,
+     "bytes": 22792,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-11-1-ticket-vocabulary/practice.md",
      "name": "practice.md",
-     "bytes": 657,
+     "bytes": 752,
      "about": "Самостоятельное задание"
     },
     {
@@ -6205,12 +6205,12 @@
   "ml-11-2": {
    "file": "ml-11-2-role-vectors",
    "zip": "materials/ml-11-2-role-vectors.zip",
-   "zipBytes": 9996,
+   "zipBytes": 10214,
    "files": [
     {
      "path": "materials/ml-11-2-role-vectors/answer.md",
      "name": "answer.md",
-     "bytes": 545,
+     "bytes": 828,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6222,13 +6222,13 @@
     {
      "path": "materials/ml-11-2-role-vectors/ml-11-2-role-vectors.md",
      "name": "ml-11-2-role-vectors.md",
-     "bytes": 21174,
+     "bytes": 21374,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-11-2-role-vectors/practice.md",
      "name": "practice.md",
-     "bytes": 515,
+     "bytes": 634,
      "about": "Самостоятельное задание"
     },
     {
@@ -6261,12 +6261,12 @@
   "ml-11-3": {
    "file": "ml-11-3-long-memory",
    "zip": "materials/ml-11-3-long-memory.zip",
-   "zipBytes": 10785,
+   "zipBytes": 10893,
    "files": [
     {
      "path": "materials/ml-11-3-long-memory/answer.md",
      "name": "answer.md",
-     "bytes": 527,
+     "bytes": 724,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6278,7 +6278,7 @@
     {
      "path": "materials/ml-11-3-long-memory/ml-11-3-long-memory.md",
      "name": "ml-11-3-long-memory.md",
-     "bytes": 22544,
+     "bytes": 22511,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6296,7 +6296,7 @@
     {
      "path": "materials/ml-11-3-long-memory/practice.md",
      "name": "practice.md",
-     "bytes": 584,
+     "bytes": 670,
      "about": "Самостоятельное задание"
     },
     {
@@ -6323,12 +6323,12 @@
   "ml-11-4": {
    "file": "ml-11-4-attention-row",
    "zip": "materials/ml-11-4-attention-row.zip",
-   "zipBytes": 10148,
+   "zipBytes": 10207,
    "files": [
     {
      "path": "materials/ml-11-4-attention-row/answer.md",
      "name": "answer.md",
-     "bytes": 403,
+     "bytes": 585,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6346,13 +6346,13 @@
     {
      "path": "materials/ml-11-4-attention-row/ml-11-4-attention-row.md",
      "name": "ml-11-4-attention-row.md",
-     "bytes": 21090,
+     "bytes": 20950,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-11-4-attention-row/practice.md",
      "name": "practice.md",
-     "bytes": 610,
+     "bytes": 629,
      "about": "Самостоятельное задание"
     },
     {
@@ -6379,12 +6379,12 @@
   "ml-3-5": {
    "file": "ml-3-5-support-vectors",
    "zip": "materials/ml-3-5-support-vectors.zip",
-   "zipBytes": 10667,
+   "zipBytes": 10771,
    "files": [
     {
      "path": "materials/ml-3-5-support-vectors/answer.md",
      "name": "answer.md",
-     "bytes": 633,
+     "bytes": 890,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6396,13 +6396,13 @@
     {
      "path": "materials/ml-3-5-support-vectors/ml-3-5-support-vectors.md",
      "name": "ml-3-5-support-vectors.md",
-     "bytes": 21759,
+     "bytes": 21662,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-3-5-support-vectors/practice.md",
      "name": "practice.md",
-     "bytes": 683,
+     "bytes": 798,
      "about": "Самостоятельное задание"
     },
     {
@@ -6435,12 +6435,12 @@
   "ml-4-1": {
    "file": "ml-4-1-probability-of-delay",
    "zip": "materials/ml-4-1-probability-of-delay.zip",
-   "zipBytes": 10216,
+   "zipBytes": 10304,
    "files": [
     {
      "path": "materials/ml-4-1-probability-of-delay/answer.md",
      "name": "answer.md",
-     "bytes": 419,
+     "bytes": 598,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6458,13 +6458,13 @@
     {
      "path": "materials/ml-4-1-probability-of-delay/ml-4-1-probability-of-delay.md",
      "name": "ml-4-1-probability-of-delay.md",
-     "bytes": 20607,
+     "bytes": 20524,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-4-1-probability-of-delay/practice.md",
      "name": "practice.md",
-     "bytes": 623,
+     "bytes": 728,
      "about": "Самостоятельное задание"
     },
     {
@@ -6491,12 +6491,12 @@
   "ml-8-1": {
    "file": "ml-8-1-hourly-demand",
    "zip": "materials/ml-8-1-hourly-demand.zip",
-   "zipBytes": 11046,
+   "zipBytes": 11155,
    "files": [
     {
      "path": "materials/ml-8-1-hourly-demand/answer.md",
      "name": "answer.md",
-     "bytes": 486,
+     "bytes": 646,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6514,13 +6514,13 @@
     {
      "path": "materials/ml-8-1-hourly-demand/ml-8-1-hourly-demand.md",
      "name": "ml-8-1-hourly-demand.md",
-     "bytes": 21391,
+     "bytes": 21425,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-8-1-hourly-demand/practice.md",
      "name": "practice.md",
-     "bytes": 646,
+     "bytes": 752,
      "about": "Самостоятельное задание"
     },
     {
@@ -6547,12 +6547,12 @@
   "ml-8-2": {
    "file": "ml-8-2-smoothing-demand",
    "zip": "materials/ml-8-2-smoothing-demand.zip",
-   "zipBytes": 9877,
+   "zipBytes": 10037,
    "files": [
     {
      "path": "materials/ml-8-2-smoothing-demand/answer.md",
      "name": "answer.md",
-     "bytes": 771,
+     "bytes": 1013,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6570,13 +6570,13 @@
     {
      "path": "materials/ml-8-2-smoothing-demand/ml-8-2-smoothing-demand.md",
      "name": "ml-8-2-smoothing-demand.md",
-     "bytes": 21145,
+     "bytes": 21211,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-8-2-smoothing-demand/practice.md",
      "name": "practice.md",
-     "bytes": 700,
+     "bytes": 826,
      "about": "Самостоятельное задание"
     },
     {
@@ -6597,12 +6597,12 @@
   "ml-8-3": {
    "file": "ml-8-3-schedule-features",
    "zip": "materials/ml-8-3-schedule-features.zip",
-   "zipBytes": 11283,
+   "zipBytes": 11359,
    "files": [
     {
      "path": "materials/ml-8-3-schedule-features/answer.md",
      "name": "answer.md",
-     "bytes": 531,
+     "bytes": 680,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6620,13 +6620,13 @@
     {
      "path": "materials/ml-8-3-schedule-features/ml-8-3-schedule-features.md",
      "name": "ml-8-3-schedule-features.md",
-     "bytes": 20725,
+     "bytes": 20653,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-8-3-schedule-features/practice.md",
      "name": "practice.md",
-     "bytes": 672,
+     "bytes": 768,
      "about": "Самостоятельное задание"
     },
     {
@@ -6653,12 +6653,12 @@
   "ml-11-5": {
    "file": "ml-11-5-ticket-encoder",
    "zip": "materials/ml-11-5-ticket-encoder.zip",
-   "zipBytes": 12506,
+   "zipBytes": 12608,
    "files": [
     {
      "path": "materials/ml-11-5-ticket-encoder/answer.md",
      "name": "answer.md",
-     "bytes": 624,
+     "bytes": 782,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6688,13 +6688,13 @@
     {
      "path": "materials/ml-11-5-ticket-encoder/ml-11-5-ticket-encoder.md",
      "name": "ml-11-5-ticket-encoder.md",
-     "bytes": 23383,
+     "bytes": 23448,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-11-5-ticket-encoder/practice.md",
      "name": "practice.md",
-     "bytes": 600,
+     "bytes": 690,
      "about": "Самостоятельное задание"
     },
     {
@@ -6727,7 +6727,7 @@
   "ml-14-1": {
    "file": "ml-14-1-repeat-run",
    "zip": "materials/ml-14-1-repeat-run.zip",
-   "zipBytes": 10845,
+   "zipBytes": 11042,
    "files": [
     {
      "path": "materials/ml-14-1-repeat-run/a.csv",
@@ -6738,7 +6738,7 @@
     {
      "path": "materials/ml-14-1-repeat-run/answer.md",
      "name": "answer.md",
-     "bytes": 353,
+     "bytes": 710,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6762,13 +6762,13 @@
     {
      "path": "materials/ml-14-1-repeat-run/ml-14-1-repeat-run.md",
      "name": "ml-14-1-repeat-run.md",
-     "bytes": 22353,
+     "bytes": 22436,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-14-1-repeat-run/practice.md",
      "name": "practice.md",
-     "bytes": 702,
+     "bytes": 785,
      "about": "Самостоятельное задание"
     },
     {
@@ -6795,7 +6795,7 @@
   "ml-4-2": {
    "file": "ml-4-2-which-delays-were-missed",
    "zip": "materials/ml-4-2-which-delays-were-missed.zip",
-   "zipBytes": 11204,
+   "zipBytes": 11225,
    "files": [
     {
      "path": "materials/ml-4-2-which-delays-were-missed/alerts.csv",
@@ -6806,7 +6806,7 @@
     {
      "path": "materials/ml-4-2-which-delays-were-missed/answer.md",
      "name": "answer.md",
-     "bytes": 450,
+     "bytes": 626,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6818,13 +6818,13 @@
     {
      "path": "materials/ml-4-2-which-delays-were-missed/ml-4-2-which-delays-were-missed.md",
      "name": "ml-4-2-which-delays-were-missed.md",
-     "bytes": 21371,
+     "bytes": 21199,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-4-2-which-delays-were-missed/practice.md",
      "name": "practice.md",
-     "bytes": 684,
+     "bytes": 754,
      "about": "Самостоятельное задание"
     },
     {
@@ -6851,12 +6851,12 @@
   "ml-8-4": {
    "file": "ml-8-4-rolling-shifts",
    "zip": "materials/ml-8-4-rolling-shifts.zip",
-   "zipBytes": 10348,
+   "zipBytes": 10441,
    "files": [
     {
      "path": "materials/ml-8-4-rolling-shifts/answer.md",
      "name": "answer.md",
-     "bytes": 710,
+     "bytes": 903,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6868,13 +6868,13 @@
     {
      "path": "materials/ml-8-4-rolling-shifts/ml-8-4-rolling-shifts.md",
      "name": "ml-8-4-rolling-shifts.md",
-     "bytes": 21664,
+     "bytes": 21547,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-8-4-rolling-shifts/practice.md",
      "name": "practice.md",
-     "bytes": 746,
+     "bytes": 838,
      "about": "Самостоятельное задание"
     },
     {
@@ -6907,12 +6907,12 @@
   "ml-9-1": {
    "file": "ml-9-1-missing-interactions",
    "zip": "materials/ml-9-1-missing-interactions.zip",
-   "zipBytes": 10675,
+   "zipBytes": 10813,
    "files": [
     {
      "path": "materials/ml-9-1-missing-interactions/answer.md",
      "name": "answer.md",
-     "bytes": 508,
+     "bytes": 723,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6930,13 +6930,13 @@
     {
      "path": "materials/ml-9-1-missing-interactions/ml-9-1-missing-interactions.md",
      "name": "ml-9-1-missing-interactions.md",
-     "bytes": 22338,
+     "bytes": 22228,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-9-1-missing-interactions/practice.md",
      "name": "practice.md",
-     "bytes": 684,
+     "bytes": 736,
      "about": "Самостоятельное задание"
     },
     {
@@ -6969,12 +6969,12 @@
   "ml-12-1": {
    "file": "ml-12-1-fold-filter",
    "zip": "materials/ml-12-1-fold-filter.zip",
-   "zipBytes": 10128,
+   "zipBytes": 10327,
    "files": [
     {
      "path": "materials/ml-12-1-fold-filter/answer.md",
      "name": "answer.md",
-     "bytes": 658,
+     "bytes": 889,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -6992,13 +6992,13 @@
     {
      "path": "materials/ml-12-1-fold-filter/ml-12-1-fold-filter.md",
      "name": "ml-12-1-fold-filter.md",
-     "bytes": 21139,
+     "bytes": 21318,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-12-1-fold-filter/practice.md",
      "name": "practice.md",
-     "bytes": 590,
+     "bytes": 776,
      "about": "Самостоятельное задание"
     },
     {
@@ -7025,12 +7025,12 @@
   "ml-12-2": {
    "file": "ml-12-2-parcel-split",
    "zip": "materials/ml-12-2-parcel-split.zip",
-   "zipBytes": 11455,
+   "zipBytes": 11599,
    "files": [
     {
      "path": "materials/ml-12-2-parcel-split/answer.md",
      "name": "answer.md",
-     "bytes": 549,
+     "bytes": 692,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7048,7 +7048,7 @@
     {
      "path": "materials/ml-12-2-parcel-split/ml-12-2-parcel-split.md",
      "name": "ml-12-2-parcel-split.md",
-     "bytes": 21971,
+     "bytes": 21965,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7060,7 +7060,7 @@
     {
      "path": "materials/ml-12-2-parcel-split/practice.md",
      "name": "practice.md",
-     "bytes": 630,
+     "bytes": 719,
      "about": "Самостоятельное задание"
     },
     {
@@ -7087,12 +7087,12 @@
   "ml-14-2": {
    "file": "ml-14-2-serving",
    "zip": "materials/ml-14-2-serving.zip",
-   "zipBytes": 11121,
+   "zipBytes": 11275,
    "files": [
     {
      "path": "materials/ml-14-2-serving/answer.md",
      "name": "answer.md",
-     "bytes": 600,
+     "bytes": 932,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7110,7 +7110,7 @@
     {
      "path": "materials/ml-14-2-serving/ml-14-2-serving.md",
      "name": "ml-14-2-serving.md",
-     "bytes": 21822,
+     "bytes": 21680,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7122,7 +7122,7 @@
     {
      "path": "materials/ml-14-2-serving/practice.md",
      "name": "practice.md",
-     "bytes": 748,
+     "bytes": 834,
      "about": "Самостоятельное задание"
     },
     {
@@ -7149,12 +7149,12 @@
   "ml-14-3": {
    "file": "ml-14-3-delayed-monitoring",
    "zip": "materials/ml-14-3-delayed-monitoring.zip",
-   "zipBytes": 10431,
+   "zipBytes": 10554,
    "files": [
     {
      "path": "materials/ml-14-3-delayed-monitoring/answer.md",
      "name": "answer.md",
-     "bytes": 624,
+     "bytes": 903,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7172,13 +7172,13 @@
     {
      "path": "materials/ml-14-3-delayed-monitoring/ml-14-3-delayed-monitoring.md",
      "name": "ml-14-3-delayed-monitoring.md",
-     "bytes": 21775,
+     "bytes": 21823,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-14-3-delayed-monitoring/practice.md",
      "name": "practice.md",
-     "bytes": 749,
+     "bytes": 797,
      "about": "Самостоятельное задание"
     },
     {
@@ -7205,12 +7205,12 @@
   "ml-4-3": {
    "file": "ml-4-3-call-queue",
    "zip": "materials/ml-4-3-call-queue.zip",
-   "zipBytes": 10449,
+   "zipBytes": 10502,
    "files": [
     {
      "path": "materials/ml-4-3-call-queue/answer.md",
      "name": "answer.md",
-     "bytes": 469,
+     "bytes": 663,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7222,13 +7222,13 @@
     {
      "path": "materials/ml-4-3-call-queue/ml-4-3-call-queue.md",
      "name": "ml-4-3-call-queue.md",
-     "bytes": 22861,
+     "bytes": 22690,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-4-3-call-queue/practice.md",
      "name": "practice.md",
-     "bytes": 756,
+     "bytes": 850,
      "about": "Самостоятельное задание"
     },
     {
@@ -7255,12 +7255,12 @@
   "ml-4-4": {
    "file": "ml-4-4-reliability-of-risk",
    "zip": "materials/ml-4-4-reliability-of-risk.zip",
-   "zipBytes": 10663,
+   "zipBytes": 10782,
    "files": [
     {
      "path": "materials/ml-4-4-reliability-of-risk/answer.md",
      "name": "answer.md",
-     "bytes": 562,
+     "bytes": 652,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7272,13 +7272,13 @@
     {
      "path": "materials/ml-4-4-reliability-of-risk/ml-4-4-reliability-of-risk.md",
      "name": "ml-4-4-reliability-of-risk.md",
-     "bytes": 22525,
+     "bytes": 22586,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-4-4-reliability-of-risk/practice.md",
      "name": "practice.md",
-     "bytes": 730,
+     "bytes": 851,
      "about": "Самостоятельное задание"
     },
     {
@@ -7311,12 +7311,12 @@
   "ml-9-2": {
    "file": "ml-9-2-item-candidates",
    "zip": "materials/ml-9-2-item-candidates.zip",
-   "zipBytes": 10607,
+   "zipBytes": 10690,
    "files": [
     {
      "path": "materials/ml-9-2-item-candidates/answer.md",
      "name": "answer.md",
-     "bytes": 605,
+     "bytes": 767,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7340,7 +7340,7 @@
     {
      "path": "materials/ml-9-2-item-candidates/ml-9-2-item-candidates.md",
      "name": "ml-9-2-item-candidates.md",
-     "bytes": 21316,
+     "bytes": 21433,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7352,7 +7352,7 @@
     {
      "path": "materials/ml-9-2-item-candidates/practice.md",
      "name": "practice.md",
-     "bytes": 663,
+     "bytes": 691,
      "about": "Самостоятельное задание"
     },
     {
@@ -7373,12 +7373,12 @@
   "ml-9-3": {
    "file": "ml-9-3-latent-ranking",
    "zip": "materials/ml-9-3-latent-ranking.zip",
-   "zipBytes": 10360,
+   "zipBytes": 10468,
    "files": [
     {
      "path": "materials/ml-9-3-latent-ranking/answer.md",
      "name": "answer.md",
-     "bytes": 552,
+     "bytes": 783,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7390,7 +7390,7 @@
     {
      "path": "materials/ml-9-3-latent-ranking/ml-9-3-latent-ranking.md",
      "name": "ml-9-3-latent-ranking.md",
-     "bytes": 21542,
+     "bytes": 21585,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7402,7 +7402,7 @@
     {
      "path": "materials/ml-9-3-latent-ranking/practice.md",
      "name": "practice.md",
-     "bytes": 693,
+     "bytes": 724,
      "about": "Самостоятельное задание"
     },
     {
@@ -7429,12 +7429,12 @@
   "ml-12-3": {
    "file": "ml-12-3-defect-overlap",
    "zip": "materials/ml-12-3-defect-overlap.zip",
-   "zipBytes": 10139,
+   "zipBytes": 10284,
    "files": [
     {
      "path": "materials/ml-12-3-defect-overlap/answer.md",
      "name": "answer.md",
-     "bytes": 486,
+     "bytes": 603,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7458,13 +7458,13 @@
     {
      "path": "materials/ml-12-3-defect-overlap/ml-12-3-defect-overlap.md",
      "name": "ml-12-3-defect-overlap.md",
-     "bytes": 21160,
+     "bytes": 21246,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-12-3-defect-overlap/practice.md",
      "name": "practice.md",
-     "bytes": 617,
+     "bytes": 696,
      "about": "Самостоятельное задание"
     },
     {
@@ -7491,12 +7491,12 @@
   "ml-12-4": {
    "file": "ml-12-4-conveyor-frames",
    "zip": "materials/ml-12-4-conveyor-frames.zip",
-   "zipBytes": 9876,
+   "zipBytes": 9996,
    "files": [
     {
      "path": "materials/ml-12-4-conveyor-frames/answer.md",
      "name": "answer.md",
-     "bytes": 631,
+     "bytes": 802,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7514,13 +7514,13 @@
     {
      "path": "materials/ml-12-4-conveyor-frames/ml-12-4-conveyor-frames.md",
      "name": "ml-12-4-conveyor-frames.md",
-     "bytes": 21033,
+     "bytes": 21081,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-12-4-conveyor-frames/practice.md",
      "name": "practice.md",
-     "bytes": 619,
+     "bytes": 797,
      "about": "Самостоятельное задание"
     },
     {
@@ -7547,12 +7547,12 @@
   "ml-13-1": {
    "file": "ml-13-1-window-spectrum",
    "zip": "materials/ml-13-1-window-spectrum.zip",
-   "zipBytes": 10477,
+   "zipBytes": 10524,
    "files": [
     {
      "path": "materials/ml-13-1-window-spectrum/answer.md",
      "name": "answer.md",
-     "bytes": 558,
+     "bytes": 716,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7564,13 +7564,13 @@
     {
      "path": "materials/ml-13-1-window-spectrum/ml-13-1-window-spectrum.md",
      "name": "ml-13-1-window-spectrum.md",
-     "bytes": 22173,
+     "bytes": 21874,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-13-1-window-spectrum/practice.md",
      "name": "practice.md",
-     "bytes": 715,
+     "bytes": 802,
      "about": "Самостоятельное задание"
     },
     {
@@ -7603,12 +7603,12 @@
   "ml-14-4": {
    "file": "ml-14-4-launch-test",
    "zip": "materials/ml-14-4-launch-test.zip",
-   "zipBytes": 9943,
+   "zipBytes": 10106,
    "files": [
     {
      "path": "materials/ml-14-4-launch-test/answer.md",
      "name": "answer.md",
-     "bytes": 880,
+     "bytes": 1172,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7620,7 +7620,7 @@
     {
      "path": "materials/ml-14-4-launch-test/ml-14-4-launch-test.md",
      "name": "ml-14-4-launch-test.md",
-     "bytes": 22129,
+     "bytes": 22200,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7632,7 +7632,7 @@
     {
      "path": "materials/ml-14-4-launch-test/practice.md",
      "name": "practice.md",
-     "bytes": 762,
+     "bytes": 875,
      "about": "Самостоятельное задание"
     },
     {
@@ -7653,12 +7653,12 @@
   "ml-4-5": {
    "file": "ml-4-5-rare-delays",
    "zip": "materials/ml-4-5-rare-delays.zip",
-   "zipBytes": 12616,
+   "zipBytes": 12570,
    "files": [
     {
      "path": "materials/ml-4-5-rare-delays/answer.md",
      "name": "answer.md",
-     "bytes": 802,
+     "bytes": 924,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7670,13 +7670,13 @@
     {
      "path": "materials/ml-4-5-rare-delays/ml-4-5-rare-delays.md",
      "name": "ml-4-5-rare-delays.md",
-     "bytes": 23550,
+     "bytes": 23339,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-4-5-rare-delays/practice.md",
      "name": "practice.md",
-     "bytes": 702,
+     "bytes": 749,
      "about": "Самостоятельное задание"
     },
     {
@@ -7709,12 +7709,12 @@
   "ml-9-4": {
    "file": "ml-9-4-shelf-ranking-metrics",
    "zip": "materials/ml-9-4-shelf-ranking-metrics.zip",
-   "zipBytes": 10679,
+   "zipBytes": 10910,
    "files": [
     {
      "path": "materials/ml-9-4-shelf-ranking-metrics/answer.md",
      "name": "answer.md",
-     "bytes": 773,
+     "bytes": 1125,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7726,13 +7726,13 @@
     {
      "path": "materials/ml-9-4-shelf-ranking-metrics/ml-9-4-shelf-ranking-metrics.md",
      "name": "ml-9-4-shelf-ranking-metrics.md",
-     "bytes": 22075,
+     "bytes": 22209,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-9-4-shelf-ranking-metrics/practice.md",
      "name": "practice.md",
-     "bytes": 666,
+     "bytes": 807,
      "about": "Самостоятельное задание"
     },
     {
@@ -7759,12 +7759,12 @@
   "ml-13-2": {
    "file": "ml-13-2-device-split",
    "zip": "materials/ml-13-2-device-split.zip",
-   "zipBytes": 10700,
+   "zipBytes": 10774,
    "files": [
     {
      "path": "materials/ml-13-2-device-split/answer.md",
      "name": "answer.md",
-     "bytes": 467,
+     "bytes": 635,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7788,13 +7788,13 @@
     {
      "path": "materials/ml-13-2-device-split/ml-13-2-device-split.md",
      "name": "ml-13-2-device-split.md",
-     "bytes": 22130,
+     "bytes": 22112,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-13-2-device-split/practice.md",
      "name": "practice.md",
-     "bytes": 575,
+     "bytes": 681,
      "about": "Самостоятельное задание"
     },
     {
@@ -7821,12 +7821,12 @@
   "ml-13-3": {
    "file": "ml-13-3-order-transcript",
    "zip": "materials/ml-13-3-order-transcript.zip",
-   "zipBytes": 11187,
+   "zipBytes": 11298,
    "files": [
     {
      "path": "materials/ml-13-3-order-transcript/answer.md",
      "name": "answer.md",
-     "bytes": 604,
+     "bytes": 776,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7838,7 +7838,7 @@
     {
      "path": "materials/ml-13-3-order-transcript/ml-13-3-order-transcript.md",
      "name": "ml-13-3-order-transcript.md",
-     "bytes": 22630,
+     "bytes": 22781,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7850,7 +7850,7 @@
     {
      "path": "materials/ml-13-3-order-transcript/practice.md",
      "name": "practice.md",
-     "bytes": 693,
+     "bytes": 822,
      "about": "Самостоятельное задание"
     },
     {
@@ -7877,12 +7877,12 @@
   "ml-14-5": {
    "file": "ml-14-5-serving-budget",
    "zip": "materials/ml-14-5-serving-budget.zip",
-   "zipBytes": 10466,
+   "zipBytes": 10655,
    "files": [
     {
      "path": "materials/ml-14-5-serving-budget/answer.md",
      "name": "answer.md",
-     "bytes": 707,
+     "bytes": 1056,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7906,13 +7906,13 @@
     {
      "path": "materials/ml-14-5-serving-budget/ml-14-5-serving-budget.md",
      "name": "ml-14-5-serving-budget.md",
-     "bytes": 21479,
+     "bytes": 21647,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-14-5-serving-budget/practice.md",
      "name": "practice.md",
-     "bytes": 737,
+     "bytes": 852,
      "about": "Самостоятельное задание"
     },
     {
@@ -7933,12 +7933,12 @@
   "ml-14-6": {
    "file": "ml-14-6-rollback",
    "zip": "materials/ml-14-6-rollback.zip",
-   "zipBytes": 11388,
+   "zipBytes": 11470,
    "files": [
     {
      "path": "materials/ml-14-6-rollback/answer.md",
      "name": "answer.md",
-     "bytes": 456,
+     "bytes": 667,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -7968,13 +7968,13 @@
     {
      "path": "materials/ml-14-6-rollback/ml-14-6-rollback.md",
      "name": "ml-14-6-rollback.md",
-     "bytes": 22572,
+     "bytes": 22577,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-14-6-rollback/practice.md",
      "name": "practice.md",
-     "bytes": 717,
+     "bytes": 809,
      "about": "Самостоятельное задание"
     },
     {
@@ -8001,18 +8001,18 @@
   "ml-15-1": {
    "file": "ml-15-1-project-contract",
    "zip": "materials/ml-15-1-project-contract.zip",
-   "zipBytes": 15025,
+   "zipBytes": 15313,
    "files": [
     {
      "path": "materials/ml-15-1-project-contract/answer.md",
      "name": "answer.md",
-     "bytes": 511,
+     "bytes": 751,
      "about": "Разбор и контрольные числа"
     },
     {
      "path": "materials/ml-15-1-project-contract/brief.md",
      "name": "brief.md",
-     "bytes": 1940,
+     "bytes": 2489,
      "about": "Шаблон записки на три урока"
     },
     {
@@ -8036,13 +8036,13 @@
     {
      "path": "materials/ml-15-1-project-contract/ml-15-1-project-contract.md",
      "name": "ml-15-1-project-contract.md",
-     "bytes": 21349,
+     "bytes": 21217,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-15-1-project-contract/practice.md",
      "name": "practice.md",
-     "bytes": 754,
+     "bytes": 805,
      "about": "Самостоятельное задание"
     },
     {
@@ -8069,18 +8069,18 @@
   "ml-15-2": {
    "file": "ml-15-2-project-defense",
    "zip": "materials/ml-15-2-project-defense.zip",
-   "zipBytes": 19841,
+   "zipBytes": 20181,
    "files": [
     {
      "path": "materials/ml-15-2-project-defense/answer.md",
      "name": "answer.md",
-     "bytes": 664,
+     "bytes": 1029,
      "about": "Разбор и контрольные числа"
     },
     {
      "path": "materials/ml-15-2-project-defense/brief.md",
      "name": "brief.md",
-     "bytes": 1940,
+     "bytes": 2489,
      "about": "Шаблон записки на три урока"
     },
     {
@@ -8122,7 +8122,7 @@
     {
      "path": "materials/ml-15-2-project-defense/ml-15-2-project-defense.md",
      "name": "ml-15-2-project-defense.md",
-     "bytes": 21910,
+     "bytes": 21834,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8134,7 +8134,7 @@
     {
      "path": "materials/ml-15-2-project-defense/practice.md",
      "name": "practice.md",
-     "bytes": 755,
+     "bytes": 869,
      "about": "Самостоятельное задание"
     },
     {
@@ -8179,18 +8179,18 @@
   "ml-15-3": {
    "file": "ml-15-3-project-failure",
    "zip": "materials/ml-15-3-project-failure.zip",
-   "zipBytes": 14654,
+   "zipBytes": 14887,
    "files": [
     {
      "path": "materials/ml-15-3-project-failure/answer.md",
      "name": "answer.md",
-     "bytes": 1039,
+     "bytes": 1272,
      "about": "Разбор и контрольные числа"
     },
     {
      "path": "materials/ml-15-3-project-failure/brief.md",
      "name": "brief.md",
-     "bytes": 1940,
+     "bytes": 2489,
      "about": "Шаблон итоговой записки"
     },
     {
@@ -8208,13 +8208,13 @@
     {
      "path": "materials/ml-15-3-project-failure/ml-15-3-project-failure.md",
      "name": "ml-15-3-project-failure.md",
-     "bytes": 21472,
+     "bytes": 21498,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-15-3-project-failure/practice.md",
      "name": "practice.md",
-     "bytes": 845,
+     "bytes": 944,
      "about": "Самостоятельное задание"
     },
     {
