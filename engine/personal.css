@@ -26,6 +26,25 @@ body:has(.personal) .top-in { max-width: 1080px; margin: auto; padding: 0 28px; 
 .me-tabs a { display: flex; align-items: center; gap: 7px; color: var(--ink-2); font-weight: 500; text-decoration: none; padding: 13px 0; border-bottom: 2px solid transparent; }
 .me-tabs a[aria-current] { color: var(--accent); border-color: var(--accent); }
 .me-tabs small { color: var(--ink); font-weight: 500; font-size: 12px; padding: 0 6px; border-radius: 6px; background: var(--sunk); }
+.me-quick { display: flex; align-items: center; gap: 12px 4%; padding: 23px 0; border-bottom: 1px solid var(--line); }
+.me-quick h2 { display: flex; align-items: center; gap: 9px; font-size: 21px; }
+.me-quick svg { color: var(--accent); }
+.me-quick p, #meQuickLabel { font-size: 14px; color: var(--ink-2); }
+.me-quick p { margin-top: 5px; max-width: 29ch; }
+#meQuickTask { flex: 1; min-width: 0; }
+.me-quick a { display: block; width: fit-content; font-weight: 550; text-decoration: none; overflow-wrap: anywhere; }
+#meQuickOpen { margin-top: 4px; font-size: 17px; text-wrap: balance; }
+#meQuickMore { margin-left: auto; font-size: 14px; }
+@media(max-width: 900px) {
+  .me-quick { flex-wrap: wrap; gap: 12px 5%; }
+  #meQuickTask { flex-basis: 45%; }
+  #meQuickMore { margin-left: 0; }
+}
+@media(max-width: 650px) {
+  .me-quick { flex-direction: column; align-items: stretch; gap: 9px; padding: 18px 0 8px; }
+  .me-quick a { display: flex; align-items: center; min-height: 44px; }
+  #meQuickOpen { margin: 0; }
+}
 #meContent { margin-top: 32px; }
 #meHint, .me-empty, .me-foot, .me-recap p { max-width: 750px; color: var(--ink-2); font-size: 15px; margin: 9px 0 14px; }
 #meControls { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }

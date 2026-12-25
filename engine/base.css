@@ -231,6 +231,16 @@ svg text { font-family: var(--mono); }
 /* код */
 .code-hd { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .code-hd .t { font-weight: 650; font-size: 14.5px; margin-right: auto; }
+.code-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.code-wrap { display: flex; align-items: center; gap: 7px; width: fit-content; min-height: 40px; font: 520 14px/1.3 var(--ui); color: var(--ink-2); cursor: pointer; }
+.code-wrap input { margin: 0; width: 17px; height: 17px; cursor: pointer; accent-color: var(--accent); }
+.code-wrap:has(:checked), .code-wrap:hover { color: var(--accent); }
+.article [data-code] pre.code.wrapped, .check pre.code.wrapped { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .code-actions { flex: 1 1 100%; justify-content: space-between; gap: 4px 8px; }
+  .code-wrap, body[data-screen] .code-actions .btn.small { min-height: 44px; }
+  .code-actions:has(.code-wrap[hidden]) { flex: none; margin-left: auto; }
+}
 .badge { font: 500 11px/1 var(--mono); padding: 5px 8px; border-radius: 6px; background: var(--good-soft); color: var(--good); white-space: nowrap; }
 .badge.warn { background: var(--warn-soft); color: var(--warn); }
 .badge.info { background: var(--sunk); color: var(--ink-2); }

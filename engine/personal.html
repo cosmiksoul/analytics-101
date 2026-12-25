@@ -32,6 +32,23 @@
   <div class="chapterArt" data-figure="personal"></div>
 </section>
 <nav id="meTabs" class="me-tabs" aria-label="Разделы кабинета"></nav>
+<section class="me-quick" id="meQuick" hidden aria-labelledby="meQuickTitle">
+  <div>
+    <h2 id="meQuickTitle" tabindex="-1">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/><path d="M12 5v7h7" stroke-linecap="round"/>
+        <path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5H12Z" stroke="none" fill="currentColor" opacity=".22"/>
+      </svg>
+      Есть 15 минут?
+    </h2>
+    <p id="meQuickHint"></p>
+  </div>
+  <div id="meQuickTask">
+    <span id="meQuickLabel"></span>
+    <a id="meQuickOpen" aria-describedby="meQuickLabel"></a>
+  </div>
+  <a id="meQuickMore"></a>
+</section>
 <section id="meContent" aria-labelledby="meHeading">
   <div class="me-head">
     <h2 id="meHeading" tabindex="-1"></h2>
