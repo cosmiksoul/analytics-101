@@ -181,6 +181,100 @@ async function navigation(browser, width) {
   return catalog;
 }
 
+async function labs(browser, width) {
+  const first = await fresh(browser, width);
+  const download = async page => {
+    const event = page.waitForEvent('download');
+    await page.locator('#downloadProgress').click();
+    return JSON.parse(await fs.readFile(await (await event).path(), 'utf8'));
+  };
+  await first.goto(url('index.html'));
+  await first.evaluate(() => {
+    for (const id of ['march', 'receipts', 'unknown']) localStorage.setItem('a101-sql-ok-' + id, '1');
+    localStorage.setItem('a101-case-payments', '3');
+    localStorage.setItem('a101-case-funnel', '2');
+    localStorage.setItem('a101-case-discount', '4');
+    localStorage.setItem('a101-case-unknown', '1');
+    localStorage.setItem('quackbook.sqlHistory', '["SELECT 42"]');
+  });
+  await first.locator('[data-transfer]').click();
+  const saved = await download(first);
+  assert.deepEqual(saved.labs, {sql:['march','receipts'], cases:{payments:3, funnel:2, discount:4}});
+  assert.ok(!JSON.stringify(saved).includes('SELECT 42'));
+  assert.match(await first.locator('#localStats').innerText(), /Задач SQL — 2 · Шагов в кейсах — 9/);
+  await first.close();
+
+  const page = await fresh(browser, width);
+  const el = s => page.locator(s);
+  const put = data => el('#importProgress').setInputFiles({
+    name:'progress.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(data))
+  });
+  await page.goto(url('index.html'));
+  await page.evaluate(() => {
+    localStorage.setItem('a101-sql-ok-march', '1');
+    localStorage.setItem('a101-sql-ok-lights', '1');
+    localStorage.setItem('a101-case-payments', '1');
+    localStorage.setItem('a101-case-funnel', '4');
+  });
+  await el('[data-transfer]').click();
+  for (const labs of [null, {}, {sql:'march',cases:{}}, {sql:['unknown'],cases:{}},
+         ...[{unknown:1},{constructor:1},{payments:-1},{payments:5},{payments:1.5},{payments:'2'}]
+           .map(cases => ({sql:[],cases}))]) {
+    await put({...saved, labs});
+    await el('#importMessage.error').waitFor();
+    assert.ok(await el('#importPreview').isHidden());
+  }
+  await put(saved);
+  await el('#importPreview').waitFor();
+  assert.match(await el('#importStats').innerText(), /Задач SQL — 1 · Шагов в кейсах — 6/);
+  await fit(page);
+  await el('#cancelImport').click();
+  assert.equal(await read(page, 'a101-case-payments'), 1);
+  assert.equal(await read(page, 'a101-sql-ok-receipts'), null);
+  await put(saved);
+  await el('#importPreview').waitFor();
+  // Сбой в середине записи должен отменить и предыдущие изменения.
+  await page.evaluate(() => {
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(k, v) {
+      if (k === 'a101-case-discount') {
+        Storage.prototype.setItem = set;
+        throw new DOMException('quota', 'QuotaExceededError');
+      }
+      return set.call(this, k, v);
+    };
+  });
+  await el('#mergeProgress').click();
+  await el('#importMessage.error').waitFor();
+  assert.equal(await read(page, 'a101-sql-ok-receipts'), null);
+  assert.equal(await read(page, 'a101-case-payments'), 1);
+  await el('#mergeProgress').click();
+  const expected = {sql:['march','lights','receipts'], cases:{payments:3, funnel:4, discount:4}};
+  assert.deepEqual((await download(page)).labs, expected);
+  for (const data of [saved, {...saved,labs:undefined,study:undefined}]) {
+    await put(data);
+    await el('#importPreview').waitFor();
+    assert.doesNotMatch(await el('#importStats').innerText(), /Задач SQL|Шагов в кейсах/);
+    await el('#mergeProgress').click();
+    assert.deepEqual((await download(page)).labs, expected);
+  }
+  // Пока открыт предпросмотр, в соседней вкладке можно пройти ещё один шаг.
+  await put({...saved, labs:{sql:[], cases:{forecast:2}}});
+  await el('#importPreview').waitFor();
+  await page.evaluate(() => localStorage.setItem('a101-case-forecast', '3'));
+  await el('#mergeProgress').click();
+  assert.equal(await read(page, 'a101-case-forecast'), 3);
+  await page.goto(url('sql.html?task=receipts'));
+  assert.match(await el('#task-status').innerText(), /Решено/);
+  assert.match(await el('#task-count').innerText(), /Решено 3 из /);
+  await page.goto(url('cases.html?case=payments'));
+  assert.equal(await el('.step-nav [aria-current]').getAttribute('data-i'), '3');
+  await page.goto(url('cases.html?case=discount'));
+  assert.ok(await el('.case-report').isVisible());
+  await page.close();
+  console.log(width, 'OK — SQL, кейсы, старые файлы, откат и повторный импорт');
+}
+
 // Сверяем границы допустимых вариантов в импорте с реальными интерактивами.
 async function checkCatalog(browser, catalog) {
   const queue = [...lessons];
@@ -209,6 +303,7 @@ async function checkCatalog(browser, catalog) {
   const browser = await chromium.launch();
   try {
     for (const width of [320, 1366]) {
+      await labs(browser, width);
       const catalog = await navigation(browser, width);
       if (width === 1366 && process.argv.includes('--catalog')) await checkCatalog(browser, catalog);
     }

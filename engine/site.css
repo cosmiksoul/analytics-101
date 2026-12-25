@@ -35,6 +35,16 @@ body:has(.home) .top-in, body:has(.guide) .top-in { max-width: 1080px; margin: a
 .home > section:not(.program,.hero) { margin-top: 72px; }
 .home .sec-h { font: 650 26px/1.2 var(--ui); letter-spacing: -.015em; margin: 8px 0 20px; }
 .home .sec-p { font: 400 17px/1.6 var(--read); color: var(--ink-2); margin: -8px 0 24px; }
+.program .lab-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 23px; margin: -4px 0 14px; }
+.program .lab-nav a { display: inline-flex; gap: 6px; align-items: center; min-height: 40px; font-size: 15px; font-weight: 500; text-decoration: none; }
+.program .lab-nav a:hover { text-decoration: underline; }
+.program .lab-nav svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+@media (max-width: 540px) {
+  .program .lab-nav { justify-content: space-between; gap: 0 8px; }
+  .program .lab-nav a { font-size: 13px; gap: 4px; }
+}
+@media (max-width: 374px) { .program .lab-nav svg { display: none; } }
+
 .program-heading, .search-info, .filter-status, .guide-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .program-heading { padding-bottom: 16px; }
 .program-heading h2 { font: 650 29px/1.2 var(--ui); margin: 0; letter-spacing: -.025em; }

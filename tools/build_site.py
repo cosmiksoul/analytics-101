@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from build import FAVICON, FAVICON_TAG, FONTS, SHARE_IMAGE, esc, share_meta, module_links  # noqa: E402
 
+from tools.course_labs import build_labs, lab_catalog, lab_nav  # noqa: E402
 from tools.module_guides import collect, guide_body, search_input  # noqa: E402
 
 from tools.learning import shortcuts, study_pages, stage_counts  # noqa: E402
@@ -117,6 +118,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         data['optional'] = [p['id'] for p in pages if p.get('optional')]
         js = (ROOT / 'engine' / 'route.js').read_text(encoding='utf-8') + '\n' + js
         if cls == 'home':
+            data['labs'] = lab_catalog()
             data['studyStages'] = stage_counts()
             data['catalog'] = progress_catalog(pages)
             js += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
@@ -361,6 +363,7 @@ def program(vocabulary):
     </div>
   </div>
   {route_switch([p for b in COURSE['blocks'] for p in ready_pages(b)])}
+  {lab_nav()}
   <div class="search-info" id="searchInfo" hidden><span role="status" id="foundLessons"></span>
     <button type="button" id="clearProgram">Сбросить</button>
   </div>
@@ -556,6 +559,8 @@ def main():
     missing = [f for f in files if not (DIST / 'standalone' / f'{f}.html').exists()]
     if missing:
         raise SystemExit(f'Нет собранных страниц ({len(missing)}): {", ".join(missing[:5])}… — сначала python3 build.py --all')
+    lab_head = FAVICON_TAG + FONTS + '<style>' + (ROOT / 'engine/base.css').read_text(encoding='utf8') + '</style>'
+    labs = build_labs(COURSE, lab_head, share_meta)
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
@@ -563,6 +568,10 @@ def main():
         (SITE / name).write_text(text, encoding='utf-8')
         (DIST / 'standalone' / name).write_text(text, encoding='utf-8')
     (SITE / '.nojekyll').write_text('', encoding='utf-8')
+    for folder in (SITE, DIST / 'standalone'):
+        for name, text in labs.items():
+            (folder / name).write_text(text, encoding='utf-8')
+    print('Практикум и карта знаний: ' + ', '.join(labs))
     for image in (FAVICON, SHARE_IMAGE):
         shutil.copyfile(image, SITE / image.name)
     for f in files:
