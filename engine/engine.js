@@ -136,7 +136,8 @@
       const target = headings.findIndex(h => h.id === hash);
       if (target > i && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) i = target;
       if (secs[i] !== curSec) setCur(secs[i]);
-      // Ссылка из справочника открывает определение, сохраняя исходное место чтения.
+      // Справочные переходы сохраняют исходное место чтения.
+      if (params.get('from') === 'context' || hash === 'context') return;
       if (params.get('from') === 'review' || (/^(term-|src-)/.test(hash) && store.get(LAST_KEY, null))) return;
       const section = scrollY > 24 ? headings[i].id : '';
       if (lastSection === section) return;
@@ -233,6 +234,11 @@
   }
   function pageMd(withCode) {
     const L = [`# ${H1}`, '', `Аналитика 101 · ${P.where}.`, '', clean(txt(document.querySelector('.lead')))];
+    const context = document.getElementById('context');
+    if (context) {
+      L.push('', '## Контекст задачи');
+      context.querySelectorAll('p').forEach(el => L.push('', clean(txt(el))));
+    }
     if (scene) { L.push('', '## Анимация по шагам'); scene.steps.forEach((s, i) => L.push('', `${i + 1}. **${s.title}.** ${s.text.replace(/\n/g, ' ')}`)); }
     secs.filter(s => s.querySelector('h2 .sn') && !['check', 'glossary', 'materials'].includes(s.dataset.sec)).forEach(s => {
       L.push('', `## ${clean(txt(s.querySelector('h2')))}`, '', secText(s).split('\n').slice(1).join('\n\n'));

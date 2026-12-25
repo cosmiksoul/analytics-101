@@ -32,11 +32,12 @@ class LessonLinks:
         for pid in self.links:
             visit(pid, [])
 
-    def link(self, pid):
+    def link(self, pid, *, consult=False):
         p = self.pages[pid]
         module = pid.split('-')[0].upper()
         badge = ' · на выбор' if p.get('optional') else ''
-        return (f'<a href="{escape(p["file"])}.html"><span>{module} {p["num"]}{badge}</span>'
+        suffix = '?from=context' if consult else ''
+        return (f'<a href="{escape(p["file"])}.html{suffix}"><span>{module} {p["num"]}{badge}</span>'
                 f'{escape(p["title"])}</a>')
 
     def place(self, pid, article):
@@ -46,7 +47,7 @@ class LessonLinks:
         if before:
             guide = ('<details class="read-links prepare"><summary>Что пригодится перед чтением'
                      f'<small>{len(before)}</small></summary><div>'
-                     + ''.join(map(self.link, before)) + '</div></details>')
+                     + ''.join(self.link(target, consult=True) for target in before) + '</div></details>')
             article = article.replace('<section data-sec="idea"', guide + '\n<section data-sec="idea"', 1)
         more = ('<aside class="read-links apply"><b>Где это пригодится</b><div>'
                 + ''.join(map(self.link, after)) + '</div></aside>')

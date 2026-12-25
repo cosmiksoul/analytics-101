@@ -27,7 +27,8 @@ async function graph() {
     for(const [key,kind] of [['before','prepare'],['after','apply']]){
       const wanted=links[p.id][key], block=source.split('class="read-links '+kind+'"')[1]?.split('</div>')[0]||'';
       const found=[...block.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
-      assert.deepEqual(found,wanted.map(file),p.id);
+      const suffix=key==='before'?'?from=context':'';
+      assert.deepEqual(found,wanted.map(id=>file(id)+suffix),p.id);
       total+=found.length;
       cross+=wanted.filter(x=>x.split('-')[0]!==p.id.split('-')[0]).length;
     }
