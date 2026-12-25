@@ -6,7 +6,7 @@
 .scene .sc-leg span { white-space: nowrap; }
 
 /* ===== Текст статьи ===== */
-@media (max-width: 640px) { .formula .f { white-space: normal; } }
+
 .d52-t td, .d52-t th { font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .d52-t thead { display: none; }

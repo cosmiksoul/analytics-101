@@ -6,9 +6,11 @@
 .sc-foot .sc-leg i.sq { border-radius: 3px; }
 
 /* Код: одна колонка вывода */
-.out.one { grid-template-columns: 1fr; }
+.out.one { grid-template-columns: minmax(0, 1fr); }
 .out .olbl { display: block; padding: 8px 16px 0; font: 500 10.5px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.out pre { min-height: 0; }
+/* Подсказка появляется только у таблиц, которые шире колонки. */
+.out.wide-table .olbl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.out.wide-table .olbl::after { content: '↔ Прокрутка по горизонтали'; margin-left: auto; font: 500 12px/1.4 var(--ui); color: var(--muted); letter-spacing: normal; text-transform: none; }
 pre.code .dec { color: var(--c5); }
 .code-note { padding: 9px 16px; border-top: 1px solid var(--line); font: 12.5px/1.45 var(--ui); color: var(--muted); }
 
@@ -23,12 +25,10 @@ pre.code .dec { color: var(--c5); }
 .kbd { font: 500 11.5px/1 var(--mono); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; padding: 2px 5px; background: var(--surface); }
 
 /* Код в строке текста */
-.article p code, .article li code, .callout code, .tbl code { font: 500 .84em/1 var(--mono); background: var(--sunk); border-radius: 4px; padding: 2px 5px; white-space: nowrap; }
+.article p code, .article li code, .callout code, .tbl code { font: 500 .84em/1 var(--mono); background: var(--sunk); border-radius: 4px; padding: 2px 5px; white-space: normal; overflow-wrap: anywhere; }
 
 /* Моноширинный шрифт без лигатур: == и -> остаются двумя знаками */
 pre, code, .mono, .ow-code, .nb-code, .out pre, pre.code { font-variant-ligatures: none !important; }
-/* На узком экране код в строке переносится, а не распирает колонку */
-@media (max-width: 640px) { .article p code, .article li code, .callout code, .tbl code { white-space: normal; overflow-wrap: anywhere; } }
 /* соседние сноски не сливаются в одно число; моноширинный текст сцен и интерактивов без лигатур */
 .ref-sep { font: 500 12px/1 var(--mono); vertical-align: super; color: var(--muted); margin: 0 1px; }
 .scene *, .block * { font-variant-ligatures: none !important; }
@@ -213,7 +213,8 @@ a.mi { color: var(--ink); text-decoration: none; }
   .pill { border: 1px solid var(--line); background: none; }
   .block, .check, .callout, .formula, .tbl, .gloss div { break-inside: avoid; box-shadow: none !important; }
   .block { border: 1px solid var(--line); }
-  pre.code, .out pre { max-height: none !important; overflow: visible !important; white-space: pre-wrap; word-break: break-word; font-size: 9pt; background: var(--sunk) !important; }
+  .out.wide-table .olbl::after { content: none; }
+  pre.code, .out pre, .out pre.aligned { max-height: none !important; overflow: visible !important; white-space: pre-wrap; word-break: break-word; font-size: 9pt; background: var(--sunk) !important; }
   .out { grid-template-columns: 1fr; }
   .choice { background: none; border: 1px solid var(--line); }
   .choice.right, .choice.wrong, .choice.missed { background: none; border-color: var(--line); }

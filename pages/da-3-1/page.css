@@ -1,7 +1,7 @@
 /* ===== Сцена: запрос перестраивается в порядок выполнения, таблица сжимается ===== */
 .qo { position: relative; width: 100%; height: 100%; align-self: stretch; }
 .qo-cv { position: absolute; left: 0; top: 0; pointer-events: none; }
-.qo-w { position: absolute; left: 0; top: 0; transform-origin: 0 0; font-variant-ligatures: none; }
+.qo-w { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .qo-w * { font-variant-ligatures: none !important; }
 .qo-w > div { position: absolute; left: 0; top: 0; box-sizing: border-box; visibility: hidden; opacity: 0; }
 .qo-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }

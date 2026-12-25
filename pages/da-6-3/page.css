@@ -16,7 +16,7 @@
 .pv-t td, .pv-t th { font-variant-numeric: tabular-nums; }
 .pv-t td:first-child { white-space: normal; min-width: 150px; }
 @media (max-width: 640px) {
-  .formula .f { white-space: normal; }
+
   .pv-t table { font-size: 13.5px; }
   .pv-t td:first-child { min-width: 0; }
 }

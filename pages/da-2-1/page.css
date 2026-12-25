@@ -1,5 +1,5 @@
 /* ===== Сцена: таблица → столбцы с общим индексом → loc, iloc, маска ===== */
-.dfs { --rh: 26px; --hh: 40px; --gap: 0px; width: 100%; max-width: 640px; display: grid; gap: 12px; align-content: center; font-variant-ligatures: none; }
+.dfs { --rh: 26px; --hh: 40px; --gap: 0px; width: 100%; max-width: 640px; display: grid; gap: 12px; align-content: center; }
 .dfs .str { color: #9fd3a6; } .dfs .num { color: #6fa2ea; } .dfs .kw { color: #f0a247; } .dfs .com { color: var(--s-mut); }
 .scene .dfs-lane { display: flex; align-items: center; gap: 10px; min-height: 38px; border: 1px dashed #2a3550; border-radius: 10px; padding: 6px 12px; min-width: 0; }
 .scene .dfs-lane .lb { font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--s-mut); flex: none; }
@@ -80,8 +80,6 @@
 .scene .hb b { font-size: 18px; }
 @container (max-width: 560px) { .scene .hb b { font-size: 15px; } }
 
-/* Код без лигатур; узкий экран: код в строке переносится, таблицы сжимаются */
-.article code, .article pre, .ix-t, .ix-in, .ix-chip, .ix-res, .dfs { font-variant-ligatures: none; }
 @media (max-width: 640px) {
   .tbl table { font-size: 13px; }
   .tbl th { font-size: 9.5px; letter-spacing: .03em; padding-right: 8px; }

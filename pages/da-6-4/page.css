@@ -82,7 +82,7 @@
 /* ===== Таблица предположений ===== */
 .wt-t td:first-child { white-space: normal; min-width: 130px; }
 @media (max-width: 640px) {
-  .formula .f { white-space: normal; }
+
   .wt-t table { font-size: 13.5px; }
 }
 

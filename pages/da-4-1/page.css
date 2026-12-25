@@ -94,8 +94,6 @@
   .tc-ro .big { font-size: 18px; }
 }
 
-/* Вывод кода: широкие матрицы прокручиваются, а не переносятся */
-.article [data-code] .out pre { white-space: pre; overflow-x: auto; max-height: 560px; }
 .tc-tw { padding: 0 16px 14px; display: grid; gap: 8px; }
 @media (max-width: 640px) { .tc-tw { padding: 0 12px 12px; } }
 .v41-t th { white-space: normal; vertical-align: bottom; }

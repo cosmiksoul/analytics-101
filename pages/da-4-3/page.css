@@ -4,9 +4,6 @@
 /* на телефоне сцене нужно место под карту и выноски */
 @container (max-width: 560px) { .sc-stage { height: 450px; } }
 
-/* ===== Формулы: на узком экране длинная формула переносится, а не прокручивается ===== */
-@media (max-width: 640px) { .formula .f { white-space: normal; } }
-
 /* ===== Интерактив «Спуск по холму» ===== */
 .dh-do { padding: 10px 16px 0; margin: 0 !important; }
 .dh-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 16px 12px; }

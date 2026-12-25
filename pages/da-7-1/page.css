@@ -154,5 +154,4 @@
 .fp-hm figcaption { font: 600 14px/1.4 var(--ui); color: var(--ink); margin-bottom: 8px; }
 .fp-hm svg { display: block; max-width: 100%; height: auto; font-family: var(--ui); }
 
-/* выводы кода — таблицы pandas: на телефоне не переносим, а прокручиваем */
 @media (max-width: 640px) { .block[data-code] .out pre { white-space: pre; overflow-x: auto; } }

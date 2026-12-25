@@ -140,6 +140,3 @@
 .mt-ch svg text { font: 11px var(--mono); fill: var(--muted); }
 .mt-ch svg g text { font-size: 11.5px; }
 .mt-ch svg line.g { stroke: var(--line); stroke-width: 1; }
-
-/* Движок задаёт .out pre и pre.code шорткатом font, и он возвращает лигатуры: -> и == рисуются стрелкой и знаком. Отключаем снова. */
-.article .out pre, .article pre.code, .jn-call { font-variant-ligatures: none; }

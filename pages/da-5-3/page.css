@@ -15,7 +15,7 @@
 /* ===== Таблицы и формулы статьи ===== */
 .lc-t td, .lc-t th { font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
-  .formula .f { white-space: normal; }
+
   .lc-t td:first-child { white-space: normal; }
   .lc-t table { font-size: 13.5px; }
 }

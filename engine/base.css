@@ -139,8 +139,8 @@ h3 { font: 600 16px/1.35 var(--ui); margin: 0 0 6px; }
 .term { border-bottom: 1px dotted currentColor; cursor: help; }
 .ref { font: 500 12px/1 var(--mono); text-decoration: none; vertical-align: super; margin-left: 1px; }
 .tip { position: fixed; z-index: 70; max-width: 300px; background: var(--ink); color: var(--paper); font: 13.5px/1.45 var(--ui); padding: 9px 12px; border-radius: 8px; box-shadow: var(--shadow); pointer-events: none; }
-.formula { font: 400 19px/1.4 var(--read); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; overflow-x: auto; text-align: center; }
-.formula .f { white-space: nowrap; font-style: italic; }
+.formula { font: 400 19px/1.4 var(--read); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; overflow-wrap: anywhere; text-align: center; }
+.formula .f { font-style: italic; white-space: normal; text-wrap: balance; overflow-wrap: anywhere; }
 .formula .f b { font-style: normal; font-weight: 400; }
 .formula small { display: block; margin-top: 10px; font: 13.5px/1.5 var(--ui); color: var(--ink-2); text-align: left; white-space: normal; }
 .callout { display: grid; grid-template-columns: 4px minmax(0, 1fr); gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 14px 0; margin-bottom: 20px; }
@@ -220,7 +220,7 @@ select.sel { border: 1px solid var(--line-2); border-radius: 9px; padding: 6px 9
 .charts > div + div { border-left: 1px solid var(--line); }
 .charts .cap { font: 600 14px/1.35 var(--ui); margin: 0 0 2px; }
 .charts .sub { font: 12.5px/1.4 var(--ui); color: var(--muted); margin: 0 0 6px; }
-svg text { font-family: var(--mono); }
+:where(svg:not([font-family])) { font-family: var(--ui); font-variant-numeric: tabular-nums; }
 .kpt { cursor: pointer; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--line); }
 .tabs button { border: 1px solid var(--line-2); background: var(--paper); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
@@ -248,7 +248,9 @@ svg text { font-family: var(--mono); }
 .editor:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
 pre.code { margin: 0; padding: 14px 16px; background: var(--sunk); font: 13.5px/1.6 var(--mono); overflow-x: auto; }
 .out { display: grid; grid-template-columns: minmax(0, 1fr) 260px; border-top: 1px solid var(--line); }
-.out pre { margin: 0; padding: 12px 16px; font: 13px/1.55 var(--mono); white-space: pre-wrap; color: var(--ink-2); min-height: 120px; max-height: 320px; overflow: auto; }
+.out pre { margin: 0; padding: 12px 16px; font: 13px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); min-width: 0; overflow-x: auto; }
+.out pre.aligned { white-space: pre; overflow-wrap: normal; }
+.out pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 .out pre.err { color: var(--bad); }
 .out .plot { border-left: 1px solid var(--line); padding: 10px; }
 .out .plot canvas { width: 100%; display: block; border-radius: 8px; background: var(--paper); }

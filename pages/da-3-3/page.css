@@ -70,10 +70,6 @@
 .da33-tbl td:first-child { white-space: normal; min-width: 92px; }
 @media (max-width: 640px) { .da33-f .f { white-space: normal; } }
 
-/* вывод psql — таблица: не переносим строки, а прокручиваем; вывод Python переносим */
-.article .out pre { white-space: pre; overflow-x: auto; }
-.article [data-code="dialects"] .out pre { white-space: pre-wrap; }
-
 /* ===== Интерактив «Среднее от средних» ===== */
 .am-do { padding: 10px 16px 0; margin: 0 !important; }
 .am-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 16px 12px; border-bottom: 1px solid var(--line); }

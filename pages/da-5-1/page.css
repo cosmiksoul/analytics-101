@@ -18,7 +18,7 @@
 }
 
 /* ===== Формулы и таблица статьи ===== */
-@media (max-width: 640px) { .formula .f { white-space: normal; } }
+
 .d51-t td, .d51-t th { font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .d51-t table { font-size: 13.5px; } .d51-t th { font-size: 10px; } .d51-t td:first-child { white-space: normal; } }
 
@@ -66,6 +66,3 @@
   .cc-rg input { width: 140px; }
   .cc-mv .btn.small, .cc-pre .btn.small { padding: 6px 9px; }
 }
-
-/* Вывод кода: таблицы pandas прокручиваются, а не переносятся */
-.article [data-code] .out pre { white-space: pre; overflow-x: auto; max-height: 560px; }

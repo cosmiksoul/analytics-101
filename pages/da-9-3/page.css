@@ -41,7 +41,7 @@
 .rc-tbl table { font-size: 14px; }
 .rc-tbl th, .rc-tbl td { text-align: center; padding-left: 4px; padding-right: 4px; }
 .rc-tbl th:first-child, .rc-tbl td:first-child { text-align: left; }
-.article [data-code] .out pre { white-space: pre; overflow-x: auto; max-height: 640px; }
+
 .rc-fig { margin: 4px auto 26px; }
 .rc-fsc { overflow-x: auto; }
 .rc-fig img { display: block; width: 100%; max-width: 700px; height: auto; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px; }

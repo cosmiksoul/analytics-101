@@ -81,12 +81,9 @@
 .fn-fig { margin: 6px auto 22px; }
 .fn-svg { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; max-width: 760px; margin: 0 auto; }
 .fn-svg svg { display: block; width: 100%; height: auto; }
-.fn-svg svg text { font-family: var(--ui); }
+
 .fn-fig figcaption { font: 12.5px/1.4 var(--ui); color: var(--muted); text-align: center; margin-top: 6px; }
 @media (max-width: 640px) {
   .fn-svg { padding: 6px; }
   .tbl.fn-num td:first-child { white-space: normal; }
 }
-
-/* ---------- вывод psql и pandas: широкие таблицы прокручиваются, а не переносятся ---------- */
-.block[data-code] .out pre { white-space: pre; overflow-x: auto; }

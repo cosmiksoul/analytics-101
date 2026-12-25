@@ -79,11 +79,9 @@
 /* на узком экране сцене нужно чуть больше высоты: четыре коробки и бейджи итога */
 @container (max-width: 560px) { .scene .sc-stage { height: 468px; } }
 
-/* Код без лигатур: == и -> должны выглядеть так, как их набирают */
-.article code, .article pre, .rc-pre, .tcs { font-variant-ligatures: none; }
 /* Узкий экран: длинный код в строке переносится, таблицы сжимаются, а не уезжают вбок */
 @media (max-width: 640px) {
-  .article p code, .article li code, .callout code, .tbl code { white-space: normal; overflow-wrap: anywhere; }
+
   .tbl table { font-size: 13px; }
   .tbl th { font-size: 9.5px; letter-spacing: .03em; padding-right: 8px; }
   .tbl td { padding-right: 8px; }

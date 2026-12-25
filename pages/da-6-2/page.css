@@ -15,7 +15,7 @@
 /* ===== Таблица и формулы статьи ===== */
 .d62-t td, .d62-t th { font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
-  .formula .f { white-space: normal; }
+
   .d62-t td:first-child { white-space: normal; }
 }
 

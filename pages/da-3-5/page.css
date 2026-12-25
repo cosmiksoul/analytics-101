@@ -114,6 +114,3 @@
 }
 /* на телефоне столбец channel прячем: при PARTITION BY канал виден в заголовке секции */
 @media (max-width: 640px) { .ow-t th:nth-child(3), .ow-t td:nth-child(3) { display: none; } .ow-t tr.ow-ph td { display: table-cell; } }
-
-/* Вывод psql: таблицы не переносятся, а прокручиваются; два запроса подряд видны целиком */
-.article [data-code] .out pre { white-space: pre; overflow-x: auto; max-height: 700px; }

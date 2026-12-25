@@ -47,8 +47,6 @@
 .ca-card.ca-right .ca-verd b { color: var(--good); }
 .ca-card.ca-wrong .ca-verd b { color: var(--bad); }
 :root { --ca-grey: color-mix(in srgb, var(--muted) 55%, var(--surface)); }
-/* base.css ставит svg text моноширинным; графики страницы — обычным шрифтом, как в отчёте */
-.scene .ca-sc-in svg text, .ca-plot svg text, .ca-card svg text, .ca-svg svg text { font-family: var(--ui); }
 
 /* Вывод кода — рисунок под блоком */
 .ca-fig { margin: 6px auto 22px; }

@@ -43,7 +43,7 @@ html[data-theme=light] .scene .ue-call { background: var(--s-panel); box-shadow:
   .ue-tbl td, .ue-tbl th { padding-right: 6px; }
   .ue-tbl th { font-size: 10px; letter-spacing: 0; }
   .ue-tbl td:first-child { white-space: normal; }
-  .formula .f { white-space: normal; }
+
 }
 
 /* ===== Интерактив «Собери юнит» ===== */
@@ -100,6 +100,3 @@ html[data-theme=light] .scene .ue-call { background: var(--s-panel); box-shadow:
   .ue-row b { font-size: 13px; }
   .ue-flow text.ue-tb { font-size: 13px; }
 }
-
-/* вывод psql и pandas: широкие таблицы прокручиваются, а не переносятся */
-.block .out pre { white-space: pre; overflow-x: auto; max-height: none; }

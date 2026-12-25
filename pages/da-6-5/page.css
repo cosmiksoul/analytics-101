@@ -19,7 +19,7 @@
 .cc-lad td:first-child, .cc-map td:first-child { font-weight: 600; }
 .cc-map td:last-child { white-space: nowrap; }
 @media (max-width: 640px) {
-  .formula .f { white-space: normal; }
+
   .cc-lad td:first-child, .cc-map td:first-child { white-space: normal; }
   .cc-lad table, .cc-map table { font-size: 13px; }
   .cc-lad, .cc-map { overflow-x: auto; }

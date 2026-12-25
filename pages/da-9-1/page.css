@@ -61,10 +61,6 @@
 .da91-rules td { font-size: 14px; }
 .da91-rules td:first-child { min-width: 150px; }
 @media (max-width: 640px) { .da91-rules td:first-child { min-width: 120px; } }
-.article .formula .f { white-space: normal; }
-
-/* вывод psql и pandas — широкие таблицы: без переноса, с прокруткой */
-.block[data-code] .out pre { white-space: pre; overflow-x: auto; max-height: 600px; }
 
 /* ===== Интерактив «Собери сессии» ===== */
 .ss-do { padding: 10px 16px 0; margin: 0 !important; }

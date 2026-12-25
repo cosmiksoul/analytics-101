@@ -40,7 +40,7 @@
 .lt-tbl.lt-left td:first-child { white-space: normal; }
 .article .lt-tcap { font: 13px/1.45 var(--ui); color: var(--muted); margin-top: -12px; }
 @media (max-width: 640px) { .lt-tbl table { font-size: 13px; } .lt-tbl td:first-child { white-space: normal; } }
-.article [data-code] .out pre { white-space: pre; overflow-x: auto; max-height: 640px; }
+
 .lt-fig { margin: 4px auto 26px; }
 .lt-fsc { overflow-x: auto; }
 .lt-fig img { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px; }

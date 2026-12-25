@@ -176,8 +176,5 @@
   .tv-v { font-size: 12px; padding: 3px 5px; }
 }
 
-/* Моноширинный текст сцены и интерактива без лигатур: >= и <> остаются двумя знаками */
-.scene .cq-el, .tv-vars button, .tv-r, .tv-p code, .tv-v, .tv-grid { font-variant-ligatures: none; }
-
 /* Длинное условие с подзапросом должно помещаться в колонку статьи. */
 .article p code.sql-condition { white-space: normal; overflow-wrap: anywhere; }

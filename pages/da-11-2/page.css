@@ -59,6 +59,6 @@
 /* ---------- Таблицы и код ---------- */
 .dz-tbl table { font-size: 14px; }
 .dz-tbl td:first-child { white-space: normal; }
-.article [data-code] .out pre { white-space: pre; overflow-x: auto; max-height: 520px; }
+
 .article [data-code="doc"] pre.code { white-space: pre; overflow-x: auto; }
 @media (max-width: 640px) { .dz-tbl table { font-size: 13px; } }

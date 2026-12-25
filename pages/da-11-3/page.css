@@ -47,5 +47,5 @@
 .an-rep dd { margin: 0; font: 14px/1.5 var(--ui); color: var(--ink-2); padding: 8px 0; border-top: 1px solid var(--line); }
 .an-rep dd b { color: var(--ink); }
 @media (max-width: 640px) { .an-rep { padding: 12px 14px 6px; } .an-rep dl { grid-template-columns: 1fr; } .an-rep dt { padding-bottom: 0; } .an-rep dd { border-top: 0; padding-top: 2px; } }
-.article [data-code] .out pre { white-space: pre; overflow-x: auto; max-height: 640px; }
+
 .su-nw { white-space: nowrap; }

@@ -27,7 +27,7 @@
 @media (max-width: 640px) {
   .rv-types td:first-child, .rv-hyp td:first-child { white-space: normal; }
   .rv-types table { font-size: 13px; }
-  .block[data-code] .out pre { white-space: pre; overflow-x: auto; }
+
 }
 @media (max-width: 560px) {
   .rv-hyp table, .rv-hyp tbody, .rv-hyp tr, .rv-hyp td { display: block; width: 100%; }

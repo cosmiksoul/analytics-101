@@ -57,7 +57,7 @@
 .vs-svg { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; }
 #vs-lsvg { cursor: crosshair; }
 .vs-svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.vs-svg text { font-family: var(--ui); }
+
 .vs-bg { fill: var(--sunk); }
 .vs-grid { stroke: var(--surface); stroke-width: 1; }
 .vs-tk { font-size: 10.5px; fill: var(--muted); }

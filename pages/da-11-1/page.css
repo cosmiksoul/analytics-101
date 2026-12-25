@@ -1,7 +1,7 @@
 /* ===== Сцена: релиз под слоями помех ===== */
 .scene .xp-sc { position: relative; width: 100%; height: 100%; }
 .scene .xp-sc-in svg { display: block; overflow: visible; }
-.scene .xp-sc-in svg text { font-family: var(--ui); }
+
 .scene .xp-sc-in svg text.xp-halo { paint-order: stroke; stroke: #0b0f19; stroke-width: 4px; stroke-linejoin: round; }
 .scene .xp-sc-calls { position: absolute; inset: 0; pointer-events: none; }
 .scene .xp-call { position: absolute; background: #141b2b; border: 1px solid var(--s-acc); color: var(--s-ink); font: 500 12.5px/1.35 var(--ui); padding: 6px 10px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); text-align: center; animation: xpIn .35s ease; }
@@ -31,7 +31,7 @@
   .xp-tbl td, .xp-tbl th { padding-right: 8px; }
   .xp-tbl td:first-child { min-width: 96px; }
   .xp-bal td:not(:first-child) { width: 64px; }
-  .formula .f { white-space: normal; }
+
 }
 
 /* ===== Рисунок под кодом ===== */
@@ -56,7 +56,7 @@
 .article .block p.xp-cap { font: 600 13px/1.3 var(--ui); color: var(--ink); padding: 10px 16px 2px; margin: 0; }
 .xp-ch { padding: 4px 0 0 6px; }
 .xp-ch svg { display: block; width: 100%; height: auto; overflow: visible; }
-.xp-ch svg text { font-family: var(--ui); font-size: 10.5px; }
+.xp-ch svg text { font-size: 10.5px; }
 .xp-ch .xp-grid { stroke: var(--line); stroke-width: 1; }
 .xp-ch .xp-tx { fill: var(--muted); }
 .xp-ch .xp-band { fill: var(--bad-soft); }
@@ -102,6 +102,3 @@
   .xp-meter { padding: 10px 12px 0; }
   .xp-tl { font-size: 11.5px; }
 }
-
-/* вывод psql и pandas: широкие таблицы прокручиваются, а не переносятся */
-.block .out pre { white-space: pre; overflow-x: auto; max-height: none; }

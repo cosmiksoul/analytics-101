@@ -58,7 +58,7 @@
 .d72-t td, .d72-t th { font-variant-numeric: tabular-nums; }
 .d72-t td:first-child { white-space: normal; min-width: 8em; }
 @media (max-width: 640px) {
-  .formula .f { white-space: normal; }
+
   .d72-t table { font-size: 13.5px; }
   .d72-t td:first-child { min-width: 6.5em; }
 }
@@ -137,6 +137,3 @@
   .bw-ctl { gap: 10px 12px; padding: 10px 12px 12px; }
   .bw-grp .btn.small { padding: 5px 8px; font-size: 12px; }
 }
-
-/* ===== Вывод кода: таблицы не переносятся, а прокручиваются ===== */
-.block[data-code] .out pre { white-space: pre; overflow-x: auto; }

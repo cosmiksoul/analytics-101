@@ -73,7 +73,10 @@
     label.hidden = !pre.classList.contains('wrapped') && pre.scrollWidth <= pre.clientWidth;
   }
   const codeSizes = window.ResizeObserver && new ResizeObserver(entries => {
-    for (const {target} of entries) showWrap(target);
+    for (const {target} of entries) {
+      if (target.classList.contains('aligned')) markTable(target);
+      else showWrap(target);
+    }
   });
   function bindWrap(box) {
     const pre = box.querySelector('pre.code');
@@ -85,6 +88,22 @@
     if (codeSizes) codeSizes.observe(pre);
     else input.parentElement.hidden = false;
   }
+  function markTable(pre) {
+    const wide = pre.scrollWidth > pre.clientWidth + 1;
+    pre.parentElement.classList.toggle('wide-table', wide);
+    if (wide) pre.tabIndex = 0;
+    else pre.removeAttribute('tabindex');
+  }
+  function bindOutput(pre, code) {
+    // psql, pandas и колонки с табуляцией теряют выравнивание при переносе.
+    const aligned = code.outFormat === 'table' || (!code.outFormat && /-{2,}\+-{2,}|\S(?: {2,}|\t)\S|\s\|\s/.test(code.out));
+    if (!aligned) return;
+    pre.classList.add('aligned');
+    pre.setAttribute('role','region');
+    pre.setAttribute('aria-label',(code.outLabel || 'Вывод') + ' · ' + code.title);
+    markTable(pre);
+    codeSizes?.observe(pre);
+  }
   function buildCode(box) {
     const k = box.dataset.code, C = P.code[k];
     if (!C) return;
@@ -93,7 +112,10 @@
 <pre class="code">${hl(C.code, C.lang)}</pre>${C.out != null ? `<div class="out one"><span class="olbl">${esc(C.outLabel || 'Вывод')}</span><pre>${esc(C.out)}</pre></div>` : ''}${C.note ? `<div class="code-note">${C.note}</div>` : ''}`;
     bindWrap(box);
     box.querySelector('[data-cc]').addEventListener('click', () => copy(C.code, 'Код скопирован'));
-    if (C.out != null) codeOut[k] = C.out;
+    if (C.out != null) {
+      bindOutput(box.querySelector('.out pre'), C);
+      codeOut[k] = C.out;
+    }
   }
 
   /* ---------- вопросы ---------- */
