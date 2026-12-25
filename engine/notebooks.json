@@ -52,5 +52,21 @@
  "bi-09": {"title": "Визуализация данных и BI 101 · 09 · Проектируем дашборд — практикум с ментором", "url": "https://notebook.google.com/notebook/18d83c38-44b6-4960-ace3-74d4da44dfcc"},
  "bi-10": {"title": "Визуализация данных и BI 101 · 10 · Можно ли доверять отчёту — практикум с ментором", "url": "https://notebook.google.com/notebook/c4e79f02-7d52-478c-92ff-046f902e7ee1"},
  "bi-11": {"title": "Визуализация данных и BI 101 · 11 · Жизнь отчёта после публикации — практикум с ментором", "url": "https://notebook.google.com/notebook/129ba26a-f847-4232-9306-86c34ff5d844"},
- "bi-12": {"title": "Визуализация данных и BI 101 · 12 · Итоговый проект. Утро управляющего — практикум с ментором", "url": "https://notebook.google.com/notebook/713ebae1-0dde-404e-8ba2-a01674d42ea2"}
+ "bi-12": {"title": "Визуализация данных и BI 101 · 12 · Итоговый проект. Утро управляющего — практикум с ментором", "url": "https://notebook.google.com/notebook/713ebae1-0dde-404e-8ba2-a01674d42ea2"},
+ "ai-01": {"title": "AI-инженерия 101 · 01 · Что помощник знает о заказе — практикум с ментором", "url": "https://notebook.google.com/notebook/c61d28be-5d9b-435d-8da8-f7e8dc07946c"},
+ "ai-02": {"title": "AI-инженерия 101 · 02 · От сообщения до проверенного ответа — практикум с ментором", "url": "https://notebook.google.com/notebook/ef883ef3-4062-4630-b27d-9aca5a0a6d21"},
+ "ai-03": {"title": "AI-инженерия 101 · 03 · Набор проверочных обращений — практикум с ментором", "url": "https://notebook.google.com/notebook/3b5399db-aae1-48b7-bf67-7fbcc7642a96"},
+ "ai-04": {"title": "AI-инженерия 101 · 04 · Как сравнивать версии помощника — практикум с ментором", "url": "https://notebook.google.com/notebook/04324c5c-773b-454e-b42d-7d202fcce089"},
+ "ai-05": {"title": "AI-инженерия 101 · 05 · Инструкции, примеры и память — практикум с ментором", "url": "https://notebook.google.com/notebook/71b75282-f0d8-4ff5-8860-dedf3bbb1a96"},
+ "ai-06": {"title": "AI-инженерия 101 · 06 · Поиск по документам — практикум с ментором", "url": "https://notebook.google.com/notebook/d1af302c-b222-4858-951f-176ecdf560a5"},
+ "ai-07": {"title": "AI-инженерия 101 · 07 · Ответ, который можно проверить — практикум с ментором", "url": "https://notebook.google.com/notebook/22cd081f-d337-4743-a663-20fd0574ba25"},
+ "ai-08": {"title": "AI-инженерия 101 · 08 · Когда покупатель присылает файл — практикум с ментором", "url": "https://notebook.google.com/notebook/572a084d-78f0-42af-8a56-dd8e88aa8532"},
+ "ai-09": {"title": "AI-инженерия 101 · 09 · Как помощник вызывает программу — практикум с ментором", "url": "https://notebook.google.com/notebook/fcfb74dd-be06-4a1d-963d-97c670227b9d"},
+ "ai-10": {"title": "AI-инженерия 101 · 10 · Последовательность действий и агенты — практикум с ментором", "url": "https://notebook.google.com/notebook/1107f584-3eb1-44eb-903d-78e998f9920b"},
+ "ai-11": {"title": "AI-инженерия 101 · 11 · Границы полномочий — практикум с ментором", "url": "https://notebook.google.com/notebook/1ff40e3d-2cdd-4841-9032-7dd521a257c5"},
+ "ai-12": {"title": "AI-инженерия 101 · 12 · Как выбрать модель — практикум с ментором", "url": "https://notebook.google.com/notebook/4bf928ef-cd38-4727-b260-a3ff354eb6fe"},
+ "ai-13": {"title": "AI-инженерия 101 · 13 · Скорость, нагрузка и стоимость — практикум с ментором", "url": "https://notebook.google.com/notebook/150bb2f0-2eab-4ca8-8e90-ccd5eec78ffc"},
+ "ai-14": {"title": "AI-инженерия 101 · 14 · Запуск и возврат к прежней версии — практикум с ментором", "url": "https://notebook.google.com/notebook/0317ac41-388a-4682-86a6-74d7de57aca7"},
+ "ai-15": {"title": "AI-инженерия 101 · 15 · Как наблюдать за помощником — практикум с ментором", "url": "https://notebook.google.com/notebook/9dc943bd-f45e-4c45-8229-7215b299edc7"},
+ "ai-16": {"title": "AI-инженерия 101 · 16 · Итоговый проект. Помощник службы доставки — практикум с ментором", "url": "https://notebook.google.com/notebook/21f75c37-2e66-47d9-bc83-c6b9e5beb539"}
 }
