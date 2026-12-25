@@ -46,7 +46,7 @@ function coverage() {
       assert.equal(target, files.get([mod?.toLowerCase() || id.split('-')[0],chapter,num].join('-')), id);
       total++;
     }
-    const md = fs.readFileSync(path.join(root, 'materials', file, file + '.md'), 'utf8');
+    const md = fs.readFileSync(path.join(root, 'materials', file, file + '.md'), 'utf8').replace(/\r\n/g, '\n');
     assert.ok(md.includes(['## Контекст задачи', ...sources.get(id)].join('\n\n')), file);
     assert.doesNotMatch(md, /file:\/\/\/|\.html\?from=context/, file);
   }
