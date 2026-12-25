@@ -169,6 +169,14 @@ async function coverage(browser) {
         links++;
       }
       if (continuation(lessons,new Set(ids),key).url!=='practice.html?path='+key) throw Error(key+' end');
+      const outside = Object.keys(lessons).find(id=>!ids.includes(id));
+      const saved = ids[Math.floor(ids.length/2)], section = lessons[saved].sections.at(-1);
+      localStorage.setItem('a101-path-positions',JSON.stringify({[key]:{id:saved,section}}));
+      localStorage.setItem('a101-last',JSON.stringify({id:outside}));
+      const resume = continuation(lessons,new Set(),key);
+      if (resume.url !== lessons[saved].file+'.html?path='+key+'#'+section ||
+          resume.back !== lessons[outside].file+'.html') throw Error(key+' detour');
+      localStorage.removeItem('a101-path-positions');
     }
     return {paths,links};
   });
@@ -196,6 +204,7 @@ async function coverage(browser) {
   });
   await go(page,'index.html');
   assert.equal(await href(page,'#resume'),file('da-9-1')+'?path=product');
+  assert.equal(await href(page,'#previousLesson'),file('da-3-1')+'#code');
   assert.equal(await href(page,'[data-lesson="da-3-1"]'),file('da-3-1'));
   assert.equal(await href(page,'[data-lesson="da-9-1"]'),file('da-9-1')+'?path=product');
   const missed = await page.evaluate(() => {

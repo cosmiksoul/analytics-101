@@ -53,7 +53,7 @@
     const section = continuing && sectionOK(cursor, anchor) ? anchor : '';
     const url = next ? href(next, section) : 'practice.html' + (key ? '?path=' + key : '');
     const back = previous && (!continuing || previous !== next)
-      ? href(previous, last.section, !useSaved && inPath(previous) ? key : oldKey) : '';
+      ? href(previous, last.section, !useSaved && inPath(previous) ? key : '') : '';
     function practiceHref(p) {
       const at = p === next && section ? '&at=' + p.id + '.' + section : '';
       return 'practice.html' + (inPath(p) ? '?path=' + key + at : '') + '#' + p.id;

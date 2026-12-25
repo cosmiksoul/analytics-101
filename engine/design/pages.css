@@ -63,6 +63,8 @@ body:has(dialog[open]){overflow:hidden}
 #pathTrack button i{background:var(--teal)}
 #pathOverview>.study-actions{order:2;gap:12px;margin:0}
 #pathOverview>.study-actions .btn{min-height:47px}
+#pathOverview>#previousLesson,#pathStatus:not(:empty){order:2;align-self:flex-start;margin-top:12px;line-height:1.5}
+#pathStatus{color:var(--sub);font-size:14px}
 #pathOverview>#pathNote{order:3;margin:14px 0 0;color:var(--sub);font-size:14px}
 #pathOverview>#pathTotals,#pathOverview>#pathProgress{order:0;margin-top:14px}
 #pathOverview>.planHeading{order:4;margin:32px 0 16px;font-size:23px;letter-spacing:-.03em}
