@@ -4,3 +4,12 @@ project_id = "analytics-101"
 # every private operation, including GET-equivalent reads, itself.
 [functions.course-sync]
 verify_jwt = false
+
+# Local email previews. Production uses the corresponding Auth templates in the dashboard.
+[auth.email.template.email_change]
+subject = "Подтвердите почту для курса «Аналитика 101»"
+content_path = "./supabase/templates/email_change.html"
+
+[auth.email.template.recovery]
+subject = "Код для восстановления доступа к курсу «Аналитика 101»"
+content_path = "./supabase/templates/recovery.html"
