@@ -200,5 +200,17 @@
   .join-sets{max-width:490px}
   .join-result{padding-block:22px 14px}
 }
+@media(min-width:981px) and (max-height:760px){
+  .join-example{padding-block:21px 28px}
+  .join-layout{row-gap:15px}
+  .join-lead p{font-size:16px;line-height:1.45;margin-top:8px}
+  .sampleLabel{margin-bottom:7px}
+  .join-toolbar{padding-block:9px}
+  .join-visual{padding-block:16px;gap:12px}
+  .join-sets{max-width:458px}
+  .join-head{margin-bottom:6px}
+  #joinTable{height:214px}
+  .join-answer{min-height:108px;padding-top:12px}
+}
 @media(prefers-reduced-motion:reduce){.join-board *{transition:none!important}}
 @media print{.join-play,.join-hint,.join-sign{display:none}}
