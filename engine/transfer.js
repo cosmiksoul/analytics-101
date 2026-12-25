@@ -3,7 +3,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const dialog = $('progress'), input = $('importProgress'), preview = $('importPreview');
-  const { storageKey, catalog } = window.A101;
+  const { storageKey, catalog, labs: labCatalog } = window.A101;
   const ids = Object.keys(catalog);
   const pages = new Map([...document.querySelectorAll('[data-lesson]')].map(a => {
     const id = a.dataset.lesson;
@@ -20,6 +20,15 @@
   const validSection = ({ id, section }) => typeof section === 'string'
     && Object.hasOwn(catalog[id].sections, section);
   const validList = x => Array.isArray(x) && x.every(id => pages.has(id));
+  const sqlKey = id => 'a101-sql-ok-' + id;
+  const caseKey = id => 'a101-case-' + id;
+  const validSteps = (id, n) => Object.hasOwn(labCatalog.cases, id)
+    && Number.isInteger(n) && n >= 0 && n <= labCatalog.cases[id];
+  function validLabs(data) {
+    if (data === undefined) return true;
+    return record(data) && Array.isArray(data.sql) && data.sql.every(id => labCatalog.sql.includes(id))
+      && record(data.cases) && Object.entries(data.cases).every(([id, n]) => validSteps(id, n));
+  }
   const stages = window.A101.studyStages;
   const isPath = id => typeof id === 'string' && Object.hasOwn(stages,id);
   function validStudy(data) {
@@ -35,7 +44,7 @@
       });
   }
   function valid(data) {
-    if (!record(data) || !validStudy(data.study) || data.format !== format || data.version !== version
+    if (!record(data) || !validStudy(data.study) || !validLabs(data.labs) || data.format !== format || data.version !== version
       || !validList(data.completed) || !validList(data.bookmarks) || !record(data.answers)) return false;
     if (data.last !== null && (!record(data.last) || !pages.has(data.last.id)
       || (data.last.path !== undefined && !isPath(data.last.path))
@@ -63,7 +72,12 @@
     const known = list => [...new Set(list.filter(id => pages.has(id)))];
     const study = { practice:known(get('a101-practice', [])), repeats:get('a101-repeats', {}),
       starts:get('a101-path-starts', {}), path:get('a101-path', '') };
-    return { format, version, completed: known(completed), bookmarks: known(bookmarks), answers, last, study };
+    const labs = { sql: labCatalog.sql.filter(id => localStorage.getItem(sqlKey(id)) === '1'), cases: {} };
+    for (const id of Object.keys(labCatalog.cases)) {
+      const n = Number(localStorage.getItem(caseKey(id)));
+      if (n > 0 && validSteps(id, n)) labs.cases[id] = n;
+    }
+    return { format, version, completed: known(completed), bookmarks: known(bookmarks), answers, last, study, labs };
   }
   function additions(local, incoming) {
     const extra = (list, saved) => [...new Set(list)].filter(id => !saved.includes(id));
@@ -93,11 +107,22 @@
         }
       }
     }
-    return { completed, bookmarks, answers, conflicts, study };
+    const labs = { sql: extra(incoming.labs?.sql ?? [], local.labs.sql), cases: {} };
+    for (const [id, n] of Object.entries(incoming.labs?.cases ?? {})) {
+      if (n > (local.labs.cases[id] ?? 0)) labs.cases[id] = n;
+    }
+    return { completed, bookmarks, answers, conflicts, study, labs };
+  }
+  function labStats({sql, cases}, previous = {}) {
+    // В предпросмотре считаем только новые шаги. В файл пишем полный результат.
+    const steps = Object.entries(cases).reduce((sum, [id, n]) => sum + n - (previous[id] ?? 0), 0);
+    return (sql.length ? ' · Задач SQL — ' + sql.length : '')
+      + (steps ? ' · Шагов в кейсах — ' + steps : '');
   }
   const count = data => Object.values(data.answers).reduce((n, row) => n + Object.keys(row).length, 0);
-  const stats = data => 'Уроков\u00a0—\u00a0' + data.completed.length + ' · Закладок\u00a0—\u00a0'
+  const stats = (data, local) => 'Уроков\u00a0—\u00a0' + data.completed.length + ' · Закладок\u00a0—\u00a0'
     + data.bookmarks.length + ' · Ответов\u00a0—\u00a0' + count(data)
+    + labStats(data.labs, local?.labs.cases)
     + (data.study.practice.length ? ' · Заданий — ' + data.study.practice.length : '')
     + (Object.keys(data.study.repeats).length ? ' · Повторений — ' + Object.keys(data.study.repeats).length : '')
     + (data.study.path || Object.keys(data.study.starts).length ? ' · Выбор маршрута' : '');
@@ -172,7 +197,7 @@
     let local;
     try { local = snapshot(); } catch (e) { readError(); return; }
     const delta = additions(local, data);
-    $('importStats').textContent = stats(delta) + (delta.conflicts
+    $('importStats').textContent = stats(delta, local) + (delta.conflicts
       ? '. Расхождений в ответах — ' + delta.conflicts + '. Сохраним ваши ответы.' : '');
     const last = data.last;
     $('lastOption').hidden = !last;
@@ -198,6 +223,8 @@
     }
     try {
       const delta = additions(snapshot(), incoming);
+      for (const id of delta.labs.sql) write(sqlKey(id), 1);
+      for (const [id, n] of Object.entries(delta.labs.cases)) write(caseKey(id), n);
       if (delta.completed.length) write(storageKey, [...get(storageKey, []), ...delta.completed]);
       if (delta.bookmarks.length) write('a101-marks', [...get('a101-marks', []), ...delta.bookmarks]);
       for (const [id, row] of Object.entries(delta.answers)) {

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from build import FAVICON, FAVICON_TAG, FONTS, SHARE_IMAGE, esc, share_meta, module_links  # noqa: E402
 
-from tools.course_labs import build_labs, lab_nav  # noqa: E402
+from tools.course_labs import build_labs, lab_catalog, lab_nav  # noqa: E402
 from tools.module_guides import collect, guide_body, search_input  # noqa: E402
 
 from tools.learning import shortcuts, study_pages, stage_counts  # noqa: E402
@@ -118,6 +118,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         data['optional'] = [p['id'] for p in pages if p.get('optional')]
         js = (ROOT / 'engine' / 'route.js').read_text(encoding='utf-8') + '\n' + js
         if cls == 'home':
+            data['labs'] = lab_catalog()
             data['studyStages'] = stage_counts()
             data['catalog'] = progress_catalog(pages)
             js += '\n' + (ROOT / 'engine' / 'transfer.js').read_text(encoding='utf-8')

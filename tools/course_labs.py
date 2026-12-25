@@ -23,6 +23,12 @@ def cases():
     return json.loads(contents('cases.json'))
 
 
+def lab_catalog():
+    """Проверяем файл прогресса по тем же заданиям, которые видит ученик."""
+    return {'sql': [t['id'] for t in TASKS],
+            'cases': {c['key']: len(c['steps']) for c in cases()}}
+
+
 def icon(kind):
     return f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{ICONS[kind]}"/></svg>'
 
