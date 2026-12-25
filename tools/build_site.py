@@ -167,7 +167,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
                 f'<main class="main" id="top">\n<article class="article">\n{main}\n</article>\n</main>\n</div>\n'
                 '<div class="scrim" id="scrim" hidden></div>\n')
     elif screen == 'home':
-        body = top + f'<main id="top">\n{main}\n</main>\n'
+        body = top + f'<main class="home" id="top">\n{main}\n</main>\n'
     else:
         body = top + f'<main class="wrap {cls}">\n{main}\n</main>\n' + design.FOOT
     social = share_meta(share_path, title, desc) if share_path is not None else ''

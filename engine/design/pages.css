@@ -8,12 +8,11 @@
 .chapterArt{width:218px;flex-shrink:0;margin-right:3%}
 [data-figure] svg{width:100%;height:auto;display:block}
 .ico:not(.book .ico){width:20px;height:20px;vertical-align:middle;flex-shrink:0}
-.endNav{padding-block:27px;border-top:1px solid var(--rule)}
-.endNav>div{flex-wrap:wrap;gap:12px 26px}
-.endNav a{color:var(--sub);font:500 15px/1.4 var(--ui);text-decoration:none}
+.endNav{padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule)}
+.endNav>div{flex-wrap:wrap;gap:0 24px}
+.endNav a{display:inline-flex;align-items:center;min-height:36px;color:var(--sub);font:500 14px/1.4 var(--ui);text-decoration:none}
 .endNav a:first-child{color:var(--ink);font-weight:680;letter-spacing:-.03em;margin-right:auto;font-size:18px}
 .endNav a:hover{color:var(--brand)}
-.wrap.study,.wrap.personal,main.lab-wrap,.wrap.guide{padding-bottom:68px}
 .wrap.study h2,.lab-page h2,.me-head h2,.guide h2{font:638 clamp(24px,2.4vw,32px)/1.17 var(--ui);letter-spacing:-.032em}
 .labSwitch{display:flex;align-items:center;gap:33px;border-bottom:1px solid var(--rule);margin:19px 0 32px}
 .labSwitch>a{display:flex;align-items:center;gap:9px;min-height:54px;color:var(--body);font-size:16px;letter-spacing:-.015em;font-weight:540;border-bottom:3px solid transparent;text-decoration:none}

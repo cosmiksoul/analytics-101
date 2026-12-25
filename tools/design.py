@@ -8,9 +8,9 @@ NAMES = {'da': 'Анализ данных', 'bi': 'Визуализация да
          'de': 'Инженерия данных', 'ml': 'Машинное обучение', 'ai': 'AI-инженерия'}
 NAV = ('<course-nav><a href="index.html">Аналитика 101</a> · '
        '<a href="course.html">Оглавление</a> · <a href="personal.html">Моё обучение</a></course-nav>\n')
-FOOT = ('<footer class="endNav"><div><a href="index.html">Аналитика 101</a>'
+FOOT = ('<nav class="endNav" aria-label="Навигация по курсу"><div><a href="index.html">Аналитика 101</a>'
         '<a href="index.html#program">Программа</a><a href="index.html#about">О курсе</a>'
-        '<a href="course.html">Оглавление</a></div></footer>')
+        '<a href="course.html">Оглавление</a></div></nav>')
 
 
 def short_name(block):

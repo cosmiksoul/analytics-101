@@ -26,6 +26,18 @@ async function test(page, width) {
   await page.route('https://**', route => route.abort());
   await page.goto(home);
   await layout(page, 'index');
+  const footer = await el('.home > .foot').evaluate(f => {
+    const centers = [...f.children].map(item => {
+      const range = document.createRange();
+      range.selectNodeContents(item);
+      const rect = range.getBoundingClientRect();
+      return rect.top + rect.height / 2;
+    });
+    return {space: f.parentElement.getBoundingClientRect().bottom - f.previousElementSibling.getBoundingClientRect().bottom,
+            spread: Math.max(...centers) - Math.min(...centers)};
+  });
+  assert.ok(footer.space <= (width >= 768 ? 110 : 135), 'лишняя высота футера ' + footer.space);
+  if (width >= 768) assert.ok(footer.spread <= 1, 'строка футера не выровнена ' + footer.spread);
   const start = await el('.subject').first().evaluate(s => s.offsetTop);
   assert.ok(start < 820);
   assert.equal(await el('[data-lesson]').count(), lessons.length);

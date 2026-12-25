@@ -6,7 +6,6 @@
 .lab-page [data-mod="ml"] { --line-color: #bd9cfb; }
 .lab-page [data-mod="ai"] { --line-color: #ed8fad; }
 .lab-wrap { width: min(100%, 1190px); margin-inline: auto; padding-inline: var(--space); }
-main.lab-wrap { padding-bottom: 90px; }
 .lab-head { background: var(--paper); border-bottom: 1px solid var(--line); }
 .lab-head .lab-wrap, .lab-nav, .lab-nav a, .lab-row, .map-tools, .map-key, .map-search { display: flex; align-items: center; }
 .lab-head .lab-wrap, .lab-row, .map-tools { justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; }

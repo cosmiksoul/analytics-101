@@ -1,12 +1,15 @@
-// После сборки site/. Обслуживаем сайт из файлов под тем же префиксом,
-// что на GitHub Pages. Внешние запросы, в том числе к службе входа, запрещены.
+// После сборки site/ — node tools/test_design.cjs. Для проверки Pages задайте
+// A101_TEST_URL с завершающим слешем. Разрешены только GET внутри каталога курса.
+// Формы открываем в изолированных профилях, запросы к службе входа запрещены.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const { chromium } = require('playwright');
 
 const site = path.resolve(__dirname, '../site');
-const base = new URL('http://127.0.0.1:8080/analytics-101/');
+const published = process.env.A101_TEST_URL;
+const base = new URL(published || 'http://127.0.0.1:8080/analytics-101/');
+assert(base.pathname.endsWith('/'), 'A101_TEST_URL должен заканчиваться на /');
 
 async function check(browser, width) {
   const page = await browser.newPage({ viewport: { width, height: 850 }, reducedMotion: 'reduce' });
@@ -15,18 +18,21 @@ async function check(browser, width) {
   const show = sel => find(sel).waitFor({ state: 'visible' });
   const click = sel => find(sel).click();
   const open = file => page.goto(new URL(file, base).href);
-  page.setDefaultTimeout(5000);
+  page.setDefaultTimeout(published ? 20000 : 5000);
+  page.on('response', r => {
+    if (r.status() >= 400) errors.push([r.status(), new URL(r.url()).pathname]);
+  });
   page.on('pageerror', err => errors.push(err.message));
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
     const rel = url.pathname.slice(base.pathname.length) || 'index.html';
     const file = path.resolve(site, rel);
-    if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) ||
+    if (route.request().method() !== 'GET' || url.origin !== base.origin || !url.pathname.startsWith(base.pathname) ||
         !file.startsWith(site + path.sep) || !fs.existsSync(file)) {
       errors.push(url.origin + url.pathname);
       return route.abort();
     }
-    return route.fulfill({ path: file });
+    return published ? route.continue() : route.fulfill({ path: file });
   });
 
   await open('');
@@ -77,7 +83,7 @@ async function check(browser, width) {
   assert.equal(await find('[data-lesson]:visible').count(), 1);
   await click('#favorites');
 
-  if (fs.existsSync(path.join(site, 'course-sync.js'))) {
+  if (published || fs.existsSync(path.join(site, 'course-sync.js'))) {
     await click('#about a[href*="auth=signup"]');
     await show('#syncDialog[open] input[name="password"]');
     await show('#syncDialog[open] input[name="repeat"]');
