@@ -33,6 +33,33 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+def module_links(key, active=None):
+    """Два справочных раздела модуля, вне нумерации уроков и прогресса."""
+    links = []
+    for kind, name, icon in (
+        ('glossary', 'Глоссарий', 'M10 5C7 3 5 3 2 3v12c3 0 5 0 8 2 3-2 5-2 8-2V3c-3 0-5 0-8 2v12'),
+        ('links', 'Ссылки', 'M8 12l4-4M7 8l-2 2a4 4 0 1 0 5 5l2-2M13 12l2-2a4 4 0 1 0-5-5L8 7'),
+    ):
+        current = ' aria-current="page"' if kind == active else ''
+        links.append(f'<a href="{key}-{kind}.html"{current}>'
+                     f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{icon}"/></svg>{name}</a>')
+    return '<div class="module-links">' + ''.join(links) + '</div>'
+
+
+def anchor_terms(markup):
+    """Стабильная ссылка из глоссария ведёт к первому определению в тексте."""
+    seen = set()
+
+    def mark(match):
+        key = match[1]
+        if key in seen:
+            return match[0]
+        seen.add(key)
+        return match[0][:-1] + f' id="term-{key}">'
+
+    return re.sub(r'<span\b[^>]*\bdata-g="([\w-]+)"[^>]*>', mark, markup)
+
+
 def share_meta(path, title, description, *, kind='website'):
     """Метаданные ссылки для соцсетей. Пустой путь означает главную."""
     url = SITE_URL + path
@@ -123,12 +150,18 @@ def build(pid):
     article = re.sub(r'(<a class="ref"[^>]*>[^<]*</a>)\s*(?=<a class="ref")', r'\1<span class="ref-sep">,</span>', article)
     article = (article.replace('<span class="nlm-open"></span>', f'<span class="nlm-open">{nlm_inline}</span>')
                       .replace('<span class="nlm-state"></span>', nlm_state))
+    article = anchor_terms(article)
+    for section, kind, label in (('glossary', 'glossary', 'Все термины модуля'),
+                                 ('sources', 'links', 'Все источники модуля')):
+        more = f'<div class="more-guide"><a href="{block["key"]}-{kind}.html">{label} →</a></div>'
+        article = re.sub(rf'(<h2 id="{section}">.*?)(</section>)', rf'\1{more}\2', article, count=1, flags=re.S)
     page_js = (d / 'page.js').read_text(encoding='utf-8')
     qn = len(re.findall(r'^\s{4}q\d+\s*:', page_js, re.M))
     shell = (ROOT / 'engine' / 'shell.html').read_text(encoding='utf-8')
     body = (shell.replace('{{CRUMBS}}', esc(f'{block["name"]} · {topic["name"]} · {num} {page["title"]}'))
-                 .replace('{{QN}}', str(qn)).replace('{{BLOCKS}}', blocks).replace('{{BLOCK_GEN}}', block['gen'])
+                 .replace('{{QN}}', str(qn)).replace('{{BLOCKS}}', blocks)
                  .replace('{{TOC_ANCHOR}}', f'{block["key"]}-{topic["n"]}').replace('{{NLM_ITEM}}', nlm_item)
+                 .replace('{{MODULE_LINKS}}', module_links(block['key']))
                  .replace('{{TOC}}', '\n'.join(toc)).replace('{{ARTICLE}}', article))
     css = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('base.css', 'extra.css'))
     if (d / 'page.css').exists():

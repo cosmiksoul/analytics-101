@@ -1,11 +1,11 @@
-"""Сборка сайта «Аналитика 101» в папку site/: главная, оглавление курса, 404, страницы и материалы.
+"""Сборка сайта «Аналитика 101» в папку site/: главная, оглавление, справочники, 404, уроки и материалы.
 
 python3 build.py --all && python3 tools/build_site.py      полная сборка
 python3 tools/build_site.py --no-materials                  без копирования материалов (быстрый просмотр)
 
 Берёт engine/course.json (структура и тексты), pages/<id>/article.html (лид, заголовок «Идеи» и пилюли страницы),
 dist/standalone/*.html (собранные страницы) и dist/materials/ (материалы, кроме служебного index.json).
-Главная, оглавление и 404 кладутся ещё и в dist/standalone/, чтобы папку страниц можно было открыть локально.
+Главная, оглавление, справочники и 404 кладутся ещё и в dist/standalone/, чтобы папку страниц можно было открыть локально.
 
 Оглавление собрано на том же каркасе, что и страницы: боковина с блоками и темами, колонка чтения 700px.
 У каждой страницы в оглавлении — её основная мысль (заголовок раздела «Идея») и превью (лид статьи).
@@ -19,7 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from build import FAVICON, FAVICON_TAG, FONTS, SHARE_IMAGE, esc, share_meta  # noqa: E402
+from build import FAVICON, FAVICON_TAG, FONTS, SHARE_IMAGE, esc, share_meta, module_links  # noqa: E402
+
+from tools.module_guides import collect, guide_body, search_input  # noqa: E402
 
 SITE = ROOT / 'site'
 DIST = ROOT / 'dist'
@@ -38,7 +40,6 @@ def count(n, forms):
     return f'{n}{NB}{plural(n, forms)}'
 
 
-TOPICS = ('тема', 'темы', 'тем')
 PAGES = ('страница', 'страницы', 'страниц')
 
 
@@ -123,21 +124,10 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
             f'<script>window.A101 = {a101};</script>\n<script>\n{js}</script>\n</body>\n</html>\n')
 
 
-NB_READY = ('к каждой теме — блокнот в NotebookLM.', 'для части тем доступны блокноты в NotebookLM.')
-
-
 def notebooks_ready():
     notebooks = json.loads((ROOT / 'engine' / 'notebooks.json').read_text(encoding='utf-8'))
     keys = [f'{b["key"]}-{t["n"]}' for b in COURSE['blocks'] if b['ready'] for t in b['topics'] if topic_pages(t)]
     return all((notebooks.get(k) or {}).get('url', '').strip() for k in keys)
-
-
-def course_lead():
-    """Лид главной учитывает, что блокноты могут быть готовы лишь для части тем."""
-    lead = COURSE['lead']
-    if NB_READY[0] not in lead:
-        raise SystemExit('engine/course.json: в лиде нет фразы про блокноты — поправьте NB_READY в tools/build_site.py')
-    return lead if notebooks_ready() else lead.replace(*NB_READY)
 
 
 def block_stats(b):
@@ -224,46 +214,117 @@ def method_flow():
     return '\n'.join(cells)
 
 
-def mod_cards():
-    btns = []
-    for b in COURSE['blocks']:
-        n_t = len(b['topics'])
-        if b['ready']:
-            ids = ' '.join(p['id'] for p in ready_pages(b))
-            btns.append(f'  <a class="mod-btn ready" href="course.html#{b["key"]}"><b>{esc(b["name"])}</b>'
-                        f'<span class="meta"><span>{count(n_t, TOPICS)} · {count(b["pagesReady"], PAGES)}</span>'
-                        f'<span data-pages="{ids}" data-fmt="пройдено {{n}} из {{t}}" data-hide-zero hidden></span>'
-                        f'<span class="go">Оглавление</span></span></a>')
-        else:
-            btns.append(f'  <a class="mod-btn" href="course.html#{b["key"]}"><b>{esc(b["name"])}</b>'
-                        f'<span class="badge">в{NB}работе</span><span class="meta"><span>{count(n_t, TOPICS)}</span>'
-                        f'<span class="go">Темы</span></span></a>')
-    return '\n'.join(btns)
+CHAPTERS = ('глава', 'главы', 'глав')
+LESSONS = ('урок', 'урока', 'уроков')
+# Краткая ориентация на главной. Состав и порядок программы всегда берём из course.json.
+MODULES = {
+    'da': ('Дата аналитика', 'Python, SQL, статистика и A/B-тесты',
+           '<path d="M5 31h30M8 26v-5m8 5V15m8 11V19m8 7V9" stroke-width="3"/><path d="m6 15 10-7 8 4 9-8"/>'),
+    'bi': ('Визуализация данных и BI', 'Графики, показатели и дашборды',
+           '<rect x="4" y="6" width="32" height="28" rx="4"/><path d="M4 23h32M22 23v11M9 17l6-6 7 6 8-7M10 28.5h6"/>'),
+    'de': ('Дата инженерия', 'Загрузка, хранение и проверка данных',
+           '<ellipse cx="12" cy="10" rx="8" ry="4"/><path d="M4 10v17a8 4 0 0 0 16 0V10M4 18a8 4 0 0 0 16 0M20 20h8V9h5m-5 11v11h5"/>'
+           '<circle cx="34" cy="9" r="2"/><circle cx="34" cy="31" r="2"/>'),
+    'ml': ('Машинное обучение', 'От выборки до проверки модели в работе',
+           '<path d="m5 32 30-24"/><circle cx="9" cy="21" r="2.4"/><circle cx="15" cy="11" r="2.4"/><circle cx="19" cy="31" r="2.4"/>'
+           '<circle cx="26" cy="23" r="2.4"/><circle cx="32" cy="16" r="2.4"/>'),
+    'ai': ('AI-инженерия', 'Языковые модели, поиск и агенты',
+           '<path d="m9 11 8-4m6 0 8 4M9 29l8 4m6 0 8-4M7 16v8m26-8v8M10 14l7 4m6 0 7-4M10 26l7-4m6 0 7 4"/>'
+           + ''.join(f'<circle cx="{x}" cy="{y}" r="3"/>' for x, y in ((7,13),(7,27),(20,6),(20,20),(20,34),(33,13),(33,27)))),
+}
 
 
-def index_html():
+def program_module(block, vocabulary):
+    key = block['key']
+    name, hint, drawing = MODULES.get(key, (block['name'], '', ''))
+    chapters, pages = [], ready_pages(block)
+    for t in block['topics']:
+        tp = topic_pages(t)
+        if not tp:
+            continue
+        rows = []
+        for p in tp:
+            opt = '<small>на выбор</small>' if p.get('optional') else ''
+            timing = f'{p["minutes"]} мин' if p.get('minutes') else ''
+            words = json.dumps(vocabulary[p['id']], ensure_ascii=False, separators=(',', ':'))
+            rows.append(f'<li><a href="{p["file"]}.html" data-lesson="{p["id"]}" data-terms="{esc(words)}">'
+                        f'<span class="lesson-num">{p["num"]}</span><span class="lesson-name">{esc(p["title"])}{opt}</span>'
+                        f'<span class="lesson-time">{timing}</span></a></li>')
+        chapter_ids = ' '.join(p['id'] for p in tp)
+        chapters.append(
+            f'<details class="unit" id="unit-{key}-{t["n"]}"><summary>'
+            f'<span class="unit-num">{t["n"]}</span><span class="unit-name">{esc(t["name"])}</span>'
+            f'<span class="unit-meta" data-pages="{chapter_ids}" data-fmt="{{n}} / {{t}}" data-empty="{count(len(tp), LESSONS)}">{count(len(tp), LESSONS)}</span>'
+            f'{CHEVRON}</summary><ol>{"".join(rows)}</ol></details>')
+    if not chapters:
+        return f'<a class="pending" href="course.html#{key}">{esc(name)} · В работе</a>'
+    ids = ' '.join(p['id'] for p in pages)
+    return f'''<details class="subject" id="module-{key}" data-key="{key}" data-label="{esc(block['name'])}">
+  <summary>
+    <svg class="module-art" viewBox="0 0 40 40" aria-hidden="true">{drawing}</svg>
+    <span class="subject-name"><strong>{esc(name)}</strong><span>{esc(hint)}</span></span>
+    <span class="subject-meta"><span>{count(len(chapters), CHAPTERS)}</span><span>{count(len(pages), LESSONS)}</span>
+      <span class="progress-label" data-pages="{ids}" data-fmt="Пройдено {{n}} из {{t}}" data-hide-zero hidden></span></span>
+    {CHEVRON}
+  </summary>
+  <div class="subject-body">
+    <div class="subject-tools"><a href="course.html#{key}">Оглавление модуля</a>
+      {module_links(key)}<button type="button" class="open-units" hidden>Все уроки</button>
+    </div>
+    {"".join(chapters)}
+  </div>
+</details>'''
+
+
+CHEVRON = '<svg class="chevron" aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>'
+
+
+def program(vocabulary):
+    modules = '\n'.join(program_module(b, vocabulary) for b in COURSE['blocks'])
+    return f'''<section id="program" class="program" aria-labelledby="programHeading">
+  <div class="program-heading"><h2 id="programHeading">Программа курса</h2>
+    <div class="lookup" id="programTools" hidden>
+      <button type="button" id="favorites" aria-pressed="false" hidden>Закладки</button>
+      {search_input('Глава, урок или термин', 'programQuery')}
+    </div>
+  </div>
+  <div class="search-info" id="searchInfo" hidden><span role="status" id="foundLessons"></span>
+    <button type="button" id="clearProgram">Сбросить</button>
+  </div>
+  {modules}
+</section>'''
+
+
+def index_html(vocabulary):
     ready = [b for b in COURSE['blocks'] if b['ready']]
     da = next(b for b in ready if b['key'] == 'da')
     published = [t for b in ready for t in b['topics'] if topic_pages(t)]
     pages = [p for t in published for p in topic_pages(t)]
     total = sum(p.get('minutes') or 0 for p in pages)
     first = pages[0]
-    module_links = ''.join(
-        f'<a class="btn ghost" href="course.html#{b["key"]}">{esc(b["name"])}</a>' for b in ready
-    )
     ids = ' '.join(p['id'] for p in pages)
     mins = [p['minutes'] for p in pages if p.get('minutes')]
     hours = round(total / 60)
-    hero = ('<section class="hero">\n'
-            f'  <h1>{esc(COURSE["title"])}</h1>\n  <p class="lead">{esc(typo(course_lead()))}</p>\n'
-            f'  <div class="acts"><a class="btn accent" href="{first["file"]}.html">Начать с первой страницы</a>'
-            f'<a class="btn ghost" id="resume" hidden></a>'
-            f'{module_links}</div>\n'
-            f'  <div class="facts"><span class="pill">{count(len(pages), PAGES)}</span><span class="pill">{count(len(published), TOPICS)}</span>'
-            f'<span class="pill">≈{NB}{hours}{NB}ч чтения</span><span class="pill">без регистрации</span>'
-            f'<span class="pill prog" data-pages="{ids}" data-fmt="пройдено {{n}} из {{t}}" data-hide-zero hidden></span></div>\n</section>')
+# Короткий вход в курс. Вводные материалы и пример урока идут после программы.
+    sketch = (ROOT / 'engine' / 'course-sketch.svg').read_text(encoding='utf-8')
+    intro = ('Бесплатный интерактивный курс о работе с данными. Учитесь писать запросы на SQL, '
+             'строить отчёты и проверять ответы ИИ.')
+    hero = f'''<section class="hero">
+  <div class="welcome"><h1>{esc(COURSE["title"])}</h1>
+    <p class="lead">{esc(typo(intro))}</p>
+    <div class="acts">
+      <a class="btn accent" id="resume" hidden></a>
+      <a class="btn accent" id="start" href="{first["file"]}.html">Начать с первого урока</a>
+      <a class="sample-link" href="#sample">Пример урока</a>
+    </div>
+    <div class="facts">{count(len(ready), ('модуль','модуля','модулей'))} · {count(len(published), CHAPTERS)} · {count(len(pages), LESSONS)}
+      <span data-pages="{ids}" data-fmt="Пройдено {{n}} из {{t}}" data-hide-zero hidden></span>
+    </div>
+  </div>
+  {sketch}
+</section>'''
 
-    why = (f'<section class="why-sec">\n  <p class="eyebrow">Что отличает курс</p>\n'
+    why = (f'<section class="why-sec" id="about">\n  <p class="eyebrow">Что отличает курс</p>\n'
            f'  <h2 class="sec-h">Открытый курс, который читают вместе с ИИ и правят вместе с читателями</h2>\n'
            f'  <div class="why-grid">\n{principles(len(pages))}\n  </div>\n</section>')
 
@@ -275,7 +336,7 @@ def index_html():
     sp = next(p for p in pages if p['id'] == SAMPLE_PAGE)
     st = next(t for t in da['topics'] if sp in t['pages'])
     pills = ''.join(f'<span class="pill">{esc(p)}</span>' for p in pills_of(sp['id']))
-    sample = (f'<section class="sample-sec">\n  <p class="eyebrow">Пример страницы</p>\n'
+    sample = (f'<section class="sample-sec" id="sample">\n  <p class="eyebrow">Пример страницы</p>\n'
               f'  <h2 class="sec-h">Так выглядит одна страница курса</h2>\n'
               f'  <div class="sample-row">\n'
               f'  <div class="sample">\n    <p class="eyebrow">{esc(da["name"])} · Тема {st["n"]} · <b>{esc(st["name"])}</b></p>\n'
@@ -286,37 +347,16 @@ def index_html():
               f'    <a class="btn ghost small" href="{sp["file"]}.html">Открыть страницу →</a>\n  </div>\n'
               f'  {join_demo(sp)}\n  </div>\n</section>')
 
-    modules = (f'<section class="mods">\n  <p class="eyebrow">Программа</p>\n'
-               f'  <h2 class="sec-h">Модули курса и доступные уроки</h2>\n'
-               f'  <div class="mods-grid">\n{mod_cards()}\n  </div>\n</section>')
-
-    rows = []
-    for t in da['topics']:
-        tp = topic_pages(t)
-        tids = ' '.join(p['id'] for p in tp)
-        tmin = sum(p.get('minutes') or 0 for p in tp)
-        rows.append(f'    <li><span class="tn">{t["n"]}</span><div><a href="course.html#{da["key"]}-{t["n"]}">{esc(t["name"])}</a>'
-                    f'<p>{esc(typo(t.get("lead", "")))}</p>'
-                    f'<span class="meta">{count(len(tp), PAGES)} · {duration(tmin)}'
-                    f'<span data-pages="{tids}" data-fmt=" · пройдено {{n}} из {{t}}" data-hide-zero hidden></span></span></div>'
-                    f'<a class="go" href="{tp[0]["file"]}.html" aria-label="Первая страница темы {t["n"]}">→</a></li>')
-    topics = (f'<section class="topics-sec">\n  <p class="eyebrow">Темы модуля «{esc(da["name"])}»</p>\n'
-              f'  <h2 class="sec-h">{count(len(da["topics"]), TOPICS)}: от первых строк кода до A/B-тестов</h2>\n'
-              + (f'  <p class="sec-p">{esc(typo(da["lead"]))}</p>\n' if da.get('lead') else '')
-              + f'  <ol class="topic-list">\n' + '\n'.join(rows) + '\n  </ol>\n</section>')
-
     how = ('<section class="how">\n  <p class="eyebrow">Как читать курс</p>\n  <div class="how-grid">\n'
-           f'    <div><b>По порядку или с нужной темы</b><p>{esc(typo("В «Дата аналитике» вы освоите Python и SQL и научитесь проверять гипотезы. Если уже умеете писать запросы и скрипты, в «Дата инженерии» можно сразу собрать первую витрину."))}</p></div>\n'
-           f'    <div><b>{min(mins)}–{max(mins)} минут на страницу</b><p>{esc(typo(f"Все доступные уроки можно прочитать примерно за {hours} ч. Время на практику и установку программ стоит заложить отдельно."))}</p></div>\n'
+           f'    <div><b>По порядку или с нужной темы</b><p>{esc(typo("Начните с Python или выберите главу по своей задаче. В каждом модуле есть общий глоссарий и список источников. По ним можно вернуться к нужному месту в уроке."))}</p></div>\n'
+           f'    <div><b>{min(mins)}–{max(mins)} минут на урок</b><p>{esc(typo(f"Все доступные уроки можно прочитать примерно за {hours} ч. Время на практику и установку программ стоит заложить отдельно."))}</p></div>\n'
            f'    <div><b>Прогресс в браузере</b><p>{esc(typo("Отметки «пройдено» и ответы на вопросы хранятся в этом браузере. Регистрации нет, поэтому и переноса на другое устройство тоже нет."))}</p></div>\n'
-           f'  </div>\n  <div class="acts"><a class="btn accent" href="course.html#{da["key"]}">В оглавление</a></div>\n</section>')
+           f'  </div>\n</section>')
 
     foot = (f'<footer class="foot"><span>{esc(COURSE["title"])}</span><a href="course.html">Оглавление курса</a></footer>')
-    main = '\n'.join([hero, why, features, how, sample, modules, topics, foot])
-    nav = f'<a class="btn ghost small" href="course.html">Оглавление</a><a class="btn accent small" href="{first["file"]}.html">Начать</a>'
-    desc = ('Бесплатный интерактивный курс по анализу данных. От Python и SQL до статистики, продуктовых метрик '
-            'и A/B-тестов. Дата инженерия от первой загрузки до проверки и восстановления витрин.')
-    return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', desc, main, nav=nav, cls='home', share_path='')
+    main = '\n'.join([hero, program(vocabulary), why, features, how, sample, foot])
+    nav = '<nav class="home-nav" aria-label="На главной"><a href="#program">Программа</a><a href="#about">О курсе</a></nav>'
+    return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', intro, main, nav=nav, cls='home', share_path='')
 
 
 # ---------- оглавление ----------
@@ -326,6 +366,7 @@ def course_html():
     sides, mods = [], []
     for b in COURSE['blocks']:
         k = b['key']
+        name = MODULES.get(k, (b['name'],))[0]
         if b['ready']:
             pages, total = block_stats(b)
             planned = sum(len(t['pages']) for t in b['topics'])
@@ -363,35 +404,35 @@ def course_html():
                 cards.append(
                     f'    <section class="topic" id="t-{k}-{t["n"]}">\n'
                     f'      <h2><span class="sn">{t["n"]}</span><a class="th" href="{tp[0]["file"]}.html">{esc(t["name"])}</a></h2>\n'
-                    f'      <p class="tmeta">{count(len(tp), PAGES)} · {duration(tmin)} · <span class="tcnt" data-pages="{tids}">0 из {len(tp)}</span></p>\n'
+                    f'      <p class="tmeta">{count(len(tp), LESSONS)} · {duration(tmin)} · <span class="tcnt" data-pages="{tids}">0 из {len(tp)}</span></p>\n'
                     + (f'      <p class="tlead">{esc(typo(t["lead"]))}</p>\n' if t.get('lead') else '')
                     + f'      <ol class="lessons">\n' + '\n'.join(rows) + '\n      </ol>\n    </section>')
             sides.append(
-                f'<div class="side-mod" data-mod="{k}" hidden>\n  <h4>Темы блока {esc(b["gen"])}</h4>\n  <ul class="toc">\n' + '\n'.join(toc) + '\n  </ul>\n'
+                f'<div class="side-mod" data-mod="{k}" hidden>\n  <h4>Главы модуля</h4>\n  <ul class="toc">\n' + '\n'.join(toc) + '\n  </ul>\n'
                 f'  <div class="side-prog"><div class="bar" data-pages="{ids}"><i></i></div>'
                 f'<span class="cnt" data-pages="{ids}" data-fmt="Пройдено {{n}} из {{t}}">Пройдено 0 из {len(pages)}</span></div>\n'
                 f'  <div class="side-marks" hidden><h4>Закладки</h4><ul class="toc marks"></ul></div>\n</div>')
             mods.append(
-                f'<section class="mod" id="m-{k}" data-mod="{k}" data-name="{esc(b["name"])}" hidden>\n'
-                f'  <p class="eyebrow">{esc(COURSE["title"])} · <b>Оглавление модуля</b></p>\n  <h1>{esc(b["name"])}</h1>\n'
+                f'<section class="mod" id="m-{k}" data-mod="{k}" data-name="{esc(name)}" hidden>\n'
+                f'  <p class="eyebrow">{esc(COURSE["title"])} · <b>Оглавление модуля</b></p>\n  <h1>{esc(name)}</h1>\n'
                 + (f'  <p class="lead">{esc(typo(b["lead"]))}</p>\n' if b.get('lead') else '')
-                + f'  <div class="meta-row"><span class="pill">{count(len(b["topics"]), TOPICS)}</span><span class="pill">{count(len(pages), PAGES)}</span>'
+                + f'  <div class="meta-row"><span class="pill">{count(len(b["topics"]), CHAPTERS)}</span><span class="pill">{count(len(pages), LESSONS)}</span>'
                 f'<span class="pill">{timing}</span>'
                 f'<span class="pill prog" data-pages="{ids}" data-fmt="пройдено {{n}} из {{t}}">пройдено 0 из {len(pages)}</span></div>\n'
-                f'  <p class="note">{coverage}Заголовок готовой темы ведёт на её первую страницу. Отметки «пройдено» хранятся только в этом браузере.</p>\n'
+                f'  <div class="toc-tools">{module_links(k)}<label><input type="checkbox" class="compact-toggle">Только названия</label></div>\n  <p class="note">{coverage}Прогресс и закладки сохраняются в этом браузере.</p>\n'
                 + '\n'.join(cards) + '\n</section>')
         else:
             toc = '\n'.join(f'      <li><span><b class="n">{t["n"]}</b>{esc(t["name"])}</span></li>' for t in b['topics'])
-            sides.append(f'<div class="side-mod" data-mod="{k}" hidden>\n  <h4>Темы блока {esc(b["gen"])}</h4>\n  <ul class="toc">\n{toc}\n  </ul>\n</div>')
+            sides.append(f'<div class="side-mod" data-mod="{k}" hidden>\n  <h4>Главы модуля</h4>\n  <ul class="toc">\n{toc}\n  </ul>\n</div>')
             rows = '\n'.join(f'    <li><span class="tn">{t["n"]}</span><span>{esc(t["name"])}</span><span class="badge">в{NB}работе</span></li>'
                              for t in b['topics'])
             mods.append(
-                f'<section class="mod" id="m-{k}" data-mod="{k}" data-name="{esc(b["name"])}" hidden>\n'
-                f'  <p class="eyebrow">{esc(COURSE["title"])} · <b>Оглавление модуля</b></p>\n  <h1>{esc(b["name"])}</h1>\n'
+                f'<section class="mod" id="m-{k}" data-mod="{k}" data-name="{esc(name)}" hidden>\n'
+                f'  <p class="eyebrow">{esc(COURSE["title"])} · <b>Оглавление модуля</b></p>\n  <h1>{esc(name)}</h1>\n'
                 f'  <p class="lead">Модуль в{NB}работе: темы взяты из{NB}программы, страницы пишутся.</p>\n'
-                f'  <div class="meta-row"><span class="pill">{count(len(b["topics"]), TOPICS)}</span><span class="pill">в{NB}работе</span></div>\n'
+                f'  <div class="meta-row"><span class="pill">{count(len(b["topics"]), CHAPTERS)}</span><span class="pill">в{NB}работе</span></div>\n'
                 f'  <ol class="soon-list">\n{rows}\n  </ol>\n</section>')
-    side = f'<h4>Блоки</h4>\n<div class="blocks">{chips}</div>\n' + '\n'.join(sides)
+    side = f'<h4>Модули</h4>\n<div class="blocks">{chips}</div>\n' + '\n'.join(sides)
     return page(f'Оглавление · {COURSE["title"]}', f'Модули, темы и страницы курса «{COURSE["title"]}» с отметками о пройденном.',
                 '\n'.join(mods), crumbs='Оглавление', side=side, cls='course', share_path='course.html')
 
@@ -406,7 +447,26 @@ def lost_html():
 
 def main():
     with_materials = '--no-materials' not in sys.argv[1:]
-    built = {'index.html': index_html(), 'course.html': course_html(), '404.html': lost_html()}
+    built = {'course.html': course_html(), '404.html': lost_html()}
+    vocabulary = {}
+    for block in COURSE['blocks']:
+        if not block['ready'] or not ready_pages(block):
+            continue
+        terms, links = collect(block, ROOT, article)
+        for title, variants in terms.values():
+            for (en, _), uses in variants.items():
+                for _, lesson, anchor in uses:
+                    vocabulary.setdefault(lesson['id'], []).append((title, en, anchor))
+        key = block['key']
+        name = MODULES.get(key, (block['name'],))[0]
+        for kind, title, entries in [('glossary', 'Глоссарий', terms), ('links', 'Ссылки и литература', links)]:
+            filename = f'{key}-{kind}.html'
+            label = f'{title} · {name}'
+            content = guide_body(block, name, kind, entries, module_links(key, kind))
+            built[filename] = page(f'{label} · {COURSE["title"]}', label, content,
+                                   nav='<a class="btn ghost small" href="index.html#program">Программа курса</a>',
+                                   cls=f'guide {kind}-guide', share_path=filename)
+    built['index.html'] = index_html(vocabulary)
     files = [p['file'] for b in COURSE['blocks'] for p in ready_pages(b)]
     missing = [f for f in files if not (DIST / 'standalone' / f'{f}.html').exists()]
     if missing:
@@ -427,7 +487,7 @@ def main():
             raise SystemExit('Нет dist/materials/ — материалы собираются tools/build_materials.py')
         shutil.copytree(DIST / 'materials', SITE / 'materials', ignore=shutil.ignore_patterns('index.json'))
     size = sum(p.stat().st_size for p in SITE.rglob('*') if p.is_file())
-    print(f'site/: главная, оглавление, 404, страниц {len(files)}{", материалы" if with_materials else ", без материалов"}; '
+    print(f'site/: главная, оглавление, справочников {len(built)-3}, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
           f'{size / 1048576:.1f} МБ')
 
 

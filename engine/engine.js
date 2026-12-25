@@ -351,7 +351,10 @@
   }
   function buildProgress() {
     if (!prog || !CR) { if (progBtn) progBtn.hidden = true; return; }
-    store.set(LAST_KEY, { id: PG.id, file: PG.file, num: PG.num, title: PG.title });
+    // Переход за определением или сноской сохраняет место основного чтения.
+    if (!/^#(?:term-|src-)/.test(location.hash) || !store.get(LAST_KEY, null)) {
+      store.set(LAST_KEY, { id: PG.id, file: PG.file, num: PG.num, title: PG.title });
+    }
     const row = p => `<li class="${p.id === PG.id ? 'here' : ''}"><input type="checkbox" data-page="${p.id}" aria-label="Пройдено: ${p.num} ${esc(p.title)}"><span class="pn">${p.num}</span>${p.id === PG.id ? `<span class="lt">${esc(p.title)}</span>` : `<a class="lt" href="${p.file}.html">${esc(p.title)}</a>`}<span class="pm">${p.minutes ? `≈ ${p.minutes} мин` : ''}</span><button type="button" class="mk" data-mark="${p.id}">☆</button></li>`;
     prog.innerHTML = `<div class="prog-hd"><b>Мой прогресс</b><button type="button" class="prog-x" id="progX" aria-label="Закрыть">✕</button></div>
 <div class="prog-body">
