@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
+const fs = require('node:fs/promises');
 const path = require('node:path');
 const cases = require('../engine/labs/cases.json');
 const {tasks} = require('../site/warpbook.json');
@@ -75,6 +76,11 @@ async function run(browser, width) {
   await page.goBack();
   assert.ok(!page.url().endsWith('?lesson='+id));
   await fit('relations');
+  await go('da-1-1-jupyter-kernel.html');
+  await el('#aiBtn').click();
+  await fit('AI menu');
+  await el('#aiMenu a[href="cases.html?case=club"]').click();
+  await el('#case-work h2').waitFor();
   await go('cases.html');
   await fit('case list');
   assert.equal(await el('.case-entry').count(),cases.length);
@@ -84,6 +90,21 @@ async function run(browser, width) {
     for (let i=0;i<c.steps.length;i++) {
       const s=c.steps[i], button=el('.case-answer button');
       assert.equal((await el('#case-work h2').innerText()).replaceAll('\u00a0',' '),s.title);
+      if (s.guide) {
+        await el('.case-guide summary').click();
+        assert.equal(await el('.case-guide li').count(),s.guide.length);
+        await fit(c.key+' guide '+i);
+      }
+      if (i===0 && c.files) {
+        const files=el('.case-downloads a[download]');
+        assert.equal(await files.count(),c.files.length);
+        for (const [j,[file]] of c.files.entries()) {
+          const [download]=await Promise.all([page.waitForEvent('download'),files.nth(j).click()]);
+          assert.equal(download.suggestedFilename(),file);
+          const original=path.resolve(__dirname,'../engine/labs/files',file);
+          assert.deepEqual(await fs.readFile(await download.path()),await fs.readFile(original));
+        }
+      }
       assert.ok(await el('.step-nav button').nth(i+1).isDisabled());
       if (s.options) {
         await el('input[name=answer]').nth(s.options.findIndex(o=>o[1])).check();
@@ -94,14 +115,19 @@ async function run(browser, width) {
       assert.equal(await el('#feedback.again').count(),1);
       assert.ok(await el('.step-nav button').nth(i+1).isDisabled());
       if (s.options) await el('input[name=answer]').nth(s.options.findIndex(o=>!o[1])).check();
-      else await el('input[name=answer]').fill(String(s.answer));
+      else await el('input[name=answer]').fill(String(s.answer).replace('.',','));
       await button.click();
       assert.equal(await el('#feedback.correct').count(),1);
       await fit(c.key+' '+i);
       await button.click();
       if (i===0) await page.reload();
     }
-    await el('.case-report summary').click();
+    if (c.pandas) {
+      await el('.case-report summary').first().click();
+      assert.equal(await el('.case-report code').textContent(),c.pandas.join('\n'));
+      await fit(c.key+' pandas');
+    }
+    await el('.case-report summary').last().click();
     assert.equal(await el('.case-report .lab-lesson').count(),c.steps.length);
     await fit('report');
     await el('.case-report .btn').click();

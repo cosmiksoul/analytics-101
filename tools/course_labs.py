@@ -79,6 +79,9 @@ def build_labs(course, head, social, license_footer):
     if len(tasks) != len(TASKS) or any(t['lesson'] not in lessons for t in TASKS):
         raise ValueError('Проверьте уроки и коды заданий SQL')
     for case in cases():
+        for filename, label in case.get('files', []):
+            if not label or not (LAB / 'files' / filename).is_file():
+                raise ValueError(f'Проверьте файл кейса {case["key"]}: {filename}')
         for step in case['steps']:
             if step['lesson'] not in lessons or ('task' in step and step['task'] not in tasks):
                 raise ValueError(step['title'])
