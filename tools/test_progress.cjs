@@ -166,14 +166,16 @@ async function navigation(browser, width) {
   assert.deepEqual(await read(other, course.storageKey), [id, optional, 'ml-1-1']);
   assert.deepEqual(await read(other, 'a101-marks'), ['bi-1-2',optional]);
   assert.deepEqual(await read(other, answerKey), {q1:2, q2:1});
-  assert.equal(await loc('#resume').getAttribute('href'), src + '#code');
+  // Урок уже пройден на втором устройстве. После слияния он доступен по ссылке возврата.
+  assert.equal(await loc('#resume').getAttribute('href'), file('bi-1-2'));
+  assert.equal(await loc('#previousLesson').getAttribute('href'), src + '#code');
   await put(data);
   await loc('#importPreview').waitFor();
   assert.ok(!await loc('#takeLast').isChecked());
   await loc('#mergeProgress').click();
   assert.deepEqual(await read(other, course.storageKey), [id, optional, 'ml-1-1']);
   await loc('#closeProgress').click();
-  await loc('#resume').click();
+  await loc('#previousLesson').click();
   await other.waitForURL(url(src + '#code'));
   assert.equal(await loc('.check[data-q="q2"] .choice:disabled').count(), catalog[id].choices.q2);
   await other.close();

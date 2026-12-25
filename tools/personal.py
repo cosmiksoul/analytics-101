@@ -1,6 +1,5 @@
 """Данные страницы «Моё обучение». Подписи и результаты берутся из текущих уроков."""
-from tools.learning import question_bank
-from tools.learning_paths import compile_paths
+from tools.learning import question_bank, compact_paths
 
 
 def dashboard(course, catalog):
@@ -10,9 +9,6 @@ def dashboard(course, catalog):
                              optional=bool(p.get('optional')))
                for b in course['blocks'] for t in b['topics'] for p in t['pages'] if p.get('file')}
     bank = question_bank(tuple(lessons))
-    routes, _ = compile_paths(course)
-    paths = {key: dict(title=route['title'], stages=[s['ids'] for s in route['stages']])
-             for key, route in routes.items()}
     for pid, row in lessons.items():
         row['sections'] = catalog[pid]['sections']
         row['questions'] = {}
@@ -23,4 +19,4 @@ def dashboard(course, catalog):
             row['questions'][key] = [correct[0], len(q['opts']), q['sec']]
         if row['questions'].keys() != catalog[pid]['choices'].keys():
             raise ValueError(f'Вопросы из материалов не совпали с уроком {pid}')
-    return dict(lessons=lessons, modules=modules, paths=paths)
+    return dict(lessons=lessons, modules=modules, paths=compact_paths(course))

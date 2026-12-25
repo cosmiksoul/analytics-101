@@ -72,6 +72,36 @@ body:has(.home) .top-in, body:has(.guide) .top-in { max-width: 1080px; margin: a
 .searching .unit ol { margin-bottom: 4px; }
 .searching .subject-body { padding-bottom: 4px; }
 .search-info { margin: -8px 0 10px; color: var(--ink-2); }
+
+/* Результаты поиска сохраняют номера уроков и ссылки на задания. */
+#searchResults { list-style: none; margin: 0; padding: 0; }
+#searchResults li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 18px; align-items: center; border-top: 1px solid var(--line); padding-block: 4px; }
+#searchResults li:last-child { border-bottom: 1px solid var(--line); }
+#searchResults a { min-height: 44px; display: flex; align-items: center; padding: 9px 0; line-height: 1.4; text-decoration: none; }
+#searchResults :is([data-lesson], .case-link) { display: grid; grid-template-columns: 80px minmax(0,1fr) auto; gap: 12px; color: var(--ink); font-size: 16px; font-weight: 550; }
+#searchResults .case-link { grid-column: 1 / -1; }
+#searchResults .case-link::after { content: '→'; color: var(--accent); }
+#searchResults .lesson-num { color: var(--accent); }
+#searchResults .case-link .lesson-num { color: #efb16e; }
+#searchResults .lesson-name, #foundLessons { overflow-wrap: anywhere; }
+#searchResults a:hover .lesson-name, #searchResults .practice-hit:hover { text-decoration: underline; text-underline-offset: 3px; }
+#searchResults .practice-hit { font-size: 14px; white-space: nowrap; }
+#searchResults .task-excerpt { grid-column: 1 / -1; margin: 0 0 9px 92px; color: var(--ink-2); font: 400 14px/1.5 var(--ui); overflow-wrap: anywhere; }
+#searchResults .term-hit { display: block; color: var(--accent); font-size: 14px; font-weight: 400; margin-top: 3px; }
+#searchResults .lesson-num[data-module]::before { content: attr(data-module) ' '; }
+#searchResults .finished .lesson-num[data-module]::before { content: '✓ ' attr(data-module) ' '; }
+#searchResults .saved .lesson-name::after { content: ' ★'; color: #f3b577; }
+#searchResults .lesson-name small { color: var(--ink-2); margin-left: 8px; font-size: 12px; font-weight: 400; }
+#previousLesson { display: inline-flex; align-items: center; min-height: 42px; }
+@media (max-width: 620px) {
+  #searchResults li { gap: 0 10px; align-items: start; }
+  #searchResults :is([data-lesson], .case-link) { grid-template-columns: minmax(0,1fr); gap: 4px; font-size: 15px; }
+  #searchResults .lesson-time, #searchResults .case-link::after { display: none; }
+  #searchResults .practice-hit { font-size: 13px; padding-top: 10px; align-items: flex-start; }
+  #searchResults .task-excerpt { margin-left: 0; }
+  .search-info { flex-wrap: nowrap; font-size: 14px; }
+}
+
 .subject { --tone: #53cfba; border-top: 1px solid var(--line-2); }
 .subject[data-key=bi] { --tone: #83baf9; }
 .subject[data-key=de] { --tone: #efb16e; }

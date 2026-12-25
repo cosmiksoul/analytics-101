@@ -11,6 +11,7 @@ dist/standalone/*.html (собранные страницы) и dist/materials/ 
 У каждой страницы в оглавлении — её основная мысль (заголовок раздела «Идея») и превью (лид статьи).
 """
 import html
+from functools import cache
 import json
 import re
 import shutil
@@ -22,10 +23,11 @@ sys.path.insert(0, str(ROOT))
 from build import (CREDIT, LICENSE_FOOTER, LICENSE_LINK, SITE_URL, FAVICON, FAVICON_TAG,  # noqa: E402
                    FONTS, SHARE_IMAGE, esc, share_meta, module_links)
 
-from tools.course_labs import build_labs, lab_catalog, lab_nav  # noqa: E402
+from tools.course_labs import build_labs, lab_catalog, lab_nav, cases  # noqa: E402
 from tools.module_guides import collect, guide_body, search_input  # noqa: E402
 
-from tools.learning import shortcuts, study_pages, stage_counts  # noqa: E402
+from tools.learning import (shortcuts, study_pages, stage_counts, compact_paths,
+                            catalog, practice, task_prompts)  # noqa: E402
 from tools.cloud import prepare as prepare_cloud  # noqa: E402
 
 SITE = ROOT / 'site'
@@ -105,7 +107,7 @@ def topic_pages(topic):
     return [p for p in topic['pages'] if p.get('file')]
 
 
-def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=None, study_data=None):
+def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=None, study_data=None, search_data=None):
     """Обёртка страницы. С side — каркас страниц курса (боковина + колонка чтения), без — простая колонка .wrap."""
     css = (ROOT / 'engine' / 'base.css').read_text(encoding='utf-8') + '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
@@ -125,19 +127,23 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         data['optional'] = [p['id'] for p in pages if p.get('optional')]
         js = (ROOT / 'engine' / 'route.js').read_text(encoding='utf-8') + '\n' + js
         if cls == 'home':
+            data['search'] = search_data
             data['labs'] = lab_catalog()
+            js = (ROOT / 'engine/program-search.js').read_text(encoding='utf-8') + '\n' + js
+            data['paths'] = compact_paths(COURSE)
             data['studyStages'] = stage_counts(COURSE)
-            data['catalog'] = progress_catalog(pages)
+            data['catalog'] = progress_catalog()
             js += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                                          for f in ('journal.js', 'personal-transfer.js', 'transfer.js'))
     if cls == 'personal':
         from tools.personal import dashboard
-        pages = [p for b in COURSE['blocks'] for p in ready_pages(b)]
-        data.update(dashboard(COURSE, progress_catalog(pages)))
+        data.update(dashboard(COURSE, progress_catalog()))
         css += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                                      for f in ('journal.css', 'personal.css'))
         js = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                        for f in ('route.js', 'journal.js', 'personal.js'))
+    if cls in ('home', 'personal', 'study paths'):
+        js = (ROOT / 'engine/continuation.js').read_text(encoding='utf-8') + '\n' + js
     a101 = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     menu = ('<button type="button" class="btn ghost small menu-btn" id="menuBtn" aria-controls="side" aria-expanded="false">Содержание</button>'
             if side is not None else '')
@@ -294,9 +300,11 @@ def route_switch(pages, *, short=False):
             + route_text(all_text, core_text, 'route-info') + '</div>')
 
 
-def progress_catalog(pages):
+@cache
+def progress_catalog():
     """Файл прогресса хранит только идентификаторы. Подписи и допустимые ответы берём из текущей сборки."""
     catalog = {}
+    pages = [p for block in COURSE['blocks'] for p in ready_pages(block)]
     for p in pages:
         markup = article(p['id'])
         sections = re.findall(r'<section [^>]*data-title="([^"]*)"[^>]*>\s*<h2 id="([^"]+)"', markup)
@@ -368,7 +376,7 @@ def program(vocabulary):
   <div class="program-heading"><h2 id="programHeading">Программа курса</h2>
     <div class="lookup" id="programTools" hidden>
       <button type="button" id="favorites" aria-pressed="false" hidden>Закладки</button>
-      {search_input('Глава, урок или термин', 'programQuery')}
+      {search_input('Урок, термин или задача', 'programQuery')}
     </div>
   </div>
   {route_switch([p for b in COURSE['blocks'] for p in ready_pages(b)])}
@@ -376,11 +384,12 @@ def program(vocabulary):
   <div class="search-info" id="searchInfo" hidden><span role="status" id="foundLessons"></span>
     <button type="button" id="clearProgram">Сбросить</button>
   </div>
+  <ol id="searchResults" aria-label="Результаты поиска" hidden></ol>
   {modules}
 </section>'''
 
 
-def index_html(vocabulary):
+def index_html(vocabulary, tasks):
     ready = [b for b in COURSE['blocks'] if b['ready']]
     da = next(b for b in ready if b['key'] == 'da')
     published = [t for b in ready for t in b['topics'] if topic_pages(t)]
@@ -401,10 +410,11 @@ def index_html(vocabulary):
       <a class="btn accent" id="resume" hidden></a>
       <a class="btn accent" id="start" href="{first["file"]}.html">Начать с первого урока</a>
       <a class="sample-link" id="restart" hidden>С начала урока</a>
+      <a class="sample-link" id="previousLesson" hidden>Вернуться к прошлому уроку</a>
       <a class="sample-link" id="sampleLink" href="#sample">Пример урока</a>
     </div>
     <div class="facts">{count(len(ready), ('модуль','модуля','модулей'))} <span class="fact-counts">{route_counts(published, pages)}</span>
-      <span data-pages="{ids}" data-fmt="Пройдено {{n}} из {{t}}" data-hide-zero hidden></span>
+      <span id="courseProgress" data-pages="{ids}" data-fmt="Весь курс · {{n}} из {{t}}" data-hide-zero hidden></span>
     </div>
   </div>
   {sketch}
@@ -443,7 +453,10 @@ def index_html(vocabulary):
     transfer = (ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8')
     main = '\n'.join([hero, program(vocabulary), why, features, how, sample, foot, transfer])
     nav = '<nav class="home-nav" aria-label="На главной"><a class="to-program" href="#program">Программа</a><a class="to-about" href="#about">О курсе</a><a href="personal.html" class="to-personal">Моё обучение</a><button type="button" class="btn ghost small" data-transfer aria-label="Перенести прогресс">Прогресс</button></nav>'
-    return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', intro, main, nav=nav, cls='home', share_path='')
+    examples = [dict(key=c['key'], title=c['title'], short=c['short'], lead=c['lead'],
+                     steps=[[step['lesson'], step['title']] for step in c['steps']]) for c in cases()]
+    return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', intro, main, nav=nav, cls='home', share_path='',
+                search_data=dict(tasks=task_prompts(tasks), cases=examples))
 
 
 # ---------- оглавление ----------
@@ -539,7 +552,8 @@ def lost_html():
 def main():
     with_materials = '--no-materials' not in sys.argv[1:]
     built = {'course.html': course_html(), '404.html': lost_html()}
-    study = study_pages(COURSE, page, article)
+    tasks = practice(catalog(COURSE))
+    study = study_pages(COURSE, page, article, progress_catalog(), tasks)
     print('Учебные разделы: ' + ', '.join(study))
     vocabulary = {}
     for block in COURSE['blocks']:
@@ -559,7 +573,7 @@ def main():
             built[filename] = page(f'{label} · {COURSE["title"]}', label, content,
                                    nav='<a class="btn ghost small" href="index.html#program">Программа курса</a>',
                                    cls=f'guide {kind}-guide', share_path=filename)
-    built['index.html'] = index_html(vocabulary)
+    built['index.html'] = index_html(vocabulary, tasks)
     built['license.html'] = page('Лицензия · Аналитика 101', 'Условия использования учебных материалов и кода курса.',
                                  (ROOT / 'engine' / 'license.html').read_text(encoding='utf-8'),
                                  nav='<a class="back" href="index.html#program">Программа курса</a>',

@@ -1,0 +1,171 @@
+// После полной сборки: node tools/test_continuity.cjs. Для проверки публикации — A101_TEST_URL и --smoke.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require('playwright');
+const course = require('../engine/course.json');
+const pages = course.blocks.flatMap(b => b.topics.flatMap(t => t.pages)).filter(p => p.file);
+const file = id => pages.find(p => p.id === id).file + '.html';
+const base = process.env.A101_TEST_URL || pathToFileURL(path.resolve(__dirname, '../site') + path.sep).href;
+const smoke = process.argv.includes('--smoke');
+const errors = [];
+
+async function fresh(browser, width) {
+  const page = await browser.newPage({viewport:{width,height:820}, reducedMotion:'reduce', locale:'ru-RU'});
+  page.setDefaultTimeout(15000);
+  page.on('pageerror', e => errors.push([page.url(), e.message]));
+  await page.route('**/*', r => r.request().url().startsWith(base) && r.request().method() === 'GET'
+    ? r.continue() : r.abort());
+  return page;
+}
+const el = (page, selector) => page.locator(selector);
+const href = (page, selector) => el(page,selector).getAttribute('href');
+const fit = async page => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1), page.url());
+async function go(page, name) {
+  const res = await page.goto(new URL(name,base).href, {timeout:45000});
+  if (res) assert.ok(res.ok(), name + ' HTTP ' + res.status());
+  await fit(page);
+}
+async function destinations(page, expected, back) {
+  for (const [name,btn] of [['index.html','#resume'],['personal.html','#meResume'],['paths.html#product','#followPath']]) {
+    await go(page,name);
+    assert.equal(await href(page,btn),expected,btn);
+    assert.equal(await el(page,'#previousLesson').isVisible(),!!back,name);
+    if (back) assert.equal(await href(page,'#previousLesson'),back);
+  }
+}
+
+async function journey(browser, width) {
+  const page = await fresh(browser,width);
+  const a = file('da-11-5') + '?path=product', b = file('bi-3-1') + '?path=product';
+  await go(page,a+'#code');
+  await page.waitForFunction(() => JSON.parse(localStorage['a101-last']||'{}').section === 'code');
+  await el(page,'#progBtn').click();
+  const link = '#prog a[href^="practice.html"]';
+  const address = await href(page,link);
+  assert.equal(await href(page,'#mat a[href^="practice.html"]'),address);
+  assert.match(address,/path=product.*#da-11-5$/);
+  await el(page,link).click();
+  const task = '[data-task="da-11-5"]';
+  await el(page,task+'[open]').waitFor();
+  await el(page,task+' [data-practice]').check();
+  assert.equal(await href(page,task+' .task-bottom a'),a+'#code');
+  assert.equal(await href(page,'[data-task="da-1-1"] .task-bottom a'),file('da-1-1'));
+  await el(page,task+' .task-bottom a').click();
+  await page.waitForURL(new URL(a+'#code',base).href);
+  assert.equal(await href(page,'.page-end .next'),b);
+  await destinations(page,a+'#code');
+  await el(page,'#followPath').click();
+  await el(page,'.page-end [data-done]').click();
+  await page.waitForFunction(() => JSON.parse(localStorage['a101-done']||'[]').includes('da-11-5'));
+  const last = await page.evaluate(() => JSON.parse(localStorage['a101-last']));
+  await destinations(page,b,a+(last.section?'#'+last.section:''));
+  await go(page,'index.html');
+  assert.match(await el(page,'#resume').innerText(),/Продуктовый аналитик · 1 из 37/);
+  assert.match(await el(page,'#courseProgress').innerText(),new RegExp('Весь курс · 1 из '+pages.length));
+  await go(page,'practice.html#da-11-5');
+  assert.equal(await href(page,task+' .task-bottom a'),file('da-11-5'));
+  await go(page,'practice.html?path=constructor&at=da-11-5.__proto__#da-11-5');
+  assert.equal(await href(page,task+' .task-bottom a'),file('da-11-5'));
+  await page.close();
+  console.log(width,'px · DA 11.5 → практика → раздел кода → BI 3.1, три кнопки продолжения и возврат OK');
+}
+
+async function coverage(browser) {
+  const page = await fresh(browser,1100);
+  await go(page,'paths.html#product');
+  const data = await page.evaluate(() => {
+    const {lessons, routes, continuation} = window.A101;
+    const paths = {};
+    let links = 0;
+    for (const [key,path] of Object.entries(routes)) {
+      const ids = paths[key] = path.stages.flatMap(s=>s.ids);
+      for (const [i,id] of ids.entries()) {
+        const section = lessons[id].sections.at(-1);
+        localStorage.setItem('a101-last',JSON.stringify({id,section,path:key}));
+        const unfinished = continuation(lessons,new Set(),key);
+        if (unfinished.url !== lessons[id].file+'.html?path='+key+'#'+section) throw Error(key+' section '+id);
+        if (i===ids.length-1) continue;
+        const expected = lessons[ids[i+1]].file+'.html?path='+key;
+        if (continuation(lessons,new Set([id]),key).url !== expected) throw Error(key+' next '+id);
+        links++;
+      }
+      if (continuation(lessons,new Set(ids),key).url!=='practice.html?path='+key) throw Error(key+' end');
+    }
+    return {paths,links};
+  });
+  const last = pages.at(-1).id;
+  for (const [key,members] of Object.entries(data.paths)) {
+    await go(page,'practice.html?path='+key+'#'+last);
+    const links = await el(page,'.task').evaluateAll(nodes=>Object.fromEntries(nodes.map(el=>
+      [el.dataset.task,el.querySelector('.task-bottom a').getAttribute('href')])));
+    assert.equal(Object.keys(links).length,pages.length);
+    for(const p of pages) assert.equal(links[p.id],p.file+'.html'+(members.includes(p.id)?'?path='+key:''),key+' '+p.id);
+  }
+  await page.evaluate(() => {
+    localStorage.setItem('a101-path',JSON.stringify('product'));
+    localStorage.setItem('a101-last',JSON.stringify({id:'da-3-1',section:'code',path:'product'}));
+    localStorage.setItem('a101-path-starts',JSON.stringify({product:1}));
+  });
+  await go(page,'index.html');
+  assert.equal(await href(page,'#resume'),file('da-9-1')+'?path=product');
+  await page.close();
+  console.log('Маршрутов',Object.keys(data.paths).length,'· переходов',data.links,'· заданий на каждом маршруте',pages.length,'OK');
+}
+
+async function search(browser,width) {
+  const page = await fresh(browser,width);
+  await go(page,'index.html#program');
+  const find = q => el(page,'#programQuery').fill(q);
+  const results = '#searchResults li > a:first-child';
+  const lesson = async (q,id) => {
+    await find(q);
+    assert.equal(await el(page,results).first().getAttribute('data-lesson'),id,q);
+    await fit(page);
+  };
+  assert.equal(await page.evaluate(() => Object.values(window.A101.search.tasks).filter(Boolean).length),pages.length);
+  for (const q of ['JOIN','джойн','объединить таблицы','иннер джойн','ощшт']) await lesson(q,'da-3-2');
+  await find('объединить таблицы');
+  assert.equal(await el(page,results).nth(1).getAttribute('data-lesson'),'da-2-4');
+  await el(page,'#programQuery').press('ArrowDown');
+  assert.equal(await el(page,':focus').getAttribute('data-lesson'),'da-3-2');
+  for (const q of ['A/B','А/Б-тест','AB тест']) {
+    await lesson(q,'da-11-1');
+    assert.equal(await el(page,'#searchResults [data-lesson="da-1-1"]').count(),0);
+  }
+  for(const [q,id] of [['SQL','da-3-1'],['gistogramma','da-7-2'],['как объединить две таблицы в pandas','da-2-4'],['пандас','da-2-1'],['убрать дубли','da-2-3'],['group by','da-3-3'],
+    ['groupby','da-2-4'],['ROC AUC','ml-4-3'],['ML 2.2','ml-2-2']]) await lesson(q,id);
+  assert.equal(await el(page,results).count(),1);
+  for(const [q,key] of [['конверсия упала','funnel'],['не совпадает выручка','payments']]) {
+    await find(q);
+    assert.equal(await el(page,results).first().getAttribute('href'),'cases.html?case='+key);
+    assert.ok(await el(page,'#searchResults .lesson-hit').count() > 0);
+    await fit(page);
+  }
+  await lesson('продали одиннадцать','bi-3-2');
+  assert.equal(await href(page,'#searchResults .practice-hit'),'practice.html#bi-3-2');
+  await el(page,'#searchResults .practice-hit').click();
+  await el(page,'[data-task="bi-3-2"][open]').waitFor();
+  await page.goBack();
+  await el(page,'#clearProgram').click();
+  assert.equal(await el(page,'.unit [data-lesson]').count(),pages.length);
+  await el(page,'[data-route-toggle]').check();
+  await find('ML 9.1');
+  assert.equal(await el(page,results).count(),0);
+  await el(page,'[data-route-toggle]').uncheck();
+  assert.equal(await el(page,results).count(),1);
+  await page.close();
+  console.log(width,'px · поиск по номерам, терминам, синонимам, заданиям и кейсам OK');
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    if (!smoke) await coverage(browser);
+    for (const width of smoke ? [390] : [320,1366]) {
+      await journey(browser,width);
+      await search(browser,width);
+    }
+    assert.deepEqual(errors,[]);
+  } finally { await browser.close(); }
+})().catch(err=>{console.error(err);process.exitCode=1;});
