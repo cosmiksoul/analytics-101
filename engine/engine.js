@@ -65,12 +65,33 @@
 
   /* ---------- блоки кода ---------- */
   const codeOut = {};
+  const wrapLabel = '<label class="code-wrap" hidden><input type="checkbox">Перенос строк</label>';
+  function showWrap(pre) {
+    const label = pre.parentElement?.querySelector('.code-wrap');
+    if (!label || !pre.clientWidth) return;
+    // Оставляем возможность выключить перенос после поворота экрана.
+    label.hidden = !pre.classList.contains('wrapped') && pre.scrollWidth <= pre.clientWidth;
+  }
+  const codeSizes = window.ResizeObserver && new ResizeObserver(entries => {
+    for (const {target} of entries) showWrap(target);
+  });
+  function bindWrap(box) {
+    const pre = box.querySelector('pre.code');
+    const input = box.querySelector('.code-wrap input');
+    input.onchange = () => {
+      pre.classList.toggle('wrapped', input.checked);
+      showWrap(pre);
+    };
+    if (codeSizes) codeSizes.observe(pre);
+    else input.parentElement.hidden = false;
+  }
   function buildCode(box) {
     const k = box.dataset.code, C = P.code[k];
     if (!C) return;
     const badge = C.badge ? `<span class="badge${C.badgeKind ? ' ' + C.badgeKind : ''}">${esc(C.badge)}</span>` : '';
-    box.innerHTML = `<div class="code-hd"><span class="t">${esc(C.title)}</span>${badge}<button type="button" class="btn ghost small" data-cc="${k}">Скопировать</button></div>
+    box.innerHTML = `<div class="code-hd"><span class="t">${esc(C.title)}</span>${badge}<div class="code-actions">${wrapLabel}<button type="button" class="btn ghost small" data-cc="${k}">Скопировать</button></div></div>
 <pre class="code">${hl(C.code, C.lang)}</pre>${C.out != null ? `<div class="out one"><span class="olbl">${esc(C.outLabel || 'Вывод')}</span><pre>${esc(C.out)}</pre></div>` : ''}${C.note ? `<div class="code-note">${C.note}</div>` : ''}`;
+    bindWrap(box);
     box.querySelector('[data-cc]').addEventListener('click', () => copy(C.code, 'Код скопирован'));
     if (C.out != null) codeOut[k] = C.out;
   }
@@ -99,8 +120,9 @@
   function renderQ(box) {
     const id = box.dataset.q, Q = QS[id], n = QK.indexOf(id) + 1, done = ANS[id] !== undefined;
     box.innerHTML = `<div class="qn"><span>${Q.title ? esc(Q.title) : `Вопрос ${n} из ${QN}`}</span><button type="button" class="ask" data-ask="${id}">${BUBBLE}<span>${done ? 'Разобрать с ИИ' : 'Подсказка от ИИ'}</span></button></div>
-<p class="q">${esc(Q.q)}</p>${Q.code ? `<pre class="code">${hl(Q.code, Q.lang)}</pre>` : ''}
+<p class="q">${esc(Q.q)}</p>${Q.code ? `${wrapLabel}<pre class="code">${hl(Q.code, Q.lang)}</pre>` : ''}
 <div class="choices">${Q.opts.map((o, i) => `<button type="button" class="choice" data-i="${i}"><span class="mk">${'АБВГ'[i]}</span><span>${esc(o[0])}</span></button>`).join('')}</div><div class="fbw"></div>`;
+    if (Q.code) bindWrap(box);
     const btns = [...box.querySelectorAll('.choice')];
     const settle = i => {
       btns.forEach((b, j) => { b.disabled = true; const ok = !!Q.opts[j][1]; if (j === i) b.classList.add(ok ? 'right' : 'wrong'); else if (ok) b.classList.add('missed'); b.querySelector('.mk').textContent = j === i ? (ok ? '✓' : '×') : 'АБВГ'[j]; });
@@ -666,6 +688,7 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
     widgets[box.dataset.w] = w;
   });
   document.querySelectorAll('.check[data-q]').forEach(renderQ);
+  document.fonts?.ready.then(() => document.querySelectorAll('[data-code] pre.code, .check pre.code').forEach(showWrap));
   buildGlossary(); buildMaterials(); buildSecAsk(); buildProgress();
   const tst = $('toast');
   tst.addEventListener('pointerenter', () => clearTimeout(tt));

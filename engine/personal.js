@@ -78,6 +78,48 @@
     const a=$('meMore');
     a.hidden=!link; a.textContent=text; if (link) a.href=link;
   }
+  const shortTasks = new Set(window.A101.shortTasks);
+  function pickShortTask(pending) {
+    const {active, next, continuing, previous, recent, done} = state;
+    const candidates = active.filter(p => pending(p.id));
+    if (!candidates.length) return;
+    // Если задание к уроку длиннее 15 минут, сначала ищем короткое в той же главе.
+    const current = !continuing && active.includes(previous) ? previous : next;
+    if (candidates.includes(current)) return current;
+    const related = current && candidates.find(p => p.mod === current.mod && p.topic === current.topic);
+    if (related) return related;
+    const familiar = recent.map(v => lessons[v.id]).find(p => candidates.includes(p))
+      || candidates.find(p => done.has(p.id));
+    const start = next ? active.indexOf(next) : 0;
+    return familiar || active.slice(start).find(p => pending(p.id)) || candidates[0];
+  }
+  function quickPractice() {
+    const {active, next, continuing, section, done, practice, key} = state;
+    const pending = id => shortTasks.has(id) && !practice.has(id);
+    const task = pickShortTask(pending);
+    const more = $('meQuickMore'), hint = $('meQuickHint');
+    const anyLeft = window.A101.shortTasks.some(pending);
+    const browse = new URLSearchParams({time:'15', status:anyLeft ? 'new' : 'done'});
+    if (key) browse.set('path', key);
+    more.href = 'practice.html?' + browse;
+    more.textContent = anyLeft ? 'Короткие задания по всему курсу' : 'Повторить задание';
+    $('meQuickTask').hidden = !task;
+    if (!task) {
+      hint.textContent = !anyLeft ? 'Вы выполнили все короткие задания курса.'
+        : active.some(p => shortTasks.has(p.id)) ? 'Вы выполнили все короткие задания на этом маршруте.'
+        : 'В этой части маршрута нет коротких заданий.';
+      return;
+    }
+    hint.textContent = 'Время указано примерно, без установки программ.';
+    $('meQuickLabel').textContent = 'Задание · ' + label(task) + (done.has(task.id) ? ' · К пройденному уроку'
+      : task === next && continuing ? ' · К текущему уроку' : '');
+    // На прямой ссылке фильтр «Осталось выполнить» скрыл бы решение сразу после отметки.
+    const link = $('meQuickOpen'), params = new URLSearchParams();
+    if (key) params.set('path', key);
+    if (task === next && section) params.set('at', task.id + '.' + section);
+    link.href = 'practice.html' + (params.size ? '?' + params : '') + '#' + task.id;
+    link.textContent = task.title + '\u00a0→';
+  }
   function overview() {
     const {active,done,href}=state;
     head('Прогресс по модулям','Время рассчитано по непрочитанным урокам. Практика в него не входит.');
@@ -104,6 +146,8 @@
   function render() {
     const {active,lesson}=tab();
     const {marks,practice,notes,recent,answers,href}=state;
+    $('meQuick').hidden = active!=='overview' || !shortTasks.size;
+    if (!$('meQuick').hidden) quickPractice();
     $('meControls').hidden = active==='overview';
     if(active==='overview'){ overview();return; }
     let items=[], empty='', tools=Object.keys(paths).length>0;
@@ -174,7 +218,8 @@
   window.addEventListener('hashchange',()=>{
     if(location.hash==='#local-data'){showData();return;}
     find.value='';filter.value='';limit=20;refresh();
-    $('meHeading').focus({preventScroll:true});
+    const heading = $('meQuick').hidden ? $('meHeading') : $('meQuickTitle');
+    heading.focus({preventScroll:true});
     $('meTabs').scrollIntoView({block:'start'});
   });
   let timer;

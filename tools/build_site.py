@@ -104,7 +104,7 @@ def topic_pages(topic):
     return [p for p in topic['pages'] if p.get('file')]
 
 
-def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=None, study_data=None, search_data=None):
+def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=None, study_data=None, search_data=None, short_tasks=()):
     """Обёртка страницы. С side — каркас страниц курса (боковина + колонка чтения), без — простая колонка .wrap."""
     screen = cls.split()[-1] if cls else '404'
     if cls.startswith('guide '):
@@ -142,6 +142,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     if cls == 'personal':
         from tools.personal import dashboard
         data.update(dashboard(COURSE, progress_catalog()))
+        data['shortTasks'] = short_tasks
         data['labs'] = lab_catalog()
         css += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                                      for f in ('journal.css', 'personal.css'))
@@ -315,15 +316,14 @@ def program(vocabulary):
       <label class="search"><i data-icon="search"></i>
         <input id="programQuery" type="search" aria-label="Поиск по урокам, главам, терминам и заданиям"
           placeholder="Урок, термин или задача" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
-      <label class="scope" aria-label="Основной маршрут">
-        <input type="checkbox" role="switch" aria-label="Только основной маршрут" data-route-toggle>
-        <i data-icon="options"></i>
-        <span class="scope-help">Основной маршрут без уроков на выбор</span>
+      <label class="scope">
+        <input type="checkbox" role="switch" data-route-toggle>
+        Без уроков на выбор
       </label>
     </div>
   </div>
   <div class="program-options">
-    <span class="route-info" hidden>Без уроков на выбор · {count(sum(not p.get("optional") for p in pages), LESSONS)}
+    <span class="route-info" hidden><span>Основной маршрут · </span>{count(sum(not p.get("optional") for p in pages), LESSONS)}
       <button type="button" id="showFull">Показать все</button></span>
     <button type="button" id="favorites" aria-pressed="false" hidden>Закладки</button>
     <label class="expand-program" hidden><input type="checkbox" id="allChapters">Раскрыть все модули</label>
@@ -485,7 +485,7 @@ def main():
                                  cls='license', share_path='license.html')
     built['personal.html'] = page('Моё обучение · Аналитика 101', 'Мой маршрут, самопроверка и заметки.',
                                   (ROOT / 'engine' / 'personal.html').read_text(encoding='utf-8'),
-                                  cls='personal')
+                                  cls='personal', short_tasks=[pid for pid, t in tasks.items() if t['level'] == 1])
     files = [p['file'] for b in COURSE['blocks'] for p in ready_pages(b)]
     missing = [f for f in files if not (DIST / 'standalone' / f'{f}.html').exists()]
     if missing:
