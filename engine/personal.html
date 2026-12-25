@@ -1,0 +1,49 @@
+<div class="me-heading">
+  <h1>Моё обучение</h1>
+  <a class="me-export" href="index.html#progress">Перенести прогресс ↗</a>
+</div>
+<p class="me-warning" id="meWarning" role="status" hidden></p>
+<section class="me-summary" aria-label="Маршрут и прогресс">
+  <div class="me-continue">
+    <div class="me-kicker" id="meLead"></div>
+    <h2 id="meTitle"></h2>
+    <p id="meDetail"></p>
+    <a class="btn accent" id="meResume"></a>
+  </div>
+  <div class="me-total">
+    <div class="me-meter">
+      <svg viewBox="0 0 124 124" aria-hidden="true">
+        <circle cx="62" cy="62" r="52" pathLength="100"/>
+        <circle cx="62" cy="62" r="52" pathLength="100" id="meArc" transform="rotate(-90 62 62)"/>
+      </svg>
+      <b id="mePercent"></b>
+    </div>
+    <div class="me-time">
+      <strong id="meRoute"></strong>
+      <span id="meDone"></span>
+      <span id="meLeft"></span>
+      <a id="meChoose" href="index.html#program">Выбрать маршрут</a>
+    </div>
+  </div>
+</section>
+<nav id="meTabs" class="me-tabs" aria-label="Разделы кабинета"></nav>
+<section id="meContent" aria-labelledby="meHeading">
+  <div class="me-head">
+    <h2 id="meHeading" tabindex="-1"></h2>
+    <a id="meMore" hidden></a>
+  </div>
+  <p id="meHint"></p>
+  <div id="meControls" hidden>
+    <input type="search" id="meFind" placeholder="Поиск по названию" aria-label="Поиск в списке">
+    <select id="meModule" aria-label="Фильтр по модулю"></select>
+  </div>
+  <div id="meRows"></div>
+</section>
+<footer class="me-foot">Отметки и заметки хранятся в этом браузере. Чтобы сохранить копию, <a href="index.html#progress">скачайте файл прогресса</a>.</footer>
+<dialog id="meRemove" class="jn-dialog" aria-labelledby="meQuestion">
+  <form method="dialog">
+    <h2 id="meQuestion">Удалить заметку?</h2>
+    <p>Восстановить её получится только из ранее скачанного файла прогресса.</p>
+    <footer><button class="btn ghost" value="cancel" autofocus>Отмена</button><button class="btn" value="delete">Удалить</button></footer>
+  </form>
+</dialog>

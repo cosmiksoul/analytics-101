@@ -99,7 +99,7 @@ def main():
             raise SystemExit(f"{prog}: проверьте заголовки тем и страниц")
         ready = 0
         for tp in topics:
-            if f"{key}-{tp['n']}" in LEADS:
+            if not tp.get("lead") and f"{key}-{tp['n']}" in LEADS:
                 tp["lead"] = LEADS[f"{key}-{tp['n']}"]
             for pg in tp["pages"]:
                 pid = f"{key}-{pg['num'].replace('.', '-')}"

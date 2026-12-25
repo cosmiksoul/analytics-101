@@ -13601,6 +13601,180 @@
     }
    ],
    "shared": []
+  },
+  "da-12-1": {
+   "file": "da-12-1-audit-orders",
+   "zip": "materials/da-12-1-audit-orders.zip",
+   "zipBytes": 18506,
+   "files": [
+    {
+     "path": "materials/da-12-1-audit-orders/da-12-1-audit-orders.md",
+     "name": "da-12-1-audit-orders.md",
+     "bytes": 24893,
+     "about": "Текст урока, код и вопросы"
+    },
+    {
+     "path": "materials/da-12-1-audit-orders/events.csv",
+     "name": "events.csv",
+     "bytes": 7396,
+     "about": "334 сообщения по заказам"
+    },
+    {
+     "path": "materials/da-12-1-audit-orders/example.py",
+     "name": "example.py",
+     "bytes": 649,
+     "about": "Проверка расчёта из урока"
+    },
+    {
+     "path": "materials/da-12-1-audit-orders/ledger.sql",
+     "name": "ledger.sql",
+     "bytes": 414,
+     "about": "Запрос к журналу для SQLite"
+    },
+    {
+     "path": "materials/da-12-1-audit-orders/practice.md",
+     "name": "practice.md",
+     "bytes": 2726,
+     "about": "Самостоятельное задание и условия"
+    },
+    {
+     "path": "materials/da-12-1-audit-orders/README.md",
+     "name": "README.md",
+     "bytes": 1265,
+     "about": ""
+    },
+    {
+     "path": "materials/da-12-1-audit-orders/solution.py",
+     "name": "solution.py",
+     "bytes": 2239,
+     "about": "Решение для сверки с вашей работой"
+    },
+    {
+     "path": "materials/da-12-1-audit-orders/visitors.csv",
+     "name": "visitors.csv",
+     "bytes": 26821,
+     "about": "Список 2 000 посетителей"
+    }
+   ],
+   "shared": []
+  },
+  "da-12-2": {
+   "file": "da-12-2-revenue-mix",
+   "zip": "materials/da-12-2-revenue-mix.zip",
+   "zipBytes": 17348,
+   "files": [
+    {
+     "path": "materials/da-12-2-revenue-mix/da-12-2-revenue-mix.md",
+     "name": "da-12-2-revenue-mix.md",
+     "bytes": 23815,
+     "about": "Текст урока, код и вопросы"
+    },
+    {
+     "path": "materials/da-12-2-revenue-mix/example.py",
+     "name": "example.py",
+     "bytes": 637,
+     "about": "Проверка расчёта из урока"
+    },
+    {
+     "path": "materials/da-12-2-revenue-mix/memo.md",
+     "name": "memo.md",
+     "bytes": 425,
+     "about": "Шаблон аналитической записки"
+    },
+    {
+     "path": "materials/da-12-2-revenue-mix/orders.csv",
+     "name": "orders.csv",
+     "bytes": 4974,
+     "about": "330 выкупленных заказов"
+    },
+    {
+     "path": "materials/da-12-2-revenue-mix/practice.md",
+     "name": "practice.md",
+     "bytes": 1948,
+     "about": "Самостоятельное задание и условия"
+    },
+    {
+     "path": "materials/da-12-2-revenue-mix/README.md",
+     "name": "README.md",
+     "bytes": 1357,
+     "about": ""
+    },
+    {
+     "path": "materials/da-12-2-revenue-mix/review.md",
+     "name": "review.md",
+     "bytes": 1275,
+     "about": "Образец вывода и проверка графика"
+    },
+    {
+     "path": "materials/da-12-2-revenue-mix/solution.py",
+     "name": "solution.py",
+     "bytes": 790,
+     "about": "Решение для сверки с вашей работой"
+    },
+    {
+     "path": "materials/da-12-2-revenue-mix/visitors.csv",
+     "name": "visitors.csv",
+     "bytes": 26821,
+     "about": "Посетители двух недель"
+    }
+   ],
+   "shared": []
+  },
+  "da-12-3": {
+   "file": "da-12-3-delivery-decision",
+   "zip": "materials/da-12-3-delivery-decision.zip",
+   "zipBytes": 21937,
+   "files": [
+    {
+     "path": "materials/da-12-3-delivery-decision/da-12-3-delivery-decision.md",
+     "name": "da-12-3-delivery-decision.md",
+     "bytes": 23695,
+     "about": "Текст урока, код и вопросы"
+    },
+    {
+     "path": "materials/da-12-3-delivery-decision/example.py",
+     "name": "example.py",
+     "bytes": 602,
+     "about": "Проверка расчёта из урока"
+    },
+    {
+     "path": "materials/da-12-3-delivery-decision/memo.md",
+     "name": "memo.md",
+     "bytes": 425,
+     "about": "Шаблон для защиты решения"
+    },
+    {
+     "path": "materials/da-12-3-delivery-decision/pilot.csv",
+     "name": "pilot.csv",
+     "bytes": 36017,
+     "about": "4 000 участников эксперимента"
+    },
+    {
+     "path": "materials/da-12-3-delivery-decision/practice.md",
+     "name": "practice.md",
+     "bytes": 2256,
+     "about": "Самостоятельное задание и условия"
+    },
+    {
+     "path": "materials/da-12-3-delivery-decision/README.md",
+     "name": "README.md",
+     "bytes": 1312,
+     "about": ""
+    },
+    {
+     "path": "materials/da-12-3-delivery-decision/review.md",
+     "name": "review.md",
+     "bytes": 2583,
+     "about": "Образец записки и шесть критериев самопроверки"
+    },
+    {
+     "path": "materials/da-12-3-delivery-decision/solution.py",
+     "name": "solution.py",
+     "bytes": 734,
+     "about": "Решение для сверки с вашей работой"
+    }
+   ],
+   "shared": []
   }
  },
  "data": {

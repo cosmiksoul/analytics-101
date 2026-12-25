@@ -105,7 +105,7 @@
 
   $('downloadProgress').addEventListener('click', () => {
     try {
-      const blob = new Blob([JSON.stringify(snapshot())], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(window.A101.personalTransfer.backup(snapshot()))], { type: 'application/json' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = 'analytics-101-' + new Date().toISOString().slice(0, 10) + '.json';
@@ -122,9 +122,9 @@
     if (!file) return;
     let data;
     try {
-      if (file.size > 1024 * 1024) throw new Error('size');
+      if (file.size > 16 * 1024 * 1024) throw new Error('size');
       data = JSON.parse(await file.text());
-      if (!valid(data)) throw new Error('format');
+      if (!valid(data) || !window.A101.personalTransfer.valid(data.personal)) throw new Error('format');
     } catch (e) {
       if (input.files[0] === file) {
         reset();
@@ -146,6 +146,8 @@
       $('lastOption').querySelector('span').textContent = 'Продолжить с урока ' + page.num + ' «' + page.title + '»'
         + (last.section ? ', раздел «' + catalog[last.id].sections[last.section] + '»' : '');
     }
+    try { $('personalStats').textContent = window.A101.personalTransfer.changes(data.personal); }
+    catch (e) { readError(); return; }
     incoming = data;
     preview.hidden = false;
     $('mergeProgress').scrollIntoView({ block: 'nearest' });
@@ -172,6 +174,7 @@
         const {id, section} = incoming.last;
         write('a101-last', { ...pages.get(id), section });
       }
+      window.A101.personalTransfer.changes(incoming.personal, write);
       reset();
       window.dispatchEvent(new Event('a101-progress-change'));
       showStats();

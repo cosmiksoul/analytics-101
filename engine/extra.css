@@ -127,6 +127,19 @@ html.sc-lock .top { padding-right: var(--sbw, 0px); }
 }
 
 /* ===== Выделение: «Спросить ИИ» и «Предложить исправление»; окно с формой правки ===== */
+/* Короткий список подготовки перед разбором и приложения после самопроверки. */
+.article .read-links { margin: 18px auto 26px; max-width: 700px; font: 14px/1.5 var(--ui); }
+.read-links summary { color: var(--ink-2); cursor: pointer; padding: 8px 0; width: fit-content; }
+.read-links summary:hover { color: var(--accent); }
+.read-links small { color: var(--ink-2); padding: 2px 6px; border-radius: 6px; background: var(--sunk); margin-left: 8px; }
+.read-links > b { display: block; font-size: 17px; margin-bottom: 10px; }
+.read-links div { display: grid; }
+.read-links a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 11px 0; text-decoration: none; border-top: 1px solid var(--line); color: var(--ink); }
+.read-links a:hover { color: var(--accent); text-decoration: underline; }
+.read-links a span { font: 500 12px/1.5 var(--mono); color: var(--accent); min-width: 76px; }
+@media print { .read-links { display: none; } }
+
+
 .seltools { position: absolute; z-index: 40; display: flex; gap: 6px; }
 .seltools .ask { box-shadow: var(--shadow); background: var(--surface); }
 .seltools .ask:not(.quiet) { background: var(--accent-soft); }

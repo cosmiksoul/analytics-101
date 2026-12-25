@@ -1,0 +1,199 @@
+// После полной сборки: node tools/test_personal.cjs
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs/promises');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+const course=require('../engine/course.json');
+const links=require('../engine/lesson-links.json');
+const lessons=course.blocks.flatMap(b=>b.topics.flatMap(t=>t.pages)).filter(p=>p.file);
+const url=name=>pathToFileURL(path.resolve(__dirname,'../site',name)).href;
+const file=id=>lessons.find(p=>p.id===id).file+'.html';
+const errors=[];
+async function open(browser,width) {
+  const page=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce',acceptDownloads:true});
+  page.setDefaultTimeout(15000);
+  await page.route('https://**',r=>r.abort());
+  page.on('pageerror',err=>errors.push(err.message));
+  return page;
+}
+const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),page.url());
+async function graph() {
+  assert.deepEqual(Object.keys(links).sort(), lessons.map(p=>p.id).sort());
+  let total=0,cross=0;
+  for(const p of lessons) {
+    const source=await fs.readFile(path.resolve(__dirname,'../site',file(p.id)),'utf8');
+    for(const [key,kind] of [['before','prepare'],['after','apply']]){
+      const wanted=links[p.id][key], block=source.split('class="read-links '+kind+'"')[1]?.split('</div>')[0]||'';
+      const found=[...block.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+      assert.deepEqual(found,wanted.map(file),p.id);
+      total+=found.length;
+      cross+=wanted.filter(x=>x.split('-')[0]!==p.id.split('-')[0]).length;
+    }
+  }
+  console.log(lessons.length,'уроков,',total,'ссылок, между модулями',cross);
+}
+async function project(page,width) {
+  for(let n=1;n<=3;n++) {
+    await page.goto(url(file('da-12-'+n)));
+    const data=await page.evaluate(async()=>{
+      const all=s=>[...document.querySelectorAll(s)], scene=all('.sc-sg'), over=[];
+      const click=(q,i=0)=>all(q)[i].click();
+      const svg=[];
+      for(let k=0;k<scene.length;k++) {
+        scene[k].click();
+        await new Promise(requestAnimationFrame);
+        const figure=document.querySelector('.sc-html svg');
+        for(const t of figure.querySelectorAll('text')) {
+          const r=t.getBBox();
+          if(r.x < -1 || r.x+r.width>401 || r.y < -2 || r.y+r.height>322) over.push(t.textContent);
+        }
+        svg.push(figure.innerHTML);
+      }
+      const invalid=all('.ref').filter(a=>!document.getElementById(a.dataset.ref));
+      const terms=all('.term').map(el=>el.dataset.g).sort();
+      const widgets=all('.df-lab');
+      for(const lab of widgets){
+        for(const radio of lab.querySelectorAll('input[type=radio]'))radio.click();
+        lab.querySelector('.block-hd button').click();
+      }
+      for(const [q,question] of Object.entries(window.PAGE.questions)){
+        const index=question.opts.findIndex(o=>o[1]);
+        click('.check[data-q="'+q+'"] [data-i="'+index+'"]');
+      }
+      const art=document.querySelector('#article').cloneNode(true);
+      art.querySelectorAll('pre,.code-hd,.out,.code-note,.sc-hud,.sc-foot,.sc-info,.sc-bar,.sc-nav,.sc-ask,.ask,button,.dl,.mat-all,.soon').forEach(x=>x.remove());
+      return {terms,glossary:Object.keys(window.PAGE.glossary).sort(), over,frames:scene.length,distinct:new Set(svg).size,
+        widgets:widgets.length,answers:all('.fb.ok').length,invalid:invalid.length,words:art.innerText.split(/\s+/).length};
+    });
+    assert.equal(data.frames,8);
+    assert.ok(data.distinct===8,'Слишком мало разных состояний сцены '+n);
+    assert.deepEqual(data.over,[],JSON.stringify(data.over));
+    assert.deepEqual(data.terms,data.glossary);
+    assert.equal(data.invalid,0);
+    assert.equal(data.widgets,2);
+    assert.equal(data.answers,6);
+    assert.ok(data.words>1950);
+    const el=s=>page.locator(s);
+    if(n===1) {
+      await el('[name=rule]').last().check();
+      assert.match(await el('[data-w=journal] .df-result').textContent(),/220\s000/);
+      await el('[name=variant]').nth(1).check();
+      assert.match(await el('[data-w=keys] .df-result').textContent(),/Нужна сверка/);
+    }else if(n===2){
+      await el('#df-share').fill('80');
+      await el('[name=week]').last().check();
+      assert.match(await el('[data-w=mix] .df-result').textContent(),/220\s000/);
+      await el('[name=first]').last().check();
+      assert.match(await el('[data-w=bridge] .df-result').textContent(),/360\s000/);
+    }else{
+      await el('#df-fee').fill('50');
+      assert.match(await el('[data-w=tariff] .df-result').textContent(),/0,46.*9,54/);
+      await el('#df-fee').fill('200');
+      assert.match(await el('[data-w=tariff] .df-result').textContent(),/-20,88.*-14,12/);
+      await el('[data-w=memo] textarea').first().fill('Тариф требует пересмотра');
+      const download=page.waitForEvent('download');
+      await el('[data-memo]').click();
+      assert.match(await fs.readFile(await (await download).path(),'utf8'),/Тариф требует/);
+    }
+    await fit(page);
+  }
+  console.log(width,'DA · 24 шага, 6 интерактивов и 18 ответов');
+}
+async function personal(browser,width) {
+  const page=await open(browser,width);
+  const el=s=>page.locator(s), id='da-3-2';
+  await page.goto(url('index.html'));
+  await el('.to-personal').click();
+  await page.waitForLoadState('load');
+  assert.ok((await el('#meDone').textContent()).startsWith('Пройдено 0 из '));
+  assert.equal(await el('.me-module').count(),5);
+  await fit(page);
+  await page.goto(url(file(id)));
+  const para=el('section[data-sec="idea"] > p').first();
+  await para.evaluate(p=>{
+    const walk=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+    let node;
+    do {node=walk.nextNode();}while(node&&node.textContent.trim().length<8);
+    const range=document.createRange();range.setStart(node,0);range.setEnd(node,Math.min(node.length,45));
+    getSelection().removeAllRanges();getSelection().addRange(range);
+    p.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}));
+  });
+  const button=el('#selTools button').last();
+  await button.waitFor({state:'visible'});
+  await button.click();
+  const dialog=el('dialog.jn-dialog');
+  assert.ok((await dialog.locator('blockquote').textContent()).length>3);
+  await dialog.locator('textarea').fill('<img src=x onerror=alert(1)> Моя заметка');
+  await dialog.locator('button[type=submit]').click();
+  await el('#jn-task').check();
+  await el('#progBtn').click();
+  await el('.prog-page [data-mark]').click();
+  await el('#progX').click();
+  await page.evaluate(()=>{
+    const [key,q]=Object.entries(window.PAGE.questions)[0];
+    const wrong=q.opts.findIndex(opt=>!opt[1]);
+    document.querySelector('.check[data-q="'+key+'"] [data-i="'+wrong+'"]').click();
+  });
+  await el('#progBtn').click();
+  await el('#jn-count').click();
+  await el('.me-row').first().waitFor();
+  assert.equal(await el('.me-row img').count(),0);
+  assert.match(await el('.me-row').textContent(),/Моя заметка/);
+  await el('[data-action=edit]').click();
+  await el('.jn-dialog[open] textarea').fill('Сверить строки');
+  await el('.jn-dialog[open] [type=submit]').click();
+  await el('#meFind').fill('несуществующая');
+  assert.equal(await el('.me-row').count(),0);
+  await el('#meFind').fill('СТРОКИ');
+  assert.equal(await el('.me-row').count(),1);
+  await fit(page);
+  for(const tab of ['history','marks','practice','review']){
+    await el('#meTabs a[href="#'+tab+'"]').click();
+    await el('#meRows .me-row').first().waitFor();
+    assert.ok((await el('.me-row > a').first().getAttribute('href')).startsWith(file(id)));
+    await fit(page);
+  }
+  await el('.me-export').click();
+  const promise=page.waitForEvent('download');
+  await el('#downloadProgress').click();
+  const data=JSON.parse(await fs.readFile(await (await promise).path(),'utf8'));
+  assert.equal(data.personal.notes.length,1);
+  assert.ok((data.study||data.personal).practice.includes(id));
+  await page.close();
+
+  const dest=await open(browser,width), locator=s=>dest.locator(s);
+  await dest.goto(url('index.html')+'#progress');
+  const put=content=>locator('#importProgress').setInputFiles({name:'notes.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(content))});
+  await put({...data,personal:{...data.personal,notes:[{...data.personal.notes[0],id:'not-a-lesson'}]}});
+  await locator('#importMessage.error').waitFor();
+  for(let i=0;i<2;i++){
+    await put(data);
+    await locator('#importPreview').waitFor();
+    assert.match(await locator('#personalStats').textContent(),new RegExp('заметок — '+(1-i)));
+    await locator('#mergeProgress').click();
+  }
+  await locator('#closeProgress').click();
+  await dest.goto(url('personal.html')+'#notes');
+  assert.equal(await locator('.me-row').count(),1);
+  assert.match(await locator('.me-row').textContent(),/Сверить строки/);
+  await locator('[data-action=delete]').click();
+  await locator('#meRemove [value=delete]').click();
+  await locator('.me-empty').waitFor();
+  await dest.close();
+  console.log(width,'кабинет, заметки, закладки, практика, перенос и удаление OK');
+}
+
+(async()=>{
+  await graph();
+  const browser=await chromium.launch();
+  try{
+    for(const w of [320,390,768,1366]){
+      const page=await open(browser,w);
+      await project(page,w);
+      await page.close();
+      if(w===320 || w===1366)await personal(browser,w);
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

@@ -297,8 +297,8 @@
   }
   /* ---------- выделение: спросить ИИ, предложить исправление ---------- */
   const selTools = $('selTools'), selAsk = $('selAsk'), selFix = $('selFix');
-  document.addEventListener('mouseup', e => {
-    if (e.target.closest && e.target.closest('.seltools, .menu, .fix')) return;
+  const selectionTools = e => {
+    if (e.target.closest && e.target.closest('.seltools, .menu, .fix, .jn-dialog')) return;
     setTimeout(() => {
       const s = window.getSelection(), t = s ? s.toString().trim() : '';
       const node = s && s.anchorNode, el = node && (node.nodeType === 1 ? node : node.parentElement);
@@ -308,7 +308,10 @@
       selTools.style.left = `${clamp(r.left + window.scrollX, 8, document.documentElement.clientWidth - 340)}px`; selTools.style.top = `${r.bottom + window.scrollY + 6}px`;
       selTools.hidden = false; selTools.dataset.text = t.replace(/[  ]/g, ' '); selTools.dataset.sec = (secOf(el) || curSec).dataset.sec;
     }, 0);
-  });
+  };
+  document.addEventListener('mouseup', selectionTools);
+  document.addEventListener('touchend', selectionTools, {passive:true});
+  document.addEventListener('keyup', e => { if (e.key === 'Shift') selectionTools(e); });
   selAsk.addEventListener('click', () => {
     selTools.hidden = true;
     const s = document.querySelector(`section[data-sec="${selTools.dataset.sec}"]`) || curSec;

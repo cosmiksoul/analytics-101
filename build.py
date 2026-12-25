@@ -13,11 +13,13 @@ import json
 import os
 import re
 import sys
+from tools.lesson_links import LessonLinks
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 COURSE = json.loads((ROOT / 'engine' / 'course.json').read_text(encoding='utf-8'))
 NOTEBOOKS = json.loads((ROOT / 'engine' / 'notebooks.json').read_text(encoding='utf-8'))
+RELATED = LessonLinks(COURSE)
 MAT_INDEX = ROOT / 'dist' / 'materials' / 'index.json'
 SITE_URL = 'https://cosmiksoul.github.io/analytics-101/'
 SHARE_IMAGE = ROOT / 'engine' / 'share-preview.png'
@@ -150,7 +152,7 @@ def build(pid):
     article = re.sub(r'(<a class="ref"[^>]*>[^<]*</a>)\s*(?=<a class="ref")', r'\1<span class="ref-sep">,</span>', article)
     article = (article.replace('<span class="nlm-open"></span>', f'<span class="nlm-open">{nlm_inline}</span>')
                       .replace('<span class="nlm-state"></span>', nlm_state))
-    article = anchor_terms(article)
+    article = RELATED.place(pid, anchor_terms(article))
     for section, kind, label in (('glossary', 'glossary', 'Все термины модуля'),
                                  ('sources', 'links', 'Все источники модуля')):
         more = f'<div class="more-guide"><a href="{block["key"]}-{kind}.html">{label} →</a></div>'
@@ -163,9 +165,12 @@ def build(pid):
                  .replace('{{TOC_ANCHOR}}', f'{block["key"]}-{topic["n"]}').replace('{{NLM_ITEM}}', nlm_item)
                  .replace('{{MODULE_LINKS}}', module_links(block['key']))
                  .replace('{{TOC}}', '\n'.join(toc)).replace('{{ARTICLE}}', article))
-    css = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('base.css', 'extra.css'))
+    css = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('base.css', 'extra.css', 'journal.css'))
     if (d / 'page.css').exists():
         css += '\n/* ===== Стили страницы ===== */\n' + (d / 'page.css').read_text(encoding='utf-8')
+    if block['key'] == 'da' and 'DAFinal.' in page_js:
+        css += '\n' + (ROOT / 'engine' / 'da-final.css').read_text(encoding='utf-8')
+        page_js = (ROOT / 'engine' / 'da-final.js').read_text(encoding='utf-8') + '\n' + page_js
     if block['key'] == 'bi' and 'BICharts.' in page_js:
         css += '\n' + (ROOT / 'engine' / 'bi-charts.css').read_text(encoding='utf-8')
         page_js = (ROOT / 'engine' / 'bi-charts.js').read_text(encoding='utf-8') + '\n' + page_js
@@ -178,7 +183,7 @@ def build(pid):
     if block['key'] == 'de':
         css += '\n' + (ROOT / 'engine' / 'de-scene.css').read_text(encoding='utf-8')
         page_js = (ROOT / 'engine' / 'de-scene.js').read_text(encoding='utf-8') + '\n' + page_js
-    engine = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('route.js', 'engine.js'))
+    engine = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8') for f in ('route.js', 'engine.js', 'journal.js', 'lesson-personal.js'))
     # структура модуля для панели прогресса (только готовые страницы), соседние страницы для навигации внизу
     ready = [p for tp in block['topics'] for p in tp['pages'] if p.get('file')]
     brief = lambda p: {'id': p['id'], 'num': p['num'], 'title': p['title'], 'file': p['file'], 'minutes': p.get('minutes') or 0,

@@ -1,0 +1,16 @@
+.jn-dialog { margin: auto; width: min(460px, calc(100vw - 24px)); max-width: none; max-height: 90dvh; border: 1px solid var(--line-2); border-radius: 16px; background: var(--surface); color: var(--ink); padding: 21px; font: 15px/1.5 var(--ui); }
+.jn-dialog::backdrop { background: #020711b3; }
+.jn-dialog form { display: grid; gap: 12px; }
+.jn-dialog h2 { font: 620 22px/1.3 var(--ui); margin: 0; }
+.jn-dialog textarea { width: 100%; display: block; min-height: 100px; resize: vertical; border: 1px solid var(--line-2); border-radius: 8px; margin-top: 6px; background: var(--paper); padding: 12px; font-size: 16px; }
+.jn-dialog small, .jn-caption { color: var(--ink-2); }
+.jn-dialog blockquote { max-height: 140px; overflow-y: auto; margin: 0; padding: 5px 12px; font: 14px/1.55 var(--read); border-left: 2px solid var(--accent); overflow-wrap: anywhere; }
+.jn-dialog blockquote:empty, .jn-error:empty { display: none; }
+.jn-error { color: var(--bad); }
+.jn-dialog footer, .jn-links, .jn-practice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.jn-links a { font: 550 14px/1.4 var(--ui); }
+.jn-practice { font: 500 15px/1.5 var(--ui); cursor: pointer; margin: 10px 0 20px; }
+.jn-practice input { margin: 0; accent-color: var(--accent); width: 18px; height: 18px; }
+.seltools { max-width: min(330px, calc(100vw - 16px)); flex-wrap: wrap; }
+.seltools button { margin: 0; }
+@media print { .jn-practice, .jn-links, .jn-dialog { display:none !important; } }

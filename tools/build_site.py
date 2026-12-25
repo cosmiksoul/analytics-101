@@ -111,7 +111,16 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         js = (ROOT / 'engine' / 'route.js').read_text(encoding='utf-8') + '\n' + js
         if cls == 'home':
             data['catalog'] = progress_catalog(pages)
-            js += '\n' + (ROOT / 'engine' / 'transfer.js').read_text(encoding='utf-8')
+            js += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
+                                         for f in ('journal.js', 'personal-transfer.js', 'transfer.js'))
+    if cls == 'personal':
+        from tools.personal import dashboard
+        pages = [p for b in COURSE['blocks'] for p in ready_pages(b)]
+        data.update(dashboard(COURSE, progress_catalog(pages)))
+        css += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
+                                     for f in ('journal.css', 'personal.css'))
+        js = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
+                       for f in ('route.js', 'journal.js', 'personal.js'))
     a101 = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     menu = ('<button type="button" class="btn ghost small menu-btn" id="menuBtn" aria-controls="side" aria-expanded="false">Содержание</button>'
             if side is not None else '')
@@ -259,7 +268,7 @@ def route_switch(pages, *, short=False):
         return ''
     def summary(items):
         return count(len(items), LESSONS) + ' · ' + duration(sum(p.get('minutes') or 0 for p in items))
-    all_text = 'Видны все уроки' if short else 'Все ' + summary(pages)
+    all_text = 'Видны все уроки' if short else 'Полная программа · ' + summary(pages)
     core_text = 'Уроки на выбор скрыты' if short else 'Без уроков на выбор · ' + summary(primary)
     return ('<div class="route-options"><label class="route-label">'
             '<input type="checkbox" role="switch" data-route-toggle>Основной маршрут</label>'
@@ -412,7 +421,7 @@ def index_html(vocabulary):
     foot = (f'<footer class="foot"><span>{esc(COURSE["title"])}</span><a href="course.html">Оглавление курса</a></footer>')
     transfer = (ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8')
     main = '\n'.join([hero, program(vocabulary), why, features, how, sample, foot, transfer])
-    nav = '<nav class="home-nav" aria-label="На главной"><a class="to-program" href="#program">Программа</a><a class="to-about" href="#about">О курсе</a><button type="button" class="btn ghost small" data-transfer>Прогресс</button></nav>'
+    nav = '<nav class="home-nav" aria-label="На главной"><a class="to-program" href="#program">Программа</a><a class="to-about" href="#about">О курсе</a><a href="personal.html" class="to-personal">Моё обучение</a><button type="button" class="btn ghost small" data-transfer aria-label="Перенести прогресс">Прогресс</button></nav>'
     return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', intro, main, nav=nav, cls='home', share_path='')
 
 
@@ -480,7 +489,7 @@ def course_html():
                 + f'  <div class="meta-row">{route_counts(b["topics"], pages, "pill")}'
                 f'{route_text(timing, core_time + " чтения", "pill")}'
                 f'<span class="pill prog" data-pages="{ids}" data-fmt="пройдено {{n}} из {{t}}">пройдено 0 из {len(pages)}</span></div>\n'
-                f'  {route_switch(pages, short=True)}<p class="route-alert" hidden></p><div class="toc-tools">{module_links(k)}<label><input type="checkbox" class="compact-toggle">Только названия</label></div>\n  <p class="note">{coverage}Прогресс сохраняется в браузере. <a href="index.html#progress">Перенести на другое устройство</a></p>\n'
+                f'  {route_switch(pages, short=True)}<p class="route-alert" hidden></p><div class="toc-tools">{module_links(k)}<label><input type="checkbox" class="compact-toggle">Только названия</label></div>\n  <p class="note">{coverage}<a href="personal.html">Моё обучение</a> · <a href="index.html#progress">Перенести на другое устройство</a></p>\n'
                 + '\n'.join(cards) + '\n</section>')
         else:
             toc = '\n'.join(f'      <li><span><b class="n">{t["n"]}</b>{esc(t["name"])}</span></li>' for t in b['topics'])
@@ -528,6 +537,10 @@ def main():
                                    nav='<a class="btn ghost small" href="index.html#program">Программа курса</a>',
                                    cls=f'guide {kind}-guide', share_path=filename)
     built['index.html'] = index_html(vocabulary)
+    built['personal.html'] = page('Моё обучение · Аналитика 101', 'Мой маршрут, самопроверка и заметки.',
+                                  (ROOT / 'engine' / 'personal.html').read_text(encoding='utf-8'),
+                                  nav='<a class="back" href="index.html#program">Программа курса</a>',
+                                  cls='personal')
     files = [p['file'] for b in COURSE['blocks'] for p in ready_pages(b)]
     missing = [f for f in files if not (DIST / 'standalone' / f'{f}.html').exists()]
     if missing:
@@ -548,7 +561,7 @@ def main():
             raise SystemExit('Нет dist/materials/ — материалы собираются tools/build_materials.py')
         shutil.copytree(DIST / 'materials', SITE / 'materials', ignore=shutil.ignore_patterns('index.json'))
     size = sum(p.stat().st_size for p in SITE.rglob('*') if p.is_file())
-    print(f'site/: главная, оглавление, справочников {len(built)-3}, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
+    print(f'site/: главная, оглавление, справочников {len(built)-4}, кабинет, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
           f'{size / 1048576:.1f} МБ')
 
 
