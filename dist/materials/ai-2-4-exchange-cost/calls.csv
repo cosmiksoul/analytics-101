@@ -1,0 +1,3 @@
+attempt,input,output,before,first,rest,check,status
+1,1100,50,300,550,400,50,отклонён
+2,1200,40,200,700,350,50,принят

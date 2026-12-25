@@ -1,0 +1,4 @@
+{
+  "index": {"I1": ["min", 42], "I2": ["sec", 2520]},
+  "packages": [["M1","I1","min","min","min"], ["M1","I2","sec","sec","sec"]]
+}

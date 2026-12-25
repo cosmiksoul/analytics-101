@@ -1,0 +1,16 @@
+version,order,expected,actual,form
+полная,51,yes,yes,1
+полная,52,no,no,1
+полная,53,ask,ask,1
+без задачи,51,yes,none,0
+без задачи,52,no,none,0
+без задачи,53,ask,none,0
+без фактов,51,yes,ask,1
+без фактов,52,no,ask,1
+без фактов,53,ask,ask,1
+без условия,51,yes,yes,1
+без условия,52,no,yes,1
+без условия,53,ask,yes,1
+без формы,51,yes,yes,0
+без формы,52,no,no,0
+без формы,53,ask,ask,0

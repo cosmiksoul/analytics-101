@@ -1,0 +1,156 @@
+{
+  "71": {
+    "id": "71",
+    "user": "U",
+    "events": [
+      {
+        "order": "71",
+        "type": "shown",
+        "at": "11:00",
+        "minutes": 26,
+        "ref": "71-shown"
+      },
+      {
+        "order": "71",
+        "type": "actual",
+        "at": "12:10",
+        "minutes": 39,
+        "ref": "71-actual"
+      }
+    ],
+    "state": "closed"
+  },
+  "72": {
+    "id": "72",
+    "user": "U",
+    "events": [
+      {
+        "order": "72",
+        "type": "shown",
+        "at": "11:00",
+        "minutes": 34,
+        "ref": "72-shown"
+      },
+      {
+        "order": "72",
+        "type": "actual",
+        "at": "12:30",
+        "minutes": 41,
+        "ref": "72-actual"
+      }
+    ],
+    "state": "closed"
+  },
+  "73": {
+    "id": "73",
+    "user": "V",
+    "events": [
+      {
+        "order": "73",
+        "type": "shown",
+        "at": "11:00",
+        "minutes": 22,
+        "ref": "73-shown"
+      },
+      {
+        "order": "73",
+        "type": "actual",
+        "at": "12:00",
+        "minutes": 32,
+        "ref": "73-actual"
+      }
+    ],
+    "state": "closed"
+  },
+  "84": {
+    "id": "84",
+    "user": "U",
+    "events": [
+      {
+        "order": "84",
+        "type": "shown",
+        "at": "11:00",
+        "minutes": 23,
+        "ref": "84-shown"
+      },
+      {
+        "order": "84",
+        "type": "actual",
+        "at": "12:17",
+        "minutes": 37,
+        "ref": "84-actual"
+      }
+    ],
+    "state": "closed"
+  },
+  "85": {
+    "id": "85",
+    "user": "U",
+    "events": [
+      {
+        "order": "85",
+        "type": "shown",
+        "at": "11:00",
+        "minutes": 31,
+        "ref": "85-shown"
+      },
+      {
+        "order": "85",
+        "type": "actual",
+        "at": "12:35",
+        "minutes": 43,
+        "ref": "85-actual"
+      }
+    ],
+    "state": "closed"
+  },
+  "86": {
+    "id": "86",
+    "user": "V",
+    "events": [
+      {
+        "order": "86",
+        "type": "shown",
+        "at": "11:00",
+        "minutes": 28,
+        "ref": "86-shown"
+      },
+      {
+        "order": "86",
+        "type": "actual",
+        "at": "12:15",
+        "minutes": 40,
+        "ref": "86-actual"
+      }
+    ],
+    "state": "closed"
+  },
+  "74": {
+    "id": "74",
+    "user": "U",
+    "events": [
+      {
+        "order": "74",
+        "type": "shown",
+        "at": "12:15",
+        "minutes": 45,
+        "ref": "74-shown"
+      }
+    ],
+    "state": "open"
+  },
+  "87": {
+    "id": "87",
+    "user": "U",
+    "events": [
+      {
+        "order": "87",
+        "type": "shown",
+        "at": "12:15",
+        "minutes": 45,
+        "ref": "87-shown"
+      }
+    ],
+    "state": "open"
+  }
+}

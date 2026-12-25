@@ -1,0 +1,9 @@
+rid,step,stage,order,minutes
+R7,1,access,A,
+R8,1,access,B,
+R8,2,read,B,39
+R7,2,read,A,26
+R7,3,assemble,B,39
+R8,3,assemble,A,26
+R8,4,answer,A,26
+R7,4,answer,B,39

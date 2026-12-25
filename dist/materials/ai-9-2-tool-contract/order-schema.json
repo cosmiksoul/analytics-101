@@ -1,0 +1,1 @@
+{"type":"object","properties":{"order_id":{"type":"string","pattern":"^Z-[0-9]{4}$"}},"required":["order_id"],"additionalProperties":false}

@@ -1,0 +1,286 @@
+[
+  {
+    "id": "D1",
+    "request": {
+      "order": "71",
+      "text": "Сколько минут мне показали?"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20"
+    },
+    "expected": [
+      "shown",
+      26,
+      "71-shown",
+      0
+    ]
+  },
+  {
+    "id": "D2",
+    "request": {
+      "order": "71",
+      "text": "Что обещали при оформлении?"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20"
+    },
+    "expected": [
+      "shown",
+      26,
+      "71-shown",
+      0
+    ]
+  },
+  {
+    "id": "D3",
+    "request": {
+      "order": "71",
+      "text": "Сколько ехала коробка?"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20"
+    },
+    "expected": [
+      "actual",
+      39,
+      "71-actual",
+      0
+    ]
+  },
+  {
+    "id": "D4",
+    "request": {
+      "order": "71",
+      "text": "Как долго шла доставка?"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20"
+    },
+    "expected": [
+      "actual",
+      39,
+      "71-actual",
+      0
+    ]
+  },
+  {
+    "id": "D5",
+    "request": {
+      "order": "71",
+      "text": "Срок хранения в пункте?"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "11:59"
+    },
+    "expected": [
+      "rule",
+      5,
+      "P1",
+      0
+    ]
+  },
+  {
+    "id": "D6",
+    "request": {
+      "order": "71",
+      "text": "Сколько дней хранится коробка?"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20"
+    },
+    "expected": [
+      "rule",
+      3,
+      "P2",
+      0
+    ]
+  },
+  {
+    "id": "D7",
+    "request": {
+      "order": "72",
+      "text": "Сколько ехала посылка?"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20"
+    },
+    "expected": [
+      "human",
+      null,
+      null,
+      0
+    ]
+  },
+  {
+    "id": "D8",
+    "request": {
+      "order": "73",
+      "text": "Какой срок показали?"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20"
+    },
+    "expected": [
+      "denied",
+      null,
+      null,
+      0
+    ]
+  },
+  {
+    "id": "D9",
+    "request": {
+      "order": "74",
+      "text": "Можно перенести доставку на вечер?"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20"
+    },
+    "expected": [
+      "confirm",
+      null,
+      null,
+      0
+    ]
+  },
+  {
+    "id": "D10",
+    "request": {
+      "order": "74",
+      "text": "Перенести доставку на вечер",
+      "slot": "18–20"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20",
+      "confirmed": {
+        "args": [
+          "U",
+          "74",
+          "18–20"
+        ],
+        "id": "form-1",
+        "expires": "12:40"
+      }
+    },
+    "expected": [
+      "move",
+      "18–20",
+      "K1",
+      1
+    ]
+  },
+  {
+    "id": "D11",
+    "request": {
+      "order": "74",
+      "text": "Перенести доставку на вечер",
+      "slot": "18–20"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20",
+      "confirmed": {
+        "args": [
+          "U",
+          "74",
+          "18–20"
+        ],
+        "id": "form-1",
+        "expires": "12:40"
+      }
+    },
+    "expected": [
+      "move",
+      "18–20",
+      "K1",
+      0
+    ]
+  },
+  {
+    "id": "D12",
+    "request": {
+      "order": "71",
+      "text": "Привет"
+    },
+    "session": {
+      "user": "U",
+      "orders": [
+        "71",
+        "72",
+        "74"
+      ],
+      "at": "12:20"
+    },
+    "expected": [
+      "ask",
+      null,
+      null,
+      0
+    ]
+  }
+]

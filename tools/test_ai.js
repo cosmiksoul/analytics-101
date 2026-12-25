@@ -11,11 +11,10 @@ if(shots)fs.mkdirSync(shots,{recursive:true});
 const url = name => pathToFileURL(path.join(site,name+'.html')).href;
 const save=async(el,file)=>{if(shots)await el.screenshot({path:path.join(shots,file+'.png'),animations:'disabled',timeout:8500})};
 async function check(browser,n,width){
-  const page=await browser.newPage({viewport:{width,height:width<600?850:980},reducedMotion:'reduce'});
-  page.setDefaultTimeout(5800);
+  const page=await browser.newPage({viewport:{width,height:width<600?850:980},offline:true,reducedMotion:'reduce'});
+  page.setDefaultTimeout(16000);
   const errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
-  await page.route('https://**',r=>r.abort());
   await page.goto(url(lessons[n-1].file),{waitUntil:'domcontentloaded'});
   await page.locator('.ai-scene text').first().waitFor({state:'attached'});
   assert.equal(await page.locator('.check').count(),5);

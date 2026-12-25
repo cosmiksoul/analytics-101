@@ -8387,6 +8387,2966 @@
     }
    ],
    "shared": []
+  },
+  "ai-2-1": {
+   "file": "ai-2-1-message-roles",
+   "zip": "materials/ai-2-1-message-roles.zip",
+   "zipBytes": 8112,
+   "files": [
+    {
+     "path": "materials/ai-2-1-message-roles/ai-2-1-message-roles.md",
+     "name": "ai-2-1-message-roles.md",
+     "bytes": 15405,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-2-1-message-roles/example.py",
+     "name": "example.py",
+     "bytes": 449,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-2-1-message-roles/messages.csv",
+     "name": "messages.csv",
+     "bytes": 240,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-2-1-message-roles/practice.md",
+     "name": "practice.md",
+     "bytes": 871,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-2-1-message-roles/README.md",
+     "name": "README.md",
+     "bytes": 1126,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-2-1-message-roles/solution.py",
+     "name": "solution.py",
+     "bytes": 761,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-2-2": {
+   "file": "ai-2-2-json-contract",
+   "zip": "materials/ai-2-2-json-contract.zip",
+   "zipBytes": 8371,
+   "files": [
+    {
+     "path": "materials/ai-2-2-json-contract/ai-2-2-json-contract.md",
+     "name": "ai-2-2-json-contract.md",
+     "bytes": 15857,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-2-2-json-contract/cards.jsonl",
+     "name": "cards.jsonl",
+     "bytes": 227,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-2-2-json-contract/example.py",
+     "name": "example.py",
+     "bytes": 802,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-2-2-json-contract/practice.md",
+     "name": "practice.md",
+     "bytes": 850,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-2-2-json-contract/README.md",
+     "name": "README.md",
+     "bytes": 1119,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-2-2-json-contract/solution.py",
+     "name": "solution.py",
+     "bytes": 1177,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-2-3": {
+   "file": "ai-2-3-evidence-match",
+   "zip": "materials/ai-2-3-evidence-match.zip",
+   "zipBytes": 7696,
+   "files": [
+    {
+     "path": "materials/ai-2-3-evidence-match/ai-2-3-evidence-match.md",
+     "name": "ai-2-3-evidence-match.md",
+     "bytes": 14436,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-2-3-evidence-match/events.csv",
+     "name": "events.csv",
+     "bytes": 142,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-2-3-evidence-match/example.py",
+     "name": "example.py",
+     "bytes": 525,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-2-3-evidence-match/practice.md",
+     "name": "practice.md",
+     "bytes": 765,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-2-3-evidence-match/README.md",
+     "name": "README.md",
+     "bytes": 1129,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-2-3-evidence-match/solution.py",
+     "name": "solution.py",
+     "bytes": 654,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-2-4": {
+   "file": "ai-2-4-exchange-cost",
+   "zip": "materials/ai-2-4-exchange-cost.zip",
+   "zipBytes": 7452,
+   "files": [
+    {
+     "path": "materials/ai-2-4-exchange-cost/ai-2-4-exchange-cost.md",
+     "name": "ai-2-4-exchange-cost.md",
+     "bytes": 13874,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-2-4-exchange-cost/calls.csv",
+     "name": "calls.csv",
+     "bytes": 132,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-2-4-exchange-cost/example.py",
+     "name": "example.py",
+     "bytes": 351,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-2-4-exchange-cost/practice.md",
+     "name": "practice.md",
+     "bytes": 788,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-2-4-exchange-cost/README.md",
+     "name": "README.md",
+     "bytes": 1123,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-2-4-exchange-cost/solution.py",
+     "name": "solution.py",
+     "bytes": 646,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-3-1": {
+   "file": "ai-3-1-answer-rubric",
+   "zip": "materials/ai-3-1-answer-rubric.zip",
+   "zipBytes": 7376,
+   "files": [
+    {
+     "path": "materials/ai-3-1-answer-rubric/ai-3-1-answer-rubric.md",
+     "name": "ai-3-1-answer-rubric.md",
+     "bytes": 14389,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-3-1-answer-rubric/example.py",
+     "name": "example.py",
+     "bytes": 335,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-3-1-answer-rubric/facts.csv",
+     "name": "facts.csv",
+     "bytes": 63,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-3-1-answer-rubric/practice.md",
+     "name": "practice.md",
+     "bytes": 800,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-3-1-answer-rubric/README.md",
+     "name": "README.md",
+     "bytes": 1113,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-3-1-answer-rubric/solution.py",
+     "name": "solution.py",
+     "bytes": 680,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-3-2": {
+   "file": "ai-3-2-case-coverage",
+   "zip": "materials/ai-3-2-case-coverage.zip",
+   "zipBytes": 7887,
+   "files": [
+    {
+     "path": "materials/ai-3-2-case-coverage/ai-3-2-case-coverage.md",
+     "name": "ai-3-2-case-coverage.md",
+     "bytes": 14651,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-3-2-case-coverage/example.py",
+     "name": "example.py",
+     "bytes": 495,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-3-2-case-coverage/groups.csv",
+     "name": "groups.csv",
+     "bytes": 91,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-3-2-case-coverage/practice.md",
+     "name": "practice.md",
+     "bytes": 841,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-3-2-case-coverage/README.md",
+     "name": "README.md",
+     "bytes": 1124,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-3-2-case-coverage/solution.py",
+     "name": "solution.py",
+     "bytes": 888,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-3-3": {
+   "file": "ai-3-3-rater-agreement",
+   "zip": "materials/ai-3-3-rater-agreement.zip",
+   "zipBytes": 7418,
+   "files": [
+    {
+     "path": "materials/ai-3-3-rater-agreement/ai-3-3-rater-agreement.md",
+     "name": "ai-3-3-rater-agreement.md",
+     "bytes": 14576,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-3-3-rater-agreement/example.py",
+     "name": "example.py",
+     "bytes": 325,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-3-3-rater-agreement/marks.csv",
+     "name": "marks.csv",
+     "bytes": 70,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-3-3-rater-agreement/practice.md",
+     "name": "practice.md",
+     "bytes": 760,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-3-3-rater-agreement/README.md",
+     "name": "README.md",
+     "bytes": 1116,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-3-3-rater-agreement/solution.py",
+     "name": "solution.py",
+     "bytes": 609,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-3-4": {
+   "file": "ai-3-4-group-holdout",
+   "zip": "materials/ai-3-4-group-holdout.zip",
+   "zipBytes": 8218,
+   "files": [
+    {
+     "path": "materials/ai-3-4-group-holdout/ai-3-4-group-holdout.md",
+     "name": "ai-3-4-group-holdout.md",
+     "bytes": 15227,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-3-4-group-holdout/example.py",
+     "name": "example.py",
+     "bytes": 628,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-3-4-group-holdout/orders.csv",
+     "name": "orders.csv",
+     "bytes": 92,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-3-4-group-holdout/practice.md",
+     "name": "practice.md",
+     "bytes": 756,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-3-4-group-holdout/README.md",
+     "name": "README.md",
+     "bytes": 1130,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-3-4-group-holdout/solution.py",
+     "name": "solution.py",
+     "bytes": 1319,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-4-1": {
+   "file": "ai-4-1-evaluation-run",
+   "zip": "materials/ai-4-1-evaluation-run.zip",
+   "zipBytes": 8899,
+   "files": [
+    {
+     "path": "materials/ai-4-1-evaluation-run/ai-4-1-evaluation-run.md",
+     "name": "ai-4-1-evaluation-run.md",
+     "bytes": 15323,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-4-1-evaluation-run/example.py",
+     "name": "example.py",
+     "bytes": 1268,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-4-1-evaluation-run/practice.md",
+     "name": "practice.md",
+     "bytes": 832,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-4-1-evaluation-run/README.md",
+     "name": "README.md",
+     "bytes": 1117,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-4-1-evaluation-run/shift.csv",
+     "name": "shift.csv",
+     "bytes": 220,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-4-1-evaluation-run/solution.py",
+     "name": "solution.py",
+     "bytes": 1775,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-4-2": {
+   "file": "ai-4-2-failure-trace",
+   "zip": "materials/ai-4-2-failure-trace.zip",
+   "zipBytes": 7955,
+   "files": [
+    {
+     "path": "materials/ai-4-2-failure-trace/ai-4-2-failure-trace.md",
+     "name": "ai-4-2-failure-trace.md",
+     "bytes": 14960,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-4-2-failure-trace/example.py",
+     "name": "example.py",
+     "bytes": 403,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-4-2-failure-trace/practice.md",
+     "name": "practice.md",
+     "bytes": 737,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-4-2-failure-trace/README.md",
+     "name": "README.md",
+     "bytes": 1122,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-4-2-failure-trace/solution.py",
+     "name": "solution.py",
+     "bytes": 1153,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-4-2-failure-trace/traces.csv",
+     "name": "traces.csv",
+     "bytes": 227,
+     "about": "Учебные данные для проверки"
+    }
+   ],
+   "shared": []
+  },
+  "ai-4-3": {
+   "file": "ai-4-3-abstention-rate",
+   "zip": "materials/ai-4-3-abstention-rate.zip",
+   "zipBytes": 7727,
+   "files": [
+    {
+     "path": "materials/ai-4-3-abstention-rate/ai-4-3-abstention-rate.md",
+     "name": "ai-4-3-abstention-rate.md",
+     "bytes": 14059,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-4-3-abstention-rate/example.py",
+     "name": "example.py",
+     "bytes": 636,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-4-3-abstention-rate/practice.md",
+     "name": "practice.md",
+     "bytes": 775,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-4-3-abstention-rate/README.md",
+     "name": "README.md",
+     "bytes": 1121,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-4-3-abstention-rate/solution.py",
+     "name": "solution.py",
+     "bytes": 1082,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-4-3-abstention-rate/threshold.csv",
+     "name": "threshold.csv",
+     "bytes": 80,
+     "about": "Учебные данные для проверки"
+    }
+   ],
+   "shared": []
+  },
+  "ai-4-4": {
+   "file": "ai-4-4-paired-results",
+   "zip": "materials/ai-4-4-paired-results.zip",
+   "zipBytes": 7679,
+   "files": [
+    {
+     "path": "materials/ai-4-4-paired-results/ai-4-4-paired-results.md",
+     "name": "ai-4-4-paired-results.md",
+     "bytes": 14291,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-4-4-paired-results/example.py",
+     "name": "example.py",
+     "bytes": 366,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-4-4-paired-results/pairs.csv",
+     "name": "pairs.csv",
+     "bytes": 251,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-4-4-paired-results/practice.md",
+     "name": "practice.md",
+     "bytes": 808,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-4-4-paired-results/README.md",
+     "name": "README.md",
+     "bytes": 1121,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-4-4-paired-results/solution.py",
+     "name": "solution.py",
+     "bytes": 921,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-4-5": {
+   "file": "ai-4-5-paired-bootstrap",
+   "zip": "materials/ai-4-5-paired-bootstrap.zip",
+   "zipBytes": 8264,
+   "files": [
+    {
+     "path": "materials/ai-4-5-paired-bootstrap/ai-4-5-paired-bootstrap.md",
+     "name": "ai-4-5-paired-bootstrap.md",
+     "bytes": 15437,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-4-5-paired-bootstrap/example.py",
+     "name": "example.py",
+     "bytes": 712,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-4-5-paired-bootstrap/orders_delta.csv",
+     "name": "orders_delta.csv",
+     "bytes": 79,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-4-5-paired-bootstrap/practice.md",
+     "name": "practice.md",
+     "bytes": 881,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-4-5-paired-bootstrap/README.md",
+     "name": "README.md",
+     "bytes": 1130,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-4-5-paired-bootstrap/solution.py",
+     "name": "solution.py",
+     "bytes": 1161,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-5-1": {
+   "file": "ai-5-1-instruction-parts",
+   "zip": "materials/ai-5-1-instruction-parts.zip",
+   "zipBytes": 8207,
+   "files": [
+    {
+     "path": "materials/ai-5-1-instruction-parts/ai-5-1-instruction-parts.md",
+     "name": "ai-5-1-instruction-parts.md",
+     "bytes": 15523,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-5-1-instruction-parts/example.py",
+     "name": "example.py",
+     "bytes": 375,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-5-1-instruction-parts/instructions.csv",
+     "name": "instructions.csv",
+     "bytes": 505,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-5-1-instruction-parts/practice.md",
+     "name": "practice.md",
+     "bytes": 834,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-5-1-instruction-parts/README.md",
+     "name": "README.md",
+     "bytes": 1134,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-5-1-instruction-parts/solution.py",
+     "name": "solution.py",
+     "bytes": 1073,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-5-2": {
+   "file": "ai-5-2-contrastive-examples",
+   "zip": "materials/ai-5-2-contrastive-examples.zip",
+   "zipBytes": 7862,
+   "files": [
+    {
+     "path": "materials/ai-5-2-contrastive-examples/ai-5-2-contrastive-examples.md",
+     "name": "ai-5-2-contrastive-examples.md",
+     "bytes": 16012,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-5-2-contrastive-examples/example.py",
+     "name": "example.py",
+     "bytes": 398,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-5-2-contrastive-examples/practice.md",
+     "name": "practice.md",
+     "bytes": 855,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-5-2-contrastive-examples/README.md",
+     "name": "README.md",
+     "bytes": 1122,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-5-2-contrastive-examples/refund.csv",
+     "name": "refund.csv",
+     "bytes": 88,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-5-2-contrastive-examples/solution.py",
+     "name": "solution.py",
+     "bytes": 737,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-5-3": {
+   "file": "ai-5-3-prompt-regression",
+   "zip": "materials/ai-5-3-prompt-regression.zip",
+   "zipBytes": 8005,
+   "files": [
+    {
+     "path": "materials/ai-5-3-prompt-regression/ai-5-3-prompt-regression.md",
+     "name": "ai-5-3-prompt-regression.md",
+     "bytes": 15234,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-5-3-prompt-regression/dates.csv",
+     "name": "dates.csv",
+     "bytes": 117,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-5-3-prompt-regression/example.py",
+     "name": "example.py",
+     "bytes": 459,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-5-3-prompt-regression/practice.md",
+     "name": "practice.md",
+     "bytes": 863,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-5-3-prompt-regression/README.md",
+     "name": "README.md",
+     "bytes": 1125,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-5-3-prompt-regression/solution.py",
+     "name": "solution.py",
+     "bytes": 1219,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-5-4": {
+   "file": "ai-5-4-conversation-state",
+   "zip": "materials/ai-5-4-conversation-state.zip",
+   "zipBytes": 7923,
+   "files": [
+    {
+     "path": "materials/ai-5-4-conversation-state/ai-5-4-conversation-state.md",
+     "name": "ai-5-4-conversation-state.md",
+     "bytes": 15091,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-5-4-conversation-state/example.py",
+     "name": "example.py",
+     "bytes": 448,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-5-4-conversation-state/memory.csv",
+     "name": "memory.csv",
+     "bytes": 59,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-5-4-conversation-state/practice.md",
+     "name": "practice.md",
+     "bytes": 884,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-5-4-conversation-state/README.md",
+     "name": "README.md",
+     "bytes": 1120,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-5-4-conversation-state/solution.py",
+     "name": "solution.py",
+     "bytes": 1023,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-6-1": {
+   "file": "ai-6-1-document-chunks",
+   "zip": "materials/ai-6-1-document-chunks.zip",
+   "zipBytes": 9895,
+   "files": [
+    {
+     "path": "materials/ai-6-1-document-chunks/ai-6-1-document-chunks.md",
+     "name": "ai-6-1-document-chunks.md",
+     "bytes": 16494,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-6-1-document-chunks/door.csv",
+     "name": "door.csv",
+     "bytes": 723,
+     "about": "Инструкция Д-7 с нумерацией строк оригинала"
+    },
+    {
+     "path": "materials/ai-6-1-document-chunks/example.py",
+     "name": "example.py",
+     "bytes": 482,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-6-1-document-chunks/manual.html",
+     "name": "manual.html",
+     "bytes": 2164,
+     "about": "Два листа инструкции, подготовленные для просмотра и печати"
+    },
+    {
+     "path": "materials/ai-6-1-document-chunks/practice.md",
+     "name": "practice.md",
+     "bytes": 1000,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-6-1-document-chunks/README.md",
+     "name": "README.md",
+     "bytes": 1283,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-6-1-document-chunks/solution.py",
+     "name": "solution.py",
+     "bytes": 1028,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-6-2": {
+   "file": "ai-6-2-words-and-vectors",
+   "zip": "materials/ai-6-2-words-and-vectors.zip",
+   "zipBytes": 8684,
+   "files": [
+    {
+     "path": "materials/ai-6-2-words-and-vectors/ai-6-2-words-and-vectors.md",
+     "name": "ai-6-2-words-and-vectors.md",
+     "bytes": 15432,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-6-2-words-and-vectors/cards.csv",
+     "name": "cards.csv",
+     "bytes": 203,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-6-2-words-and-vectors/example.py",
+     "name": "example.py",
+     "bytes": 786,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-6-2-words-and-vectors/practice.md",
+     "name": "practice.md",
+     "bytes": 814,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-6-2-words-and-vectors/README.md",
+     "name": "README.md",
+     "bytes": 1120,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-6-2-words-and-vectors/solution.py",
+     "name": "solution.py",
+     "bytes": 1123,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-6-3": {
+   "file": "ai-6-3-eligible-records",
+   "zip": "materials/ai-6-3-eligible-records.zip",
+   "zipBytes": 8403,
+   "files": [
+    {
+     "path": "materials/ai-6-3-eligible-records/ai-6-3-eligible-records.md",
+     "name": "ai-6-3-eligible-records.md",
+     "bytes": 16024,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-6-3-eligible-records/example.py",
+     "name": "example.py",
+     "bytes": 571,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-6-3-eligible-records/practice.md",
+     "name": "practice.md",
+     "bytes": 835,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-6-3-eligible-records/README.md",
+     "name": "README.md",
+     "bytes": 1126,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-6-3-eligible-records/solution.py",
+     "name": "solution.py",
+     "bytes": 1050,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-6-3-eligible-records/storage.csv",
+     "name": "storage.csv",
+     "bytes": 249,
+     "about": "Учебные данные для проверки"
+    }
+   ],
+   "shared": []
+  },
+  "ai-6-4": {
+   "file": "ai-6-4-retrieval-depth",
+   "zip": "materials/ai-6-4-retrieval-depth.zip",
+   "zipBytes": 8322,
+   "files": [
+    {
+     "path": "materials/ai-6-4-retrieval-depth/ai-6-4-retrieval-depth.md",
+     "name": "ai-6-4-retrieval-depth.md",
+     "bytes": 15068,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-6-4-retrieval-depth/example.py",
+     "name": "example.py",
+     "bytes": 606,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-6-4-retrieval-depth/lengths.csv",
+     "name": "lengths.csv",
+     "bytes": 40,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-6-4-retrieval-depth/practice.md",
+     "name": "practice.md",
+     "bytes": 952,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-6-4-retrieval-depth/ranking.csv",
+     "name": "ranking.csv",
+     "bytes": 54,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-6-4-retrieval-depth/README.md",
+     "name": "README.md",
+     "bytes": 1197,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-6-4-retrieval-depth/solution.py",
+     "name": "solution.py",
+     "bytes": 1137,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-6-5": {
+   "file": "ai-6-5-rank-fusion",
+   "zip": "materials/ai-6-5-rank-fusion.zip",
+   "zipBytes": 8319,
+   "files": [
+    {
+     "path": "materials/ai-6-5-rank-fusion/ai-6-5-rank-fusion.md",
+     "name": "ai-6-5-rank-fusion.md",
+     "bytes": 14132,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-6-5-rank-fusion/example.py",
+     "name": "example.py",
+     "bytes": 635,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-6-5-rank-fusion/lists.csv",
+     "name": "lists.csv",
+     "bytes": 66,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-6-5-rank-fusion/practice.md",
+     "name": "practice.md",
+     "bytes": 984,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-6-5-rank-fusion/preferences.csv",
+     "name": "preferences.csv",
+     "bytes": 53,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-6-5-rank-fusion/README.md",
+     "name": "README.md",
+     "bytes": 1191,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-6-5-rank-fusion/solution.py",
+     "name": "solution.py",
+     "bytes": 1392,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-7-1": {
+   "file": "ai-7-1-supported-claims",
+   "zip": "materials/ai-7-1-supported-claims.zip",
+   "zipBytes": 8304,
+   "files": [
+    {
+     "path": "materials/ai-7-1-supported-claims/ai-7-1-supported-claims.md",
+     "name": "ai-7-1-supported-claims.md",
+     "bytes": 15323,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-7-1-supported-claims/bundle.json",
+     "name": "bundle.json",
+     "bytes": 342,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-7-1-supported-claims/claims.json",
+     "name": "claims.json",
+     "bytes": 230,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-7-1-supported-claims/example.py",
+     "name": "example.py",
+     "bytes": 433,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-7-1-supported-claims/practice.md",
+     "name": "practice.md",
+     "bytes": 1000,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-7-1-supported-claims/README.md",
+     "name": "README.md",
+     "bytes": 1201,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-7-1-supported-claims/solution.py",
+     "name": "solution.py",
+     "bytes": 900,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-7-2": {
+   "file": "ai-7-2-citation-check",
+   "zip": "materials/ai-7-2-citation-check.zip",
+   "zipBytes": 9466,
+   "files": [
+    {
+     "path": "materials/ai-7-2-citation-check/ai-7-2-citation-check.md",
+     "name": "ai-7-2-citation-check.md",
+     "bytes": 15953,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-7-2-citation-check/example.py",
+     "name": "example.py",
+     "bytes": 626,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-7-2-citation-check/lift-2.html",
+     "name": "lift-2.html",
+     "bytes": 747,
+     "about": "Сохранённая страница правил подъёма, редакция 2"
+    },
+    {
+     "path": "materials/ai-7-2-citation-check/lift-3.html",
+     "name": "lift-3.html",
+     "bytes": 895,
+     "about": "Сохранённая страница правил подъёма, редакция 3"
+    },
+    {
+     "path": "materials/ai-7-2-citation-check/practice.md",
+     "name": "practice.md",
+     "bytes": 1154,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-7-2-citation-check/README.md",
+     "name": "README.md",
+     "bytes": 1274,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-7-2-citation-check/solution.py",
+     "name": "solution.py",
+     "bytes": 1089,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-7-3": {
+   "file": "ai-7-3-when-to-clarify",
+   "zip": "materials/ai-7-3-when-to-clarify.zip",
+   "zipBytes": 7928,
+   "files": [
+    {
+     "path": "materials/ai-7-3-when-to-clarify/ai-7-3-when-to-clarify.md",
+     "name": "ai-7-3-when-to-clarify.md",
+     "bytes": 15493,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-7-3-when-to-clarify/example.py",
+     "name": "example.py",
+     "bytes": 303,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-7-3-when-to-clarify/parcels.csv",
+     "name": "parcels.csv",
+     "bytes": 133,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-7-3-when-to-clarify/practice.md",
+     "name": "practice.md",
+     "bytes": 894,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-7-3-when-to-clarify/README.md",
+     "name": "README.md",
+     "bytes": 1135,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-7-3-when-to-clarify/solution.py",
+     "name": "solution.py",
+     "bytes": 840,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-7-4": {
+   "file": "ai-7-4-judge-bias",
+   "zip": "materials/ai-7-4-judge-bias.zip",
+   "zipBytes": 8735,
+   "files": [
+    {
+     "path": "materials/ai-7-4-judge-bias/ai-7-4-judge-bias.md",
+     "name": "ai-7-4-judge-bias.md",
+     "bytes": 15697,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-7-4-judge-bias/example.py",
+     "name": "example.py",
+     "bytes": 418,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-7-4-judge-bias/judge.csv",
+     "name": "judge.csv",
+     "bytes": 64,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-7-4-judge-bias/pairs.csv",
+     "name": "pairs.csv",
+     "bytes": 1115,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-7-4-judge-bias/practice.md",
+     "name": "practice.md",
+     "bytes": 1010,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-7-4-judge-bias/README.md",
+     "name": "README.md",
+     "bytes": 1193,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-7-4-judge-bias/solution.py",
+     "name": "solution.py",
+     "bytes": 963,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-8-1": {
+   "file": "ai-8-1-receipt-photo",
+   "zip": "materials/ai-8-1-receipt-photo.zip",
+   "zipBytes": 9825,
+   "files": [
+    {
+     "path": "materials/ai-8-1-receipt-photo/ai-8-1-receipt-photo.md",
+     "name": "ai-8-1-receipt-photo.md",
+     "bytes": 15538,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-8-1-receipt-photo/example.py",
+     "name": "example.py",
+     "bytes": 580,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-8-1-receipt-photo/practice.md",
+     "name": "practice.md",
+     "bytes": 1046,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-8-1-receipt-photo/readings.csv",
+     "name": "readings.csv",
+     "bytes": 161,
+     "about": "Пять учебных результатов чтения одного чека"
+    },
+    {
+     "path": "materials/ai-8-1-receipt-photo/README.md",
+     "name": "README.md",
+     "bytes": 1273,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-8-1-receipt-photo/receipt.html",
+     "name": "receipt.html",
+     "bytes": 1937,
+     "about": "Макет чека Ч-41 для просмотра в браузере или печати"
+    },
+    {
+     "path": "materials/ai-8-1-receipt-photo/solution.py",
+     "name": "solution.py",
+     "bytes": 1284,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-8-2": {
+   "file": "ai-8-2-table-cells",
+   "zip": "materials/ai-8-2-table-cells.zip",
+   "zipBytes": 9716,
+   "files": [
+    {
+     "path": "materials/ai-8-2-table-cells/ai-8-2-table-cells.md",
+     "name": "ai-8-2-table-cells.md",
+     "bytes": 14975,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-8-2-table-cells/cells.csv",
+     "name": "cells.csv",
+     "bytes": 398,
+     "about": "Адреса и значения ячеек"
+    },
+    {
+     "path": "materials/ai-8-2-table-cells/example.py",
+     "name": "example.py",
+     "bytes": 508,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-8-2-table-cells/headers.csv",
+     "name": "headers.csv",
+     "bytes": 162,
+     "about": "Группы, единицы и пометки первого листа"
+    },
+    {
+     "path": "materials/ai-8-2-table-cells/practice.md",
+     "name": "practice.md",
+     "bytes": 1063,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-8-2-table-cells/README.md",
+     "name": "README.md",
+     "bytes": 1325,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-8-2-table-cells/solution.py",
+     "name": "solution.py",
+     "bytes": 1142,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-8-2-table-cells/tariff.html",
+     "name": "tariff.html",
+     "bytes": 2325,
+     "about": "Два листа прайс-листа Т-8 для просмотра и печати"
+    }
+   ],
+   "shared": []
+  },
+  "ai-8-3": {
+   "file": "ai-8-3-voice-intent",
+   "zip": "materials/ai-8-3-voice-intent.zip",
+   "zipBytes": 9344,
+   "files": [
+    {
+     "path": "materials/ai-8-3-voice-intent/ai-8-3-voice-intent.md",
+     "name": "ai-8-3-voice-intent.md",
+     "bytes": 15696,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-8-3-voice-intent/example.py",
+     "name": "example.py",
+     "bytes": 567,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-8-3-voice-intent/practice.md",
+     "name": "practice.md",
+     "bytes": 1196,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-8-3-voice-intent/README.md",
+     "name": "README.md",
+     "bytes": 1357,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-8-3-voice-intent/reference.vtt",
+     "name": "reference.vtt",
+     "bytes": 230,
+     "about": "Текст эталона с временными метками, без аудио"
+    },
+    {
+     "path": "materials/ai-8-3-voice-intent/solution.py",
+     "name": "solution.py",
+     "bytes": 1226,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-8-3-voice-intent/variants.csv",
+     "name": "variants.csv",
+     "bytes": 1327,
+     "about": "Шесть вариантов с разметкой смысла и номера"
+    },
+    {
+     "path": "materials/ai-8-3-voice-intent/version-b.vtt",
+     "name": "version-b.vtt",
+     "bytes": 225,
+     "about": "Текст B с теми же временными отрезками"
+    }
+   ],
+   "shared": []
+  },
+  "ai-8-4": {
+   "file": "ai-8-4-source-conflicts",
+   "zip": "materials/ai-8-4-source-conflicts.zip",
+   "zipBytes": 9450,
+   "files": [
+    {
+     "path": "materials/ai-8-4-source-conflicts/ai-8-4-source-conflicts.md",
+     "name": "ai-8-4-source-conflicts.md",
+     "bytes": 16255,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-8-4-source-conflicts/case.txt",
+     "name": "case.txt",
+     "bytes": 1126,
+     "about": "Письмо и три выдержки с отметками времени"
+    },
+    {
+     "path": "materials/ai-8-4-source-conflicts/example.py",
+     "name": "example.py",
+     "bytes": 613,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-8-4-source-conflicts/practice.md",
+     "name": "practice.md",
+     "bytes": 1094,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-8-4-source-conflicts/README.md",
+     "name": "README.md",
+     "bytes": 1242,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-8-4-source-conflicts/solution.py",
+     "name": "solution.py",
+     "bytes": 1323,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-8-4-source-conflicts/timeline.csv",
+     "name": "timeline.csv",
+     "bytes": 281,
+     "about": "Журнал источников и связей между версиями"
+    }
+   ],
+   "shared": []
+  },
+  "ai-9-1": {
+   "file": "ai-9-1-tool-choice",
+   "zip": "materials/ai-9-1-tool-choice.zip",
+   "zipBytes": 8423,
+   "files": [
+    {
+     "path": "materials/ai-9-1-tool-choice/ai-9-1-tool-choice.md",
+     "name": "ai-9-1-tool-choice.md",
+     "bytes": 15495,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-9-1-tool-choice/example.py",
+     "name": "example.py",
+     "bytes": 661,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-9-1-tool-choice/pickup.csv",
+     "name": "pickup.csv",
+     "bytes": 102,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-9-1-tool-choice/practice.md",
+     "name": "practice.md",
+     "bytes": 837,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-9-1-tool-choice/README.md",
+     "name": "README.md",
+     "bytes": 1202,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-9-1-tool-choice/solution.py",
+     "name": "solution.py",
+     "bytes": 1073,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-9-1-tool-choice/terms.json",
+     "name": "terms.json",
+     "bytes": 30,
+     "about": "Учебные данные для проверки"
+    }
+   ],
+   "shared": []
+  },
+  "ai-9-2": {
+   "file": "ai-9-2-tool-contract",
+   "zip": "materials/ai-9-2-tool-contract.zip",
+   "zipBytes": 8875,
+   "files": [
+    {
+     "path": "materials/ai-9-2-tool-contract/ai-9-2-tool-contract.md",
+     "name": "ai-9-2-tool-contract.md",
+     "bytes": 15753,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-9-2-tool-contract/example.py",
+     "name": "example.py",
+     "bytes": 904,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-9-2-tool-contract/order-schema.json",
+     "name": "order-schema.json",
+     "bytes": 140,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-9-2-tool-contract/parcels.csv",
+     "name": "parcels.csv",
+     "bytes": 122,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-9-2-tool-contract/practice.md",
+     "name": "practice.md",
+     "bytes": 920,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-9-2-tool-contract/README.md",
+     "name": "README.md",
+     "bytes": 1206,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-9-2-tool-contract/solution.py",
+     "name": "solution.py",
+     "bytes": 1410,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-9-3": {
+   "file": "ai-9-3-tool-result",
+   "zip": "materials/ai-9-3-tool-result.zip",
+   "zipBytes": 7659,
+   "files": [
+    {
+     "path": "materials/ai-9-3-tool-result/ai-9-3-tool-result.md",
+     "name": "ai-9-3-tool-result.md",
+     "bytes": 14286,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-9-3-tool-result/events.json",
+     "name": "events.json",
+     "bytes": 231,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-9-3-tool-result/example.py",
+     "name": "example.py",
+     "bytes": 454,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-9-3-tool-result/practice.md",
+     "name": "practice.md",
+     "bytes": 772,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-9-3-tool-result/README.md",
+     "name": "README.md",
+     "bytes": 1131,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-9-3-tool-result/solution.py",
+     "name": "solution.py",
+     "bytes": 893,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-9-4": {
+   "file": "ai-9-4-mcp-messages",
+   "zip": "materials/ai-9-4-mcp-messages.zip",
+   "zipBytes": 8729,
+   "files": [
+    {
+     "path": "materials/ai-9-4-mcp-messages/ai-9-4-mcp-messages.md",
+     "name": "ai-9-4-mcp-messages.md",
+     "bytes": 15926,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-9-4-mcp-messages/example.py",
+     "name": "example.py",
+     "bytes": 902,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-9-4-mcp-messages/exchange.json",
+     "name": "exchange.json",
+     "bytes": 950,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-9-4-mcp-messages/practice.md",
+     "name": "practice.md",
+     "bytes": 795,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-9-4-mcp-messages/README.md",
+     "name": "README.md",
+     "bytes": 1125,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-9-4-mcp-messages/solution.py",
+     "name": "solution.py",
+     "bytes": 1411,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-10-1": {
+   "file": "ai-10-1-choose-workflow",
+   "zip": "materials/ai-10-1-choose-workflow.zip",
+   "zipBytes": 8053,
+   "files": [
+    {
+     "path": "materials/ai-10-1-choose-workflow/ai-10-1-choose-workflow.md",
+     "name": "ai-10-1-choose-workflow.md",
+     "bytes": 15288,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-10-1-choose-workflow/example.py",
+     "name": "example.py",
+     "bytes": 526,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-10-1-choose-workflow/methods.csv",
+     "name": "methods.csv",
+     "bytes": 340,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-10-1-choose-workflow/practice.md",
+     "name": "practice.md",
+     "bytes": 747,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-10-1-choose-workflow/README.md",
+     "name": "README.md",
+     "bytes": 1139,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-10-1-choose-workflow/solution.py",
+     "name": "solution.py",
+     "bytes": 987,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-10-2": {
+   "file": "ai-10-2-task-state",
+   "zip": "materials/ai-10-2-task-state.zip",
+   "zipBytes": 8106,
+   "files": [
+    {
+     "path": "materials/ai-10-2-task-state/ai-10-2-task-state.md",
+     "name": "ai-10-2-task-state.md",
+     "bytes": 15183,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-10-2-task-state/checkpoint.json",
+     "name": "checkpoint.json",
+     "bytes": 174,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-10-2-task-state/example.py",
+     "name": "example.py",
+     "bytes": 628,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-10-2-task-state/practice.md",
+     "name": "practice.md",
+     "bytes": 853,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-10-2-task-state/README.md",
+     "name": "README.md",
+     "bytes": 1128,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-10-2-task-state/solution.py",
+     "name": "solution.py",
+     "bytes": 1198,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-10-3": {
+   "file": "ai-10-3-stop-search",
+   "zip": "materials/ai-10-3-stop-search.zip",
+   "zipBytes": 8359,
+   "files": [
+    {
+     "path": "materials/ai-10-3-stop-search/ai-10-3-stop-search.md",
+     "name": "ai-10-3-stop-search.md",
+     "bytes": 16007,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-10-3-stop-search/attempts.csv",
+     "name": "attempts.csv",
+     "bytes": 82,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-10-3-stop-search/example.py",
+     "name": "example.py",
+     "bytes": 697,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-10-3-stop-search/practice.md",
+     "name": "practice.md",
+     "bytes": 914,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-10-3-stop-search/README.md",
+     "name": "README.md",
+     "bytes": 1135,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-10-3-stop-search/solution.py",
+     "name": "solution.py",
+     "bytes": 1254,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-10-4": {
+   "file": "ai-10-4-second-review",
+   "zip": "materials/ai-10-4-second-review.zip",
+   "zipBytes": 7808,
+   "files": [
+    {
+     "path": "materials/ai-10-4-second-review/ai-10-4-second-review.md",
+     "name": "ai-10-4-second-review.md",
+     "bytes": 15140,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-10-4-second-review/example.py",
+     "name": "example.py",
+     "bytes": 457,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-10-4-second-review/pairs.csv",
+     "name": "pairs.csv",
+     "bytes": 147,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-10-4-second-review/practice.md",
+     "name": "practice.md",
+     "bytes": 822,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-10-4-second-review/README.md",
+     "name": "README.md",
+     "bytes": 1135,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-10-4-second-review/solution.py",
+     "name": "solution.py",
+     "bytes": 926,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-11-1": {
+   "file": "ai-11-1-order-access",
+   "zip": "materials/ai-11-1-order-access.zip",
+   "zipBytes": 8279,
+   "files": [
+    {
+     "path": "materials/ai-11-1-order-access/access.json",
+     "name": "access.json",
+     "bytes": 443,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-11-1-order-access/ai-11-1-order-access.md",
+     "name": "ai-11-1-order-access.md",
+     "bytes": 15455,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-11-1-order-access/example.py",
+     "name": "example.py",
+     "bytes": 559,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-11-1-order-access/practice.md",
+     "name": "practice.md",
+     "bytes": 876,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-11-1-order-access/README.md",
+     "name": "README.md",
+     "bytes": 1125,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-11-1-order-access/solution.py",
+     "name": "solution.py",
+     "bytes": 1639,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-11-2": {
+   "file": "ai-11-2-document-authority",
+   "zip": "materials/ai-11-2-document-authority.zip",
+   "zipBytes": 8111,
+   "files": [
+    {
+     "path": "materials/ai-11-2-document-authority/ai-11-2-document-authority.md",
+     "name": "ai-11-2-document-authority.md",
+     "bytes": 15822,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-11-2-document-authority/example.py",
+     "name": "example.py",
+     "bytes": 483,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-11-2-document-authority/note.json",
+     "name": "note.json",
+     "bytes": 127,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-11-2-document-authority/practice.md",
+     "name": "practice.md",
+     "bytes": 896,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-11-2-document-authority/README.md",
+     "name": "README.md",
+     "bytes": 1125,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-11-2-document-authority/solution.py",
+     "name": "solution.py",
+     "bytes": 1092,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-11-3": {
+   "file": "ai-11-3-confirmed-change",
+   "zip": "materials/ai-11-3-confirmed-change.zip",
+   "zipBytes": 8419,
+   "files": [
+    {
+     "path": "materials/ai-11-3-confirmed-change/ai-11-3-confirmed-change.md",
+     "name": "ai-11-3-confirmed-change.md",
+     "bytes": 16046,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-11-3-confirmed-change/consent.json",
+     "name": "consent.json",
+     "bytes": 105,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-11-3-confirmed-change/example.py",
+     "name": "example.py",
+     "bytes": 744,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-11-3-confirmed-change/practice.md",
+     "name": "practice.md",
+     "bytes": 889,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-11-3-confirmed-change/README.md",
+     "name": "README.md",
+     "bytes": 1121,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-11-3-confirmed-change/solution.py",
+     "name": "solution.py",
+     "bytes": 1399,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-11-4": {
+   "file": "ai-11-4-minimal-log",
+   "zip": "materials/ai-11-4-minimal-log.zip",
+   "zipBytes": 8611,
+   "files": [
+    {
+     "path": "materials/ai-11-4-minimal-log/ai-11-4-minimal-log.md",
+     "name": "ai-11-4-minimal-log.md",
+     "bytes": 15860,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-11-4-minimal-log/events.jsonl",
+     "name": "events.jsonl",
+     "bytes": 1553,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-11-4-minimal-log/example.py",
+     "name": "example.py",
+     "bytes": 538,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-11-4-minimal-log/practice.md",
+     "name": "practice.md",
+     "bytes": 811,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-11-4-minimal-log/README.md",
+     "name": "README.md",
+     "bytes": 1132,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-11-4-minimal-log/solution.py",
+     "name": "solution.py",
+     "bytes": 1076,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-12-1": {
+   "file": "ai-12-1-model-benchmark",
+   "zip": "materials/ai-12-1-model-benchmark.zip",
+   "zipBytes": 7947,
+   "files": [
+    {
+     "path": "materials/ai-12-1-model-benchmark/ai-12-1-model-benchmark.md",
+     "name": "ai-12-1-model-benchmark.md",
+     "bytes": 15293,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-12-1-model-benchmark/cases.csv",
+     "name": "cases.csv",
+     "bytes": 303,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-12-1-model-benchmark/example.py",
+     "name": "example.py",
+     "bytes": 421,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-12-1-model-benchmark/practice.md",
+     "name": "practice.md",
+     "bytes": 874,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-12-1-model-benchmark/README.md",
+     "name": "README.md",
+     "bytes": 1132,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-12-1-model-benchmark/solution.py",
+     "name": "solution.py",
+     "bytes": 977,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-12-2": {
+   "file": "ai-12-2-hosting-cost",
+   "zip": "materials/ai-12-2-hosting-cost.zip",
+   "zipBytes": 8264,
+   "files": [
+    {
+     "path": "materials/ai-12-2-hosting-cost/ai-12-2-hosting-cost.md",
+     "name": "ai-12-2-hosting-cost.md",
+     "bytes": 15586,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-12-2-hosting-cost/example.py",
+     "name": "example.py",
+     "bytes": 610,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-12-2-hosting-cost/load.csv",
+     "name": "load.csv",
+     "bytes": 152,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-12-2-hosting-cost/practice.md",
+     "name": "practice.md",
+     "bytes": 901,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-12-2-hosting-cost/README.md",
+     "name": "README.md",
+     "bytes": 1134,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-12-2-hosting-cost/solution.py",
+     "name": "solution.py",
+     "bytes": 1201,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-12-3": {
+   "file": "ai-12-3-weight-precision",
+   "zip": "materials/ai-12-3-weight-precision.zip",
+   "zipBytes": 8421,
+   "files": [
+    {
+     "path": "materials/ai-12-3-weight-precision/ai-12-3-weight-precision.md",
+     "name": "ai-12-3-weight-precision.md",
+     "bytes": 15259,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-12-3-weight-precision/example.py",
+     "name": "example.py",
+     "bytes": 632,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-12-3-weight-precision/memory.csv",
+     "name": "memory.csv",
+     "bytes": 57,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-12-3-weight-precision/practice.md",
+     "name": "practice.md",
+     "bytes": 915,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-12-3-weight-precision/README.md",
+     "name": "README.md",
+     "bytes": 1195,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-12-3-weight-precision/solution.py",
+     "name": "solution.py",
+     "bytes": 1177,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-12-3-weight-precision/weights.csv",
+     "name": "weights.csv",
+     "bytes": 25,
+     "about": "Учебные данные для проверки"
+    }
+   ],
+   "shared": []
+  },
+  "ai-12-4": {
+   "file": "ai-12-4-adapt-or-retrieve",
+   "zip": "materials/ai-12-4-adapt-or-retrieve.zip",
+   "zipBytes": 9078,
+   "files": [
+    {
+     "path": "materials/ai-12-4-adapt-or-retrieve/ai-12-4-adapt-or-retrieve.md",
+     "name": "ai-12-4-adapt-or-retrieve.md",
+     "bytes": 15757,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-12-4-adapt-or-retrieve/candidates.csv",
+     "name": "candidates.csv",
+     "bytes": 622,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-12-4-adapt-or-retrieve/example.py",
+     "name": "example.py",
+     "bytes": 438,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-12-4-adapt-or-retrieve/marks.csv",
+     "name": "marks.csv",
+     "bytes": 168,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-12-4-adapt-or-retrieve/practice.md",
+     "name": "practice.md",
+     "bytes": 1116,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-12-4-adapt-or-retrieve/README.md",
+     "name": "README.md",
+     "bytes": 1268,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-12-4-adapt-or-retrieve/solution.py",
+     "name": "solution.py",
+     "bytes": 1127,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-12-4-adapt-or-retrieve/train.csv",
+     "name": "train.csv",
+     "bytes": 87,
+     "about": "Учебные данные для проверки"
+    }
+   ],
+   "shared": []
+  },
+  "ai-13-1": {
+   "file": "ai-13-1-chat-queue",
+   "zip": "materials/ai-13-1-chat-queue.zip",
+   "zipBytes": 7824,
+   "files": [
+    {
+     "path": "materials/ai-13-1-chat-queue/ai-13-1-chat-queue.md",
+     "name": "ai-13-1-chat-queue.md",
+     "bytes": 14547,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-13-1-chat-queue/arrivals.csv",
+     "name": "arrivals.csv",
+     "bytes": 313,
+     "about": "Моменты поступления пятидесяти учебных запросов"
+    },
+    {
+     "path": "materials/ai-13-1-chat-queue/example.py",
+     "name": "example.py",
+     "bytes": 456,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-13-1-chat-queue/practice.md",
+     "name": "practice.md",
+     "bytes": 891,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-13-1-chat-queue/README.md",
+     "name": "README.md",
+     "bytes": 1165,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-13-1-chat-queue/solution.py",
+     "name": "solution.py",
+     "bytes": 884,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-13-2": {
+   "file": "ai-13-2-resolution-cost",
+   "zip": "materials/ai-13-2-resolution-cost.zip",
+   "zipBytes": 7631,
+   "files": [
+    {
+     "path": "materials/ai-13-2-resolution-cost/ai-13-2-resolution-cost.md",
+     "name": "ai-13-2-resolution-cost.md",
+     "bytes": 14052,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-13-2-resolution-cost/example.py",
+     "name": "example.py",
+     "bytes": 460,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-13-2-resolution-cost/practice.md",
+     "name": "practice.md",
+     "bytes": 740,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-13-2-resolution-cost/README.md",
+     "name": "README.md",
+     "bytes": 1121,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-13-2-resolution-cost/shifts.csv",
+     "name": "shifts.csv",
+     "bytes": 70,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-13-2-resolution-cost/solution.py",
+     "name": "solution.py",
+     "bytes": 1205,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-13-3": {
+   "file": "ai-13-3-reuse-boundary",
+   "zip": "materials/ai-13-3-reuse-boundary.zip",
+   "zipBytes": 8031,
+   "files": [
+    {
+     "path": "materials/ai-13-3-reuse-boundary/ai-13-3-reuse-boundary.md",
+     "name": "ai-13-3-reuse-boundary.md",
+     "bytes": 15408,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-13-3-reuse-boundary/copies.json",
+     "name": "copies.json",
+     "bytes": 631,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-13-3-reuse-boundary/example.py",
+     "name": "example.py",
+     "bytes": 510,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-13-3-reuse-boundary/practice.md",
+     "name": "practice.md",
+     "bytes": 861,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-13-3-reuse-boundary/README.md",
+     "name": "README.md",
+     "bytes": 1131,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-13-3-reuse-boundary/solution.py",
+     "name": "solution.py",
+     "bytes": 858,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-13-4": {
+   "file": "ai-13-4-model-routing",
+   "zip": "materials/ai-13-4-model-routing.zip",
+   "zipBytes": 7738,
+   "files": [
+    {
+     "path": "materials/ai-13-4-model-routing/ai-13-4-model-routing.md",
+     "name": "ai-13-4-model-routing.md",
+     "bytes": 14435,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-13-4-model-routing/example.py",
+     "name": "example.py",
+     "bytes": 452,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-13-4-model-routing/mail.csv",
+     "name": "mail.csv",
+     "bytes": 177,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-13-4-model-routing/practice.md",
+     "name": "practice.md",
+     "bytes": 826,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-13-4-model-routing/README.md",
+     "name": "README.md",
+     "bytes": 1123,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-13-4-model-routing/solution.py",
+     "name": "solution.py",
+     "bytes": 862,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-14-1": {
+   "file": "ai-14-1-retry-budget",
+   "zip": "materials/ai-14-1-retry-budget.zip",
+   "zipBytes": 7591,
+   "files": [
+    {
+     "path": "materials/ai-14-1-retry-budget/ai-14-1-retry-budget.md",
+     "name": "ai-14-1-retry-budget.md",
+     "bytes": 14447,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-14-1-retry-budget/example.py",
+     "name": "example.py",
+     "bytes": 461,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-14-1-retry-budget/limits.json",
+     "name": "limits.json",
+     "bytes": 74,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-14-1-retry-budget/practice.md",
+     "name": "practice.md",
+     "bytes": 802,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-14-1-retry-budget/README.md",
+     "name": "README.md",
+     "bytes": 1126,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-14-1-retry-budget/solution.py",
+     "name": "solution.py",
+     "bytes": 842,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-14-2": {
+   "file": "ai-14-2-service-fallback",
+   "zip": "materials/ai-14-2-service-fallback.zip",
+   "zipBytes": 7919,
+   "files": [
+    {
+     "path": "materials/ai-14-2-service-fallback/ai-14-2-service-fallback.md",
+     "name": "ai-14-2-service-fallback.md",
+     "bytes": 15316,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-14-2-service-fallback/example.py",
+     "name": "example.py",
+     "bytes": 284,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-14-2-service-fallback/notice.json",
+     "name": "notice.json",
+     "bytes": 154,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-14-2-service-fallback/practice.md",
+     "name": "practice.md",
+     "bytes": 857,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-14-2-service-fallback/README.md",
+     "name": "README.md",
+     "bytes": 1125,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-14-2-service-fallback/solution.py",
+     "name": "solution.py",
+     "bytes": 831,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-14-3": {
+   "file": "ai-14-3-release-manifest",
+   "zip": "materials/ai-14-3-release-manifest.zip",
+   "zipBytes": 7997,
+   "files": [
+    {
+     "path": "materials/ai-14-3-release-manifest/ai-14-3-release-manifest.md",
+     "name": "ai-14-3-release-manifest.md",
+     "bytes": 14868,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-14-3-release-manifest/example.py",
+     "name": "example.py",
+     "bytes": 513,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-14-3-release-manifest/practice.md",
+     "name": "practice.md",
+     "bytes": 845,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-14-3-release-manifest/README.md",
+     "name": "README.md",
+     "bytes": 1130,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-14-3-release-manifest/releases.json",
+     "name": "releases.json",
+     "bytes": 134,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-14-3-release-manifest/solution.py",
+     "name": "solution.py",
+     "bytes": 995,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-14-4": {
+   "file": "ai-14-4-canary",
+   "zip": "materials/ai-14-4-canary.zip",
+   "zipBytes": 7824,
+   "files": [
+    {
+     "path": "materials/ai-14-4-canary/ai-14-4-canary.md",
+     "name": "ai-14-4-canary.md",
+     "bytes": 15443,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-14-4-canary/example.py",
+     "name": "example.py",
+     "bytes": 550,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-14-4-canary/practice.md",
+     "name": "practice.md",
+     "bytes": 840,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-14-4-canary/README.md",
+     "name": "README.md",
+     "bytes": 1120,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-14-4-canary/solution.py",
+     "name": "solution.py",
+     "bytes": 852,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-14-4-canary/trial.csv",
+     "name": "trial.csv",
+     "bytes": 102,
+     "about": "Учебные данные для проверки"
+    }
+   ],
+   "shared": []
+  },
+  "ai-15-1": {
+   "file": "ai-15-1-delayed-reviews",
+   "zip": "materials/ai-15-1-delayed-reviews.zip",
+   "zipBytes": 7724,
+   "files": [
+    {
+     "path": "materials/ai-15-1-delayed-reviews/ai-15-1-delayed-reviews.md",
+     "name": "ai-15-1-delayed-reviews.md",
+     "bytes": 14325,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-15-1-delayed-reviews/example.py",
+     "name": "example.py",
+     "bytes": 384,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-15-1-delayed-reviews/morning.csv",
+     "name": "morning.csv",
+     "bytes": 219,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-15-1-delayed-reviews/practice.md",
+     "name": "practice.md",
+     "bytes": 836,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-15-1-delayed-reviews/README.md",
+     "name": "README.md",
+     "bytes": 1132,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-15-1-delayed-reviews/solution.py",
+     "name": "solution.py",
+     "bytes": 714,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-15-2": {
+   "file": "ai-15-2-case-mix",
+   "zip": "materials/ai-15-2-case-mix.zip",
+   "zipBytes": 7613,
+   "files": [
+    {
+     "path": "materials/ai-15-2-case-mix/ai-15-2-case-mix.md",
+     "name": "ai-15-2-case-mix.md",
+     "bytes": 14451,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-15-2-case-mix/example.py",
+     "name": "example.py",
+     "bytes": 464,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-15-2-case-mix/mix.csv",
+     "name": "mix.csv",
+     "bytes": 76,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-15-2-case-mix/practice.md",
+     "name": "practice.md",
+     "bytes": 838,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-15-2-case-mix/README.md",
+     "name": "README.md",
+     "bytes": 1126,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-15-2-case-mix/solution.py",
+     "name": "solution.py",
+     "bytes": 898,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-15-3": {
+   "file": "ai-15-3-incident-trace",
+   "zip": "materials/ai-15-3-incident-trace.zip",
+   "zipBytes": 7991,
+   "files": [
+    {
+     "path": "materials/ai-15-3-incident-trace/ai-15-3-incident-trace.md",
+     "name": "ai-15-3-incident-trace.md",
+     "bytes": 15008,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-15-3-incident-trace/example.py",
+     "name": "example.py",
+     "bytes": 408,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-15-3-incident-trace/practice.md",
+     "name": "practice.md",
+     "bytes": 798,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-15-3-incident-trace/README.md",
+     "name": "README.md",
+     "bytes": 1116,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-15-3-incident-trace/solution.py",
+     "name": "solution.py",
+     "bytes": 1065,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-15-3-incident-trace/trace.csv",
+     "name": "trace.csv",
+     "bytes": 161,
+     "about": "Учебные данные для проверки"
+    }
+   ],
+   "shared": []
+  },
+  "ai-15-4": {
+   "file": "ai-15-4-regression-suite",
+   "zip": "materials/ai-15-4-regression-suite.zip",
+   "zipBytes": 8217,
+   "files": [
+    {
+     "path": "materials/ai-15-4-regression-suite/ai-15-4-regression-suite.md",
+     "name": "ai-15-4-regression-suite.md",
+     "bytes": 14777,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-15-4-regression-suite/example.py",
+     "name": "example.py",
+     "bytes": 552,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-15-4-regression-suite/family.json",
+     "name": "family.json",
+     "bytes": 798,
+     "about": "Учебные данные для проверки"
+    },
+    {
+     "path": "materials/ai-15-4-regression-suite/practice.md",
+     "name": "practice.md",
+     "bytes": 901,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-15-4-regression-suite/README.md",
+     "name": "README.md",
+     "bytes": 1124,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-15-4-regression-suite/solution.py",
+     "name": "solution.py",
+     "bytes": 1144,
+     "about": "Решение самостоятельной работы с пояснением"
+    }
+   ],
+   "shared": []
+  },
+  "ai-16-1": {
+   "file": "ai-16-1-delivery-brief",
+   "zip": "materials/ai-16-1-delivery-brief.zip",
+   "zipBytes": 17955,
+   "files": [
+    {
+     "path": "materials/ai-16-1-delivery-brief/ai-16-1-delivery-brief.md",
+     "name": "ai-16-1-delivery-brief.md",
+     "bytes": 14669,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/brief.md",
+     "name": "brief.md",
+     "bytes": 6341,
+     "about": "Условия, команды и ограничения стенда"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/defense.md",
+     "name": "defense.md",
+     "bytes": 961,
+     "about": "Форма протокола защиты"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/dev.json",
+     "name": "dev.json",
+     "bytes": 4403,
+     "about": "Открытые случаи и ожидаемые исходы"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/evaluate.py",
+     "name": "evaluate.py",
+     "bytes": 2793,
+     "about": "Независимая сверка двух версий"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/example.py",
+     "name": "example.py",
+     "bytes": 191,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/limits.json",
+     "name": "limits.json",
+     "bytes": 112,
+     "about": "Пороги до запуска"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/orders.json",
+     "name": "orders.json",
+     "bytes": 2665,
+     "about": "Журнал учебных показов и поездок"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/practice.md",
+     "name": "practice.md",
+     "bytes": 1452,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/README.md",
+     "name": "README.md",
+     "bytes": 1752,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/rules.json",
+     "name": "rules.json",
+     "bytes": 231,
+     "about": "Редакции памятки о хранении"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/service.py",
+     "name": "service.py",
+     "bytes": 7537,
+     "about": "Обработчик и консоль для вопросов по заказу 71"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/solution.py",
+     "name": "solution.py",
+     "bytes": 677,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-16-1-delivery-brief/train.json",
+     "name": "train.json",
+     "bytes": 1408,
+     "about": "Размеченные фразы для обучения"
+    }
+   ],
+   "shared": []
+  },
+  "ai-16-2": {
+   "file": "ai-16-2-model-defense",
+   "zip": "materials/ai-16-2-model-defense.zip",
+   "zipBytes": 19331,
+   "files": [
+    {
+     "path": "materials/ai-16-2-model-defense/ai-16-2-model-defense.md",
+     "name": "ai-16-2-model-defense.md",
+     "bytes": 14897,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/brief.md",
+     "name": "brief.md",
+     "bytes": 6341,
+     "about": "Условия, команды и ограничения стенда"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/control.json",
+     "name": "control.json",
+     "bytes": 6075,
+     "about": "Отложенная проверка. До защиты не открывайте"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/defense.md",
+     "name": "defense.md",
+     "bytes": 961,
+     "about": "Форма протокола защиты"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/dev.json",
+     "name": "dev.json",
+     "bytes": 4403,
+     "about": "Открытые случаи и ожидаемые исходы"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/evaluate.py",
+     "name": "evaluate.py",
+     "bytes": 2793,
+     "about": "Независимая сверка двух версий"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/example.py",
+     "name": "example.py",
+     "bytes": 246,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/limits.json",
+     "name": "limits.json",
+     "bytes": 112,
+     "about": "Пороги до запуска"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/orders.json",
+     "name": "orders.json",
+     "bytes": 2665,
+     "about": "Журнал учебных показов и поездок"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/practice.md",
+     "name": "practice.md",
+     "bytes": 1647,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/README.md",
+     "name": "README.md",
+     "bytes": 1852,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/rules.json",
+     "name": "rules.json",
+     "bytes": 231,
+     "about": "Редакции памятки о хранении"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/service.py",
+     "name": "service.py",
+     "bytes": 7537,
+     "about": "Обработчик и консоль для вопросов по заказу 71"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/solution.py",
+     "name": "solution.py",
+     "bytes": 1342,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-16-2-model-defense/train.json",
+     "name": "train.json",
+     "bytes": 1408,
+     "about": "Размеченные фразы для обучения"
+    }
+   ],
+   "shared": []
+  },
+  "ai-16-3": {
+   "file": "ai-16-3-shift-recovery",
+   "zip": "materials/ai-16-3-shift-recovery.zip",
+   "zipBytes": 20564,
+   "files": [
+    {
+     "path": "materials/ai-16-3-shift-recovery/ai-16-3-shift-recovery.md",
+     "name": "ai-16-3-shift-recovery.md",
+     "bytes": 15364,
+     "about": "Текст урока с заданиями в формате Markdown"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/brief.md",
+     "name": "brief.md",
+     "bytes": 6341,
+     "about": "Условия, команды и ограничения стенда"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/defense.md",
+     "name": "defense.md",
+     "bytes": 961,
+     "about": "Форма протокола защиты"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/dev.json",
+     "name": "dev.json",
+     "bytes": 4403,
+     "about": "Открытые случаи и ожидаемые исходы"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/evaluate.py",
+     "name": "evaluate.py",
+     "bytes": 2793,
+     "about": "Независимая сверка двух версий"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/example.py",
+     "name": "example.py",
+     "bytes": 282,
+     "about": "Пример из урока"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/limits.json",
+     "name": "limits.json",
+     "bytes": 112,
+     "about": "Пороги до запуска"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/orders.json",
+     "name": "orders.json",
+     "bytes": 2665,
+     "about": "Журнал учебных показов и поездок"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/practice.md",
+     "name": "practice.md",
+     "bytes": 1851,
+     "about": "Условие и данные для проверки"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/README.md",
+     "name": "README.md",
+     "bytes": 2110,
+     "about": ""
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/restored.json",
+     "name": "restored.json",
+     "bytes": 217,
+     "about": "Проверенная запись с опоздавшим событием"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/rules.json",
+     "name": "rules.json",
+     "bytes": 231,
+     "about": "Редакции памятки о хранении"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/service.py",
+     "name": "service.py",
+     "bytes": 7537,
+     "about": "Обработчик и консоль для вопросов по заказу 71"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/shift-orders.json",
+     "name": "shift-orders.json",
+     "bytes": 196,
+     "about": "Заказы новой смены до восстановления"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/shift-rules.json",
+     "name": "shift-rules.json",
+     "bytes": 345,
+     "about": "Расписание с новой редакцией П3"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/shift.py",
+     "name": "shift.py",
+     "bytes": 2952,
+     "about": "Восстановление и проверка квитанции"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/solution.py",
+     "name": "solution.py",
+     "bytes": 934,
+     "about": "Решение самостоятельной работы с пояснением"
+    },
+    {
+     "path": "materials/ai-16-3-shift-recovery/train.json",
+     "name": "train.json",
+     "bytes": 1408,
+     "about": "Размеченные фразы для обучения"
+    }
+   ],
+   "shared": []
   }
  },
  "data": {

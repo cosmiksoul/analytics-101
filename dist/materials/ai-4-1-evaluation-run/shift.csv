@@ -1,0 +1,10 @@
+kind,id,decision,source
+plan,К1,да,С1
+plan,К2,нет,С2
+plan,К3,да,С3
+plan,К4,уточнить,
+plan,К5,нет,С5
+result,К5,нет,С5
+result,К1,да,С1
+result,К4,уточнить,
+result,К2,нет,С9

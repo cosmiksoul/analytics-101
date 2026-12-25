@@ -1,0 +1,5 @@
+id,shop,audience,published,start,end,kind,days
+A,Север,public,2026-01-01,2026-01-01,2026-03-16,term,3
+B,Север,public,2026-03-13,2026-03-16,,term,5
+C,Юг,public,2026-01-01,2026-01-01,,term,7
+D,Север,staff,2026-01-01,2026-01-01,,memo,

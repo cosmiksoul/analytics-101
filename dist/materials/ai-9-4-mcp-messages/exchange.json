@@ -1,0 +1,54 @@
+[
+  {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "tools/list"
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+      "tools": [
+        {
+          "name": "read_status",
+          "description": "Чтение отметки одной коробки",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "parcel_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "parcel_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "tools/call",
+    "params": {
+      "name": "read_status",
+      "arguments": {
+        "parcel_id": "P-81"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "В пути"
+        }
+      ]
+    }
+  }
+]

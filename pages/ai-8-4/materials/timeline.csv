@@ -1,0 +1,5 @@
+id,parcel,source,created,visible,event,value,replaces
+M,918-А,магазин,10:00,10:01,promise,14:00–16:00,
+R1,918-А,доставка,11:10,11:11,forecast,16:20,
+R2,918-А,доставка,11:30,11:31,forecast,16:50,R1
+F,918-А,диспетчер,11:30,11:42,forecast,17:20,

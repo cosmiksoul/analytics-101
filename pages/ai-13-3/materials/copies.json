@@ -1,0 +1,39 @@
+{
+  "site": "Север П7, сб",
+  "copy": {
+    "rev": "Р1",
+    "role": "клиент"
+  },
+  "queries": [
+    {
+      "age": 5,
+      "rev": "Р1",
+      "role": "клиент",
+      "allowed": true
+    },
+    {
+      "age": 7,
+      "rev": "Р2",
+      "role": "клиент",
+      "allowed": true
+    },
+    {
+      "age": 10,
+      "rev": "Р1",
+      "role": "клиент",
+      "allowed": true
+    },
+    {
+      "age": 2,
+      "rev": "Р1",
+      "role": "сотрудник",
+      "allowed": true
+    },
+    {
+      "age": 1,
+      "rev": "Р1",
+      "role": "клиент",
+      "allowed": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+id,kind,A,B
+1,direct,1,1
+2,direct,1,1
+3,direct,1,1
+4,direct,1,1
+5,direct,1,1
+6,direct,1,1
+7,complex,1,1
+8,complex,0,1
+9,complex,0,1
+10,missing,1,1
+11,missing,1,0
+12,missing,1,0

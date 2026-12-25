@@ -1,0 +1,7 @@
+series,added,late,critical
+first,20,3,0
+first,30,0,0
+first,50,1,0
+next,20,1,0
+next,30,1,0
+next,50,5,0

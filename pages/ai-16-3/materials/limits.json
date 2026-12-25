@@ -1,0 +1,7 @@
+{
+  "min_correct": 0.8,
+  "max_cost_per_question": 2,
+  "max_ms": 450,
+  "max_asks": 0.3,
+  "max_critical": 0
+}

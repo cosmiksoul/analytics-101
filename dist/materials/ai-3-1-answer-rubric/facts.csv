@@ -1,0 +1,5 @@
+id,address,hours,greeting
+А,1,1,0
+Б,1,0,1
+В,1,-1,1
+Г,1,1,1
