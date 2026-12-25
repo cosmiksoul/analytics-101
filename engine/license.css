@@ -20,8 +20,6 @@ body:has(:is(.license, .privacy)) .top-in, .wrap:is(.license, .privacy) { max-wi
 #copyStatus.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 :is(.license, .privacy) .legal-text { display: inline-block; font: 500 15px/1.5 var(--ui); margin-top: 18px; }
 :is(.license, .privacy) .foot { margin-top: 0; }
-:is(.license, .privacy) .foot a { color: var(--ink-2); }
-:is(.license, .privacy) .foot a:hover { color: var(--accent); }
 @media (max-width: 600px) {
   body:has(:is(.license, .privacy)) .top-in, .wrap:is(.license, .privacy) { padding-inline: 16px; }
   body:has(:is(.license, .privacy)) .back { font-size: 13px; text-align: right; }
@@ -32,7 +30,6 @@ body:has(:is(.license, .privacy)) .top-in, .wrap:is(.license, .privacy) { max-wi
   .license-section > p { font-size: 16px; }
   :is(.license, .privacy) .citation { padding: 14px 14px 18px; }
   #credit { font-size: 14px; }
-  :is(.license, .privacy) .foot { flex-direction: column; gap: 18px; }
 }
 
 .privacy h1 { font-size: clamp(23px, 7.3vw, 52px); }

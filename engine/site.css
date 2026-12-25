@@ -2,7 +2,7 @@
    Подключается после base.css целиком: токены, шапка, каркас с боковиной и типографика статьи общие со страницами курса.
    Здесь — только то, чего нет на страницах: главная, список страниц в оглавлении, 404. */
 /* Все блоки главной — в одну колонку шириной .wrap, без своих максимальных ширин: правые края совпадают. */
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 96px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
 .badge { display: inline-block; align-self: flex-start; font: 500 11px/1 var(--mono); padding: 5px 8px; border-radius: 999px; background: var(--sunk); color: var(--muted); white-space: nowrap; }
 .acts { display: flex; flex-wrap: wrap; gap: 10px; }
 
@@ -216,9 +216,16 @@ details[open] > summary > .chevron { transform: rotate(180deg); }
 .vn .vn-hud span { display: flex; align-items: baseline; gap: 7px; }
 .vn .vn-hud b { font: 600 20px/1 var(--mono); letter-spacing: 0; color: var(--s-ink); text-transform: none; }
 @media (prefers-reduced-motion: reduce) { .vn[data-k="1"] .badge { animation: none; } }
-.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 80px; padding-top: 18px; border-top: 1px solid var(--line); font: 500 12.5px/1.4 var(--mono); color: var(--muted); }
-.foot a { color: var(--muted); text-decoration: none; }
-.foot a:hover { color: var(--accent); }
+
+/* На узких экранах делим ссылки поровну между строками. */
+@media (max-width: 490px) {
+  .guide .foot { display: grid; grid-template-columns: auto auto; }
+  .guide .foot > span { grid-column: 1 / -1; }
+  .guide .foot > a:nth-of-type(even) { justify-self: end; }
+}
+@media (max-width: 380px) {
+  .home .foot > span { flex-basis: auto; margin: 0; }
+}
 
 /* ---------- оглавление: боковина ---------- */
 /* Заголовок «Темы блока» — первый ребёнок .side-mod, и .side h4:first-child из base.css обнулял бы его отступ от чипов блоков. */
@@ -299,7 +306,7 @@ details[open] > summary > .chevron { transform: rotate(180deg); }
   .how-grid { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (max-width: 640px) {
-  .wrap { padding: 0 16px 72px; }
+  .wrap { padding: 0 16px; }
   .home .sec-h { font-size: 22px; }
   .feat-grid { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr; }
