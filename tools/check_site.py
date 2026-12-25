@@ -4,7 +4,7 @@ python3 tools/check_site.py [папка сайта]       по умолчани�
 
 Проверяет href и src во всех .html (внешние http(s) и mailto пропускает), якоря #id на той же странице,
 якоря оглавления course.html#da и #da-03 (их обрабатывает site.js: секции m-da, темы t-da-03)
-и пути материалов из window.A101 в страницах. Код выхода 1, если что-то не нашлось.
+и динамические ссылки на задания practice.html#da-2-4, пути материалов из window.A101. Код выхода 1, если что-то не нашлось.
 """
 import json
 import re
@@ -22,6 +22,12 @@ def main():
     if not (SITE / 'index.html').exists():
         raise SystemExit(f'{SITE}: нет index.html — сначала python3 tools/build_site.py')
     ids = {p: set(IDS.findall(p.read_text(encoding='utf-8'))) for p in SITE.glob('*.html')}
+    # practice.js открывает карточку по ключу задачи в уже собранном каталоге.
+    catalog = SITE / 'practice.html'
+    if catalog in ids:
+        data = re.search(r'window\.A101 = (\{.*?\});</script>', catalog.read_text('utf-8'))
+        if data:
+            ids[catalog].update(json.loads(data[1]).get('tasks', {}))
     bad, links, mats = [], 0, set()
     for page, own in sorted(ids.items()):
         text = page.read_text(encoding='utf-8')
