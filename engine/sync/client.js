@@ -100,7 +100,13 @@ function startCourseSync(config) {
   async function setting(op,body) {
     const s=current();
     const res=await request(op,body,s?.token);
-    if(['confirm','unlink'].includes(op))await sync(true);
+    if(['confirm','unlink'].includes(op)){
+      // Account settings apply even when uploading course marks is paused.
+      await lock(async()=>{
+        checkIdentity(s.token);
+        localStorage.setItem(KEY,JSON.stringify({...current(),linked:op==='confirm'}));
+      });
+    }
     return res;
   }
 

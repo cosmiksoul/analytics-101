@@ -40,7 +40,7 @@ async function run(browser,width) {
   await page.locator('#syncEntry').click();await action('link');
   await field('email',from);await field('password','test-only-password');await submit();
   await field('code','00000000');await submit();
-  assert.ok((await page.locator('#syncError').innerText()).includes('Код неверный'));
+  assert.ok((await page.locator('#syncError').innerText()).includes('Проверьте код'));
   await field('code',otp);await submit();
   await page.locator('[data-sync=unlink]').waitFor();
   await page.locator('#syncClose').click();

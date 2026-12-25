@@ -27,7 +27,7 @@ async function call(path: string, payload: Body, token = admin, method = "POST")
       "Content-Type": "application/json", apikey: service ? admin : anon,
       Authorization: "Bearer " + token,
     },
-    body: method === "DELETE" ? undefined : JSON.stringify(payload),
+    body: method === "GET" || method === "DELETE" ? undefined : JSON.stringify(payload),
     signal: AbortSignal.timeout(12000),
   });
   const result = await r.text();
@@ -56,6 +56,11 @@ function handle(input: unknown) {
   const login = typeof input === "string" ? input.trim().normalize("NFKC").toLowerCase() : "";
   if (!/^[a-zа-яё0-9_-]{3,30}$/.test(login)) throw new Fault("login");
   return login;
+}
+function otp(input: unknown) {
+  const value = typeof input === "string" ? input.replace(/\s/g, "") : "";
+  if (!/^\d{6,10}$/.test(value)) throw new Fault("code", 403);
+  return value;
 }
 function email(input: unknown) {
   const value = typeof input === "string" ? input.trim().toLowerCase() : "";
@@ -104,7 +109,7 @@ async function processRequest(req: Request, b: Body) {
         return { ok: true };
       }
       const next = password(b.next);
-      const s = await call("/auth/v1/verify", { type: "recovery", email: address, token: b.code }, anon);
+      const s = await call("/auth/v1/verify", { type: "recovery", email: address, token: otp(b.code) }, anon);
       try {
         if (!s?.user?.app_metadata?.a101_login || s.user.email !== address) throw new Fault("code");
         return await reset(s.user.id, next);
@@ -150,7 +155,12 @@ async function processRequest(req: Request, b: Body) {
   await checkLimit("settings", state.id, 12);
   if (op === "confirm") {
     const address = email(b.email);
-    const s = await call("/auth/v1/verify", { email: address, token: b.code, type: "email_change" }, anon);
+    // Verify only the address requested for this device's own account.
+    if (state.linked) throw new Fault("linked", 409);
+    const user = await call("/auth/v1/admin/users/" + state.id, {}, admin, "GET");
+    if (user.id !== state.id || user.new_email !== address || !user.email?.endsWith("@a101.invalid"))
+      throw new Fault("code", 403);
+    const s = await call("/auth/v1/verify", { email: address, token: otp(b.code), type: "email_change" }, anon);
     try {
       if (s?.user?.id !== state.id || s.user.email !== address) throw new Fault("code");
       return { ok: true };
@@ -164,10 +174,14 @@ async function processRequest(req: Request, b: Body) {
       return { code: code.match(/.{4}/g)!.join("-") };
     }
     if (op === "link") {
-      await call("/auth/v1/user", { email: email(b.email) }, s.access_token, "PUT");
+      if (state.linked || !s.user.email?.endsWith("@a101.invalid")) throw new Fault("linked", 409);
+      const address = email(b.email);
+      await checkLimit("link", address, 4);
+      await call("/auth/v1/user", { email: address }, s.access_token, "PUT");
       return { ok: true };
     }
     if (op === "unlink") {
+      if (!state.linked) throw new Fault("mail");
       await call("/auth/v1/admin/users/" + state.id, { email: alias(), email_confirm: true }, admin, "PUT");
       return { ok: true };
     }
