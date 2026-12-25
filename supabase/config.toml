@@ -1,0 +1,6 @@
+project_id = "analytics-101"
+
+# Registration and sign-in precede the device credential. The function authenticates
+# every private operation, including GET-equivalent reads, itself.
+[functions.course-sync]
+verify_jwt = false

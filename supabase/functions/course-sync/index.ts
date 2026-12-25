@@ -1,0 +1,203 @@
+import { validData } from "./state.ts";
+
+const url = Deno.env.get("SUPABASE_URL")!;
+const admin = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
+const mail = Deno.env.get("A101_SMTP_READY") === "true";
+const origins = new Set(["https://cosmiksoul.github.io", "http://127.0.0.1:8517", Deno.env.get("A101_ORIGIN") || "https://cosmiksoul.github.io"]);
+const utf8 = new TextEncoder();
+const random = () => crypto.randomUUID().replaceAll("-", "") + crypto.randomUUID().replaceAll("-", "");
+const alias = () => crypto.randomUUID() + "@a101.invalid";
+async function digest(value: string) {
+  const bytes = await crypto.subtle.digest("SHA-256", utf8.encode(value));
+  return Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2, "0")).join("");
+}
+class Fault extends Error {
+  constructor(public code: string, public status = 400) { super(code); }
+}
+type Body = Record<string, unknown>;
+
+// Auth's access and refresh tokens never reach the static site. Temporary
+// password checks are closed immediately. The course token can only sync progress.
+async function call(path: string, payload: Body, token = admin, method = "POST") {
+  const service = token === admin;
+  const r = await fetch(url + path, {
+    method,
+    headers: {
+      "Content-Type": "application/json", apikey: service ? admin : anon,
+      Authorization: "Bearer " + token,
+    },
+    body: method === "DELETE" ? undefined : JSON.stringify(payload),
+    signal: AbortSignal.timeout(12000),
+  });
+  const result = await r.text();
+  if (r.status === 429) throw new Fault("limit", 429);
+  if (!r.ok) {
+    if (path === "/auth/v1/token?grant_type=password") throw new Fault("credentials", 403);
+    if (path === "/auth/v1/verify") throw new Fault("code", 403);
+    if (path === "/auth/v1/user") throw new Fault("mail");
+    if (path === "/auth/v1/admin/users" && r.status < 500) throw new Fault("signup");
+    throw new Fault("unavailable", 503);
+  }
+  return result ? JSON.parse(result) : null;
+}
+const rpc = (op: string, args: Body) => call("/rest/v1/rpc/a101_service", { op, args });
+const rescue = (uid: string, proof: string, issue: boolean) =>
+  call("/rest/v1/rpc/a101_rescue", { uid, proof, issue });
+const release = (access: string) =>
+  call("/auth/v1/logout?scope=local", {}, access).catch(() => undefined);
+
+function password(p: unknown): string {
+  if (typeof p !== "string" || p.length < 10 || !p.trim() || utf8.encode(p).length > 72)
+    throw new Fault("password");
+  return p;
+}
+function handle(input: unknown) {
+  const login = typeof input === "string" ? input.trim().normalize("NFKC").toLowerCase() : "";
+  if (!/^[a-zа-яё0-9_-]{3,30}$/.test(login)) throw new Fault("login");
+  return login;
+}
+function email(input: unknown) {
+  const value = typeof input === "string" ? input.trim().toLowerCase() : "";
+  if (!mail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || value.length > 254 || value.endsWith(".invalid"))
+    throw new Fault("mail");
+  return value;
+}
+async function checkLimit(label: string, value: string, max: number) {
+  // A short-lived bucket, no IP addresses or handles in the table.
+  const bucket = await digest(admin + ":" + label + ":" + value);
+  if (!await rpc("limit", { bucket, max })) throw new Fault("limit", 429);
+}
+async function authorize(login: string, secret: unknown, owner?: string) {
+  const account = await rpc("lookup", { login });
+  const session = await call("/auth/v1/token?grant_type=password",
+    { email: account?.email ?? alias(), password: password(secret) }, anon);
+  if (!account || session.user?.id !== account.id || (owner && owner !== account.id)) {
+    await release(session.access_token);
+    throw new Fault("credentials", 403);
+  }
+  return session;
+}
+async function issue(id: string) {
+  const token = random();
+  const state = await rpc("issue", { id, digest: await digest(token) });
+  return { ...state, token, mail };
+}
+async function reset(id: string, next: string) {
+  await call("/auth/v1/admin/users/" + id, { password: next }, admin, "PUT");
+  await rpc("revoke_all", { id });
+  await rescue(id, await digest(random()), true); // invalidate any previously printed code
+  return { ok: true };
+}
+
+async function processRequest(req: Request, b: Body) {
+  const op = b.op;
+  if (op === "features") return { mail };
+  if (op === "signup" || op === "signin" || op === "recover" || op === "reset" || op === "restore") {
+    const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "shared";
+    await checkLimit("ip", ip, 60);
+    if (op === "recover" || op === "reset") {
+      const address = email(b.email);
+      await checkLimit("recovery", address, 8);
+      if (op === "recover") {
+        await call("/auth/v1/recover", { email: address }, anon).catch(() => undefined);
+        return { ok: true };
+      }
+      const next = password(b.next);
+      const s = await call("/auth/v1/verify", { type: "recovery", email: address, token: b.code }, anon);
+      try {
+        if (!s?.user?.app_metadata?.a101_login || s.user.email !== address) throw new Fault("code");
+        return await reset(s.user.id, next);
+      } finally { if (s?.access_token) await release(s.access_token); }
+    }
+    const login = handle(b.login);
+    await checkLimit("login", login, 15);
+    if (op === "restore") {
+      const next = password(b.next);
+      const code = String(b.code || "").replaceAll("-", "").trim().toLowerCase();
+      const a = await rpc("lookup", { login });
+      if (!a || !/^[0-9a-f]{32}$/.test(code) || !await rescue(a.id, await digest(code), false))
+        throw new Fault("code", 403);
+      return await reset(a.id, next);
+    }
+    if (op === "signup") {
+      await checkLimit("registration", ip, 10);
+      if (await rpc("lookup", { login })) throw new Fault("signup", 409);
+      const created = await call("/auth/v1/admin/users", {
+        email: alias(), email_confirm: true, password: password(b.password), app_metadata: { a101_login: login },
+      });
+      return issue(created.id);
+    }
+    const s = await authorize(login, b.password);
+    await release(s.access_token);
+    return issue(s.user.id);
+  }
+
+  const token = req.headers.get("x-course-session") || "";
+  if (!/^[0-9a-f]{64}$/.test(token)) throw new Fault("expired", 401);
+  const proof = { digest: await digest(token) };
+  if (op === "logout") return { ok: await rpc("revoke", proof) };
+  if (op === "write") {
+    if (typeof b.version !== "number" || !Number.isSafeInteger(b.version) || b.version < 0 ||
+        !validData(b.data)) throw new Fault("invalid");
+    const result = await rpc("write", { ...proof, version: b.version, data: b.data });
+    if (!result) throw new Fault("expired", 401);
+    return result;
+  }
+  const state = await rpc("read", proof);
+  if (!state) throw new Fault("expired", 401);
+  if (op === "read") return { ...state, mail };
+  await checkLimit("settings", state.id, 12);
+  if (op === "confirm") {
+    const address = email(b.email);
+    const s = await call("/auth/v1/verify", { email: address, token: b.code, type: "email_change" }, anon);
+    try {
+      if (s?.user?.id !== state.id || s.user.email !== address) throw new Fault("code");
+      return { ok: true };
+    } finally { if (s?.access_token) await release(s.access_token); }
+  }
+  const s = await authorize(state.login, b.password, state.id);
+  try {
+    if (op === "rescue") {
+      const code = random().slice(0, 32);
+      await rescue(state.id, await digest(code), true);
+      return { code: code.match(/.{4}/g)!.join("-") };
+    }
+    if (op === "link") {
+      await call("/auth/v1/user", { email: email(b.email) }, s.access_token, "PUT");
+      return { ok: true };
+    }
+    if (op === "unlink") {
+      await call("/auth/v1/admin/users/" + state.id, { email: alias(), email_confirm: true }, admin, "PUT");
+      return { ok: true };
+    }
+    if (op === "delete") {
+      await call("/auth/v1/admin/users/" + state.id, {}, admin, "DELETE");
+      return { ok: true };
+    }
+    throw new Fault("invalid");
+  } finally { await release(s.access_token); }
+}
+
+Deno.serve(async (req: Request) => {
+  const origin = req.headers.get("Origin") || "";
+  if (!origins.has(origin)) return new Response(null, { status: 403 });
+  const headers = {
+    "Access-Control-Allow-Origin": origin, "Vary": "Origin", "Cache-Control": "no-store",
+    "Access-Control-Allow-Headers": "content-type,x-course-session",
+    "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Max-Age": "600",
+  };
+  if (req.method === "OPTIONS") return new Response(null, { headers, status: 204 });
+  try {
+    if (req.method !== "POST" || !req.headers.get("content-type")?.startsWith("application/json"))
+      throw new Fault("invalid");
+    const raw = await req.text();
+    if (raw.length > 48000) throw new Fault("invalid");
+    const b = JSON.parse(raw);
+    if (!b || typeof b.op !== "string") throw new Fault("invalid");
+    return Response.json(await processRequest(req, b), { headers });
+  } catch (e) {
+    const error = e instanceof Fault ? e : new Fault("unavailable", 503);
+    return Response.json({ error: error.code }, { status: error.status, headers });
+  }
+});

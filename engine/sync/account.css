@@ -1,0 +1,42 @@
+/* Session controls reuse the course typography, palette and button states. */
+.me-heading .me-export { margin-left:auto; }
+#syncEntry { display:inline-flex; align-items:center; gap:8px; max-width:100%; min-width:0; }
+#syncEntry span { overflow:hidden; text-overflow:ellipsis; }
+#syncEntry svg { width:20px; height:20px; color:var(--accent); flex:none; }
+#syncBar:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; color:var(--ink-2); margin:-10px 0 16px; font-size:14px; }
+#syncNow, #syncClose, #syncDialog .plain { color:var(--accent); background:none; border:none; font:inherit; cursor:pointer; padding:6px 0; }
+#syncNow:hover, #syncDialog .plain:hover { text-decoration:underline; }
+#syncDialog { box-sizing:border-box; margin:auto; width:min(464px,calc(100vw - 24px)); max-width:none; max-height:91dvh; padding:26px;
+  color:var(--ink); background:var(--surface); border:1px solid var(--line-2); border-radius:18px; box-shadow:var(--shadow); font:400 15px/1.5 var(--ui); overflow-wrap:anywhere; overscroll-behavior:contain; }
+#syncDialog::backdrop {background:rgba(3,7,16,.76)}
+body:has(#syncDialog[open]) { overflow:hidden; }
+.sync-head {display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:16px}
+#syncTitle {font:650 24px/1.22 var(--ui);margin:0;letter-spacing:-.02em}
+#syncClose {flex:none; font:400 27px/1 var(--ui);color:var(--ink-2);padding:0 6px}
+#syncDialog form {display:grid; gap:14px; min-width:0}
+#syncDialog p, #syncDialog h3 {margin:0}
+#syncDialog p, #syncDialog small {color:var(--ink-2)}
+#syncDialog h3 {font:600 17px/1.35 var(--ui);border-top:1px solid var(--line);padding-top:17px}
+#syncDialog label {display:grid;gap:6px;font-weight:550;min-width:0}
+#syncDialog .sync-check {display:flex;align-items:flex-start;gap:9px;font-weight:450}
+.sync-check input {width:18px;height:18px;flex:none;accent-color:var(--accent)}
+#syncDialog input:not([type=checkbox]) {box-sizing:border-box; min-width:0; width:100%; padding:11px 12px; border:1px solid var(--line-2); border-radius:9px;background:var(--sunk);color:var(--ink);font:400 16px/1.4 var(--ui)}
+#syncDialog input:focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+#syncDialog .btn {justify-content:center;text-align:center;white-space:normal;min-height:44px;font-size:15px}
+#syncDialog .sync-note, #syncDialog small {font-size:13px}
+#syncDialog small {margin-top:-9px;}
+#syncDialog .sync-note {padding:2px 0 2px 12px;border-left:2px solid var(--accent)}
+#syncDialog form[aria-busy] {opacity:.68;pointer-events:none}
+#syncDialog form[aria-busy]::after {content:"Подождите…";text-align:center;color:var(--ink-2)}
+#syncDialog .danger, #syncDialog #syncError {color:var(--bad,#ff8f86)}
+#syncDialog #syncError:not(:empty) {margin:12px 0 0}
+#syncCode {padding:14px;background:var(--sunk);border-radius:8px;color:var(--accent);font:500 17px/1.6 var(--mono);user-select:all;white-space:normal}
+.sync-count {display:grid;gap:4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sync-count span {font:400 14px/1.5 var(--ui);color:var(--ink-2)}
+@media(max-width:680px){
+  .me-heading h1 {flex-basis:100%}
+  .me-heading .me-export {margin-left:0}
+  #syncEntry {max-width:100%;min-height:40px}
+  #syncDialog {padding:19px}
+  #syncTitle {font-size:22px}
+}

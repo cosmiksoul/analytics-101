@@ -25,6 +25,7 @@ from tools.course_labs import build_labs, lab_catalog, lab_nav  # noqa: E402
 from tools.module_guides import collect, guide_body, search_input  # noqa: E402
 
 from tools.learning import shortcuts, study_pages, stage_counts  # noqa: E402
+from tools.cloud import prepare as prepare_cloud  # noqa: E402
 
 SITE = ROOT / 'site'
 DIST = ROOT / 'dist'
@@ -119,7 +120,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         js = (ROOT / 'engine' / 'route.js').read_text(encoding='utf-8') + '\n' + js
         if cls == 'home':
             data['labs'] = lab_catalog()
-            data['studyStages'] = stage_counts()
+            data['studyStages'] = stage_counts(COURSE)
             data['catalog'] = progress_catalog(pages)
             js += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                                          for f in ('journal.js', 'personal-transfer.js', 'transfer.js'))
@@ -427,7 +428,7 @@ def index_html(vocabulary):
     how = ('<section class="how">\n  <p class="eyebrow">Как читать курс</p>\n  <div class="how-grid">\n'
            f'    <div><b>По порядку или с нужной темы</b><p>{esc(typo("Начните с Python или выберите главу по своей задаче. В каждом модуле есть общий глоссарий и список источников. По ним можно вернуться к нужному месту в уроке."))}</p></div>\n'
            f'    <div><b>{min(mins)}–{max(mins)} минут на урок</b><p>{esc(typo(f"Все доступные уроки можно прочитать примерно за {hours} ч. Время на практику и установку программ стоит заложить отдельно."))}</p></div>\n'
-           f'    <div><b>Прогресс в браузере</b><p>{esc(typo("Отметки, закладки и ответы хранятся в браузере. Чтобы продолжить на другом устройстве, откройте «Прогресс», скачайте файл и загрузите его на втором устройстве."))}</p></div>\n'
+           f'    <div><b>Как сохранить прогресс</b><p>{esc(typo("Без входа прогресс хранится в браузере. Чтобы продолжить на другом устройстве, войдите в «Моё обучение» или перенесите файл через «Прогресс». Заметки и ответы можно перенести только файлом."))}</p></div>\n'
            f'  </div>\n</section>')
 
     foot = (f'<footer class="foot"><span>{esc(COURSE["title"])}</span><a href="course.html">Оглавление курса</a></footer>')
@@ -564,18 +565,21 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
+    decorate = prepare_cloud(SITE, COURSE, stage_counts(COURSE), lab_catalog())
     for name, text in {**built, **study}.items():
-        (SITE / name).write_text(text, encoding='utf-8')
+        (SITE / name).write_text(decorate(name, text), encoding='utf-8')
         (DIST / 'standalone' / name).write_text(text, encoding='utf-8')
     (SITE / '.nojekyll').write_text('', encoding='utf-8')
     for folder in (SITE, DIST / 'standalone'):
         for name, text in labs.items():
-            (folder / name).write_text(text, encoding='utf-8')
+            (folder / name).write_text(decorate(name, text) if folder == SITE else text, encoding='utf-8')
     print('Практикум и карта знаний: ' + ', '.join(labs))
     for image in (FAVICON, SHARE_IMAGE):
         shutil.copyfile(image, SITE / image.name)
     for f in files:
-        shutil.copy2(DIST / 'standalone' / f'{f}.html', SITE / f'{f}.html')
+        name = f'{f}.html'
+        text = (DIST / 'standalone' / name).read_text('utf8')
+        (SITE / name).write_text(decorate(name, text), encoding='utf8')
     if with_materials:
         if not (DIST / 'materials').exists():
             raise SystemExit('Нет dist/materials/ — материалы собираются tools/build_materials.py')

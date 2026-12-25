@@ -6,7 +6,7 @@ import subprocess
 from functools import lru_cache
 from pathlib import Path
 
-from tools.learning_paths import PATHS, compile_paths
+from tools.learning_paths import compile_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / 'engine'
@@ -155,5 +155,7 @@ def study_pages(course, page, article):
     return pages
 
 
-def stage_counts():
-    return {k: len(v[2]) for k, v in PATHS.items()}
+def stage_counts(course):
+    # compile_paths adds the DA project when its lessons are published.
+    routes, _ = compile_paths(course)
+    return {key: len(route['stages']) for key, route in routes.items()}
