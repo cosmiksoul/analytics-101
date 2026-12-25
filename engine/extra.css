@@ -59,6 +59,10 @@ html.sc-lock { overflow: hidden; padding-right: var(--sbw, 0px); }
 html.sc-lock .top { padding-right: var(--sbw, 0px); }
 @media (prefers-reduced-motion: reduce) { .scene.fs, .scene.fs-on { transition: none; } }
 
+.lesson-path { display: block; width: fit-content; margin-bottom: 16px; max-width: 100%; text-decoration: none; font: 500 14px/1.5 var(--ui); }
+.lesson-path:hover { text-decoration: underline; }
+#myMistakes { white-space: normal; margin: 10px 0 16px; }
+
 /* ===== Прогресс: кнопка в шапке, панель справа, закладки, навигация внизу страницы ===== */
 .prog-btn { gap: 6px; }
 .prog-btn b { font: 500 12px/1 var(--mono); color: var(--muted); }

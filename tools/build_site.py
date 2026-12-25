@@ -24,6 +24,8 @@ from build import FAVICON, FAVICON_TAG, FONTS, SHARE_IMAGE, esc, share_meta, mod
 from tools.course_labs import build_labs, lab_nav  # noqa: E402
 from tools.module_guides import collect, guide_body, search_input  # noqa: E402
 
+from tools.learning import shortcuts, study_pages, stage_counts  # noqa: E402
+
 SITE = ROOT / 'site'
 DIST = ROOT / 'dist'
 COURSE = json.loads((ROOT / 'engine' / 'course.json').read_text(encoding='utf-8'))
@@ -101,16 +103,22 @@ def topic_pages(topic):
     return [p for p in topic['pages'] if p.get('file')]
 
 
-def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=None):
+def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=None, study_data=None):
     """Обёртка страницы. С side — каркас страниц курса (боковина + колонка чтения), без — простая колонка .wrap."""
     css = (ROOT / 'engine' / 'base.css').read_text(encoding='utf-8') + '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
     data = {'storageKey': COURSE['storageKey']}
+    if study_data is not None:
+        data.update(study_data)
+        css += '\n' + (ROOT / 'engine' / 'study.css').read_text(encoding='utf-8')
+        js = '\n'.join((ROOT / 'engine' / name).read_text(encoding='utf-8')
+                         for name in ('study.js', cls.split()[-1] + '.js'))
     if cls in ('home', 'course'):
         pages = [p for b in COURSE['blocks'] for p in ready_pages(b)]
         data['optional'] = [p['id'] for p in pages if p.get('optional')]
         js = (ROOT / 'engine' / 'route.js').read_text(encoding='utf-8') + '\n' + js
         if cls == 'home':
+            data['studyStages'] = stage_counts()
             data['catalog'] = progress_catalog(pages)
             js += '\n' + (ROOT / 'engine' / 'transfer.js').read_text(encoding='utf-8')
     a101 = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
@@ -336,7 +344,8 @@ CHEVRON = '<svg class="chevron" aria-hidden="true" viewBox="0 0 20 20"><path d="
 
 def program(vocabulary):
     modules = '\n'.join(program_module(b, vocabulary) for b in COURSE['blocks'])
-    return f'''<section id="program" class="program" aria-labelledby="programHeading">
+    return f'''{shortcuts()}
+<section id="program" class="program" aria-labelledby="programHeading">
   <div class="program-heading"><h2 id="programHeading">Программа курса</h2>
     <div class="lookup" id="programTools" hidden>
       <button type="button" id="favorites" aria-pressed="false" hidden>Закладки</button>
@@ -511,6 +520,8 @@ def lost_html():
 def main():
     with_materials = '--no-materials' not in sys.argv[1:]
     built = {'course.html': course_html(), '404.html': lost_html()}
+    study = study_pages(COURSE, page, article)
+    print('Учебные разделы: ' + ', '.join(study))
     vocabulary = {}
     for block in COURSE['blocks']:
         if not block['ready'] or not ready_pages(block):
@@ -539,7 +550,7 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
-    for name, text in built.items():
+    for name, text in {**built, **study}.items():
         (SITE / name).write_text(text, encoding='utf-8')
         (DIST / 'standalone' / name).write_text(text, encoding='utf-8')
     (SITE / '.nojekyll').write_text('', encoding='utf-8')

@@ -1,0 +1,38 @@
+<header class="study-title">
+  <h1>Работа над ошибками</h1>
+  <p>Попробуйте ещё раз ответить на вопросы, в которых ошиблись. Первый ответ останется в уроке.</p>
+</header>
+<p id="studyNotice" role="alert" hidden>Браузер не смог сохранить изменения. Проверьте доступ к хранилищу и свободное место.</p>
+<div id="reviewHome">
+  <div class="study-filters" id="reviewScope">
+    <label>Модуль<select id="reviewModule"></select></label>
+    <label>Глава<select id="reviewTopic"></select></label>
+  </div>
+  <section class="review-plan" aria-labelledby="planTitle">
+    <div><h2 id="planTitle"></h2><p id="planNote"></p>
+      <div class="study-actions" id="reviewStart">
+        <select id="trainingSize" aria-label="Длина тренировки"><option value="5">5 вопросов</option><option value="10">10 вопросов</option></select>
+        <button type="button" class="btn accent" id="startReview">Начать тренировку</button>
+      </div>
+      <a class="btn accent" id="tryLesson" href="index.html#program" hidden>Выбрать урок</a>
+    </div>
+    <div id="reviewCalendar"></div>
+  </section>
+  <details class="study-help" id="reviewStats"><summary>Результаты по главам</summary><div id="chapterStats"></div></details>
+  <section id="mistakes">
+    <div class="study-heading"><h2>Мои ошибки</h2>
+      <label class="sr-study" for="dueFilter">Состояние повторения</label>
+      <select id="dueFilter">
+        <option value="all">Все вопросы</option><option value="due">Пора повторить</option>
+        <option value="later">На потом</option><option value="done">Закреплено</option>
+      </select>
+    </div>
+    <div id="reviewResults" role="status"></div><div id="reviewList"></div>
+    <button class="btn ghost" type="button" id="moreErrors" hidden>Показать ещё</button>
+  </section>
+</div>
+<section id="training" class="study-quiz" hidden>
+  <div class="study-heading"><span id="sessionProgress"></span><button type="button" class="study-link" id="stopReview">К списку ошибок</button></div>
+  <progress id="sessionBar" aria-label="Прогресс тренировки"></progress>
+  <div id="reviewBody"></div>
+</section>

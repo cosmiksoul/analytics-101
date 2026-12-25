@@ -1,0 +1,22 @@
+<header class="study-title">
+  <h1>Каталог практики</h1>
+  <p>Откройте условие и скачайте файлы к заданию. Выполненные задания отмечаются отдельно от прочитанных уроков.</p>
+</header>
+<p id="studyNotice" role="alert" hidden>Браузер не смог сохранить отметку. Проверьте свободное место и доступ к хранилищу.</p>
+<div class="task-search">
+  <label class="sr-study" for="taskQuery">Искать по заданиям и файлам</label>
+  <input type="search" id="taskQuery" placeholder="Задание, тема или имя файла" autocomplete="off">
+  <button type="button" class="btn ghost" id="toggleFilters" aria-controls="practiceFilters" aria-expanded="true">Фильтры</button>
+</div>
+<div class="study-filters" id="practiceFilters">
+  <label>Модуль<select id="taskModule"></select></label>
+  <label>Глава<select id="taskTopic"></select></label>
+  <label>Сложность<select id="taskLevel"><option value="">Любая</option><option value="1">Базовая</option><option value="2">Средняя</option><option value="3">Продвинутая</option></select></label>
+  <label>Время на задание<select id="taskTime"><option value="">Любое</option><option value="15">До 15 минут</option><option value="30">До 30 минут</option><option value="45">До 45 минут</option><option value="60">От часа</option></select></label>
+  <label>Инструменты и файлы<select id="taskTool"><option value="">Все</option></select></label>
+  <label>Статус<select id="taskStatus"><option value="">Все задания</option><option value="new">Осталось выполнить</option><option value="done">Выполнено</option></select></label>
+</div>
+<div class="study-heading task-tally"><span id="taskCount" role="status"></span><button type="button" class="study-link" id="resetTasks">Сбросить фильтры</button></div>
+<p class="study-note">Время указано примерно, без установки программ. Фильтр по инструментам учитывает файлы в архиве, в том числе примеры для самопроверки.</p>
+<div id="taskList"></div>
+<button type="button" class="btn ghost" id="moreTasks" hidden>Показать ещё</button>

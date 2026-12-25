@@ -1,0 +1,29 @@
+<header class="study-title">
+  <h1>Персональные маршруты</h1>
+  <p>Выберите, чему хотите научиться. Пройденные уроки засчитываются во всех маршрутах.</p>
+</header>
+<p id="studyNotice" role="alert" hidden>Браузер не смог сохранить выбор. Проверьте свободное место и доступ к хранилищу.</p>
+<div class="path-layout">
+  <label class="path-select">Цель обучения<select id="pathSelect"></select></label>
+  <nav id="pathMenu" aria-label="Выбор маршрута"></nav>
+  <section id="pathMain" aria-labelledby="pathTitle">
+    <h2 id="pathTitle" tabindex="-1"></h2>
+    <p id="pathLead"></p>
+    <div id="pathOverview">
+      <div id="pathTotals"></div>
+      <div class="path-track" id="pathTrack"></div>
+      <p id="pathProgress"></p>
+      <div class="study-actions">
+        <a id="followPath" class="btn accent">Начать маршрут</a>
+        <button id="diagnose" class="btn ghost" type="button">Проверить себя</button>
+      </div>
+      <p class="study-note" id="pathNote"></p>
+      <div id="stages"></div>
+    </div>
+    <section id="diagnostic" class="study-quiz" hidden>
+      <div class="study-heading"><span id="diagnosticProgress"></span><button type="button" class="study-link" id="cancelTest">К маршруту</button></div>
+      <progress id="diagnosticBar" aria-label="Прогресс проверки"></progress>
+      <div id="diagnosticBody"></div>
+    </section>
+  </section>
+</div>
