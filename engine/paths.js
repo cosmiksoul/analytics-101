@@ -7,7 +7,6 @@
   const preferred = () => read('a101-path', '');
   const active = () => [location.hash.slice(1), preferred(), keys[0]].find(k => keys.includes(k));
   let key, route, start, answers;
-  const link = p => p.file + '.html?path=' + key;
   const titles = stages => stages.flatMap(s => s.ids);
   const minutes = list => list.reduce((sum,p) => sum + p.minutes,0);
   function setStart(i) {
@@ -33,7 +32,7 @@
     $('pathLead').textContent = route.lead;
     $('diagnostic').hidden = true;
     $('pathOverview').hidden = false;
-    const {active:all, left, url, back, continuing, previous} = reading;
+    const {active:all, left, url, selected, continuing, previous} = reading;
     $('pathTotals').textContent = count(all.length) + ' · ' + duration(minutes(all)) + ' чтения';
     $('pathTotals').hidden = all.length !== left.length;
     $('pathTrack').innerHTML = route.stages.map((s,i) => {
@@ -47,8 +46,9 @@
       + (left.length ? '. Осталось ' + duration(minutes(left)) + ' чтения.' : '. Маршрут завершён.');
     const next = $('followPath');
     next.href = url;
-    $('previousLesson').hidden = !back || !all.includes(previous);
-    if (back) $('previousLesson').href = back;
+    $('leavePath').hidden = selected !== key;
+    $('pathStatus').textContent = '';
+    window.A101.showPrevious(reading, selected === key || all.includes(previous));
     next.textContent = !left.length ? 'Перейти к практике' : !continuing && all.length === left.length ? 'Начать маршрут' : 'Продолжить маршрут';
     $('pathNote').innerHTML = start ? 'Начало с этапа ' + (start+1) + '. Пропущенные уроки не отмечены пройденными. '
       + '<button type="button" class="study-link" id="resetStart">Вернуть все этапы</button>'
@@ -63,7 +63,7 @@
         + '<small>' + (i < start ? 'Пропущен' : n + ' / ' + s.ids.length) + '</small></summary>'
         + s.ids.map(id => {
           const p = lessons[id];
-          return '<a href="' + link(p) + '"' + (done.has(id) ? ' class="done"' : '') + '>'
+          return '<a href="' + reading.href(p) + '"' + (done.has(id) ? ' class="done"' : '') + '>'
             + '<small>' + (done.has(id) ? '✓ ' : '') + esc(label(p)) + '</small>' + esc(p.title)
             + '<span>' + duration(p.minutes) + '</span></a>';
         }).join('') + (i === start ? '' : '<button type="button" class="study-link" data-begin="' + i
@@ -102,6 +102,15 @@
     }
     focus(box.querySelector('h3'));
   }
+  $('leavePath').onclick = () => {
+    // Без явного выбора старые профили определяют маршрут по полю last.path.
+    const {path, ...last} = read('a101-last', {});
+    if (path && !save('a101-last', last)) return;
+    if (!save('a101-path', '')) return;
+    render();
+    $('pathStatus').textContent = 'Маршрут отключён. Прогресс сохранён. Чтобы вернуться, откройте урок из этого маршрута.';
+    $('pathStatus').focus({preventScroll:true});
+  };
   $('diagnose').onclick = () => {
     $('pathOverview').hidden = true;
     $('diagnostic').hidden = false;
@@ -118,7 +127,8 @@
     }
     const begin = e.target.closest('[data-begin]');
     if (begin) setStart(Number(begin.dataset.begin));
-    if (e.target.closest('a')) save('a101-path', key);
+    const link = e.target.closest('a');
+    if (link && new URL(link.href).searchParams.get('path') === key) save('a101-path', key);
   });
   for (const k of keys) $('pathSelect').add(new Option(routes[k].title,k));
   $('pathSelect').onchange = () => { location.hash = $('pathSelect').value; };

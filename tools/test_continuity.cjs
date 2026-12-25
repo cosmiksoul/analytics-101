@@ -71,6 +71,84 @@ async function journey(browser, width) {
   console.log(width,'px · DA 11.5 → практика → раздел кода → BI 3.1, три кнопки продолжения и возврат OK');
 }
 
+async function detour(browser, width) {
+  const page = await fresh(browser,width);
+  const a = file('da-11-5')+'?path=product', outside = file('ml-2-2')+'#code';
+  const query = q => el(page,'#programQuery').fill(q);
+  const product = '[data-lesson="da-11-5"]';
+  const task = '#searchResults .practice-hit';
+  const onCode = id => page.waitForFunction(id => {
+    const last = JSON.parse(localStorage['a101-last']||'{}');
+    return last.id === id && last.section === 'code';
+  },id);
+  await go(page,a+'#code');
+  await onCode('da-11-5');
+  await go(page,'index.html#program');
+  assert.equal(await href(page,product),a);
+  await query('Диаграмма Венна');
+  const join = '[data-lesson="da-3-2"]';
+  assert.equal(await href(page,join),file('da-3-2')+'?path=product#term-venn');
+  await el(page,'#clearProgram').click();
+  assert.equal(await href(page,join),file('da-3-2')+'?path=product');
+  await query('DA 11.5');
+  assert.equal(await href(page,task),'practice.html?path=product&at=da-11-5.code#da-11-5');
+  await el(page,task).click();
+  assert.equal(await href(page,'[data-task="da-11-5"] .task-bottom a'),a+'#code');
+  await go(page,'index.html#program');
+  await query('DA 11.5');
+  assert.equal(await href(page,'#searchResults '+product),a);
+  await el(page,product).click();
+  assert.equal(await href(page,'.page-end .next'),file('bi-3-1')+'?path=product');
+  await el(page,'#code').evaluate(e=>e.scrollIntoView());
+  await onCode('da-11-5');
+  await go(page,'index.html#program');
+  await query('ML 2.2');
+  assert.equal(await href(page,'#searchResults [data-lesson]'),file('ml-2-2'));
+  assert.equal(await href(page,task),'practice.html#ml-2-2');
+  await el(page,'#searchResults [data-lesson]').click();
+  await page.evaluate(()=>location.hash='code');
+  await onCode('ml-2-2');
+  await destinations(page,a+'#code',outside);
+  await fit(page);
+
+  await go(page,'index.html#progress');
+  const download = page.waitForEvent('download');
+  await el(page,'#downloadProgress').click();
+  const data = JSON.parse(require('node:fs').readFileSync(await (await download).path(),'utf8'));
+  assert.deepEqual(data.study.positions.product,{id:'da-11-5',section:'code'});
+  const restore = async file => {
+    await page.evaluate(()=>localStorage.clear());
+    await go(page,'index.html#progress');
+    await el(page,'#importProgress').setInputFiles({name:'course.json',mimeType:'application/json',
+      buffer:Buffer.from(JSON.stringify(file))});
+  };
+  await restore({...data,study:{...data.study,positions:{product:{id:'ml-2-2'}}}});
+  await el(page,'#importMessage.error').waitFor();
+  await restore(data);
+  await el(page,'#mergeProgress').click();
+  await destinations(page,a+'#code',outside);
+  delete data.study.positions;
+  await restore({...data,last:{id:'da-11-5',section:'code',path:'product'}});
+  await el(page,'#mergeProgress').click();
+  await go(page,outside);
+  await onCode('ml-2-2');
+  await destinations(page,a+'#code',outside);
+  await page.evaluate(()=>localStorage.setItem('a101-done','["da-11-5"]'));
+  await destinations(page,file('bi-3-1')+'?path=product',outside);
+  await go(page,a+'#code');
+  await onCode('da-11-5');
+  await go(page,'paths.html#product');
+  await el(page,'#leavePath').click();
+  await go(page,'index.html');
+  assert.equal(await href(page,product),file('da-11-5'));
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage['a101-done'])),['da-11-5']);
+  assert.ok(!(await href(page,'#resume')).includes('path='));
+  await go(page,'paths.html#product');
+  assert.equal(await href(page,'#followPath'),file('bi-3-1')+'?path=product');
+  await page.close();
+  console.log(width,'px · поиск, чтение вне маршрута, перенос и выход OK');
+}
+
 async function coverage(browser) {
   const page = await fresh(browser,1100);
   await go(page,'paths.html#product');
@@ -118,6 +196,8 @@ async function coverage(browser) {
   });
   await go(page,'index.html');
   assert.equal(await href(page,'#resume'),file('da-9-1')+'?path=product');
+  assert.equal(await href(page,'[data-lesson="da-3-1"]'),file('da-3-1'));
+  assert.equal(await href(page,'[data-lesson="da-9-1"]'),file('da-9-1')+'?path=product');
   const missed = await page.evaluate(() => {
     const input = document.getElementById('programQuery');
     const titles = Array.from(document.querySelectorAll('a[data-lesson]'), a =>
@@ -186,6 +266,7 @@ async function search(browser,width) {
     if (!smoke) await coverage(browser);
     for (const width of smoke ? [390] : [320,1366]) {
       await journey(browser,width);
+      if (!smoke) await detour(browser,width);
       await search(browser,width);
     }
     assert.deepEqual(errors,[]);

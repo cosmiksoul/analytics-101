@@ -147,7 +147,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
                                      for f in ('journal.css', 'personal.css'))
         js = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                        for f in ('route.js', 'journal.js', 'personal.js', 'local-data.js'))
-    if cls in ('home', 'personal', 'study paths'):
+    if cls in ('home', 'personal', 'study paths', 'study practice'):
         js = (ROOT / 'engine/continuation.js').read_text(encoding='utf-8') + '\n' + js
     a101 = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     top = design.NAV

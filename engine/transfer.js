@@ -8,7 +8,7 @@
   const pages = new Map([...document.querySelectorAll('[data-lesson]')].map(a => {
     const id = a.dataset.lesson;
     return [id, {
-      id, file: a.getAttribute('href').split('#')[0].replace(/\.html$/, ''),
+      id, file: a.getAttribute('href').split(/[?#]/)[0].replace(/\.html$/, ''),
       title: a.querySelector('.lesson-name').firstChild.textContent,
       num: a.querySelector('.lesson-num').textContent,
     }];
@@ -31,10 +31,16 @@
   }
   const stages = window.A101.studyStages;
   const isPath = id => typeof id === 'string' && Object.hasOwn(stages,id);
+  const validPosition = ([key,p]) => isPath(key) && record(p) && pages.has(p.id)
+    && window.A101.paths[key].stages.some(ids => ids.includes(p.id))
+    && (p.section === undefined || validSection(p));
+  const positions = rows => Object.fromEntries(Object.entries(rows || {}).filter(validPosition)
+    .map(([key,{id,section}]) => [key,{id,section}]));
   function validStudy(data) {
     if (data === undefined) return true; // файл, скачанный до появления учебных разделов
     return record(data) && validList(data.practice) && record(data.repeats) && record(data.starts)
       && (data.path === '' || isPath(data.path))
+      && (data.positions === undefined || record(data.positions) && Object.entries(data.positions).every(validPosition))
       && Object.entries(data.starts).every(([k,i]) => isPath(k) && Number.isInteger(i) && i >= 0 && i < stages[k])
       && Object.entries(data.repeats).every(([key,v]) => {
         const [id,q] = key.split(':');
@@ -71,7 +77,8 @@
     }
     const known = list => [...new Set(list.filter(id => pages.has(id)))];
     const study = { practice:known(get('a101-practice', [])), repeats:get('a101-repeats', {}),
-      starts:get('a101-path-starts', {}), path:get('a101-path', '') };
+      starts:get('a101-path-starts', {}), path:get('a101-path', ''),
+      positions:positions(get('a101-path-positions', {})) };
     const labs = { sql: labCatalog.sql.filter(id => localStorage.getItem(sqlKey(id)) === '1'), cases: {} };
     for (const id of Object.keys(labCatalog.cases)) {
       const n = Number(localStorage.getItem(caseKey(id)));
@@ -92,12 +99,15 @@
         else if (previous !== value) conflicts++;
       }
     }
-    const study = {practice:[], repeats:{}, starts:{}, path:''};
+    const study = {practice:[], repeats:{}, starts:{}, positions:{}, path:''};
     if (incoming.study) {
       study.practice = extra(incoming.study.practice, local.study.practice);
       if (!local.study.path) study.path = incoming.study.path;
       for (const [k,i] of Object.entries(incoming.study.starts)) {
         if (!Object.hasOwn(local.study.starts,k)) study.starts[k] = i;
+      }
+      for (const [k,v] of Object.entries(positions(incoming.study.positions))) {
+        if (!Object.hasOwn(local.study.positions,k)) study.positions[k] = v;
       }
       for (const [k,v] of Object.entries(incoming.study.repeats)) {
         const [id,q] = k.split(':');
@@ -125,7 +135,8 @@
     + labStats(data.labs, local?.labs.cases)
     + (data.study.practice.length ? ' · Заданий — ' + data.study.practice.length : '')
     + (Object.keys(data.study.repeats).length ? ' · Повторений — ' + Object.keys(data.study.repeats).length : '')
-    + (data.study.path || Object.keys(data.study.starts).length ? ' · Выбор маршрута' : '');
+    + (data.study.path || Object.keys(data.study.starts).length ? ' · Выбор маршрута' : '')
+    + (Object.keys(data.study.positions).length ? ' · Места чтения в маршрутах — ' + Object.keys(data.study.positions).length : '');
   const message = (text, error = false) => {
     $('importMessage').textContent = text;
     $('importMessage').classList.toggle('error', error);
@@ -224,7 +235,7 @@
       before.set(key, old);
     }
     try {
-      const delta = additions(snapshot(), incoming);
+      const local = snapshot(), delta = additions(local, incoming);
       for (const id of delta.labs.sql) write(sqlKey(id), 1);
       for (const [id, n] of Object.entries(delta.labs.cases)) write(caseKey(id), n);
       if (delta.completed.length) write(storageKey, [...get(storageKey, []), ...delta.completed]);
@@ -238,6 +249,9 @@
       if (Object.keys(repeats).length) write('a101-repeats', {...get('a101-repeats', {}), ...repeats});
       if (Object.keys(starts).length) write('a101-path-starts', {...get('a101-path-starts', {}), ...starts});
       if (path) write('a101-path', path);
+      if (Object.keys(delta.study.positions).length) {
+        write('a101-path-positions', {...local.study.positions, ...delta.study.positions});
+      }
       if (incoming.last && $('takeLast').checked) {
         const {id, section, path} = incoming.last;
         write('a101-last', { ...pages.get(id), section, path });

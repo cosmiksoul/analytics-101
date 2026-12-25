@@ -20,6 +20,7 @@ const put=(key,v)=>store.set(key,JSON.stringify(v));
 put('a101-marks',['da-3-2']);
 put('a101-practice',['da-12-1']);
 put('a101-path','analyst');
+put('a101-path-positions',{analyst:{id:'da-3-2',section:'code'}});
 put('a101-path-starts',{analyst:6});
 put('a101-case-payments',3);
 put('a101-sql-ok-march',1);
@@ -30,6 +31,7 @@ put('quackbook.sqlHistory',['private']);put('a101-cloud-v1',{token:'private'});
 const raw=snapshot(), state=project(raw);
 assert.ok(!raw['quackbook.sqlHistory']&&!raw['a101-cloud-v1']);
 assert.ok(raw['da-3-2-answers']);
+assert.ok(raw['a101-path-positions']);
 assert.deepEqual(clean(state),{'mark/da-3-2':1,'task/da-12-1':1,path:'analyst','start/analyst':6,
   last:'da-3-2#method#analyst','case/payments':3,'sql/march':1});
 assert.deepEqual(clean(project(materialize({},state))),clean(state));

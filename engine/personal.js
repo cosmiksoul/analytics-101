@@ -50,7 +50,7 @@
       ...window.A101.continuation(lessons, done)};
   }
   function summary() {
-    const {active,left,key,path,continuing,next:p,section,url,back} = state;
+    const {active,left,key,path,continuing,next:p,section,url} = state;
     const n = active.length-left.length;
     const pct = active.length ? 100*n/active.length : 0;
     $('meLead').textContent = p?label(p):'Маршрут пройден';
@@ -59,8 +59,7 @@
       'Вернитесь к заметкам или выберите новую тему.';
     $('meResume').textContent = (p ? continuing || n ? 'Продолжить' : 'Начать обучение' : 'Перейти к практике')+'  →';
     $('meResume').href = url;
-    $('previousLesson').hidden = !back;
-    if (back) $('previousLesson').href = back;
+    window.A101.showPrevious(state);
     $('meRoute').textContent=path ? path.title : route.core?'Основной маршрут':'Весь курс';
     $('meArc').setAttribute('stroke-dasharray',pct+' 100');
     $('mePercent').textContent= (pct>0 && pct<1?'<1':Math.floor(pct))+'%';

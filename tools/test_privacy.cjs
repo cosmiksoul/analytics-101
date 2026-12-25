@@ -40,7 +40,7 @@ async function seed(page, signedIn) {
       'a101-done':['da-1-1'],'a101-compact':1,'a101-guest-v1':{},'a101-marks':['da-1-1'],
       'a101-notes':[{key:'sample',id:'da-1-1',quote:'sample',text:'private'}],
       'a101-last':{id:'da-1-1'},'a101-route':'core','a101-path':'analyst',
-      'a101-repeats':{},'a101-practice':['da-1-1'],'a101-recent':[],'a101-path-starts':{},
+      'a101-repeats':{},'a101-practice':['da-1-1'],'a101-recent':[],'a101-path-starts':{},'a101-path-positions':{analyst:{id:'da-1-1'}},
       'a101-device-00000000-0000-4000-8000-000000000001':{raw:{},base:{}},
     };
     for(const id of Object.keys(lessons))raw[id+'-answers']={};

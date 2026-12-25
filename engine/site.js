@@ -107,7 +107,7 @@
         num:a.querySelector('.lesson-num').textContent, title:a.querySelector('.lesson-name').firstChild.textContent}];
     }));
     const search = window.A101.programSearch(lessons);
-    let initial = null;
+    let initial = null, reading;
     const expanded = () => [...program.querySelectorAll('details[open]')].map(d => d.id);
     const restore = ids => program.querySelectorAll('details').forEach(d => { d.open = ids.includes(d.id); });
     const inFavorites = () => favorite.getAttribute('aria-pressed') === 'true';
@@ -126,7 +126,7 @@
       const allowed = id => only ? saved.has(id) : onRoute(id);
       let count = 0, cases = 0, correction = '';
       if (words) {
-        ({count, cases, correction} = search.render(words, allowed, only));
+        ({count, cases, correction} = search.render(words, allowed, only, reading.practiceHref));
         for (const mod of subjects) mod.hidden = true;
       } else {
         for (const a of links) {
@@ -161,13 +161,14 @@
         a.classList.toggle('finished', done.has(a.dataset.lesson));
         a.classList.toggle('saved', saved.has(a.dataset.lesson));
       }
-      const {active, left, next, previous, path, href, url, back, section} = window.A101.continuation(lessons, done);
+      reading = window.A101.continuation(lessons, done);
+      const {active, left, next, previous, path, href, url, section} = reading;
+      for (const p of Object.values(lessons)) p.link.href = href(p);
       const n = active.length - left.length;
       const started = !!(previous || path || n);
       $('restart').hidden = !section;
       if (section) $('restart').href = href(next);
-      $('previousLesson').hidden = !back;
-      if (back) $('previousLesson').href = back;
+      window.A101.showPrevious(reading);
       document.body.classList.toggle('return', started);
       document.querySelector('.resume-meta').hidden = !started;
       $('start').hidden = started;
@@ -232,7 +233,7 @@
     window.addEventListener('a101-route-change', syncHome);
     window.addEventListener('a101-progress-change', reload);
     window.addEventListener('pageshow', e => { if (e.persisted) reload(); });
-    window.addEventListener('storage', e => { if (!e.key || [MARKS, KEY, 'a101-last', 'a101-path', 'a101-path-starts'].includes(e.key)) reload(); });
+    window.addEventListener('storage', e => { if (!e.key || [MARKS, KEY, 'a101-last', 'a101-path', 'a101-path-starts', 'a101-path-positions'].includes(e.key)) reload(); });
   }
 
   const find = $('guideQuery');

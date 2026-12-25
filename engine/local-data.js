@@ -7,7 +7,7 @@
   const login = 'a101-cloud-v1', signal = 'a101-clear-browser-v1';
   const keys = new Set([
     storageKey, 'a101-marks', 'a101-last', 'a101-compact', 'a101-theme', 'a101-route',
-    'a101-path', 'a101-path-starts', 'a101-practice', 'a101-notes',
+    'a101-path', 'a101-path-starts', 'a101-path-positions', 'a101-practice', 'a101-notes',
     'a101-recent', 'a101-repeats', 'a101-guest-v1',
     ...Object.keys(lessons).map(id => id + '-answers'),
     ...labs.sql.map(id => 'a101-sql-ok-' + id),

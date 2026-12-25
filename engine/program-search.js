@@ -131,7 +131,7 @@
     function clear() {
       if (results.hidden) return;
       for (const {p,slot} of rows) if (p.link.parentElement !== slot) {
-        p.link.href = p.file + '.html';
+        p.link.href = p.link.getAttribute('href').split('#')[0];
         p.link.querySelector('.term-hit')?.remove();
         delete p.link.querySelector('.lesson-num').dataset.module;
         slot.append(p.link);
@@ -139,7 +139,7 @@
       results.replaceChildren();
       results.hidden = true;
     }
-    function render(raw, allowed, bookmarks) {
+    function render(raw, allowed, bookmarks, practice) {
       rows ??= Object.values(lessons).map(p => index(p,tasks));
       const text = raw.trim().toLowerCase().slice(0,120);
       let hits = find(parse(text), allowed, bookmarks), correction = '';
@@ -164,12 +164,12 @@
         if (term) {
           const en = term.en && term.en !== term.name ? ' · ' + term.en : '';
           add(a.querySelector('.lesson-name'),'span','term-hit','К термину «' + term.name + '»' + en);
-          a.href = p.file + '.html#term-' + term.anchor;
+          a.href = a.getAttribute('href') + '#term-' + term.anchor;
         }
         li.append(a);
         if (task) {
           const link = add(li,'a','practice-hit','Практика →');
-          link.href = 'practice.html#' + p.id;
+          link.href = practice(p);
           link.setAttribute('aria-label','Практика · ' + p.label + ' ' + p.num + ' ' + p.title);
           if (byTask) add(li,'p','task-excerpt',task);
         }

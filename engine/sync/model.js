@@ -2,7 +2,7 @@
 function courseModel(catalog) {
   const {files, paths, labs} = catalog;
   const sets = {'a101-done':'done','a101-marks':'mark','a101-practice':'task'};
-  const extras = ['a101-notes','a101-recent','a101-repeats'];
+  const extras = ['a101-notes','a101-recent','a101-repeats','a101-path-positions'];
   const keys = new Set([...Object.keys(sets), ...extras, 'a101-last','a101-path',
     'a101-path-starts','a101-route', ...labs.sql.map(id=>'a101-sql-ok-'+id),
     ...Object.keys(labs.cases).map(id=>'a101-case-'+id)]);

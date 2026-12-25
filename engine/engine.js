@@ -167,6 +167,12 @@
       const current = { id: PG.id, file: PG.file, num: PG.num, title: PG.title };
       if (section) current.section = section;
       if (studyPath) current.path = studyKey;
+      // При первом открытии после обновления сохраняем также место из старого профиля.
+      const position = studyPath ? current : store.get(LAST_KEY, null);
+      if (/^[a-z]+$/.test(position?.path || '') && /^[a-z]{2}-\d+-\d+$/.test(position.id)) {
+        const {id, section, path} = position;
+        store.set('a101-path-positions', {...store.get('a101-path-positions', {}), [path]:{id, section}});
+      }
       store.set(LAST_KEY, current);
     }
     const queue = () => {
