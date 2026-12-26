@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 540px; }
 /* ===== Сцена: строки складываются в стопки по брендам, над стопками растут агрегаты ===== */
 .ag { position: relative; width: 100%; height: 100%; align-self: stretch; }
 .ag-w { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
@@ -63,8 +64,6 @@
 .ag-w.ag-mob .ag-drop { padding: 7px 10px; }
 
 /* сцена этой страницы на телефоне выше стандартной: мир сцены — 300 × 420 */
-@container (max-width: 860px) { .scene .sc-stage { height: 540px; } }
-@container (max-width: 560px) { .scene .hb small { margin-left: 4px; } }
 
 /* таблицы страницы: первый столбец переносится, а не распирает таблицу на 360 px */
 .da33-tbl td:first-child { white-space: normal; min-width: 92px; }

@@ -1,10 +1,7 @@
+.scene { --scene-tablet-height: 460px; --scene-phone-top: 66px; }
 /* ---------- Сцена: кривые окупаемости (SVG в пикселях контейнера) ---------- */
 .scene .cp-sv { display: block; width: 100%; height: 100%; overflow: visible; }
 .scene .cp-sv text { font-family: var(--ui); font-variant-numeric: tabular-nums; }
-@container (max-width: 860px) { .scene .sc-stage { height: 460px; } }
-@container (max-width: 560px) { .scene .sc-html { padding-top: 66px; } }
-/* табло шага в правом углу наезжает на третий счётчик — прячем, пока это не исправлено в движке */
-@container (max-width: 1200px) { .scene .sc-info { display: none; } }
 
 /* ---------- Интерактив «Ставка за пользователя» ---------- */
 .cp-do { padding: 10px 16px 0; margin: 0 !important; }

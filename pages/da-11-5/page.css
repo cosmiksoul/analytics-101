@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 600px; --scene-phone-height: 640px; --scene-phone-top: 70px; --scene-phone-side: 8px; --scene-phone-bottom: 50px; }
 /* ===== Сцена: облако трат до и во время теста ===== */
 .scene .cu-sc { position: relative; width: 100%; height: 100%; }
 .scene .cu-cv { position: absolute; inset: 0; display: block; }
@@ -6,14 +7,13 @@
 .scene .cu-call.up { transform: translateY(-100%); }
 @keyframes cuIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .scene .cu-call { animation: none; } }
-.scene .sc-info { display: none; }
+
 .scene .sc-leg span { white-space: nowrap; }
-@container (max-width: 860px) { .scene .sc-stage { height: 600px; } }
+
 @container (max-width: 560px) {
-  .scene .sc-stage { height: 640px; }
-  .scene .sc-html { padding: 70px 8px 50px; }
+
   .scene .cu-call { font-size: 11px; padding: 5px 8px; }
-  .scene .hb small { display: none; }
+
 }
 
 /* ===== Таблица способов ===== */

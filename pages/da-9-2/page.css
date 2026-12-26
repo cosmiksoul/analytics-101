@@ -1,17 +1,14 @@
+.scene { --scene-tablet-height: 500px; --scene-phone-top: 68px; }
 /* Страница 9.2 · Воронки и конверсии. Префикс fn- — сцена и рисунки, fw- — интерактив */
 
 /* ---------- сцена ---------- */
 .scene .fn-sc { position: relative; width: 100%; height: 100%; }
 .scene .fn-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .scene .fn-call { transition: opacity .25s ease; font-size: 12.5px; z-index: 2; }
-.scene .sc-info { display: none; }
-@container (max-width: 860px) {
-  .scene .sc-stage { height: 500px; }
-}
+
 @container (max-width: 560px) {
   .scene .fn-call { font-size: 11.5px; padding: 6px 8px; }
-  .scene .hb small { margin-left: 5px; font-size: 10px; }
-  .scene .sc-html { padding-top: 68px; }
+
 }
 
 /* ---------- интерактив «Одна воронка, четыре ответа» ---------- */

@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 520px; --scene-phone-height: 470px; }
 /* ===== Сцена: сетка с облаком клиентов, базисные и собственные стрелки ===== */
 .scene .mt-sc { position: absolute; inset: 0; }
 .scene .mt-svg { position: absolute; inset: 0; display: block; }
@@ -41,12 +42,10 @@
 /* выноски к объектам */
 .scene .mt-call { position: absolute; max-width: 220px; background: #141b2b; border: 1px solid var(--s-acc); color: var(--s-ink); font: 500 12px/1.3 var(--ui); padding: 5px 9px; border-radius: 7px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); pointer-events: none; }
 
-/* табло справа сверху и счётчики не должны сталкиваться на средней ширине */
-@container (max-width: 1000px) { .sc-info { display: none; } .scene .mt-mx { top: 14px; } }
-@container (max-width: 860px) { .sc-stage { height: 520px; } }
+@container (max-width: 1000px) {  .scene .mt-mx { top: 14px; } }
+
 @container (max-width: 560px) {
-  .sc-stage { height: 470px; }
-  .hb small { display: none; }
+
   .scene .mt-mx { top: auto; bottom: 48px; left: 10px; right: auto; padding: 5px 8px; gap: 7px; }
   .scene .mt-mn { font-size: 14px; }
   .scene .mt-mb { font-size: 11px; gap: 1px 8px; padding: 2px 6px; }

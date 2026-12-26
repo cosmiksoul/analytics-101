@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 540px; --scene-phone-height: 560px; --scene-phone-top: 64px; --scene-phone-side: 8px; --scene-phone-bottom: 54px; }
 /* Сцена: график на «бумаге» отчёта внутри тёмной сцены */
 .scene .ca-sc { position: relative; width: 100%; height: 100%; max-width: 860px; }
 .scene .ca-sc-in svg { display: block; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); font-family: var(--ui); }
@@ -6,11 +7,9 @@
 .scene .ca-call.up { transform: translateY(-100%); }
 @keyframes caIn { from { opacity: 0; } to { opacity: 1; } }
 .scene .sc-leg span { white-space: nowrap; }
-@container (max-width: 1100px) { .scene .sc-info { display: none; } }
-@container (max-width: 860px) { .scene .sc-stage { height: 540px; } }
+
 @container (max-width: 560px) {
-  .scene .sc-stage { height: 560px; }
-  .scene .sc-html { padding: 64px 8px 54px; }
+
   .scene .ca-call { font-size: 11.5px; padding: 5px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .scene .ca-call { animation: none; } }

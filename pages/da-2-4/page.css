@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 520px; --scene-phone-height: 540px; }
 /* ===== Сцена: заказы → группы → сводная → справочник по ключу ===== */
 .pv { position: relative; width: 100%; height: 100%; align-self: stretch; }
 .pv-w { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
@@ -69,8 +70,6 @@
 .pv-w.pv-mob .pv-call { font-size: 11px; padding: 4px 7px; }
 
 /* сцена этой страницы на телефоне выше стандартной: мир сцены — 300 × 410 */
-@container (max-width: 860px) { .sc-stage { height: 520px; } }
-@container (max-width: 560px) { .sc-stage { height: 540px; } .hb small { margin-left: 4px; } }
 
 /* Таблицы страницы: первый столбец переносится, а не распирает таблицу на 360 px */
 .da24-tbl td:first-child { white-space: normal; min-width: 92px; }

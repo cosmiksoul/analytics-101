@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 560px; --scene-phone-height: 548px; }
 /* ===== Сцена: вложенный запрос → шаги WITH → где пропали строки → троичная логика ===== */
 .cq { position: relative; width: 100%; height: 100%; align-self: stretch; }
 .cq-w { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
@@ -99,8 +100,6 @@
 .cq-w.cq-mob .cq-call { font-size: 11px; padding: 4px 7px; }
 
 /* сцена на телефоне выше стандартной: мир сцены — 320 × 430 */
-@container (max-width: 860px) { .scene .sc-stage { height: 560px; } }
-@container (max-width: 560px) { .scene .sc-stage { height: 548px; } .scene .hb small { display: none; } }
 
 /* ===== Таблицы статьи ===== */
 .da34-tbl td:first-child { white-space: normal; min-width: 64px; }
@@ -175,6 +174,3 @@
   .tv-r { font-size: 12px; padding: 5px 6px; }
   .tv-v { font-size: 12px; padding: 3px 5px; }
 }
-
-/* Длинное условие с подзапросом должно помещаться в колонку статьи. */
-.article p code.sql-condition { white-space: normal; overflow-wrap: anywhere; }

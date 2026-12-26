@@ -1,13 +1,7 @@
+.scene { --scene-tablet-height: 440px; --scene-phone-top: 62px; }
 /* ---------- Сцена: два колокола (SVG в пикселях контейнера) ---------- */
 .scene .dz-sv { display: block; width: 100%; height: 100%; overflow: visible; }
 .scene .dz-sv text { font-family: var(--ui); font-variant-numeric: tabular-nums; }
-/* табло шага в правом углу наезжает на четыре счётчика — прячем, пока это не исправлено в движке */
-.scene .sc-info { display: none; }
-@container (max-width: 860px) { .scene .sc-stage { height: 440px; } }
-@container (max-width: 560px) {
-  .scene .sc-hud .hb:nth-child(2) { display: none; }
-  .scene .sc-html { padding-top: 62px; }
-}
 
 /* ---------- Интерактив «Калькулятор теста» ---------- */
 .dz-do { padding: 10px 16px 0; margin: 0 !important; }

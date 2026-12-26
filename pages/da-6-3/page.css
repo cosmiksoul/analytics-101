@@ -1,16 +1,8 @@
+.scene { --scene-tablet-height: 520px; --scene-phone-height: 500px; --scene-phone-top: 84px; --scene-phone-bottom: 54px; }
 /* ===== Сцена: мир без разницы и флажок наблюдения ===== */
 .scene .pv-sc { position: relative; flex: 1; align-self: stretch; min-width: 0; min-height: 0; }
 .scene .pv-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .scene .sc-leg span { white-space: nowrap; }
-/* табло справа наезжает на три счётчика */
-@container (max-width: 1100px) { .scene .sc-info { display: none; } }
-@container (max-width: 860px) { .scene .sc-stage { height: 520px; } }
-@container (max-width: 560px) {
-  .scene .sc-stage { height: 500px; }
-  .scene .sc-html { padding-top: 84px; padding-bottom: 54px; }
-  .scene .hb small { display: block; margin: 2px 0 0; font-size: 9.5px; }
-  .scene .hb b { font-size: 16px; }
-}
 
 /* ===== Таблицы и формулы статьи ===== */
 .pv-t td, .pv-t th { font-variant-numeric: tabular-nums; }

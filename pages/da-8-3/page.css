@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: clamp(470px, 80cqw, 540px); --scene-phone-top: 64px; }
 /* ===== Сцена: фигура Plotly на тёмной сцене, потом письмо ===== */
 .scene .d83-sc { position: relative; width: 100%; height: 100%; align-self: stretch; }
 .scene .d83-svg { position: absolute; inset: 0; display: block; overflow: visible; }
@@ -8,10 +9,9 @@
 .scene .d83-call { position: absolute; background: #141b2b; border: 1px solid var(--s-acc); color: var(--s-ink); font: 500 12.5px/1.4 var(--ui); padding: 7px 10px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
 .scene .d83-call b { color: var(--s-acc); font-weight: 600; }
 .scene .d83-call.bad { border-color: #f2756a; }
-@container (max-width: 860px) { .scene .sc-stage { height: clamp(470px, 80cqw, 540px); } }
-@container (max-width: 1000px) { .scene .sc-info { display: none; } }
+
 @container (max-width: 560px) {
-  .scene .sc-html { padding-top: 64px; }
+
   .scene .d83-call { font-size: 11.5px; padding: 5px 8px; }
 }
 

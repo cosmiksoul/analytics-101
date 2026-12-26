@@ -1,3 +1,4 @@
+.scene { --scene-phone-height: 580px; --scene-phone-top: 86px; }
 /* ===== Сцена: три вопроса идут по дереву критериев ===== */
 .scene .wt-sc { position: relative; flex: 1; align-self: stretch; min-width: 0; min-height: 0; }
 .scene .wt-tree { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
@@ -48,13 +49,10 @@
 .scene .wt-fbars small { font: 10.5px/1.3 var(--ui); color: #8d95aa; text-align: center; margin-top: 3px; white-space: nowrap; }
 
 .scene .sc-leg span { white-space: nowrap; }
-@container (max-width: 1100px) { .scene .sc-info { display: none; } }
+
 @container (max-width: 860px) { .scene .wt-ask p { font-size: 18px; } }
 @container (max-width: 560px) {
-  .sc-stage { height: 580px; }
-  .scene .sc-html { padding-top: 86px; }
-  .scene .hb small { display: block; margin: 2px 0 0; font-size: 9.5px; }
-  .scene .hb b { font-size: 15px; }
+
   .scene .wt-nt { font-size: 10.5px; }
   .scene .wt-el { font-size: 9.5px; }
   .scene .wt-call { font-size: 10.5px; padding: 3px 6px; }

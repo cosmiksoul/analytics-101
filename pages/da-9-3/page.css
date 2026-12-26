@@ -1,8 +1,7 @@
+.scene { --scene-tablet-height: 470px; --scene-phone-top: 66px; }
 /* ---------- Сцена: когорты из точек → таблица → кривые (SVG в пикселях контейнера) ---------- */
 .scene .rc-sv { display: block; width: 100%; height: 100%; overflow: visible; }
 .scene .rc-sv text { font-family: var(--ui); font-variant-numeric: tabular-nums; }
-@container (max-width: 860px) { .scene .sc-stage { height: 470px; } }
-@container (max-width: 560px) { .scene .sc-html { padding-top: 66px; } }
 
 /* ---------- Интерактив «Треугольник когорт» ---------- */
 .rc-do { padding: 10px 16px 0; margin: 0 !important; }
@@ -47,5 +46,3 @@
 .rc-fig img { display: block; width: 100%; max-width: 700px; height: auto; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px; }
 .rc-fig figcaption { font: 13px/1.45 var(--ui); color: var(--muted); margin-top: 6px; text-align: center; }
 @media (max-width: 640px) { .rc-fig img { min-width: 460px; } .rc-fig figcaption { text-align: left; } .rc-tbl table { font-size: 13px; } }
-/* табло шага в правом углу дублирует заголовок и наезжает на счётчики — прячем */
-@container (max-width: 1200px) { .scene .sc-info { display: none; } }

@@ -1,17 +1,8 @@
+.scene { --scene-tablet-height: 520px; --scene-phone-height: 500px; --scene-phone-top: 66px; }
 /* ---------- Сцена: таблица лога, интервалы, отчёт (SVG в пикселях контейнера) ---------- */
 .scene .an-sv { display: block; width: 100%; height: 100%; overflow: visible; }
 .scene .an-sv text { font-family: var(--ui); font-variant-numeric: tabular-nums; }
 .scene .an-sv text.an-mono { font-family: var(--mono); }
-/* три счётчика HUD: табло шага справа наезжает на них, а заголовок шага и так в панели */
-.scene .sc-info { display: none; }
-@container (max-width: 860px) { .scene .sc-stage { height: 520px; } }
-@container (max-width: 560px) {
-  .scene .sc-stage { height: 500px; }
-  .scene .hb { padding: 5px 8px 6px; min-width: 0; }
-  .scene .hb b { font-size: 16px; }
-  .scene .hb small { margin-left: 4px; }
-  .scene .sc-html { padding-top: 66px; }
-}
 
 /* ---------- Интерактив «Сессии против пользователей» ---------- */
 .su-do { padding: 10px 16px 0; margin: 0 !important; }

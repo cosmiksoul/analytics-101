@@ -1,8 +1,19 @@
 /* ===== Дополнения движка к стилям прототипа ===== */
 /* Сцена из HTML-элементов вместо SVG: та же тёмная сцена, но содержимое — разметка страницы */
-.sc-html { position: absolute; inset: 0; padding: 74px 22px 64px; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.sc-html {
+  --sc-head-end: calc(var(--sc-y) + var(--sc-head-size, 0px) + 6px + var(--scene-above, 0px));
+  --sc-foot-end: calc(var(--sc-foot-size, 0px) + 18px);
+  position: absolute; inset: 0; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(var(--scene-top, 74px), var(--sc-head-end)) 22px max(var(--scene-bottom, 64px), var(--sc-foot-end));
+}
 .sc-html > * { min-width: 0; }
-@container (max-width: 760px) { .sc-html { padding: 60px 10px 58px; } }
+@container (max-width: 760px) {
+  .sc-html { padding: max(var(--scene-compact-top, 60px), var(--sc-head-end)) 10px max(58px, var(--sc-foot-end)); }
+}
+@container (max-width: 560px) {
+  .sc-html { padding: max(var(--scene-phone-top, var(--scene-compact-top, 60px)), var(--sc-head-end)) var(--scene-phone-side, 10px) max(var(--scene-phone-bottom, 58px), var(--sc-foot-end)); }
+}
 .sc-foot .sc-leg i.sq { border-radius: 3px; }
 
 /* Код: одна колонка вывода */
@@ -37,6 +48,9 @@ pre, code, .mono, .ow-code, .nb-code, .out pre, pre.code { font-variant-ligature
 /* длинная легенда сцены переносится, а не выталкивает кнопки скорости за край */
 .sc-leg { flex-wrap: wrap; row-gap: 6px; min-width: 0; }
 .sc-foot > :last-child { flex-shrink: 0; }
+.sc-stage:has(.hb) .sc-foot { flex-wrap: wrap; }
+.sc-stage:has(.hb) .sc-leg { flex: 1 1 200px; }
+.sc-leg:empty { display: none; }
 
 /* ===== Сцена на весь экран ===== */
 /* .fs — сцена вынута из потока и позиционирована по экрану, .fs-on включает переход к полным размерам;
@@ -53,8 +67,14 @@ pre, code, .mono, .ow-code, .nb-code, .out pre, pre.code { font-variant-ligature
 .sc-close small { font: 500 10.5px/1 var(--mono); color: var(--s-mut); border: 1px solid #2a3550; border-radius: 4px; padding: 2px 4px; }
 .sc-close:hover { border-color: var(--s-acc); color: var(--s-acc); }
 .scene.fs .sc-close { display: inline-flex; }
-.scene.fs .sc-info { top: 58px; }
-@container (max-width: 560px) { .scene.fs .sc-close small { display: none; } }
+.scene.fs .sc-top { right: 166px; }
+@container (max-width: 560px) {
+  /* Выделяем отдельную строку для выхода. Выноски над рисунком сохраняют своё место. */
+  .scene.fs .sc-stage:has(.hb) { --sc-close-row: 44px; }
+  .scene.fs .sc-stage:has(.hb) .sc-html { top: var(--sc-close-row); }
+  .scene.fs .sc-top { right: 10px; }
+  .scene.fs .sc-close small { display: none; }
+}
 html.sc-lock { overflow: hidden; padding-right: var(--sbw, 0px); }
 html.sc-lock .top { padding-right: var(--sbw, 0px); }
 @media (prefers-reduced-motion: reduce) { .scene.fs, .scene.fs-on { transition: none; } }

@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 560px; --scene-phone-height: 600px; }
 /* ===== Сцена: окно едет по заказам четырёх клиентов ===== */
 .wx { position: relative; width: 100%; height: 100%; align-self: stretch; }
 .wx-w { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
@@ -43,8 +44,6 @@
 .wx-w.wx-mob .wx-grp .wx-date { justify-content: flex-start; overflow: visible; }
 
 /* сцена этой страницы на телефоне выше стандартной: мир сцены — 280 × 438 */
-@container (max-width: 860px) { .sc-stage { height: 560px; } }
-@container (max-width: 560px) { .sc-stage { height: 600px; } .hb small { margin-left: 4px; } .hb { min-width: 0; padding: 6px 9px 7px; } }
 
 /* ===== Таблицы статьи ===== */
 .da35-tbl td, .da35-tbl th { font-variant-numeric: tabular-nums; }

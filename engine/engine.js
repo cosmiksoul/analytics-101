@@ -593,22 +593,39 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
   // P.scene = { parts:[{n,name,s:[i…]}], steps:[{title, body, dur, next?}], hud:[{id,label}], legend, info,
   //             mount(stageEl, api) → { render(k, p) } }   p — прогресс шага от 0 до 1
   function buildScene(root) {
-    const S = P.scene, CH = S.parts, STEPS = S.steps;
+    const S = P.scene, CH = S.parts;
     root.classList.toggle('sc-themed', !!S.themed);
+    // Заголовки остаются простым текстом, в том числе в кнопке следующего шага.
+    const plainTitle = text => text.replace(/&(?:nbsp|#0*160|#x0*a0);/gi, '\u00a0');
+    const STEPS = S.steps.map(step => ({ ...step, title: plainTitle(step.title) }));
     root.innerHTML = `<div class="sc-grid">
 <div class="sc-panel"><div class="sc-meta"><span class="sc-ch" id="sc-ch"></span><span id="sc-n"></span></div><h3 id="sc-title"></h3><div class="sc-body" id="sc-body"></div>
 <button type="button" class="sc-ask" id="sc-ask">${BUBBLE.replace('13', '14').replace('13', '14')}Обсудить этот шаг с ИИ</button>
 <div class="sc-nav"><button type="button" class="sc-back" id="sc-back">← Назад</button><button type="button" class="sc-next" id="sc-next"><small>Далее</small><span id="sc-nt"></span><b aria-hidden="true">→</b></button></div></div>
 <div class="sc-stage" id="sc-stage"><div class="sc-html" id="sc-html"></div>
+<div class="sc-top">
 <div class="sc-hud">${(S.hud || []).map(h => `<div class="hb"><span>${esc(h.label)}</span><b id="sc-h-${h.id}">—</b><small id="sc-hs-${h.id}"></small></div>`).join('')}</div>
+<div class="sc-spare"><div class="sc-info"><div><span>${esc(P.short || '')}</span><b>${esc(S.info || '')}</b></div><div><span id="sc-i3"></span><b id="sc-i4"></b></div></div></div>
+</div>
 <div class="sc-foot"><div class="sc-leg">${S.legend || ''}</div>
 <div class="sc-player"><button type="button" id="sc-pause" aria-label="Пауза">❚❚</button><span class="sc-speed" role="group" aria-label="Скорость"><button type="button" data-sp="0.5">0.5×</button><button type="button" data-sp="1" aria-pressed="true">1×</button><button type="button" data-sp="2">2×</button></span><button type="button" id="sc-replay" aria-label="Повторить шаг">↺<span class="rp"> Повторить</span></button><button type="button" id="sc-fs" aria-label="На весь экран">⤢<span class="rp"> На весь экран</span></button></div></div>
 <button type="button" class="sc-close" id="sc-close" aria-label="Свернуть"><span aria-hidden="true">✕</span><span class="sc-close-label">Свернуть</span><small>Esc</small></button>
-<div class="sc-info"><div><span>${esc(P.short || '')}</span><b>${esc(S.info || '')}</b></div><div><span id="sc-i3"></span><b id="sc-i4"></b></div></div>
 </div></div>
 <div class="sc-bar" id="sc-bar">${CH.map(c => `<div class="sc-cb"><span class="sc-cn"><b>${c.n}</b><span class="nm">${esc(c.name)}</span></span><span class="sc-segs">${c.s.map(s => `<button type="button" class="sc-sg" data-s="${s}" aria-label="Шаг ${s + 1}"><i></i></button>`).join('')}</span></div>`).join('')}</div>`;
     const $s = id => root.querySelector('#' + id);
     const hud = (id, v, small) => { const b = $s('sc-h-' + id); if (b) b.textContent = v; const sm = $s('sc-hs-' + id); if (sm) sm.textContent = small || ''; };
+    // Высота счётчиков меняется вместе с подписями и числами на каждом шаге.
+    if (window.ResizeObserver && S.hud?.length) {
+      const top = root.querySelector('.sc-top');
+      const space = new ResizeObserver(entries => {
+        for (const {target, contentRect} of entries) {
+          const key = target === top ? '--sc-head-size' : '--sc-foot-size';
+          $s('sc-html').style.setProperty(key, Math.ceil(contentRect.height) + 'px');
+        }
+      });
+      space.observe(top);
+      space.observe(root.querySelector('.sc-foot'));
+    }
     const view = S.mount($s('sc-html'), Object.assign({ hud }, API));
     const chOf = k => CH.find(c => c.s.includes(k)) || CH[0];
     let cur = 0, t = 0, last = 0, raf = 0, speed = 1, paused = false, seen = false;
@@ -618,8 +635,8 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
       $s('sc-n').textContent = `${String(cur + 1).padStart(2, '0')} / ${STEPS.length}`;
       $s('sc-title').textContent = st.title; $s('sc-body').innerHTML = st.body;
       $s('sc-back').disabled = cur === 0;
-      $s('sc-nt').textContent = cur < STEPS.length - 1 ? STEPS[cur + 1].title : (st.next || 'Читать страницу');
-      $s('sc-i3').textContent = `${String(cur + 1).padStart(2, '0')}/${STEPS.length}`; $s('sc-i4').textContent = st.title.toUpperCase();
+      $s('sc-nt').textContent = cur < STEPS.length - 1 ? STEPS[cur + 1].title : plainTitle(st.next || 'Читать страницу');
+      $s('sc-i3').textContent = `${String(cur + 1).padStart(2, '0')}/${STEPS.length}`; $s('sc-i4').textContent = st.title;
       root.querySelectorAll('.sc-cb').forEach((el, k) => el.classList.toggle('on', CH[k] === ch));
     }
     function bar() { root.querySelectorAll('.sc-sg').forEach(b => { const k = +b.dataset.s; b.querySelector('i').style.width = k < cur ? '100%' : k > cur ? '0%' : `${Math.min(100, t / STEPS[cur].dur * 100)}%`; b.classList.toggle('now', k === cur); }); }
@@ -649,7 +666,16 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
     });
     panel(); view.render(0, 0); bar();
-    if ('ResizeObserver' in window) new ResizeObserver(() => { if (!raf) { const d = STEPS[cur].dur; view.render(cur, t >= d ? 1 : t / d); } }).observe(root);
+    if (window.ResizeObserver) {
+      const redraw = new ResizeObserver(() => {
+        if (!raf) {
+          const d = STEPS[cur].dur;
+          view.render(cur, t >= d ? 1 : t / d);
+        }
+      });
+      redraw.observe(root);
+      if (S.hud?.length) redraw.observe($s('sc-html'));
+    }
 
     // Полный экран: сцена раскрывается на весь экран, когда читатель доскролливает до неё (один раз за страницу),
     // и по кнопке в плеере. Выход — кнопка «Свернуть», Esc или та же кнопка плеера. Пока сцена раскрыта, страница
@@ -725,7 +751,10 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
     widgets[box.dataset.w] = w;
   });
   document.querySelectorAll('.check[data-q]').forEach(renderQ);
-  document.fonts?.ready.then(() => document.querySelectorAll('[data-code] pre.code, .check pre.code').forEach(showWrap));
+  document.fonts?.ready.then(() => {
+    document.querySelectorAll('[data-code] pre.code, .check pre.code').forEach(showWrap);
+    document.querySelectorAll('.out pre.aligned').forEach(markTable);
+  });
   buildGlossary(); buildMaterials(); buildSecAsk(); buildProgress();
   const tst = $('toast');
   tst.addEventListener('pointerenter', () => clearTimeout(tt));

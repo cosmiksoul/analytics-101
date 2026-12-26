@@ -1,3 +1,4 @@
+.scene { --scene-phone-height: 468px; }
 /* Сцена: одиночные значения сверху, дорожка «что приходит», четыре коробки-коллекции */
 .tcs { width: 100%; max-width: 600px; display: grid; gap: 10px; align-content: center; }
 .tcs .str { color: #9fd3a6; } .tcs .num { color: #6fa2ea; } .tcs .kw { color: #f0a247; } .tcs .com { color: var(--s-mut); }
@@ -76,8 +77,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .tc-chip, .tc-kv, .tc-kv .v, .tc-call, .tc-b, .tc-err { animation: none !important; } }
 .scene .sc-leg span { white-space: nowrap; }
-/* на узком экране сцене нужно чуть больше высоты: четыре коробки и бейджи итога */
-@container (max-width: 560px) { .scene .sc-stage { height: 468px; } }
 
 /* Узкий экран: длинный код в строке переносится, таблицы сжимаются, а не уезжают вбок */
 @media (max-width: 640px) {

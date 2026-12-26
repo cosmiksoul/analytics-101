@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 560px; --scene-phone-height: 580px; }
 /* ===== Сцена: таблицы → два круга → пары → все пары ===== */
 .jv { position: relative; width: 100%; height: 100%; align-self: stretch; }
 .jv-w { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
@@ -96,10 +97,6 @@
 .jv-w.jv-mob .jv-call { font-size: 11px; padding: 4px 7px; }
 
 /* сцена этой страницы на телефоне выше стандартной: мир сцены — 320 × 444 */
-@container (max-width: 860px) { .sc-stage { height: 560px; } }
-@container (max-width: 560px) { .sc-stage { height: 580px; } .hb small { margin-left: 4px; } }
-/* значения счётчиков длинные: справочная плашка в углу уходит раньше */
-@container (max-width: 1000px) { .sc-info { display: none; } }
 
 /* Таблицы статьи: первый столбец переносится на 360 px */
 .j32-tbl td:first-child { white-space: nowrap; }

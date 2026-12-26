@@ -1,3 +1,9 @@
+.scene { --scene-tablet-height: 520px; --scene-phone-height: 660px; --scene-phone-top: 144px; --scene-phone-side: 8px; --scene-phone-bottom: 50px; }
+/* В двух колонках при ширине рисунка до 520 px две выноски тоже встают над плитками. */
+@container (860px < width < 904px) {
+  .sc-grid { --scene-above: 74px; }
+}
+
 /* ===== Сцена: датасет разворачивается в карту плиток ===== */
 .scene .fs-sc { position: relative; width: 100%; height: 100%; min-width: 0; }
 .scene .fs-raw { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%); margin: 0; font: 11.5px/1.75 var(--mono); color: var(--s-ink2); white-space: pre; overflow: hidden; background: #0e1422; border: 1px solid var(--s-line); border-radius: 10px; padding: 12px 14px; min-height: 160px; }
@@ -28,13 +34,9 @@
 .scene .fs-calls { position: absolute; inset: 0; pointer-events: none; }
 .scene .fs-call { position: absolute; background: #141b2b; border: 1px solid var(--s-acc); color: var(--s-ink); font: 500 12.5px/1.35 var(--ui); padding: 6px 10px; border-radius: 8px; white-space: nowrap; box-shadow: 0 8px 22px rgba(0, 0, 0, .4); }
 .scene .sc-leg span { white-space: nowrap; }
-@container (max-width: 1100px) { .scene .sc-info { display: none; } }
-@container (max-width: 860px) { .scene .sc-stage { height: 520px; } }
+
 @container (max-width: 560px) {
-  .scene .sc-stage { height: 660px; }
-  .scene .sc-html { padding: 136px 8px 50px; }
-  .scene .hb small { display: block; margin: 2px 0 0; font-size: 9.5px; }
-  .scene .hb b { font-size: 15px; }
+
   .scene .fs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .scene .fs-t { padding: 9px 7px 6px; gap: 3px; border-radius: 8px; }
   .scene .fs-strip { height: 3px; }
@@ -153,5 +155,3 @@
 .fp-hm { margin: 4px 0 22px; }
 .fp-hm figcaption { font: 600 14px/1.4 var(--ui); color: var(--ink); margin-bottom: 8px; }
 .fp-hm svg { display: block; max-width: 100%; height: auto; font-family: var(--ui); }
-
-@media (max-width: 640px) { .block[data-code] .out pre { white-space: pre; overflow-x: auto; } }

@@ -1,3 +1,4 @@
+.scene { --scene-phone-height: 530px; }
 /* Страница 8.2: цвета каналов, сцена «одни продажи — шесть форм», интерактив «пять секунд», рисунки кода */
 :root { --ct-c9: #8a5a2b; --ct-c10: #4f7f17; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ct-c9: #d39a6a; --ct-c10: #a4d36b; } }
@@ -30,7 +31,7 @@
 .scene .ct-r { transform: translate(0, -50%); }
 .scene .ct-l { transform: translate(-100%, -50%); }
 @keyframes ctIn { from { opacity: 0; } to { opacity: 1; } }
-@container (max-width: 1000px) { .scene .sc-info { display: none; } }
+
 @container (max-width: 760px) {
   .scene .ct-call { max-width: 150px; font-size: 11px; padding: 4px 7px; }
   .scene .ct-q { font-size: 12.5px; gap: 6px; }
@@ -38,7 +39,7 @@
   .scene .ct-svg text { font-size: 10.5px; }
   .scene .ct-svg .ct-tm { font-size: 9.5px; }
 }
-@container (max-width: 560px) { .scene .sc-stage { height: 530px; } }
+
 @media (prefers-reduced-motion: reduce) { .scene .ct-call { animation: none; } }
 
 /* ---------- интерактив «Найдите ответ за пять секунд» ---------- */

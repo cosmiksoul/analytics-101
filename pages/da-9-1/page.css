@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 540px; --scene-phone-height: 520px; --scene-phone-top: 66px; }
 /* ===== Сцена: журнал событий ===== */
 .scene .evs { width: 100%; max-width: 640px; height: 100%; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 .scene .evs-people { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 12px/1.3 var(--ui); color: var(--s-ink2); }
@@ -50,9 +51,6 @@
   .scene .evs-chip { padding: 3px 8px; font-size: 11px; }
   .scene .evs-chip b { font-size: 11px; }
 }
-/* сцене нужна высота: на узком экране до 14 строк журнала под счётчиками */
-@container (max-width: 860px) { .sc-stage { height: 540px; } }
-@container (max-width: 560px) { .sc-stage { height: 520px; } .sc-html { padding-top: 66px; } }
 
 /* ===== Таблицы статьи ===== */
 .da91-tbl td, .da91-tbl th { font-variant-numeric: tabular-nums; }

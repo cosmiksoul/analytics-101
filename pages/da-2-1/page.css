@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 470px; }
 /* ===== Сцена: таблица → столбцы с общим индексом → loc, iloc, маска ===== */
 .dfs { --rh: 26px; --hh: 40px; --gap: 0px; width: 100%; max-width: 640px; display: grid; gap: 12px; align-content: center; }
 .dfs .str { color: #9fd3a6; } .dfs .num { color: #6fa2ea; } .dfs .kw { color: #f0a247; } .dfs .com { color: var(--s-mut); }
@@ -73,12 +74,10 @@
   .scene .dfs-c { padding: 0 4px; font-size: 9.5px; }
   .dfs-h { padding: 0 4px; }
 }
-@container (max-width: 860px) { .scene .sc-stage { height: 470px; } }
+
 @media (prefers-reduced-motion: reduce) { .dfs *, .dfs { animation: none !important; transition: none !important; } }
 .scene .sc-leg span { white-space: nowrap; }
 /* в этой сцене значение «DataFrame» длинное: счётчики чуть мельче, чтобы не наезжать на табличку справа */
-.scene .hb b { font-size: 18px; }
-@container (max-width: 560px) { .scene .hb b { font-size: 15px; } }
 
 @media (max-width: 640px) {
   .tbl table { font-size: 13px; }

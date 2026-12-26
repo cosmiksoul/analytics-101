@@ -1,8 +1,8 @@
+.scene { --scene-tablet-height: 560px; --scene-phone-height: 530px; }
 /* ===== Сцена: запрос перестраивается в порядок выполнения, таблица сжимается ===== */
 .qo { position: relative; width: 100%; height: 100%; align-self: stretch; }
 .qo-cv { position: absolute; left: 0; top: 0; pointer-events: none; }
 .qo-w { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
-.qo-w * { font-variant-ligatures: none !important; }
 .qo-w > div { position: absolute; left: 0; top: 0; box-sizing: border-box; visibility: hidden; opacity: 0; }
 .qo-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .qo-arc { fill: none; stroke: #f2756a; stroke-width: 1.6; stroke-dasharray: 4 3; opacity: 0; }
@@ -63,10 +63,6 @@
 .scene .qo-call.err span:last-child { font: 500 11px/1.4 var(--mono); color: #f2756a; }
 .qo-w.qo-mob .qo-call { font-size: 11px; padding: 4px 7px; }
 .qo-w.qo-mob .qo-call.err span:last-child { font-size: 9.5px; }
-
-/* сцена этой страницы выше стандартной: широкий мир 600 × 420, узкий 300 × 400 */
-@container (max-width: 860px) { .scene .sc-stage { height: 560px; } }
-@container (max-width: 560px) { .scene .sc-stage { height: 530px; } .scene .hb small { margin-left: 4px; } }
 
 /* таблицы статьи на 360 px */
 .d31-tbl td:first-child { white-space: normal; min-width: 84px; }

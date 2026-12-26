@@ -1,3 +1,4 @@
+.scene { --scene-phone-height: 600px; }
 /* Сцена: выгрузка слева, код и результат справа */
 .cf { width: 100%; max-width: 800px; display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 14px; align-items: start; }
 .cf-right { display: grid; gap: 10px; min-width: 0; }
@@ -57,7 +58,7 @@
 .cf-box:has(> .cf-call) > .cf-hd .cf-tag { visibility: hidden; }
 @keyframes cfIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 @container (max-width: 560px) {
-  .scene .sc-stage { height: 600px; }
+
   .cf { grid-template-columns: 1fr; gap: 8px; }
   .cf-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px; }
   .cf-row { grid-template-columns: minmax(0, 1fr) auto; padding: 3px 5px; font-size: 10.5px; }
@@ -134,5 +135,4 @@
   .tr-tb th:nth-child(4), .tr-tb td:nth-child(4) { display: none; }
 }
 
-/* Длинный код в строке текста переносится, а не распирает колонку */
 .article p code.w, .article li code.w { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }

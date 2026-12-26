@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 560px; --scene-phone-height: 470px; --scene-phone-top: 62px; --scene-phone-side: 8px; --scene-phone-bottom: 50px; }
 /* ===== Страница 8.1: сцена-луковица, интерактив «Анатомия графика», рисунки вывода кода ===== */
 /* Текст в SVG от Matplotlib (svg.fonttype='none'): тот же шрифт, что считал Matplotlib, если он есть у читателя */
 .mpa-svg text { font-family: "DejaVu Sans", Verdana, "Onest", sans-serif; }
@@ -26,12 +27,9 @@
 .scene .mpa-tok.on { background: var(--s-acc); color: var(--s-acc-ink); box-shadow: 0 0 0 2px var(--s-acc); }
 .scene .mpa-calls { position: absolute; inset: 0; pointer-events: none; }
 .scene .mpa-call { position: absolute; background: #141b2b; border: 1px solid var(--s-acc); color: var(--s-ink); font: 500 12.5px/1.35 var(--ui); padding: 6px 9px; border-radius: 7px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); white-space: nowrap; }
-@container (max-width: 860px) {
-  .scene .sc-stage { height: 560px; }
-}
+
 @container (max-width: 560px) {
-  .scene .sc-stage { height: 470px; }
-  .scene .sc-html { padding: 62px 8px 50px; }
+
   .scene .mpa-sc { gap: 8px; }
   .scene .mpa-sc-code { font-size: 9.5px; line-height: 1.42; padding: 4px 0; }
   .scene .mpa-scl { grid-template-columns: 18px 20px minmax(0, 1fr); padding: 0 6px 0 5px; }

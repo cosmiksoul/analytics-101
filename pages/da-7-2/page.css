@@ -1,3 +1,4 @@
+.scene { --scene-phone-height: 470px; --scene-phone-top: 70px; }
 /* ===== Сцена: один столбец четырьмя способами ===== */
 .scene .d72-sc { position: relative; flex: 1; align-self: stretch; min-width: 0; min-height: 0; }
 .scene .d72-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
@@ -46,13 +47,6 @@
 .scene .d72-dd.pink { fill: #f06ba5; }
 .scene .d72-dd.acc { fill: #36b8a6; }
 .scene .d72-dd.bad { fill: #f2756a; }
-@container (max-width: 1100px) { .scene .sc-info { display: none; } }
-@container (max-width: 560px) {
-  .sc-stage { height: 470px; }
-  .scene .sc-html { padding-top: 70px; }
-  .scene .hb small { display: block; margin: 2px 0 0; font-size: 9.5px; }
-  .scene .hb b { font-size: 16px; }
-}
 
 /* ===== Таблицы и рисунки статьи ===== */
 .d72-t td, .d72-t th { font-variant-numeric: tabular-nums; }

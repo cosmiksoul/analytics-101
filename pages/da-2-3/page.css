@@ -1,3 +1,4 @@
+.scene { --scene-height: clamp(600px, calc(100vh - 150px), 680px); --scene-top: 82px; --scene-tablet-height: 600px; --scene-compact-top: 62px; --scene-phone-height: 660px; }
 /* ===== Сцена: таблица и строка pandas слева; три решения и журнал справа ===== */
 .cs { width: 100%; max-width: 860px; display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; align-items: start; margin: auto 0; }
 .cs-l, .cs-r { display: grid; gap: 10px; min-width: 0; align-content: start; }
@@ -60,7 +61,6 @@
 .cs-e span { grid-column: 1 / -1; color: var(--s-ink2); font-family: var(--ui); }
 .cs-e i { font-style: normal; color: var(--s-mut); white-space: nowrap; }
 .cs-log.on { border-color: var(--s-acc); box-shadow: 0 0 0 3px rgba(54, 184, 166, .14); }
-/* сжатый журнал: одна строка на запись, когда рядом табло решений */
 .cs-log.compact .cs-e { grid-template-columns: auto minmax(0, 1fr); justify-content: stretch; padding: 3px 8px; }
 .cs-log.compact .cs-e span { grid-column: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cs-log.compact .cs-e i { display: none; }
@@ -68,14 +68,10 @@
 @keyframes csPop { 0% { opacity: 0; transform: scale(.96); } 100% { opacity: 1; transform: none; } }
 
 /* высота: таблица из 12 строк и выноски */
-.sc-grid { height: clamp(600px, calc(100vh - 150px), 680px); }
-.sc-html { padding-top: 82px; }
-/* табло в правом верхнем углу дублирует заголовок шага и наезжает на счётчики, когда сцена уже */
-@container (max-width: 1060px) { .sc-info { display: none; } }
+
 @container (max-width: 1000px) { .cs { grid-template-columns: minmax(0, 1fr) 206px; } .cs-kv { gap: 1px 6px; } }
 @container (max-width: 860px) {
-  .sc-grid { height: auto; }
-  .sc-stage { height: 600px; }
+
   .cs { grid-template-columns: 1fr; }
   .cs-p.mh { display: none; }
   /* на узкой сцене подробно только текущее решение, журнал — по строке на запись */
@@ -86,9 +82,9 @@
   .cs-log:not(.on) .cs-e span { grid-column: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cs-log:not(.on) .cs-e i { display: none; }
 }
-@container (max-width: 760px) { .sc-html { padding-top: 62px; } }
+
 @container (max-width: 560px) {
-  .sc-stage { height: 660px; }
+
   .cs-card small { display: none; }
   .scene .cs-t { font-size: 10.5px; }
   .scene .cs-t th, .scene .cs-t td { padding-left: 4px; padding-right: 4px; }
@@ -99,7 +95,7 @@
   .cs-src { font-size: 11px; }
   .cs-out { font-size: 10.5px; }
   .cs-call { right: 6px; font-size: 10.5px; }
-  .hb small { display: none; }
+
 }
 @media (prefers-reduced-motion: reduce) { .cs-call, .cs-out, .cs-card.fresh, .cs-e.fresh, .scene .cs-t tr.cs-note span { animation: none !important; } }
 

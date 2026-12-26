@@ -1,10 +1,7 @@
+.scene { --scene-tablet-height: 470px; --scene-phone-top: 68px; }
 /* ---------- Сцена: p-value по дням (SVG в пикселях контейнера) ---------- */
 .scene .pk-sv { display: block; width: 100%; height: 100%; overflow: visible; }
 .scene .pk-sv text { font-family: var(--ui); font-variant-numeric: tabular-nums; }
-@container (max-width: 860px) { .scene .sc-stage { height: 470px; } }
-@container (max-width: 560px) { .scene .sc-html { padding-top: 68px; } }
-/* табло шага в правом углу наезжает на третий счётчик — прячем, пока это не исправлено в движке */
-@container (max-width: 1200px) { .scene .sc-info { display: none; } }
 
 /* ---------- Интерактив «Подглядывай сколько хочешь» ---------- */
 .pk-do { padding: 10px 16px 0; margin: 0 !important; }

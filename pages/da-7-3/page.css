@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 520px; --scene-phone-height: 470px; --scene-phone-top: 72px; --scene-phone-bottom: 50px; }
 /* ===== Сцена: матрица парных графиков ===== */
 .scene .rv-sc { position: relative; flex: 1; align-self: stretch; min-width: 0; min-height: 0; }
 .scene .rv-svg { position: absolute; inset: 0; display: block; overflow: visible; font-family: var(--ui); }
@@ -10,12 +11,9 @@
 .scene .rv-card ol { list-style: none; margin: 0; padding: 0; }
 .scene .rv-card li { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 6px; margin: 0 0 3px; font: 12.5px/1.35 var(--ui); color: var(--s-ink2); }
 .scene .rv-card li span { font: 500 11px/1.6 var(--mono); color: var(--s-acc); }
-@container (max-width: 1100px) { .scene .sc-info { display: none; } }
-@container (max-width: 860px) { .scene .sc-stage { height: 520px; } }
+
 @container (max-width: 560px) {
-  .scene .sc-stage { height: 470px; }
-  .scene .sc-html { padding-top: 72px; padding-bottom: 50px; }
-  .scene .hb { min-width: 0; }
+
   .scene .rv-call { font-size: 11px; padding: 5px 8px; }
   .scene .rv-card b { font-size: 12px; }
   .scene .rv-card p, .scene .rv-card li { font-size: 11.5px; }

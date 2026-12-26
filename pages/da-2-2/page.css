@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 560px; --scene-phone-height: 600px; }
 /* ===== Сцена: три источника слева, трубы с фильтрами, таблица справа ===== */
 .pp { width: 100%; max-width: 880px; display: grid; grid-template-columns: minmax(0, 1fr) 206px; align-items: stretch; margin: auto 0; }
 .pp-l { display: grid; gap: 10px; min-width: 0; align-content: start; }
@@ -96,12 +97,11 @@
 }
 /* узкая сцена: на шаге видны только нужные ему панели */
 @container (max-width: 860px) {
-  .sc-grid { height: auto; }
-  .sc-stage { height: 560px; }
+
   .pp-row.mh, .pp-cmd.mh, .pp-df.mh { display: none; }
 }
 @container (max-width: 560px) {
-  .sc-stage { height: 600px; }
+
   .pp { grid-template-columns: 1fr; gap: 8px; align-content: start; }
   .pp-l { gap: 6px; }
   .pp-row { grid-template-columns: 1fr; min-height: 0; }
@@ -115,7 +115,7 @@
   .scene .pp-cols { grid-template-columns: 1fr 1fr; column-gap: 14px; }
   .pp-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; padding: 4px 10px 8px; }
   .scene .pp-call { font-size: 10.5px; }
-  .hb small { display: none; }
+
 }
 @media (prefers-reduced-motion: reduce) { .scene .pp-call, .pp-cmd > div, .scene .pp-files span { animation: none !important; } }
 

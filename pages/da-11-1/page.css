@@ -1,3 +1,4 @@
+.scene { --scene-tablet-height: 580px; --scene-phone-height: 590px; --scene-phone-top: 66px; --scene-phone-side: 6px; --scene-phone-bottom: 50px; }
 /* ===== Сцена: релиз под слоями помех ===== */
 .scene .xp-sc { position: relative; width: 100%; height: 100%; }
 .scene .xp-sc-in svg { display: block; overflow: visible; }
@@ -9,15 +10,11 @@
 @keyframes xpIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .scene .xp-call { animation: none; } }
 .scene .sc-leg span { white-space: nowrap; }
-/* три счётчика HUD: табло справа вверху наезжает на третий — прячем */
-.scene .sc-info { display: none; }
-@container (max-width: 860px) { .scene .sc-stage { height: 580px; } }
+
 @container (max-width: 560px) {
-  .scene .sc-stage { height: 590px; }
-  .scene .sc-html { padding: 66px 6px 50px; }
+
   .scene .xp-call { font-size: 11px; padding: 5px 8px; }
-  .scene .hb small { display: none; }
-  .scene .hb span { white-space: nowrap; }
+
 }
 
 /* ===== Таблицы в тексте ===== */

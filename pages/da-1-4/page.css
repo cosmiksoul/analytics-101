@@ -1,3 +1,4 @@
+.scene { --scene-height: clamp(600px, calc(100vh - 150px), 680px); --scene-top: 84px; --scene-tablet-height: 580px; --scene-phone-height: 660px; }
 /* ===== Сцена: файл, код, терминал слева; журнал и объект справа ===== */
 .rs { width: 100%; max-width: 820px; display: grid; grid-template-columns: minmax(0, 1fr) 238px; gap: 12px; align-items: start; margin: auto 0; }
 .rs-l, .rs-r { display: grid; gap: 10px; min-width: 0; align-content: start; }
@@ -63,9 +64,6 @@
 @keyframes rsIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 @keyframes rsPop { 0% { opacity: 0; transform: scale(.96); } 100% { opacity: 1; transform: none; } }
 
-/* сцена этой страницы выше стандартной: в ней до четырёх панелей; сверху запас под счётчики и выноски */
-.sc-grid { height: clamp(600px, calc(100vh - 150px), 680px); }
-.sc-html { padding-top: 84px; }
 @container (max-width: 1000px) {
   .rs { grid-template-columns: minmax(0, 1fr) 200px; }
   .rs-src, .rs-lines, .rs-out { font-size: 11px; }
@@ -73,11 +71,10 @@
 }
 /* узкая сцена: на шаге видны только нужные ему панели */
 @container (max-width: 860px) {
-  .sc-grid { height: auto; }
-  .sc-stage { height: 580px; }
+
   .rs-p.mh { display: none; }
 }
-@container (max-width: 760px) { .sc-html { padding-top: 60px; } }
+
 @container (max-width: 560px) {
   .rs { grid-template-columns: 1fr; gap: 8px; }
   .rs-l, .rs-r { gap: 8px; }
@@ -87,8 +84,7 @@
   .rs-row { grid-template-columns: 30px minmax(0, 1fr); gap: 6px; }
   .rs-hd { padding: 6px 9px; font-size: 11px; }
   .rs-call { right: 6px; font-size: 10.5px; }
-  .hb small { display: none; }
-  .sc-stage { height: 660px; }
+
   .rs-code.m-cls .com { display: none; }
   .rs-lg, .rs-ob { padding: 6px 9px 8px; gap: 3px; }
   .rs-f, .rs-m { font-size: 11px; }

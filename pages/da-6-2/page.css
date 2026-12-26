@@ -1,16 +1,8 @@
+.scene { --scene-top: 90px; --scene-bottom: 58px; --scene-tablet-height: 560px; --scene-phone-height: 590px; --scene-phone-top: 86px; --scene-phone-bottom: 50px; }
 /* ===== Сцена: сто интервалов и бутстрэп ===== */
 .scene .ci-sc { position: relative; flex: 1; align-self: stretch; min-width: 0; min-height: 0; }
 .scene .ci-scv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .scene .sc-leg span { white-space: nowrap; }
-@container (max-width: 1000px) { .scene .sc-info { display: none; } }
-.scene .sc-html { padding-top: 90px; padding-bottom: 58px; }
-@container (max-width: 860px) { .scene .sc-stage { height: 560px; } }
-@container (max-width: 560px) {
-  .scene .sc-stage { height: 590px; }
-  .scene .sc-html { padding-top: 86px; padding-bottom: 50px; }
-  .scene .hb small { display: block; margin: 2px 0 0; font-size: 9.5px; }
-  .scene .hb b { font-size: 16px; }
-}
 
 /* ===== Таблица и формулы статьи ===== */
 .d62-t td, .d62-t th { font-variant-numeric: tabular-nums; }
