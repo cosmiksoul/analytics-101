@@ -28,7 +28,7 @@ def head(screen):
     styles = ['font', 'shared']
     if screen == 'home':
         styles.extend(['home', 'join'])
-    styles += ['curators'] if screen == 'curators' else ['pages', 'reading', 'responsive']
+    styles += [screen] if screen in ('curators', 'outcomes') else ['pages', 'reading', 'responsive']
     scripts = ['nav']
     if screen in ('home', 'practice', 'paths', 'review', 'personal', 'sql', 'cases', 'map'):
         scripts.append('drawings')

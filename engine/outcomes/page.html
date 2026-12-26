@@ -1,0 +1,102 @@
+<header class="front">
+  <div class="wrap spread">
+    <div>
+      <a class="back" href="index.html#faq">О курсе</a>
+      <h1>Чему учит этот учебник</h1>
+      <p>За неделю магазин получил на десять заказов больше, а выручка упала на 60 000 ₽. Как это объяснить?</p>
+      <p>Вы научитесь проверять данные, строить отчёты и оценивать прогнозы. В каждом модуле вы решите, что посоветовать команде учебного магазина и почему.</p>
+      <nav class="jumps" aria-label="На странице">
+        <a class="forward" href="#skills">Навыки по модулям<i data-icon="down"></i></a>
+        <a class="forward" href="#cases">Пять задач<i data-icon="down"></i></a>
+      </nav>
+    </div>
+    <figure>
+      <div class="switch" role="group" aria-label="Что сравнить" hidden>
+        <button type="button" aria-pressed="true" aria-controls="revenue">Выручка, тыс. ₽</button>
+        <button type="button" aria-pressed="false" aria-controls="orders">Заказы</button>
+      </div>
+      <div class="legend"><span>Вернувшиеся покупатели</span><span>Новые</span></div>
+      <div aria-live="polite" aria-atomic="true">
+        <div id="revenue">
+          <strong class="metric">Выручка, тыс. ₽</strong>$revenue
+          <p>Новые покупатели принесли на 80 000 ₽ больше, а вернувшиеся — на 140 000 ₽ меньше.</p>
+        </div>
+        <div id="orders">
+          <strong class="metric">Заказы</strong>$orders
+          <p>Новые покупатели сделали на 80 заказов больше, а вернувшиеся — на 70 меньше. Средний чек у новых вдвое ниже.</p>
+        </div>
+      </div>
+      <figcaption><a href="${memo}.html">Разобрать расчёт в уроке 12.2<i data-icon="right"></i></a></figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="wrap chapter" id="skills" aria-labelledby="skills-heading">
+  <h2 id="skills-heading">Какие навыки вы отработаете</h2>
+  <p class="intro">Мы сопоставили уроки пяти модулей с <a href="$gdd">британским справочником цифровых профессий</a>. В нём для каждой роли описано, что специалист делает на работе. Выберите модуль и раскройте навык, чтобы увидеть пример и границы учебной задачи.</p>
+  <div class="matrix">
+    <aside>
+      <nav class="volumes" aria-label="Навыки по модулям">$menu</nav>
+      <details class="key">
+        <summary>Как читать сверку<i data-icon="plus"></i></summary>
+        <div>
+          <p><b>Задание.</b> Вы самостоятельно получаете результат и сверяете его с образцом или тестом.</p>
+          <p><b>Часть навыка.</b> Вы тренируетесь на одном этапе более широкой задачи.</p>
+          <p><b>Разбор.</b> Можно проследить за готовым решением.</p>
+          <p><b>Упоминание.</b> В тексте есть рекомендация, самостоятельной практики по ней нет.</p>
+          <p>Номер навыка соответствует строке в таблице выбранного профиля. В сверке встречаются три из четырёх уровней справочника. <span lang="en">Awareness</span> означает знакомство с темой, <span lang="en">Working</span> — применение с поддержкой, <span lang="en">Practitioner</span> — самостоятельное применение.</p>
+          <p>Профили сверены 26 декабря 2026 года. <a lang="en" href="$gdd">Government Digital and Data Profession Capability Framework</a> · © Crown copyright · <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" lang="en">Open Government Licence v3.0</a></p>
+        </div>
+      </details>
+      <a class="download" href="outcomes.csv" download>Скачать сверку всех модулей <small>CSV · $count сопоставлений</small></a>
+    </aside>
+    <div class="profiles">$panels</div>
+  </div>
+  <p class="disclaimer">Сверку провела редакция учебника. Это ориентир для выбора уроков. Она не означает аккредитации курса или присвоения профессионального уровня.</p>
+</section>
+
+<section class="process">
+  <div class="wrap chapter" aria-labelledby="method">
+    <h2 id="method">Как устроено обучение</h2>
+    <p class="intro">В модуле анализа данных вы сначала разберёте пять заказов. В интерактивных примерах можно менять условия и сразу видеть результат. Затем вас ждут три самостоятельные работы и итоговый проект.</p>
+    <ol>
+      <li><h3>Уточните условие</h3>
+        <p>Менеджер просит выручку к встрече. В выгрузке есть цены и скидка. Посчитайте сумму дважды и выясните, какой вопрос задать коллеге, чтобы не вычесть скидку повторно.</p>
+        <a class="forward" href="${first}.html">Попробовать в первом уроке<i data-icon="right"></i></a></li>
+      <li><h3>Проверьте расчёт</h3>
+        <p>После соединения таблиц выручка неожиданно выросла. Найдите лишние строки, исправьте расчёт и сравните результат с контрольной суммой.</p>
+        <a class="forward" href="practice.html#da-2-4">Взять самостоятельную работу<i data-icon="right"></i></a></li>
+      <li><h3>Обоснуйте решение</h3>
+        <p>В проекте вы сами пишете запрос, строите график и оцениваете эксперимент с доставкой. В записке руководителю нужно объяснить, что делать дальше и когда пересмотреть решение.</p>
+        <a class="forward" href="practice.html#da-12-1">Начать проект<i data-icon="right"></i></a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cases" class="wrap chapter split" aria-labelledby="cases-heading">
+  <div><h2 id="cases-heading">Пять задач магазина</h2>
+    <p>В каждом модуле вы отвечаете за свою часть работы. Выберите вопрос, чтобы увидеть исходные данные, возможное решение и урок, где его можно проверить.</p></div>
+  <div>$cases</div>
+</section>
+
+<section class="wrap chapter split ruled" aria-labelledby="making">
+  <h2 id="making">Как создавался учебник</h2>
+  <div>
+    <p>Автор курса <a href="https://www.linkedin.com/in/konstantin-gupalov/">Kanstantsin Hupalau</a> разработал методику и использовал ИИ для подготовки текстов, примеров и интерактивных сцен.</p>
+    <p>При редактуре мы проверяли, можно ли понять условие задачи, если начать с середины курса. Для тех, кто собирает собственный маршрут, в начале уроков добавили короткое напоминание о задаче. В модуле анализа данных пересмотрели варианты ответов для самопроверки, чтобы длина формулировки и положение в списке не подсказывали решение.</p>
+    <p>Расчёты можно воспроизвести. Например, в <a href="${memo}.html">проекте о выручке</a> есть файлы с посетителями и заказами, код и образец записки. <a href="https://github.com/cosmiksoul/analytics-101/blob/main/tools/test_da_final.py">Автоматический тест</a> запускает код проекта и проверяет результаты.</p>
+    <p>Если заметите ошибку, выделите фрагмент урока и нажмите «Предложить исправление». <a href="https://github.com/cosmiksoul/analytics-101">Исходники учебника</a> открыты.</p>
+  </div>
+</section>
+
+<section class="wrap chapter split ruled" aria-labelledby="limits">
+  <h2 id="limits">Что останется освоить на работе</h2>
+  <div>
+    <p>В учебнике можно ошибиться, вернуться к исходным данным и повторить расчёт. В команде придётся ещё согласовать задачу с заказчиком, получить доступ к данным, пройти проверку кода и отвечать за работу сервиса после запуска.</p>
+    <p>Начать можно с небольшой проверки. Дайте коллеге <a href="${report}.html">отчёт из проекта BI</a> и попросите найти отменённый заказ без подсказок. Посмотрите, где он остановится, измените отчёт и повторите проверку.</p>
+    <nav class="jumps" aria-label="Перейти к обучению">
+      <a class="btn accent" href="paths.html">Выбрать маршрут<i data-icon="right"></i></a>
+      <a class="forward" href="index.html#program">Программа курса<i data-icon="right"></i></a>
+    </nav>
+  </div>
+</section>

@@ -25,7 +25,7 @@ from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVIC
                    FONTS, SHARE_IMAGE, SHARE_FILENAME, SHARE_MODULES, SHARE_LESSONS,
                    esc, share_meta, module_links)
 
-from tools import design  # noqa: E402
+from tools import design, outcomes  # noqa: E402
 from tools.course_labs import build_labs, lab_catalog, lab_nav, cases  # noqa: E402
 from tools.module_guides import collect, guide_body  # noqa: E402
 
@@ -111,7 +111,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     if cls.startswith('guide '):
         screen = 'guide'
     css = (ROOT / 'engine' / 'base.css').read_text(encoding='utf-8')
-    if screen not in ('home', 'curators'):
+    if screen not in ('home', 'curators', 'outcomes'):
         css += '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
     data = {'storageKey': COURSE['storageKey']}
@@ -122,6 +122,8 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
             for b in COURSE['blocks'] if b['ready'] and ready_pages(b)
         ]
         js = (ROOT / 'engine' / 'curators' / 'page.js').read_text(encoding='utf-8')
+    if cls == 'outcomes':
+        js = (ROOT / 'engine' / 'outcomes' / 'page.js').read_text(encoding='utf-8')
     if cls in ('license', 'privacy'):
         css += '\n' + (ROOT / 'engine' / 'license.css').read_text(encoding='utf-8')
         js = ''
@@ -172,13 +174,13 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         top += design.intro(screen, heading + '</header>')
         if screen == 'practice':
             main = design.practice_nav(screen, len(data['tasks']), lab_catalog()) + main
-    if cls in ('course', 'personal') or study_data is not None:
+    if cls in ('course', 'personal', 'outcomes') or study_data is not None:
         main += '\n' + LICENSE_FOOTER
     if side is not None:
         body = (top + f'<div class="shell {cls}">\n<nav class="side" id="side" aria-label="Оглавление">\n{side}\n</nav>\n'
                 f'<main class="main" id="top">\n<article class="article">\n{main}\n</article>\n</main>\n</div>\n'
                 '<div class="scrim" id="scrim" hidden></div>\n')
-    elif screen in ('home', 'curators'):
+    elif screen in ('home', 'curators', 'outcomes'):
         body = top + f'<main class="{screen}" id="top">\n{main}\n</main>\n'
     else:
         body = top + f'<main class="wrap {cls}">\n{main}\n</main>\n' + design.FOOT
@@ -343,6 +345,7 @@ def program(vocabulary):
   {modules}
   <div class="program-tail">
     <a class="textLink" href="course.html"><i data-icon="list"></i>Полное оглавление</a>
+    <a class="textLink" href="outcomes.html">Чему учит этот учебник<i data-icon="right"></i></a>
     {lab_nav()}
   </div>
 </section>'''
@@ -514,6 +517,10 @@ def main():
     print('Учебные разделы: ' + ', '.join(study))
     built['index.html'] = index_html(vocabulary, tasks, examples)
     built['curators.html'] = curators_html()
+    comparison, evidence = outcomes.comparison(COURSE, SITE_URL)
+    built['outcomes.html'] = page('Чему учит этот учебник · Аналитика 101',
+                                   'Какие задачи вы решите в пяти модулях, как устроена практика и где понадобится опыт работы в команде.',
+                                   comparison, cls='outcomes', share_path='outcomes.html')
     built['privacy.html'] = page('Конфиденциальность · Аналитика 101',
                                  'Какие данные остаются в браузере, что хранится в облаке и как удалить свои данные.',
                                  (ROOT / 'engine' / 'privacy.html').read_text(encoding='utf-8'),
@@ -540,6 +547,7 @@ def main():
     (SITE / '.nojekyll').write_text('', encoding='utf-8')
     for folder in (SITE, DIST / 'standalone'):
         design.install(folder)
+        (folder / 'outcomes.csv').write_bytes(evidence)
         shutil.copytree(ROOT / 'engine/labs/files', folder / 'case-files', dirs_exist_ok=True)
         shutil.copyfile(ROOT / 'LICENSE', folder / 'LICENSE.txt')
         shutil.copytree(ROOT / 'LICENSES', folder / 'LICENSES', dirs_exist_ok=True)
@@ -562,7 +570,7 @@ def main():
         shutil.copytree(DIST / 'materials', SITE / 'materials', ignore=shutil.ignore_patterns('index.json'))
     size = sum(p.stat().st_size for p in SITE.rglob('*') if p.is_file())
     guides = sum(name.endswith(('-glossary.html', '-links.html')) for name in built)
-    print(f'site/: главная, кураторы, оглавление, справочников {guides}, кабинет, лицензия, конфиденциальность, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
+    print(f'site/: главная, навыки, кураторы, оглавление, справочников {guides}, кабинет, лицензия, конфиденциальность, 404, уроков {len(files)}{", материалы" if with_materials else ", без материалов"}; '
           f'{size / 1048576:.1f} МБ')
 
 
