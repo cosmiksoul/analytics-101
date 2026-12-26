@@ -36,6 +36,8 @@ async function check(browser, width) {
   });
 
   await open('');
+  await require('./test_start.cjs')(page, width);
+  await open('');
   await show('#book svg');
   await show('course-nav .to-personal');
   assert.equal(await find('#about .directions a').count(), 3);

@@ -55,6 +55,8 @@
   follow();
 
   const chart = get('.orders');
+  const chartTitle = get('.receipt-head h3');
+  const originalTitle = chartTitle.textContent;
   const values = all('.orders b').map(b => Number(b.textContent.replace(/\s/g, '')));
   const gross = values.reduce((a, b) => a + b);
   const number = new Intl.NumberFormat('ru-RU');
@@ -65,6 +67,7 @@
   const answers = all('.answers button');
   const hint = note.textContent;
   function showAmounts(discount) {
+    chartTitle.textContent = discount ? 'После скидки, ₽' : originalTitle;
     chart.classList.toggle('discount', discount);
     chart.setAttribute('aria-label', discount ? 'Суммы после скидки в рублях' : 'Суммы в выгрузке в рублях');
     bars.forEach((bar, i) => {
@@ -88,6 +91,7 @@
     note.textContent = (correct ? 'Верно. ' : 'Попробуйте ещё раз. ') + (before
       ? 'В файле цены до скидки. Вычитаем 10% из суммы заказов. ' + money(gross) + ' − ' + money(discount) + ' = ' + money(gross - discount) + '.'
       : 'В чеках скидку уже учли. Покупатели заплатили ' + money(gross) + '. Если вычесть скидку ещё раз, выручка окажется заниженной.');
+    if (note.getBoundingClientRect().bottom > innerHeight) note.scrollIntoView({block: 'nearest'});
   }));
 
   // Use the same artwork as the public collection, without reading the reader's awards.

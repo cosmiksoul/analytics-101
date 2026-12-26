@@ -11,7 +11,7 @@
 .start a{text-underline-offset:3px}
 .start button{border:0;background:none;color:inherit;padding:0}
 .start .btn,.start .go{gap:10px;font-size:16px}
-.start .btn{min-height:50px;padding:13px 20px}
+.start .btn{min-height:50px;padding:13px 20px;white-space:normal}
 .start .go{display:inline-flex;align-items:center;font-weight:560;text-decoration:none;line-height:1.35;min-height:42px}
 .start .go:hover{text-decoration:underline}
 .start .ico{width:20px;height:20px;flex-shrink:0;display:block}
@@ -55,11 +55,12 @@
 .demo{background:var(--bg);border:1px solid var(--border);border-radius:var(--panel);padding:clamp(24px,2.6vw,36px);grid-column:2;grid-row:1/3;align-self:center;box-shadow:0 10px 40px #26407909}
 .switch{display:flex;gap:3px;background:var(--sky);padding:4px;border-radius:13px;border:1px solid var(--rule)}
 .switch button{font-weight:530;line-height:1.22;color:var(--body);flex:1;font-size:15px;min-height:40px;padding:8px 4px;border-radius:9px}
-.switch button:hover{color:var(--brand)}
+.switch [aria-pressed=false]:hover{color:var(--brand)}
 .switch [aria-pressed=true]{color:var(--btn-txt);background:var(--btn)}
 /* First lesson */
 .receipt-head{display:flex;align-items:center;gap:12px;justify-content:space-between}
-.receipt-head span{font-size:14px;font-weight:570;color:var(--warm);white-space:nowrap}
+.receipt-head span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:570;color:var(--body);white-space:nowrap}
+.receipt-head span:before{content:"";width:10px;height:10px;border-radius:3px;background:#ff9367}
 .orders{display:flex;gap:4%;justify-content:space-around;align-items:end;position:relative;background:linear-gradient(to top,var(--rule) 1px,transparent 1px) bottom/100% 33.333%;height:118px;margin:37px 0 22px}
 .orders div{height:var(--height);flex:1;display:grid;justify-items:center;align-items:end;position:relative;max-width:70px}
 .orders b{position:absolute;bottom:calc(100% + 6px);font-size:14px;line-height:1.2;font-weight:590;font-variant-numeric:tabular-nums}
@@ -70,10 +71,10 @@
 #question{font-weight:565;font-size:17px;margin:21px 0 12px}
 .answers{display:flex;gap:12px}
 .start .answers button{flex:1;font-size:17px;font-variant-numeric:tabular-nums;min-height:45px;padding:9px}
-.verdict{margin-top:15px;min-height:3em;font-size:15px;color:var(--sub)}
-.start .answers [data-result],.start .answers [data-result]:hover{border-color:currentColor;background:color-mix(in srgb,currentColor 7%,var(--bg))}
-.start .answers [data-result=right],.start .answers [data-result=right]:hover,.verdict[data-result=right]{color:var(--teal)}
-.start .answers [data-result=wrong],.start .answers [data-result=wrong]:hover,.verdict[data-result=wrong]{color:var(--warm)}
+.verdict{scroll-margin-bottom:24px;margin-top:15px;min-height:3em;font-size:15px;color:var(--sub)}
+#lesson .answers [data-result]{border-color:currentColor;background:color-mix(in srgb,currentColor 7%,var(--bg))}
+#lesson .answers [data-result=right],.verdict[data-result=right]{color:var(--teal)}
+#lesson .answers [data-result=wrong],.verdict[data-result=wrong]{color:var(--warm)}
 /* Award showcase */
 .badges-row{display:flex;justify-content:space-between;gap:8px;margin:21px 0 25px}
 .badges-row button{border-radius:14px;flex:1;min-width:0;background:var(--ice);padding:4px;border:1px solid transparent}
