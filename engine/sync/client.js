@@ -208,6 +208,7 @@ function startCourseSync(config) {
     ui=courseAccount({request,authenticate,cancel,connect,setting,sync,leave,pause,current,changed,
       conflict:()=>conflict});
     profileSharing({
+      cardAPI:config.url.replace(/\/course-sync$/, '/collection-card'),
       signedIn:()=>!!profile && profile===current()?.token,
       manage:(op,fields)=>lock(async()=>{
         if(!profile || changing)throw Error('expired');

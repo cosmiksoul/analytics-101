@@ -14,6 +14,10 @@ verify_jwt = false
 [functions.course-stats]
 verify_jwt = false
 
+# Public, read-only. Only a current publication key can return a card.
+[functions.collection-card]
+verify_jwt = false
+
 # Local email previews. Production uses the corresponding Auth templates in the dashboard.
 [auth.email.template.email_change]
 subject = "Подтвердите почту для курса «Аналитика 101»"

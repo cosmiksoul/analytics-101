@@ -102,7 +102,9 @@
     if(button.hasAttribute('data-share-profile')){
       const url=button.dataset.shareProfile;
       const prefix=base+'profile.html#';
-      if(!url.startsWith(prefix)||!/^[a-zA-Z0-9_-]{16,128}$/.test(url.slice(prefix.length)))return;
+      const direct=url.startsWith(prefix)&&/^[a-zA-Z0-9_-]{16,128}$/.test(url.slice(prefix.length));
+      const card=/^https:\/\/analytics-101-awards\.butteryhoneysuckle7\.chatgpt\.site\/c\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\?v=[0-9a-f]{12}$/.test(url);
+      if(!direct&&!card)return;
       const title='Коллекция наград · Аналитика 101';
       return {url,title,text:title,subject:'коллекцией'};
     }
