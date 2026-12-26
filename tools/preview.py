@@ -1,5 +1,6 @@
 """Собрать и проверить локальную копию курса, затем открыть HTTP-доступ на этом компьютере."""
 import argparse
+import errno
 import hashlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -11,6 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
+DEFAULT_PORT = 8517
 STAMP = ROOT / 'dist' / '.preview.json'
 INPUTS = ('build.py', 'tools', 'engine', 'pages', 'data', 'dist/materials', 'LICENSE', 'LICENSES')
 
@@ -90,13 +92,32 @@ class Preview(SimpleHTTPRequestHandler):
         self.send_error(404)
 
 
+class LocalServer(ThreadingHTTPServer):
+    # В Windows SO_REUSEADDR может разрешить второму серверу занять тот же адрес.
+    allow_reuse_address = os.name != 'nt'
+
+
+def open_server(port):
+    host = '127.0.0.1'
+    if port is not None:
+        return LocalServer((host, port), Preview)
+    try:
+        return LocalServer((host, DEFAULT_PORT), Preview)
+    except OSError as error:
+        if error.errno != errno.EADDRINUSE and getattr(error, 'winerror', None) != 10048:
+            raise
+        print(f'Порт {DEFAULT_PORT} занят. Для просмотра откроется свободный порт. '
+              'Прогресс в браузере на этом адресе хранится отдельно.', flush=True)
+        return LocalServer((host, 0), Preview)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port', type=int, default=8517, help='порт локального сервера')
+    parser.add_argument('--port', type=int, help='фиксированный порт локального сервера, 0 для автоматического выбора')
     parser.add_argument('--build-only', action='store_true', help='собрать без запуска сервера')
     parser.add_argument('--force', action='store_true', help='пересобрать независимо от версии')
     args = parser.parse_args()
-    if not 0 <= args.port <= 65535:
+    if args.port is not None and not 0 <= args.port <= 65535:
         parser.error('Укажите порт от 0 до 65535.')
     try:
         prepare(args.force)
@@ -106,9 +127,9 @@ def main():
         print('Готово.', SITE / 'index.html')
         return
     try:
-        server = ThreadingHTTPServer(('127.0.0.1', args.port), Preview)
+        server = open_server(args.port)
     except OSError as error:
-        raise SystemExit(f'Не удалось открыть порт {args.port}. Выберите другой через --port. {error}') from None
+        raise SystemExit(f'Не удалось открыть порт {args.port if args.port is not None else DEFAULT_PORT}. Выберите другой через --port. {error}') from None
     with server:
         print(f'http://127.0.0.1:{server.server_port}/   Остановить сервер — Ctrl+C', flush=True)
         try:

@@ -90,10 +90,19 @@ class PreviewTest(unittest.TestCase):
                 preview.prepare()
             self.assertEqual(self.runs, [])
 
+    def test_busy_port(self):
+        with preview.open_server(0) as active, redirect_stdout(StringIO()):
+            with patch.object(preview, 'DEFAULT_PORT', active.server_port):
+                with preview.open_server(None) as alternate:
+                    self.assertNotEqual(alternate.server_port, active.server_port)
+                    self.assertEqual(alternate.server_address[0], '127.0.0.1')
+                with self.assertRaises(OSError):
+                    preview.open_server(active.server_port)
+
     def test_address(self):
         with redirect_stdout(StringIO()):
             preview.prepare()
-        with preview.ThreadingHTTPServer(('127.0.0.1', 0), preview.Preview) as server:
+        with preview.open_server(0) as server:
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:
