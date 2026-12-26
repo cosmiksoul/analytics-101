@@ -9,7 +9,10 @@ import unittest
 from unittest.mock import patch
 from urllib.request import urlopen
 
-import preview
+if __package__:
+    from . import preview
+else:
+    import preview
 
 
 class PreviewTest(unittest.TestCase):
@@ -30,8 +33,9 @@ class PreviewTest(unittest.TestCase):
         self.runs = []
         self.failure = None
         for change in (patch.multiple(preview, ROOT=home, SITE=self.site, STAMP=self.stamp),
-                       patch('preview.subprocess.check_output', side_effect=lambda *a, **k: self.version),
-                       patch('preview.subprocess.run', side_effect=self.build)):
+                       patch.object(preview.shutil, 'which', return_value='node'),
+                       patch.object(preview.subprocess, 'check_output', side_effect=lambda *a, **k: self.version),
+                       patch.object(preview.subprocess, 'run', side_effect=self.build)):
             change.start()
             self.addCleanup(change.stop)
 
@@ -63,10 +67,28 @@ class PreviewTest(unittest.TestCase):
             self.assertEqual(self.material.read_bytes(), b'original')
 
     def test_failure(self):
-        self.failure = 'tools/check_site.py'
-        with redirect_stdout(StringIO()), self.assertRaises(subprocess.CalledProcessError):
+        with redirect_stdout(StringIO()):
             preview.prepare()
-        self.assertFalse(self.stamp.exists())
+            self.failure = 'tools/check_site.py'
+            with self.assertRaises(subprocess.CalledProcessError):
+                preview.prepare(force=True)
+            self.assertFalse(self.stamp.exists())
+
+    def test_change_during_build(self):
+        def changed(cmd, **kwargs):
+            self.build(cmd, **kwargs)
+            self.source.write_text('v2 is newer', encoding='utf8')
+
+        with patch.object(preview.subprocess, 'run', side_effect=changed), redirect_stdout(StringIO()):
+            with self.assertRaisesRegex(SystemExit, 'изменились исходники'):
+                preview.prepare()
+            self.assertFalse(self.stamp.exists())
+
+    def test_missing_node(self):
+        with patch.object(preview.shutil, 'which', return_value=None), redirect_stdout(StringIO()):
+            with self.assertRaisesRegex(SystemExit, 'Node.js'):
+                preview.prepare()
+            self.assertEqual(self.runs, [])
 
     def test_address(self):
         with redirect_stdout(StringIO()):

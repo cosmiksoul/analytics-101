@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -63,6 +64,10 @@ def prepare(force=False):
             (SITE / 'index.html').is_file() and stamp.get('site') == fingerprint([SITE])):
         print('Сборка актуальна. Повторная проверка не нужна.', flush=True)
         return
+    if not shutil.which('node'):
+        raise SystemExit('Для сборки нужен Node.js. Убедитесь, что команда node доступна в PATH.')
+    # Старая метка недействительна с начала перезаписи сайта, в том числе при --force.
+    STAMP.unlink(missing_ok=True)
     env = dict(os.environ, GITHUB_SHA=version, PYTHONUTF8='1')
     for args in (['build.py', '--all'], ['tools/build_site.py'], ['tools/check_site.py']):
         print('Запускаю', ' '.join(args), flush=True)
@@ -70,6 +75,7 @@ def prepare(force=False):
     if sources()[1] != key:
         raise SystemExit('Во время сборки изменились исходники. Повторите запуск.')
     STAMP.write_text(json.dumps({'sources': key, 'site': fingerprint([SITE])}), encoding='utf8')
+    print(f'Проверена версия {version[:7]} · исходники {key[:8]}', flush=True)
 
 
 class Preview(SimpleHTTPRequestHandler):
