@@ -150,6 +150,39 @@ async function check(browser, width) {
     if (file.startsWith('cases.html?')) assert(await find('.introBand').isHidden());
     if (file === 'sql.html') await show('a[href^="/warpbook/"]:visible >> nth=0');
   }
+  // Переключение темы в середине сцены должно сохранить шаг и поменять цвета схемы и плеера.
+  if (width > 900) await page.setViewportSize({ width, height: 637 });
+  await open('da-10-1-cac-arpu-margin.html');
+  await show('#sc-stage');
+  await find('.sc-sg[data-s="6"]').evaluate(el => el.click());
+  await show('.ue-call');
+  for (const theme of ['dark', 'light', 'dark']) {
+    if (await find('html').getAttribute('data-theme') !== theme) await click('course-nav #theme');
+    assert.equal(await find('html').getAttribute('data-theme'), theme);
+    await show('.sc-sg.now[data-s="6"]');
+    const colors = await page.evaluate(() => {
+      const color = (selector, property = 'backgroundColor') => getComputedStyle(document.querySelector(selector))[property];
+      return {
+        paper: ['.sc-panel', '.sc-stage', '.sc-bar', '.hb', '.ue-call', '#sc-replay'].map(s => color(s)),
+        ink: [color('#sc-title', 'color'), color('#sc-replay', 'color'), color('.ue-sc svg text:nth-of-type(2)', 'fill')]
+      };
+    });
+    const bright = rgb => rgb.match(/\d+/g).slice(0, 3).every(n => Number(n) > 180);
+    assert(colors.paper.every(c => bright(c) === (theme === 'light')), theme + ' ' + colors.paper);
+    assert(colors.ink.every(c => bright(c) === (theme === 'dark')), theme + ' ' + colors.ink);
+    if (theme === 'light') {
+      assert(await page.evaluate(() => {
+        const rect = sel => document.querySelector(sel).getBoundingClientRect();
+        return rect('.ue-sc svg text:nth-of-type(2)').right < rect('.ue-sc svg rect').right &&
+          rect('.ue-call').bottom < rect('.ue-sc svg line').top;
+      }), 'Подпись рекламы или выноска перекрывает рисунок');
+      await click('#sc-fs');
+      await show('.scene.fs #sc-close');
+      assert(await page.evaluate(() => document.querySelector('.sc-hud').getBoundingClientRect().right <
+        document.querySelector('#sc-close').getBoundingClientRect().left), 'Кнопка закрытия перекрыла показатели');
+      await click('#sc-close');
+    }
+  }
   assert.deepEqual(errors, []);
   await page.context().close();
   console.log('Дизайн и навигация, ' + width + ' px — OK');

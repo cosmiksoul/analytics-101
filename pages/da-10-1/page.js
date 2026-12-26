@@ -26,7 +26,11 @@
   const CHIPS = ['себестоимость', 'доля продавцов и возвраты', 'доставка', 'эквайринг'].map((nm, i) => [nm, SC.chips[i]]);
 
   /* ===================== Сцена: клиент на весах ===================== */
-  const C = { ink: '#e8ecf4', ink2: '#b7c0d2', mut: '#7c87a0', line: '#2a3550', node: '#121a2b', amb: '#e5a63c', ambF: '#3a2c14', acc: '#36b8a6', accF: '#12302c', cost: '#5d6880', rev: '#8fb3ff', red: '#f2756a' };
+  const C = {
+    ink: 'var(--ue-ink)', ink2: 'var(--ue-ink2)', mut: 'var(--ue-mut)', line: 'var(--ue-line)',
+    node: 'var(--ue-node)', amb: 'var(--ue-amb)', ambF: 'var(--ue-ambF)', acc: 'var(--ue-acc)',
+    accF: 'var(--ue-accF)', cost: 'var(--ue-cost)', rev: 'var(--ue-rev)'
+  };
 
   // состояние сцены по шагу k и прогрессу p: всё детерминировано
   function sceneState(k, p) {
@@ -50,25 +54,30 @@
     return st;
   }
   const T = (x, y, s, o = {}) => `<text x="${f1(x)}" y="${f1(y)}"${o.a ? ` text-anchor="${o.a}"` : ''} style="font-size:${o.fs || 11}px;fill:${o.c || C.ink}${o.w ? ';font-weight:' + o.w : ''}${o.op != null ? ';opacity:' + o.op.toFixed(2) : ''}${o.ls ? ';letter-spacing:' + o.ls : ''}"${o.halo ? ' class="ue-halo"' : ''}>${X(s)}</text>`;
-  const coin = (x, y, r, fill, op = 1) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" style="fill:${fill};stroke:#0b0f19;stroke-width:1.5;opacity:${op.toFixed(2)}"/>`;
+  const coin = (x, y, r, fill, op = 1) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" style="fill:${fill};stroke:var(--ue-halo);stroke-width:1.5;opacity:${op.toFixed(2)}"/>`;
   const rect = (x, y, w, h, fill, stroke, op = 1, rx = 6) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0, w))}" height="${f1(Math.max(0, h))}" rx="${rx}" style="fill:${fill};stroke:${stroke || 'none'};opacity:${op.toFixed(2)}"/>`;
 
   function layout(W, H) {
-    const nar = W < 520;
+    const nar = W < 560;
     const L = { nar, W, H };
-    L.ax = 2; L.ay = 2; L.aw = nar ? 96 : 132; L.ah = nar ? 42 : 48;
+    L.ax = 2; L.ay = 2; L.aw = nar ? 96 : 168; L.ah = nar ? 42 : 48;
     L.cx = nar ? Math.max(W * .44, L.aw + 40) : Math.max(W * .33, L.aw + 70); L.cy = 30;
     L.bx = W / 2; L.half = Math.min(W * .3, 210); L.by = H - (nar ? 112 : 142); L.panDY = nar ? 74 : 82;
     L.lpx = L.bx - L.half; L.rpx = L.bx + L.half;
     L.payY = L.cy + 2;
     L.chipY = L.cy + (nar ? 48 : 46);
-    L.chipX0 = nar ? 4 : L.cx + 24; L.chipW = ((W - 4) - L.chipX0 - 8) / 2; L.chipH = 30;
+    L.chipX0 = nar ? 4 : L.cx + 24; L.chipH = 30;
+    // Оставляем место для подписи «доля продавцов и возвраты» во второй колонке.
+    const space = W - L.chipX0 - 12;
+    L.chipLeft = Math.min(space / 2, space - (nar ? 156 : 172));
+    L.chipRight = space - L.chipLeft;
     L.sy0 = L.chipY + 2 * L.chipH + (nar ? 26 : 34); L.sh = Math.max(36, Math.min(70, L.by - 110 - L.sy0));
     L.sx0 = nar ? 6 : 30; L.sx1 = W - 6; L.slot = (L.sx1 - L.sx0) / 24;
     return L;
   }
   const PMAX = SC.inc.paid[1];                     // шкала полосок: платёж месяца 1, месяц 0 обрезан
-  const ang = (r, l) => 9 * Math.tanh((r - l) / 220) * Math.PI / 180;
+  const MAX_TILT = 9 * Math.PI / 180;
+  const ang = (r, l) => MAX_TILT * Math.tanh((r - l) / 220);
   let NAR = false;
   const stackH = v => (NAR ? Math.min(50, 36 * v / SC.cac) : Math.min(66, 50 * v / SC.cac));
 
@@ -121,7 +130,7 @@
     if (st.val > 0) {
       const sh = stackH(st.val), win = st.val >= st.cac;
       const col = st.mode === 'rev' ? C.rev : C.acc;
-      h += rect(L.rpx - ww / 2, rPanY - sh, ww, sh, st.mode === 'rev' ? '#1b2640' : C.accF, col, 1, 5);
+      h += rect(L.rpx - ww / 2, rPanY - sh, ww, sh, st.mode === 'rev' ? 'var(--ue-revF)' : C.accF, col, 1, 5);
       if (st.mode === 'rev' && st.cmIn > 0) { const ch = stackH(st.cmIn); h += rect(L.rpx - ww / 2 + 4, rPanY - ch - 2, ww - 8, ch - 2, C.accF, C.acc, 1, 3); }
       h += T(L.rpx, rPanY - sh - 7, nf(Math.round(st.val)), { fs: fs + 2, a: 'middle', c: win ? (st.mode === 'rev' ? C.rev : C.acc) : C.ink, w: 600, halo: 1 });
     }
@@ -143,10 +152,10 @@
       const t = seg(st.chips, i * .2, i * .2 + .4);
       if (t <= 0) return;
       const col = i % 2, row = Math.floor(i / 2);
-      const x = L.chipX0 + col * (L.chipW + 8), y = L.chipY + row * (L.chipH + 4);
+      const x = L.chipX0 + col * (L.chipLeft + 8), y = L.chipY + row * (L.chipH + 4);
       const y0 = L.payY - 8;
       const yy = lerp(y0, y, t);
-      h += `<g style="opacity:${(.2 + .8 * t).toFixed(2)}">${rect(x, yy, L.chipW, L.chipH, '#161d2c', C.cost, 1, 6)}`;
+      h += `<g style="opacity:${(.2 + .8 * t).toFixed(2)}">${rect(x, yy, col ? L.chipRight : L.chipLeft, L.chipH, 'var(--ue-costF)', C.cost, 1, 6)}`;
       h += T(x + 8, yy + 12, nm, { fs: fs - .5, c: C.mut }) + T(x + 8, yy + 25, `${MINUS}${nf(v)} ₽`, { fs: fs + 1, c: C.ink2, w: 600 }) + '</g>';
     });
     // поток мелких платежей в месяцах 1…23
@@ -169,7 +178,7 @@
         const x = L.sx0 + n * L.slot + (L.slot - bw) / 2;
         const hp = paid ? Math.min(1, paid[n] / PMAX) * L.sh : 0;
         if (paid && st.mode !== 'rev') h += rect(x, base - hp, bw, hp, 'none', C.cost, 1, 2);
-        if (st.mode === 'rev') { const hr = Math.min(1, rev[n] / PMAX) * L.sh; h += rect(x, base - hr, bw, hr, '#1b2640', C.rev, 1, 2); }
+        if (st.mode === 'rev') { const hr = Math.min(1, rev[n] / PMAX) * L.sh; h += rect(x, base - hr, bw, hr, 'var(--ue-revF)', C.rev, 1, 2); }
         const show = n === 0 && st.k === 3 ? st.drop : n === 0 && st.k === 2 ? 0 : 1;
         const hc = Math.min(1, cm[n] / PMAX) * L.sh * show;
         h += rect(x, base - hc, bw, hc, C.acc, 'none', 1, 2);
@@ -178,27 +187,38 @@
     }
     h += '</svg>';
     // выноски
-    const cfs = L.nar ? 11 : 12.5;
-    const put = (x, y, place, text) => { const w = Math.min(L.nar ? 220 : 290, W - 12, text.length * cfs * .56 + 22); calls.push({ x: clamp(x - w / 2, 6, W - w - 6), y, w, place, text }); };
+    const put = (x, y, place, text, limit = 290) => {
+      const w = Math.min(limit, W - 12, text.length * 7 + 22);
+      calls.push({ x: clamp(x - w / 2, 6, W - w - 6), y, w, place, text });
+    };
     const cac = Math.round(st.cac), v = Math.round(st.val);
     const midScale = L.sy0 + L.sh + (L.nar ? 24 : 28);
+    // На невысоком экране выноска между графиком и весами закрыла бы наклонённое коромысло.
+    const explain = (x, text) => {
+      const top = L.by - L.half * Math.sin(MAX_TILT);
+      // Резервируем три строки с отступами. На шаге с расходами верхний ряд уже занят.
+      if (top - midScale >= 72 || (st.k === 3 && L.nar)) return put(x, midScale, 'down', text);
+      if (st.k !== 3) return put(L.bx, L.chipY, 'down', text);
+      put(L.chipX0 / 2, L.chipY, 'down', text, L.chipX0 - 16);
+    };
     switch (st.call) {
       case 0: put(L.cx, L.cy + 40, 'down', `${nf(SC.spend, 2)} млн ₽ / ${nf(SC.new)} ≈ ${nf(SC.cac)} ₽ на клиента`); break;
       case 1: put(L.lpx + (L.nar ? 30 : 0), lPanY - wh - 14, 'up', 'Расходы на привлечение одного клиента'); break;
-      case 2: put(pxEnd - 40, L.payY + 22, 'down', `В месяц регистрации заплатили в среднем ${nf(SC.inc.paid[0])} ₽`); break;
-      case 3: put(L.rpx - (L.nar ? 30 : 60), midScale, 'down', `Из ${nf(SC.inc.paid[0])} ₽ магазину остаётся ${nf(SC.inc.cm[0])} ₽`); break;
-      case 4: put(W / 2, midScale, 'down', `В следующем месяце вернулись ${SC.act1}%, сделали заказ ${SC.buy1}%`); break;
-      case 5: put(L.bx, midScale, 'down', `Доход на клиента ${nf(v)} ₽, расходы на привлечение ${nf(cac)} ₽`); break;
-      case 6: put(L.rpx - (L.nar ? 30 : 60), midScale, 'down', `Маржинальный доход ${nf(v)} ₽ при CAC ${nf(cac)} ₽`); break;
-      case 7: put(L.bx, midScale, 'down', `На ${nf(v - cac)} ₽ больше, чем потратили на привлечение`); break;
-      case 8: put(L.rpx - (L.nar ? 30 : 60), midScale, 'down', `Чистая выручка ${nf(v)} ₽, маржинальный доход ${nf(SC.inc.cm[0])} ₽`); break;
-      case 9: put(L.bx, midScale, 'down', `Доход на клиента ${nf(v)} ₽ при CAC ${nf(cac)} ₽`); break;
+      case 2: put(pxEnd - 40, L.cy + 40, 'down', `В месяц регистрации заплатили в среднем ${nf(SC.inc.paid[0])} ₽`); break;
+      case 3: explain(L.rpx - (L.nar ? 30 : 60), `Из ${nf(SC.inc.paid[0])} ₽ магазину остаётся ${nf(SC.inc.cm[0])} ₽`); break;
+      case 4: explain(L.bx, `В следующем месяце вернулись ${SC.act1}%, сделали заказ ${SC.buy1}%`); break;
+      case 5: explain(L.bx, `Доход на клиента ${nf(v)} ₽, расходы на привлечение ${nf(cac)} ₽`); break;
+      case 6: explain(L.rpx - (L.nar ? 30 : 60), `Маржинальный доход ${nf(v)} ₽ при CAC ${nf(cac)} ₽`); break;
+      case 7: explain(L.bx, `На ${nf(v - cac)} ₽ больше, чем потратили на привлечение`); break;
+      case 8: explain(L.rpx - (L.nar ? 30 : 60), `Чистая выручка ${nf(v)} ₽, маржинальный доход ${nf(SC.inc.cm[0])} ₽`); break;
+      case 9: explain(L.bx, `Доход на клиента ${nf(v)} ₽ при CAC ${nf(cac)} ₽`); break;
     }
     return { svg: h, calls };
   }
 
   const S0 = SC.inc, m0 = k => nf(Math.round(S0[k][0]));
   const scene = {
+    themed: true,
     parts: [{ n: '01', name: 'Привлечение', s: [0, 1] }, { n: '02', name: 'Месяц регистрации', s: [2, 3] }, { n: '03', name: 'После регистрации', s: [4, 5] }, { n: '04', name: 'Окупаемость', s: [6, 7] }, { n: '05', name: 'Ошибки в расчёте', s: [8, 9] }],
     steps: [
       { title: 'Сколько стоит привлечь клиента', dur: 3400, body: `<p>За&nbsp;два года магазин потратил на&nbsp;поисковую рекламу ${nf(SC.spend, 2)}&nbsp;млн&nbsp;₽ и&nbsp;привлёк ${nf(SC.new)} ${pl(SC.new, 'нового клиента', 'новых клиентов', 'новых клиентов')}. В&nbsp;среднем одна регистрация обошлась в&nbsp;<b>${nf(SC.cac)}&nbsp;₽</b>. Это стоимость привлечения клиента (CAC).</p><p>Посмотрим, за&nbsp;сколько месяцев окупится реклама.</p>` },

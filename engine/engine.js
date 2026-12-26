@@ -572,6 +572,7 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
   //             mount(stageEl, api) → { render(k, p) } }   p — прогресс шага от 0 до 1
   function buildScene(root) {
     const S = P.scene, CH = S.parts, STEPS = S.steps;
+    root.classList.toggle('sc-themed', !!S.themed);
     root.innerHTML = `<div class="sc-grid">
 <div class="sc-panel"><div class="sc-meta"><span class="sc-ch" id="sc-ch"></span><span id="sc-n"></span></div><h3 id="sc-title"></h3><div class="sc-body" id="sc-body"></div>
 <button type="button" class="sc-ask" id="sc-ask">${BUBBLE.replace('13', '14').replace('13', '14')}Обсудить этот шаг с ИИ</button>
@@ -580,7 +581,7 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
 <div class="sc-hud">${(S.hud || []).map(h => `<div class="hb"><span>${esc(h.label)}</span><b id="sc-h-${h.id}">—</b><small id="sc-hs-${h.id}"></small></div>`).join('')}</div>
 <div class="sc-foot"><div class="sc-leg">${S.legend || ''}</div>
 <div class="sc-player"><button type="button" id="sc-pause" aria-label="Пауза">❚❚</button><span class="sc-speed" role="group" aria-label="Скорость"><button type="button" data-sp="0.5">0.5×</button><button type="button" data-sp="1" aria-pressed="true">1×</button><button type="button" data-sp="2">2×</button></span><button type="button" id="sc-replay" aria-label="Повторить шаг">↺<span class="rp"> Повторить</span></button><button type="button" id="sc-fs" aria-label="На весь экран">⤢<span class="rp"> На весь экран</span></button></div></div>
-<button type="button" class="sc-close" id="sc-close">✕ Свернуть<small>Esc</small></button>
+<button type="button" class="sc-close" id="sc-close" aria-label="Свернуть"><span aria-hidden="true">✕</span><span class="sc-close-label">Свернуть</span><small>Esc</small></button>
 <div class="sc-info"><div><span>${esc(P.short || '')}</span><b>${esc(S.info || '')}</b></div><div><span id="sc-i3"></span><b id="sc-i4"></b></div></div>
 </div></div>
 <div class="sc-bar" id="sc-bar">${CH.map(c => `<div class="sc-cb"><span class="sc-cn"><b>${c.n}</b><span class="nm">${esc(c.name)}</span></span><span class="sc-segs">${c.s.map(s => `<button type="button" class="sc-sg" data-s="${s}" aria-label="Шаг ${s + 1}"><i></i></button>`).join('')}</span></div>`).join('')}</div>`;

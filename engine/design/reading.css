@@ -53,12 +53,35 @@ body[data-screen=lesson] .main,body[data-screen=course] .main{padding-top:32px}
 .article .lesson-context{border-color:var(--border);background:var(--sky);border-radius:16px;padding:0 21px}
 .article .lesson-context summary{padding-block:16px}
 .article .lesson-context[open]{padding-bottom:14px}
-.article .scene{border-radius:18px;--s-bg:#0d1629;--s-panel:#131f37;--s-line:#283957;--s-ink:#f2f6ff;--s-ink2:#c9d6ef;--s-mut:#95a7c7;--s-acc:#94b1ff;--s-acc-ink:#0c1a39;box-shadow:0 12px 40px #10285822}
+.article .scene{border-radius:18px;box-shadow:0 12px 40px #10285822}
 .article .scene.sc-done .sc-next{box-shadow:0 0 0 3px #8cabff38}
 .article .scene .sc-panel h3{letter-spacing:-.028em;font-weight:625}
 .article .scene .sc-body p{font-size:15.5px}
 .article .scene .sc-ask{border-style:solid;border-radius:10px}
 .article .scene .sc-bar{background:var(--s-panel)}
+@container (max-width:380px){
+  .scene.fs .sc-close{width:40px;height:40px;justify-content:center;padding:0;right:10px;top:10px;font-size:16px}
+  .scene.fs .sc-close-label{display:none}
+}
+/* Сцена и плеер. В старых схемах цвета SVG, HTML и Canvas подобраны под тёмный фон. */
+.article .scene,.article .scene:not(.sc-themed) .sc-html{--s-bg:#0d1629;--s-panel:#131f37;--s-line:#283957;--s-ink:#f2f6ff;--s-ink2:#c9d6ef;--s-mut:#95a7c7;--s-acc:#94b1ff;--s-acc-ink:#0c1a39}
+html[data-theme=light] .article .scene{
+  --s-bg:var(--sky);--s-panel:var(--bg);--s-line:var(--border);--s-ink:var(--ink);--s-ink2:var(--body);
+  --s-mut:#53627d;--s-acc:var(--btn);--s-acc-ink:var(--btn-txt);box-shadow:0 8px 26px #1028580d
+}
+html[data-theme=light] .article .scene .sc-stage{background:var(--s-bg) radial-gradient(#dce4f2 .8px,transparent 1px) 0 0/24px 24px}
+html[data-theme=light] .scene :is(.hb,.sc-info div,.sc-player button,.sc-close){background:var(--s-panel);border-color:var(--s-line)}
+html[data-theme=light] .scene :is(.sc-player button,.sc-leg){color:var(--s-ink2)}
+html[data-theme=light] .scene :is(.sc-back,.sc-ask,.sc-close small){border-color:var(--s-line)}
+html[data-theme=light] .scene :is(.sc-back,.sc-ask,.sc-player button,.sc-close):hover:enabled{color:var(--s-acc);border-color:var(--s-acc);background:var(--selected)}
+html[data-theme=light] .scene .sc-player .sc-speed button[aria-pressed=true]{color:var(--s-acc-ink);border-color:var(--s-acc);background:var(--s-acc)}
+html[data-theme=light] .scene .sc-next:hover{background:var(--hover);filter:none}
+html[data-theme=light] .scene .sc-next small{opacity:.94}
+html[data-theme=light] .scene .sc-body{scrollbar-color:var(--s-line) transparent}
+html[data-theme=light] .scene .sc-sg::before{background:var(--s-line)}
+html[data-theme=light] .scene .sc-sg:hover::before{background:#91adff}
+/* Меняем светлоту только рисунка и образцов в легенде. У схем со своей светлой палитрой цвета задаёт урок. */
+html[data-theme=light] .article .scene:not(.sc-themed) :is(.sc-html,.sc-leg i:not(.ring)){filter:invert(1) hue-rotate(180deg)}
 body[data-screen="404"] main{padding-block:58px 98px}
 body[data-screen="404"] main h1{letter-spacing:-.03em}
 .article .eyebrow{font:530 14px/1.4 var(--ui);color:var(--brand);letter-spacing:0;text-transform:none}

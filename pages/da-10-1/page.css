@@ -1,14 +1,29 @@
 /* ===== Сцена: клиент на весах ===== */
+.scene {
+  --ue-ink: #e8ecf4; --ue-ink2: #b7c0d2; --ue-mut: #7c87a0; --ue-line: #2a3550;
+  --ue-node: #121a2b; --ue-amb: #e5a63c; --ue-ambF: #3a2c14; --ue-acc: #36b8a6;
+  --ue-accF: #12302c; --ue-cost: #5d6880; --ue-rev: #8fb3ff;
+  --ue-halo: #0b0f19; --ue-revF: #1b2640; --ue-costF: #161d2c;
+}
+html[data-theme=light] .scene {
+  --ue-ink: var(--s-ink); --ue-ink2: var(--s-ink2); --ue-mut: var(--s-mut); --ue-line: #8194b4;
+  --ue-node: #e1e9fa; --ue-amb: #995209; --ue-ambF: #fff1d2; --ue-acc: #007565;
+  --ue-accF: #d7f4ed; --ue-cost: #657693; --ue-rev: #315acc;
+  --ue-halo: var(--s-bg); --ue-revF: #dbe7ff; --ue-costF: var(--s-panel);
+}
+html[data-theme=light] .scene .ue-call { background: var(--s-panel); box-shadow: 0 4px 14px #10285810; }
 .scene .ue-sc { position: relative; width: 100%; height: 100%; }
 .scene .ue-sc-in svg { display: block; overflow: visible; }
 .scene .ue-sc-in svg text { font-family: var(--mono); }
-.scene .ue-sc-in svg text.ue-halo { paint-order: stroke; stroke: #0b0f19; stroke-width: 4px; stroke-linejoin: round; }
+.scene .ue-sc-in svg text.ue-halo { paint-order: stroke; stroke: var(--ue-halo); stroke-width: 4px; stroke-linejoin: round; }
 .scene .ue-sc-calls { position: absolute; inset: 0; pointer-events: none; }
 .scene .ue-call { position: absolute; background: #141b2b; border: 1px solid var(--s-acc); color: var(--s-ink); font: 500 12.5px/1.35 var(--ui); padding: 6px 10px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); text-align: center; animation: ueIn .35s ease; }
 .scene .ue-call.up { transform: translateY(-100%); }
 @keyframes ueIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .scene .ue-call { animation: none; } }
 .scene .sc-leg span { white-space: nowrap; }
+.scene.fs .sc-stage { min-height: 540px; }
+.scene #sc-n { white-space: nowrap; }
 @container (max-width: 1100px) { .scene .sc-info { display: none; } }
 @container (max-width: 860px) { .scene .sc-stage { height: 560px; } }
 @container (max-width: 560px) {
