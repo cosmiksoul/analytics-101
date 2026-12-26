@@ -9,6 +9,10 @@ __pycache__/
 *.pyc
 node_modules/
 supabase/.temp/
+# Generated from engine/design and course-sync by tools/prepare_collection_card.py.
+supabase/functions/collection-card/art.js
+supabase/functions/collection-card/fonts.js
+supabase/functions/collection-card/catalog.js
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db

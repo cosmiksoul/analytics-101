@@ -1,5 +1,5 @@
 // Owned by the signed-in cabinet. A progress import or a merge can never publish a profile.
-function profileSharing({signedIn, manage}) {
+function profileSharing({signedIn, manage, cardAPI}) {
   const head=document.querySelector('#meContent .me-head');
   if(!head)return;
   const entry=document.createElement('button');
@@ -14,8 +14,16 @@ function profileSharing({signedIn, manage}) {
   dlg.id='profileDialog';
   dlg.setAttribute('aria-labelledby','profileTitle');
   document.body.append(dlg);
-  let busy=false, current=null;
+  const shareSite='https://analytics-101-awards.butteryhoneysuckle7.chatgpt.site/c/';
+  let busy=false, current=null, cardRequest=null, picture=null;
+  function freeCard(){
+    cardRequest?.abort();
+    cardRequest=null;
+    if(picture)URL.revokeObjectURL(picture);
+    picture=null;
+  }
   const render=(title,body)=>{
+    freeCard();
     dlg.innerHTML=`<div class="profile-panel">
       <button type="button" class="profile-close" data-paction="close" aria-label="Закрыть">×</button>
       <h2 tabindex="-1" id="profileTitle">${title}</h2>${body}</div>`;
@@ -31,11 +39,11 @@ function profileSharing({signedIn, manage}) {
         <span>${art.icon(id)}</span></label>`).join(''):'';
     const note=creating?`<label class="profile-opt"><input type="checkbox" id="profileParticipation">
         <span>Включить «Помощь проекту» и «Голос читателя»<small>По ним видно, что вы разрешали сбор статистики или отправляли анкету.</small></span></label>
-        <p class="profile-fine">Награды обновляются при синхронизации. Логин и почта скрыты. Доступ можно закрыть.</p>`
+        <p class="profile-fine">Награды обновляются при синхронизации. В превью попадут ник, аватар и число видимых наград. Логин и почта скрыты.</p>`
       :'';
     render(creating?'Открыть доступ по ссылке?':'Оформление коллекции',`
       <p>${creating?'Все, у кого есть ссылка, увидят награды. Ник и аватар по желанию.':
-        'Ник и аватар увидят все, у кого есть ссылка. Адрес коллекции останется прежним.'}</p>
+        'Новый ник и аватар появятся на странице и в новых превью. Ранее отправленные сообщения могут сохранить прежнюю карточку.'}</p>
       <form id="profileIdentity" autocomplete="off">
         <label for="profileNickname">Никнейм</label>
         <input id="profileNickname" type="text" autocomplete="off" spellcheck="false" placeholder="Например, Сова 101"
@@ -70,25 +78,74 @@ function profileSharing({signedIn, manage}) {
       else load('update',{...fields,key:settings.key});
     };
   }
+  async function preview(key){
+    const panel=dlg.querySelector('.profile-card');
+    const share=dlg.querySelector('[data-share-profile]');
+    const copy=dlg.querySelector('[data-paction="copy"]');
+    const download=dlg.querySelector('.profile-download');
+    const status=panel.querySelector('[role="status"]');
+    const controller=new AbortController();
+    cardRequest=controller;
+    const timer=setTimeout(()=>controller.abort(),12000);
+    const active=()=>dlg.open && cardRequest===controller && panel.isConnected;
+    const read=async file=>{
+      const response=await fetch(cardAPI+'/'+key+'/'+file,{signal:controller.signal,credentials:'omit',
+        cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
+      if(!response.ok)throw Error(response.status===404?'closed':'unavailable');
+      return response;
+    };
+    try{
+      const data=await (await read('summary.json')).json();
+      if(!active())return;
+      if(!/^[a-f0-9]{12}$/.test(data.version)||!Number.isInteger(data.count)||!Number.isInteger(data.total))throw Error('invalid');
+      const suffix='?v='+data.version;
+      const file=await (await read('card.png'+suffix)).blob();
+      if(!active())return;
+      if(file.type!=='image/png')throw Error('image');
+      const img=new Image();
+      img.alt=(data.nickname?data.nickname+' · ':'')+'Собрано наград — '+data.count+' из '+data.total;
+      picture=URL.createObjectURL(file);
+      img.src=picture;
+      await img.decode();
+      if(!active())return;
+      panel.replaceChildren(img);
+      download.href=picture;
+      download.hidden=false;
+      share.dataset.shareProfile=shareSite+key+suffix;
+    }catch(error){
+      if(!active())return;
+      if(error.message==='closed'){
+        render('Ссылка недоступна',button('Проверить доступ','get'));
+        return;
+      }
+      status.textContent='Не удалось загрузить карточку. Можно отправить прямую ссылку на коллекцию.';
+    }finally{
+      clearTimeout(timer);
+      if(active())share.disabled=copy.disabled=false;
+    }
+  }
   function show(settings){
     current=settings;
     if(!settings.key)return edit(settings);
     const key=settings.key;
     if(typeof key!=='string'||!/^[a-f0-9-]{36}$/.test(key))throw Error('invalid');
     const address='https://cosmiksoul.github.io/analytics-101/profile.html#'+key;
-    const avatar=window.CourseAvatars?.icon(settings.avatar)||'';
-    render('Публичная коллекция',`<p class="profile-state open">Доступна по ссылке</p>
-      <div class="profile-signature">${avatar}<bdi></bdi>${button('Изменить','edit','ghost small')}</div>
-      <p>${settings.participation?'Видны все полученные награды, включая значки за согласие на статистику и за отправку анкеты.':'Видны полученные награды, кроме значков за согласие на статистику и за отправку анкеты.'} Коллекция обновляется при синхронизации.</p>
-      <a id="profilePreview" href="profile.html#${key}" target="_blank" rel="noopener noreferrer">Посмотреть страницу ↗</a>
+    render('Публичная коллекция',`
+      <div class="profile-card-top"><span>Превью ссылки</span>${button('Изменить','edit','ghost small')}</div>
+      <div class="profile-card"><span role="status">Готовим карточку…</span></div>
+      <div class="profile-card-links">
+        <a id="profilePreview" href="profile.html#${key}" target="_blank" rel="noopener noreferrer">Открыть коллекцию ↗</a>
+        <a class="profile-download" hidden download="analytics-101.png">Скачать PNG</a>
+      </div>
+      <p class="profile-fine">${settings.participation?'В счётчик входят все награды, включая значки за статистику и анкету.':'Значки за статистику и анкету скрыты и не входят в счётчик.'}</p>
       <div class="profile-actions">
-        <button type="button" class="btn accent" data-share-profile="${address}">Поделиться</button>
-        ${button('Скопировать ссылку','copy','ghost')}
+        <button type="button" class="btn accent" data-share-profile="${address}" disabled>Поделиться</button>
+        <button type="button" class="btn ghost" data-paction="copy" disabled>Скопировать ссылку</button>
       </div>
       <span class="profile-copy-result" role="status"></span>
-      <p class="profile-stop">Если закрыть доступ, ссылка перестанет работать. Ник и аватар удалятся. При повторном включении вы получите новую ссылку.</p>
+      <p class="profile-stop">После закрытия доступа ссылка перестанет работать. В отправленных сообщениях может остаться превью с ником, аватаром и числом наград.</p>
       ${button('Закрыть доступ','hide','ghost')}`);
-    dlg.querySelector('.profile-signature bdi').textContent=settings.nickname||'Без никнейма';
+    preview(key);
   }
   async function load(action,fields={}){
     if(busy)return;
@@ -144,7 +201,7 @@ function profileSharing({signedIn, manage}) {
     entry.hidden=location.hash.split('/')[0]!=='#badges';
     if(entry.hidden && dlg.open)dlg.close();
   };
-  dlg.onclose=()=>{if(!dlg.open){current=null;dlg.replaceChildren();}};
+  dlg.onclose=()=>{if(!dlg.open){current=null;freeCard();dlg.replaceChildren();}};
   window.addEventListener('hashchange',update);
   window.addEventListener('a101-local-cleared',update);
   window.addEventListener('pagehide',()=>dlg.close());

@@ -24,13 +24,20 @@ async function run(){
  let token;
  try{
   const owner=await browser.newPage({viewport:{width:1366,height:900},reducedMotion:'reduce'});
+  await owner.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text;}}}));
   const guest=await browser.newPage({viewport:{width:360,height:808},reducedMotion:'reduce'});
+  const cards=service.replace(/\/course-sync$/, '/collection-card/');
+  let outage=false;
   for(const p of [owner,guest]){
     p.setDefaultTimeout(22000);
     p.on('pageerror',err=>errors.push(err.message));
     await p.route('**/*',r=>{
       const req=r.request();
       if(req.method()==='GET'&&req.url().startsWith(base))return r.continue();
+      if(p===owner&&req.method()==='GET'&&req.url().startsWith(cards)){
+        if(req.headers()['x-course-session']||req.headers().referer||req.headers().cookie)errors.push('unexpected preview data');
+        return outage?r.abort():r.continue();
+      }
       if(req.method()==='POST'&&req.url()===service){
         const body=req.postDataJSON();
         if(p===guest && (body.op!=='view-profile'||Object.keys(body).sort().join()!=='key,op'||
@@ -78,9 +85,21 @@ async function run(){
   assert.deepEqual(Object.keys(first),['badges']);
   assert.ok(first.badges.includes('module-da')&&!first.badges.includes('consent')&&!first.badges.includes('survey'));
   const published=async k=>{
-    const ref='https://cosmiksoul.github.io/analytics-101/profile.html#'+k;
+    await owner.locator('.profile-card img').waitFor();
+    const ref=await owner.locator('[data-share-profile]').getAttribute('data-share-profile');
+    assert.ok(ref.startsWith('https://analytics-101-awards.butteryhoneysuckle7.chatgpt.site/c/'+k+'?v='));
+    assert.match(new URL(ref).search,/^\?v=[0-9a-f]{12}$/);
+    await btn('copy').click();
+    assert.ok(await owner.evaluate(url=>window.copied===url,ref));
+    assert.ok(await owner.locator('.profile-download').evaluate(async a=>{
+      const file=await (await fetch(a.href)).blob();
+      const img=await createImageBitmap(file);
+      return file.type==='image/png'&&img.width===1200&&img.height===630;
+    }));
     await owner.locator('[data-share-profile]').click();
     assert.ok(await owner.locator('#shareDialog input').inputValue()===ref);
+    const telegram=await owner.locator('#shareDialog a[href^="https://t.me/"]').getAttribute('href');
+    assert.ok(new URL(telegram).searchParams.get('url')===ref);
     await owner.keyboard.press('Escape');
     await guest.goto(base+'profile.html#'+k);
     await guest.locator('#publicCollection[data-state=ready]').waitFor();
@@ -109,6 +128,10 @@ async function run(){
   assert.equal(await preview.getAttribute('href'),'profile.html#'+key);
   const who={nickname:'Сова 101',avatar:'owl'};
   assert.deepEqual(await read(key),{...first,...who});
+  await owner.locator('.profile-card img').waitFor();
+  assert.ok((await owner.locator('.profile-card img').getAttribute('alt')).includes(who.nickname));
+  assert.ok(await owner.locator('.profile-download').isVisible());
+  assert.ok((await owner.locator('.profile-card img').getAttribute('alt')).includes(first.badges.length+' из 103'));
   await shot(owner,'profile-identity-settings');
   await guest.reload();
   const publicName=guest.locator('.profile-nickname');
@@ -149,6 +172,11 @@ async function run(){
   await btn('publish').click();await preview.waitFor();
   const second=(await preview.getAttribute('href')).split('#')[1];
   assert.ok(second!==key);await post('view-profile',{key},'',404);
+  await owner.locator('.profile-card img').waitFor();
+  await shot(owner,'profile-card-small');
+  await owner.evaluate(()=>Object.defineProperty(navigator,'share',{value:async data=>{window.shared=data;}}));
+  await owner.locator('[data-share-profile]').click();
+  assert.ok(await owner.evaluate(()=>window.shared.url===document.querySelector('[data-share-profile]').dataset.shareProfile));
   await update({nickname:'Старый'},409);
   assert.equal((await read(second)).nickname,'Енот-7');
   await owner.setViewportSize({width:1110,height:890});
@@ -158,6 +186,12 @@ async function run(){
   const visible=(await read(second)).badges;
   assert.ok(['survey','consent','replay'].every(id=>visible.includes(id)));
   assert.equal(await links.count(),visible.length);
+  await owner.keyboard.press('Escape');
+  outage=true;
+  await entry.click();
+  await owner.locator('[data-share-profile]:enabled').waitFor();
+  assert.ok((await owner.locator('[data-share-profile]').getAttribute('data-share-profile')).endsWith('profile.html#'+second));
+  assert.match(await owner.locator('.profile-card').innerText(),/прямую ссылку/);
   assert.deepEqual(errors,[]);
   await post('delete',{password},token);
   token=null;

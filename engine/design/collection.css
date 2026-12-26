@@ -12,8 +12,7 @@
   color:var(--ink);width:38px;height:38px;font:22px/1 var(--ui);border-radius:50%;cursor:pointer}
 #profileTitle {font:650 25px/1.18 var(--ui);letter-spacing:-.03em;margin:0 36px 14px 0;outline:none}
 .profile-panel p {font:inherit;margin:12px 0;color:var(--body)}
-.profile-panel p.profile-state {color:var(--sub);font-weight:550;font-size:15px}
-.profile-panel p.profile-state.open,.profile-copy-result {color:var(--teal)}
+.profile-copy-result {color:var(--teal)}
 .profile-panel p.profile-stop {font-size:14px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
 .profile-opt {cursor:pointer;padding:14px;display:flex;align-items:flex-start;gap:12px;background:var(--ice);border-radius:13px;font-weight:550}
 .profile-opt small {display:block;margin-top:5px;font:430 14px/1.45 var(--ui);color:var(--body)}
@@ -45,11 +44,16 @@
 .profile-picks input:checked+span::after {content:"✓";position:absolute;right:-1px;bottom:0;background:var(--btn);
   color:var(--btn-txt);border-radius:50%;text-align:center;font:bold 12px/16px var(--ui);width:16px;border:2px solid var(--surface)}
 .profile-picks input:focus-visible+span {outline:2px solid var(--ink);outline-offset:1px}
-.profile-signature {display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:15px;
-  background:var(--ice);padding:12px;flex-wrap:wrap}
-.profile-signature svg {width:54px;height:54px}
-.profile-signature bdi {flex:1;min-width:80px;font-weight:625;font-size:18px;line-height:1.28}
-.profile-signature button {margin-left:auto}
+.profile-card-top,.profile-card-links {display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.profile-card-top {color:var(--body);font-weight:550;margin-bottom:10px}
+.profile-card {aspect-ratio:1200/630;display:grid;place-items:center;overflow:hidden;
+  background:var(--ice);border-radius:14px;border:1px solid var(--border)}
+.profile-card img {width:100%;height:auto;display:block}
+.profile-card span {text-align:center;padding:12px;color:var(--body);font-size:14px}
+.profile-card-links {margin-top:8px;font-size:14px;font-weight:525}
+.profile-card-links a {padding:5px 0}
+.profile-download[hidden] {display:none}
+.profile-actions .btn:disabled {opacity:.55;cursor:progress}
 @media(max-width:480px){
   #profileDialog {max-width:calc(100% - 20px)}
   #profileDialog .profile-panel {padding:16px}
@@ -62,9 +66,7 @@
   #profileIdentity .profile-actions {gap:6px;margin-top:12px}
   #profileIdentity .profile-actions .btn {padding:10px}
   .profile-picks {grid-template-columns:repeat(4,minmax(0,58px));justify-content:space-between;gap:6px}
-  .profile-signature {gap:8px;padding:9px}
-  .profile-signature svg {width:42px;height:42px}
-  .profile-signature bdi {font-size:16px}
+  .profile-card-links {font-size:13px}
 }
 @media(max-width:680px){
   #profileEntry {width:40px;height:40px;padding:6px;margin-left:auto}
