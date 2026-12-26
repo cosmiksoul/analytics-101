@@ -1,8 +1,10 @@
 """Проверки команды локального просмотра без перезаписи рабочей сборки."""
 from contextlib import redirect_stdout
 from io import StringIO
+import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from threading import Thread
 import unittest
@@ -13,6 +15,14 @@ if __package__:
     from . import preview
 else:
     import preview
+
+
+class CommandLineTest(unittest.TestCase):
+    def test_redirected_output(self):
+        help_text = subprocess.check_output(
+            [sys.executable, preview.__file__, '--help'],
+            env=dict(os.environ, PYTHONIOENCODING='cp1250'))
+        self.assertIn('Собрать и проверить', help_text.decode('utf8'))
 
 
 class PreviewTest(unittest.TestCase):

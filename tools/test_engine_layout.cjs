@@ -9,7 +9,7 @@ const input = process.argv.slice(2);
 const course = require('../engine/course.json');
 const lessons = course.blocks.flatMap(b => b.topics.flatMap(t => t.pages))
   .filter(p=>p.file && (!input.length || input.includes(p.id)));
-const widths = [320,360,390,768,940,1366];
+const widths = [320,360,390,580,768,865,940,1366];
 const errors = [], report = [];
 let done = 0;
 const site = pathToFileURL(root + path.sep).href;
@@ -76,10 +76,11 @@ async function measure() {
       if (shown(hud)) await frame();
       check();
     }
-    if (shown(hud) && (innerWidth===320 || innerWidth===1366)) {
+    // В этих двух промежутках часть ширины отнимает кнопка выхода из полноэкранного режима.
+    if (shown(hud) && [320,580,865,1366].includes(innerWidth)) {
       $('#sc-fs').click();
-      for (const button of callouts ? buttons : [buttons.at(-1)]) {
-        button?.click();
+      for (const button of buttons) {
+        button.click();
         await frame();
         await frame();
         check();

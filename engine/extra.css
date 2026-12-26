@@ -68,6 +68,13 @@ pre, code, .mono, .ow-code, .nb-code, .out pre, pre.code { font-variant-ligature
 .sc-close:hover { border-color: var(--s-acc); color: var(--s-acc); }
 .scene.fs .sc-close { display: inline-flex; }
 .scene.fs .sc-top { right: 166px; }
+/* На границе двухколоночной раскладки часть строки занята кнопкой выхода. */
+@container (560px < width <= 700px) or (860px < width <= 1040px) {
+  .scene.fs .sc-top { right: 124px; }
+  .scene.fs .sc-close small { display: none; }
+  .scene.fs .hb { min-width: min-content; padding-inline: 7px; overflow-wrap: normal; }
+  .scene.fs .hb b { font-size: 18px; white-space: nowrap; }
+}
 @container (max-width: 560px) {
   /* Выделяем отдельную строку для выхода. Выноски над рисунком сохраняют своё место. */
   .scene.fs .sc-stage:has(.hb) { --sc-close-row: 44px; }

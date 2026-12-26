@@ -70,7 +70,7 @@ def prepare(force=False):
         raise SystemExit('Для сборки нужен Node.js. Убедитесь, что команда node доступна в PATH.')
     # Старая метка недействительна с начала перезаписи сайта, в том числе при --force.
     STAMP.unlink(missing_ok=True)
-    env = dict(os.environ, GITHUB_SHA=version, PYTHONUTF8='1')
+    env = dict(os.environ, GITHUB_SHA=version, PYTHONUTF8='1', PYTHONIOENCODING='utf8')
     for args in (['build.py', '--all'], ['tools/build_site.py'], ['tools/check_site.py']):
         print('Запускаю', ' '.join(args), flush=True)
         subprocess.run([sys.executable, *args], cwd=ROOT, env=env, check=True)
@@ -139,4 +139,7 @@ def main():
 
 
 if __name__ == '__main__':
+    # Перенаправленный вывод в Windows может получить кодировку без кириллицы.
+    sys.stdout.reconfigure(encoding='utf8')
+    sys.stderr.reconfigure(encoding='utf8', errors='backslashreplace')
     main()
