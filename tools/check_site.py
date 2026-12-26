@@ -129,7 +129,7 @@ def main():
         raise SystemExit('Повтор обложки награды')
     cards.update({page: f'design/badge-cards/{f.name}' for page, f in badges.items()})
     print(f'Индивидуальных обложек наград: {len(badges)}')
-        links, mats = 0, set()
+    links, mats = 0, set()
     for page, own in sorted(ids.items()):
         text = page.read_text(encoding='utf-8')
         check_share(page, text, cards.get(page.name, cover), bad)

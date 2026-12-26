@@ -24,7 +24,7 @@ async function profile(browser, width) {
     if (url.endsWith('/functions/v1/course-sync')) {
       const op = req.postDataJSON().op;
       calls.push(op);
-      return route.fulfill({json:op==='read'?{version:1,data:{'done/da-1-1':1}}:{ok:true}});
+      return route.fulfill({json:op==='read'?{version:1,data:{'done/da-1-1':1,'badge/first':1}}:{ok:true}});
     }
     return route.abort();
   });
@@ -130,7 +130,7 @@ async function duringSync(browser) {
   await p.evaluate(key=>{
     localStorage.setItem('a101-done','["da-1-1"]');
     localStorage.setItem(key,JSON.stringify({id:'student',login:'student',token:'fake',
-      base:{'done/da-1-1':1},version:1,paused:false,at:1}));
+      base:{'done/da-1-1':1},awards:{'badge/first':1},version:1,paused:false,at:1}));
   }, KEY);
   let release;
   const gate = new Promise(resolve=>{release=resolve;});
