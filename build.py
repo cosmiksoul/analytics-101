@@ -8,6 +8,7 @@ python3 build.py --all                     все страницы из pages/
 ссылки на материалы — dist/materials/index.json (tools/build_materials.py --index), если он есть.
 Страницы, главная и оглавление лежат в одной папке сайта, материалы — в её подпапке materials/.
 """
+import hashlib
 import html
 import json
 import os
@@ -32,7 +33,15 @@ CREDIT = '© 2026 Kanstantsin Hupalau'
 LEGAL_LINKS = ('<a class="rights-link" rel="license" href="license.html">Лицензия</a>'
                '<a class="rights-link" rel="privacy-policy" href="privacy.html">Конфиденциальность</a>')
 LICENSE_FOOTER = f'<footer class="rights"><span>{CREDIT}</span>{LEGAL_LINKS}</footer>'
-SHARE_IMAGE = ROOT / 'engine' / 'share-preview.png'
+# Числа на обложке должны совпадать с опубликованной программой.
+# Пока нет PNG с новыми итогами, показываем вариант без чисел.
+SHARE_MODULES = sum(1 for b in COURSE['blocks'] if b['ready'])
+SHARE_LESSONS = sum(1 for b in COURSE['blocks'] if b['ready']
+                    for t in b['topics'] for p in t['pages'] if p.get('file'))
+SHARE_IMAGE = ROOT / 'engine' / f'share-preview-{SHARE_LESSONS}-{SHARE_MODULES}.png'
+if not SHARE_IMAGE.exists():
+    SHARE_IMAGE = ROOT / 'engine' / 'share-preview.png'
+SHARE_FILENAME = 'share-preview-' + hashlib.sha256(SHARE_IMAGE.read_bytes()).hexdigest()[:12] + '.png'
 FAVICON = ROOT / 'engine' / 'favicon.ico'
 FAVICON_TAG = f'<link rel="icon" href="{SITE_URL}{FAVICON.name}" sizes="16x16 32x32 48x48">\n'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -75,14 +84,14 @@ def anchor_terms(markup):
 def share_meta(path, title, description, *, kind='website'):
     """Метаданные ссылки для соцсетей. Пустой путь означает главную."""
     url = SITE_URL + path
-    image = SITE_URL + SHARE_IMAGE.name
-    alt = 'Бесплатный курс «Аналитика 101» и скриншот анимации об условной вероятности'
+    image = SITE_URL + SHARE_FILENAME
+    alt = 'Бесплатный курс «Аналитика 101». Синий график поднимается над страницами раскрытой книги.'
     short_description = description
     if len(description) > 200:
         short_description = description[:199].rsplit(maxsplit=1)[0] + '…'
     og = {'title': title, 'description': description, 'type': kind, 'url': url,
           'site_name': COURSE['title'], 'locale': 'ru_RU', 'image': image,
-          'image:type': 'image/png', 'image:width': '1200', 'image:height': '630', 'image:alt': alt}
+          'image:secure_url': image, 'image:type': 'image/png', 'image:width': '1200', 'image:height': '630', 'image:alt': alt}
     twitter = {'card': 'summary_large_image', 'title': title, 'description': short_description,
                'image': image, 'image:alt': alt}
     tags = [f'<link rel="canonical" href="{esc(url)}">']

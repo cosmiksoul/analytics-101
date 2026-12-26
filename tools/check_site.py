@@ -6,16 +6,49 @@ python3 tools/check_site.py [папка сайта]       по умолчани�
 якоря оглавления course.html#da и #da-03 (их обрабатывает site.js: секции m-da, темы t-da-03)
 и динамические ссылки на задания practice.html#da-2-4, пути материалов из window.A101. Код выхода 1, если что-то не нашлось.
 """
+import hashlib
 import json
 import re
 import sys
 from pathlib import Path
+from struct import unpack
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / 'site'
 ATTR = re.compile(r'\b(?:href|src)="([^"]+)"')
 IDS = re.compile(r'\bid="([^"]+)"')
+
+
+def check_cover():
+    """Адрес меняется вместе с PNG. Прежняя ссылка должна отдавать ту же обложку."""
+    data = (SITE / 'share-preview.png').read_bytes()
+    if data[:8] != b'\x89PNG\r\n\x1a\n' or unpack('>II', data[16:24]) != (1200, 630):
+        raise SystemExit('Ожидается обложка PNG размером 1200 × 630')
+    name = 'share-preview-' + hashlib.sha256(data).hexdigest()[:12] + '.png'
+    if (SITE / name).read_bytes() != data:
+        raise SystemExit(f'Файл {name} не совпадает с обложкой')
+    return name
+
+
+def check_share(page, text, cover, bad):
+    if page.name in ('404.html', 'personal.html'):
+        return
+    head = text.partition('</head>')[0]
+    meta = dict(re.findall(r'<meta (?:name|property)="([^"]+)" content="([^"]*)"', head))
+    url = meta.get('og:url', '')
+    suffix = '' if page.name == 'index.html' else page.name
+    if not url.startswith('https://') or not url.endswith('/' + suffix) or f'rel="canonical" href="{url}"' not in head:
+        bad.append(f'{page.name}: неверный адрес в og:url или canonical')
+    image = url.rsplit('/', 1)[0] + '/' + cover
+    for key in ('og:image', 'og:image:secure_url', 'twitter:image'):
+        if meta.get(key) != image:
+            bad.append(f'{page.name}: неверная ссылка {key}')
+    for key in ('title', 'description', 'image:alt'):
+        if not meta.get('og:' + key) or not meta.get('twitter:' + key):
+            bad.append(f'{page.name}: нет {key} для соцсетей')
+    if meta.get('twitter:card') != 'summary_large_image' or (meta.get('og:image:width'), meta.get('og:image:height')) != ('1200', '630'):
+        bad.append(f'{page.name}: неверный формат карточки')
 
 
 def main():
@@ -28,9 +61,11 @@ def main():
         data = re.search(r'window\.A101 = (\{.*?\});</script>', catalog.read_text('utf-8'))
         if data:
             ids[catalog].update(json.loads(data[1]).get('tasks', {}))
+    cover = check_cover()
     bad, links, mats = [], 0, set()
     for page, own in sorted(ids.items()):
         text = page.read_text(encoding='utf-8')
+        check_share(page, text, cover, bad)
         markup = re.sub(r'<script\b.*?</script>', '', text, flags=re.S)   # шаблоны ссылок в JS не проверяем
         for url in ATTR.findall(markup):
             if re.match(r'(?:https?:|mailto:|data:)', url) or url.startswith('//'):

@@ -22,7 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVICON_TAG,  # noqa: E402
-                   FONTS, SHARE_IMAGE, esc, share_meta, module_links)
+                   FONTS, SHARE_IMAGE, SHARE_FILENAME, SHARE_MODULES, SHARE_LESSONS,
+                   esc, share_meta, module_links)
 
 from tools import design  # noqa: E402
 from tools.course_labs import build_labs, lab_catalog, lab_nav, cases  # noqa: E402
@@ -378,8 +379,10 @@ def index_html(vocabulary, tasks, examples):
     pages = [p for b in COURSE['blocks'] for p in ready_pages(b)]
     total = sum(p.get('minutes') or 0 for p in pages)
     sp = next(p for p in pages if p['id'] == SAMPLE_PAGE)
-    intro = ('Бесплатный интерактивный учебник по аналитике. Пишите запросы, стройте отчёты '
-             'и проверяйте гипотезы на данных учебного магазина.')
+    modules = count(SHARE_MODULES, ('модуль', 'модуля', 'модулей'))
+    lessons = count(SHARE_LESSONS, LESSONS)
+    intro = (f'{modules} и {lessons} с практикой. Пишите запросы на SQL, стройте дашборды, '
+             'собирайте данные, обучайте модели и создавайте ИИ-агентов.')
     template = Template((ROOT / 'engine' / 'home.html').read_text(encoding='utf-8'))
     demo = Template((ROOT / 'engine' / 'join.html').read_text(encoding='utf-8'))
     main = template.substitute(
@@ -387,7 +390,7 @@ def index_html(vocabulary, tasks, examples):
         join_demo=demo.substitute(sample=sp['file'] + '.html', sample_num=sp['num'], portraits=portraits()),
         program=program(vocabulary), study=shortcuts(), credit=CREDIT, legal_links=LEGAL_LINKS,
         transfer=(ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8'))
-    return page(f'{COURSE["title"]} — бесплатный курс о работе с данными', intro, main, cls='home', share_path='',
+    return page(f'{COURSE["title"]} — бесплатный интерактивный курс о работе с данными', intro, main, cls='home', share_path='',
                 search_data=dict(tasks=task_prompts(tasks), cases=examples))
 
 
@@ -543,8 +546,10 @@ def main():
         for name, text in labs.items():
             (folder / name).write_text(decorate(name, text) if folder == SITE else text, encoding='utf-8')
     print('Практикум и карта знаний: ' + ', '.join(labs))
-    for image in (FAVICON, SHARE_IMAGE):
-        shutil.copyfile(image, SITE / image.name)
+    shutil.copyfile(FAVICON, SITE / FAVICON.name)
+    shutil.copyfile(SHARE_IMAGE, SITE / SHARE_FILENAME)
+    # Прежний адрес для ссылок, сохранённых до обновления.
+    shutil.copyfile(SHARE_IMAGE, SITE / 'share-preview.png')
     lessons = [(b, t, p) for b in COURSE['blocks'] for t in b['topics'] for p in topic_pages(t)]
     for block, topic, lesson in lessons:
         name = lesson['file'] + '.html'

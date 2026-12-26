@@ -92,6 +92,12 @@ python3 -m http.server -d site 8000   # просмотр: http://localhost:8000/
 
 Ссылки на материалы в страницах относительные (`materials/…`): они работают на сайте и в собранной папке `site/`, а у страниц, открытых прямо из `dist/standalone/`, не находятся.
 
+### Превью ссылок в соцсетях
+
+Главная берёт число уроков и модулей из `engine/course.json`. Для ссылки на урок сохраняются его заголовок и описание. Когда меняется объём курса, сборка выбирает обложку без цифр, пока не появится PNG с нужными числами.
+
+После обновления программы или рисунка запустите `node tools/render_share.cjs` с установленным Playwright и Chromium. Скрипт отрисует `tools/share-preview.html` в двух вариантах. Добавьте в коммит `engine/share-preview.png` и `engine/share-preview-<уроки>-<модули>.png`, затем пересоберите страницы и сайт. Адрес картинки в метатегах зависит от содержимого PNG.
+
 ## Лицензии
 
 © 2026 [Kanstantsin Hupalau](https://www.linkedin.com/in/konstantin-gupalov/) · [cosmiksoul@gmail.com](mailto:cosmiksoul@gmail.com)
