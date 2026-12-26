@@ -7,10 +7,12 @@
 .jn-dialog blockquote { max-height: 140px; overflow-y: auto; margin: 0; padding: 5px 12px; font: 14px/1.55 var(--read); border-left: 2px solid var(--accent); overflow-wrap: anywhere; }
 .jn-dialog blockquote:empty, .jn-error:empty { display: none; }
 .jn-error { color: var(--bad); }
-.jn-dialog footer, .jn-links, .jn-practice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.jn-dialog footer, .jn-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .jn-links a { font: 550 14px/1.4 var(--ui); }
-.jn-practice { font: 500 15px/1.5 var(--ui); cursor: pointer; margin: 10px 0 20px; }
-.jn-practice input { margin: 0; accent-color: var(--accent); width: 18px; height: 18px; }
+.lesson-task { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; padding-block: 4px; font: 500 15px/1.45 var(--ui); }
+.lesson-task a, .jn-practice { display: inline-flex; align-items: center; min-height: 44px; }
+.jn-practice { gap: 9px; cursor: pointer; color: var(--ink-2); font-size: 14px; }
+.jn-practice input { flex: none; margin: 0; accent-color: var(--accent); width: 18px; height: 18px; }
 .seltools { max-width: min(330px, calc(100vw - 16px)); flex-wrap: wrap; }
 .seltools button { margin: 0; }
-@media print { .jn-practice, .jn-links, .jn-dialog { display:none !important; } }
+@media print { .lesson-task, .jn-links, .jn-dialog { display:none !important; } }

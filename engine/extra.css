@@ -121,13 +121,18 @@ html.sc-lock .top { padding-right: var(--sbw, 0px); }
 .page-end .pe span { font: 600 15px/1.35 var(--ui); }
 .page-end .pe:hover span { color: var(--accent); }
 .page-end .next { text-align: right; }
+.end-actions { display: grid; align-items: center; gap: 6px; }
+.end-actions .done-btn { justify-content: center; }
+.end-practice { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line-2); border-radius: 11px; color: var(--accent); font: 560 15px/1.3 var(--ui); text-decoration: none; }
+.end-practice:hover { background: var(--accent-soft); border-color: var(--accent); }
 @media (max-width: 640px) {
   .prog-btn .lg { display: none; }
   .prog-btn { padding: 6px 8px; gap: 4px; }
   .top-in { gap: 6px; }
   .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .page-end { grid-template-columns: 1fr 1fr; }
-  .page-end .done-btn { grid-column: 1 / -1; order: -1; justify-content: center; }
+  .page-end .end-actions { grid-column: 1 / -1; order: -1; }
+  .end-practice { font-size: 14px; }
 }
 
 /* ===== Выделение: «Спросить ИИ» и «Предложить исправление»; окно с формой правки ===== */
@@ -193,7 +198,7 @@ a.mi { color: var(--ink); text-decoration: none; }
   html, body { background: #fff !important; color: #111 !important; }
   body { font-size: 11pt; }
   .top, .side, .scrim, .toast, .tip, .selask, .prog, .menu, .menu-btn, .aimenu,
-  .scene, .scene-hint, .sc-ph, [data-w], .sec-end, .ask, .sec-tools, .page-end, .mat-all, .matlist .acts, .prompts, .nlm-steps,
+  .scene, .scene-hint, .sc-ph, [data-w], .sec-end, .ask, .sec-tools, .page-end, .read-example, .mat-all, .matlist .acts, .prompts, .nlm-steps,
   .block .btn, .check .ask, .fbw, .code-hd .btn, .seltools, dialog.fix { display: none !important; }
   .shell { display: block; }
   .main { padding: 0; }

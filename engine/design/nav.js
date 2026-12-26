@@ -57,7 +57,7 @@ customElements.define('course-nav',class extends HTMLElement{
    const links=items=>items.map(([a,b,c])=>navLink(a,i(c)+b,page+'.html'===a)).join('');
    const learner=[['personal.html#overview','Обзор обучения','user'],['personal.html#marks','Закладки','saved'],['personal.html#notes','Мои заметки','book'],['review.html','Повторение','refresh'],['index.html#progress','Перенос прогресса','move']];
    const practiceList=[['practice.html','Каталог заданий','list'],['sql.html','SQL в Warpbook','sql'],['cases.html','Сквозные кейсы','cases']];
-   const prog=(home?'':'index.html')+'#program',about=(home?'':'index.html')+'#about';
+   const prog=(home?'':'index.html')+'#program',about=(home?'':'index.html')+'#faq';
    shadow.innerHTML=`<style>
    :host{display:block;color:var(--ink);font:500 15px/1.35 "Onest Variable",system-ui,sans-serif;letter-spacing:-.015em;position:relative;z-index:48}
    *{box-sizing:border-box}[hidden]{display:none!important}

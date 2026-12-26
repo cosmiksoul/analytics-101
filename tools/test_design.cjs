@@ -45,8 +45,18 @@ async function check(browser, width) {
   await show('course-nav #' + menu + ' a[href="practice.html"]');
   await page.keyboard.press('Escape');
   assert.equal(await find(trigger).getAttribute('aria-expanded'), 'false');
+  // Обзор возможностей остаётся на #about, а «О курсе» ведёт к вопросам.
+  if (width < 915) await click(trigger);
+  await click('course-nav a[href="#faq"]:visible');
+  assert.equal(new URL(page.url()).hash, '#faq');
+  assert.equal(await find('#faq h2').innerText(), 'О курсе');
   await click('course-nav #theme');
   assert.equal(await find('html').getAttribute('data-theme'), 'dark');
+  const sample = '.cover a[href="#sample"]';
+  assert.equal(await find(sample).innerText(), 'Попробовать на примере');
+  assert(await find(sample).evaluate(a => a.getBoundingClientRect().bottom + scrollY <= innerHeight));
+  await click(sample);
+  assert.equal(new URL(page.url()).hash, '#sample');
   // Соединение можно менять как по названию, так и с самой диаграммы.
   const checkJoin = async (mode, left, right) => {
     const n = 3 + Number(left) + Number(right);
@@ -106,6 +116,7 @@ async function check(browser, width) {
   await page.emulateMedia({ media: 'screen' });
   await click('course-nav .brand');
   await show('#resume');
+  assert(await find(sample).isHidden());
   assert.match(await find('#resume').getAttribute('href'), /da-3-2-join\.html/);
   await click('#favorites');
   await show('[data-lesson="da-3-2"]');
@@ -134,6 +145,8 @@ async function check(browser, width) {
     await show('course-nav .to-personal');
     assert.equal(await find('html').getAttribute('data-theme'), 'dark', file);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), file);
+    assert.equal(await find('course-nav a[href="index.html#faq"]').count(), 2, file);
+    if (file === 'license.html') assert.equal(await find('.endNav a[href="index.html#faq"]').count(), 1);
     if (file.startsWith('cases.html?')) assert(await find('.introBand').isHidden());
     if (file === 'sql.html') await show('a[href^="/warpbook/"]:visible >> nth=0');
   }

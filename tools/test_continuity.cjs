@@ -35,7 +35,52 @@ async function destinations(page, expected, back) {
   }
 }
 
+async function lessonActions(browser, width) {
+  const page = await fresh(browser, width);
+  const old = file('da-11-5') + '#code';
+  const join = file('da-3-2');
+  await go(page,old);
+  await page.waitForFunction(() => JSON.parse(localStorage['a101-last']||'{}').section==='code');
+  await go(page,'curators.html');
+  const example = await href(page,'#tip article:visible a');
+  assert.equal(example,join+'?from=curators');
+  await go(page,example+'#code');
+  await el(page,'#code').waitFor();
+  await go(page,'index.html');
+  assert.equal(await href(page,'#resume'),old);
+  await go(page,example);
+  await el(page,'a.read-example').click();
+  await page.waitForURL(new URL(join,base).href);
+  await go(page,'index.html');
+  assert.equal(await href(page,'#resume'),join);
+
+  const id = 'da-11-5', lesson = file(id) + '?path=product';
+  await go(page,lesson+'#materials');
+  const material = '#mat a[href^="practice.html"]';
+  const footer = '.page-end a[href^="practice.html"]';
+  assert(await el(page,material).evaluate(link =>
+    !!(link.compareDocumentPosition(document.getElementById('jn-task')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+  await el(page,footer).scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('.page-end a[href^="practice.html"]').href.includes('at=da-11-5.sources'));
+  const link = await href(page,footer);
+  assert.equal(link,'practice.html?path=product&at=da-11-5.sources#da-11-5');
+  assert.equal(await href(page,material),link);
+  await el(page,footer).click();
+  const task = '[data-task="da-11-5"][open]';
+  await el(page,task+' [data-practice]').check();
+  await el(page,task+' .task-bottom a').click();
+  await page.waitForURL(new URL(lesson+'#sources',base).href);
+  assert(await el(page,'#jn-task').isChecked());
+  await el(page,'#jn-task').uncheck();
+  await el(page,material).click();
+  await el(page,task).waitFor();
+  assert(!await el(page,task+' [data-practice]').isChecked());
+  await page.close();
+  console.log(width,'px · пример куратора, продолжение, задание в конце урока и отметка OK');
+}
+
 async function journey(browser, width) {
+  await lessonActions(browser, width);
   const page = await fresh(browser,width);
   const a = file('da-11-5') + '?path=product', b = file('bi-3-1') + '?path=product';
   await go(page,a+'#code');

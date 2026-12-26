@@ -149,6 +149,7 @@
   const ai = { refresh() { const n = $('aiSecName'); if (n && curSec) n.textContent = curSec.dataset.sec === 'watch' && scene ? `Анимация, шаг ${scene.current().n} из ${scene.current().total}` : `Раздел «${curSec.dataset.title}»`; } };
   const setCur = s => { curSec = s; document.querySelectorAll('#onpage a').forEach(a => a.classList.toggle('on', a.dataset.s === s.dataset.sec)); ai.refresh(); };
   const params = new URLSearchParams(location.search);
+  const curatorPreview = params.get('from') === 'curators';
   const studyKey = params.get('path');
   const studyPath = studyKey && Object.hasOwn(window.A101.studyPaths || {}, studyKey) ? window.A101.studyPaths[studyKey] : null;
   // Адрес маршрута уже проверен по списку маршрутов именно этого урока.
@@ -162,7 +163,7 @@
   for (const link of document.querySelectorAll('a[data-assignment]')) link.href = practiceLink('work');
   function trackReading() {
     const headings = secs.map(s => s.querySelector('h2'));
-    const tasks = document.querySelectorAll('#mat a[href^="practice.html"], #prog a[href^="practice.html"]');
+    const tasks = document.querySelectorAll('#mat a[href^="practice.html"], #prog a[href^="practice.html"], .end-practice');
     let lastSection, pending = false;
     function remember() {
       pending = false;
@@ -176,7 +177,7 @@
       if (target > i && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) i = target;
       if (secs[i] !== curSec) setCur(secs[i]);
       // Справочные переходы сохраняют исходное место чтения.
-      if (params.get('from') === 'context' || hash === 'context') return;
+      if (curatorPreview || params.get('from') === 'context' || hash === 'context') return;
       if (params.get('from') === 'review' || (/^(term-|src-)/.test(hash) && store.get(LAST_KEY, null))) return;
       const section = scrollY > 24 ? headings[i].id : '';
       if (lastSection === section) return;
@@ -345,7 +346,7 @@
       const all = MAT && MAT.zip ? `<div class="acts mat-all"><a class="btn small accent" href="${MAT.zip}" download>Скачать всё архивом · ${size(MAT.zipBytes)}</a>${shared ? '<span class="hint">Общие данные темы — отдельным архивом в списке: распакуйте его рядом с папкой страницы.</span>' : ''}</div>` : '';
       box.innerHTML = `${all}<ul class="files">${(P.materials || []).map(([f, d]) => `<li><span><code>${esc(f)}</code><small>${esc(d)}</small></span>${link(f)}</li>`).join('')}</ul>
 <div class="acts"><button type="button" class="btn small" id="mdCopy">Скопировать страницу в Markdown</button><span class="hint">Текст, код, вопросы и глоссарий одним куском — для заметок или своего чата с ИИ.</span></div>`;
-      box.insertAdjacentHTML('afterbegin', '<p class="hint"><a href="' + practiceLink() + '">Открыть задание в каталоге практики</a></p>');
+      box.insertAdjacentHTML('afterbegin', '<div class="lesson-task"><a href="' + practiceLink() + '">Открыть задание к уроку</a></div>');
       $('mdCopy').addEventListener('click', () => copy(pageMd(true), 'Страница в Markdown скопирована'));
     }
     const pr = $('prompts');
@@ -484,6 +485,18 @@ ${CR.topics.map(t => `<details class="prog-t"${t.pages.some(p => p.id === PG.id)
 <section class="prog-tools"><div class="acts"><button type="button" class="btn ghost small" id="printBtn">Версия для печати</button><button type="button" class="btn ghost small" id="fixBtn">Сообщить об ошибке</button></div><span class="hint">Печать: текст, код и вопросы без сцены и интерактивов. Нашли опечатку в тексте? Выделите её и нажмите «Предложить исправление».</span></section>
 </div>`;
     const nav = document.createElement('nav'); nav.className = 'page-end'; nav.setAttribute('aria-label', 'Соседние страницы');
+    // Ссылка сохраняется при перестройке соседних уроков, в том числе её точка возврата.
+    const practice = document.createElement('a');
+    practice.className = 'end-practice';
+    practice.href = practiceLink();
+    practice.textContent = 'Задание к уроку';
+    if (curatorPreview) {
+      const read = document.createElement('a');
+      read.className = 'lesson-path read-example';
+      read.href = PG.file + '.html';
+      read.textContent = 'Продолжить обучение с этого урока';
+      $('article').prepend(read);
+    }
     const pos = PAGES.findIndex(p => p.id === PG.id);
     if (studyPath) {
       const trail = document.createElement('a');
@@ -496,8 +509,9 @@ ${CR.topics.map(t => `<details class="prog-t"${t.pages.some(p => p.id === PG.id)
       const prev = PAGES.slice(0, pos).reverse().find(onRoute);
       const next = PAGES.slice(pos + 1).find(onRoute);
       nav.innerHTML = `${prev ? `<a class="pe prev" href="${prev.file}.html"><small>← Предыдущая</small><span>${esc(prev.num)} ${esc(prev.title)}</span></a>` : '<span></span>'}
-<button type="button" class="btn done-btn" data-done="${PG.id}"></button>
+<div class="end-actions"><button type="button" class="btn done-btn" data-done="${PG.id}"></button></div>
 ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая →</small><span>${esc(next.num)} ${esc(next.title)}</span></a>` : `<a class="pe next" href="course.html#${CR.key}"><small>Дальше →</small><span>Оглавление курса</span></a>`}`;
+      nav.querySelector('.end-actions').prepend(practice);
       if (studyPath) {
         const { prev, next, stage } = studyPath;
         const start = store.get('a101-path-starts', {})?.[studyKey] || 0;

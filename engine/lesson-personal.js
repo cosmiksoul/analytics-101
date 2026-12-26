@@ -32,8 +32,8 @@
     const sec = sections.find(s => s.dataset.sec === document.querySelector('#onpage a.on')?.dataset.s);
     open(sec || sections[0], '');
   };
-  const area = $('mat');
-  if (area) area.insertAdjacentHTML('beforebegin', `<label class="jn-practice"><input type="checkbox" id="jn-task">Практическое задание выполнено</label>
+  const task = document.querySelector('#mat .lesson-task');
+  if (task) task.insertAdjacentHTML('beforeend', `<label class="jn-practice"><input type="checkbox" id="jn-task">Практическое задание выполнено</label>
     <span class="jn-error" id="jn-error" role="status"></span>`);
   function sync() {
     const n = journal.list('a101-notes').filter(x => journal.noteOK(x) && x.id === page.id).length;

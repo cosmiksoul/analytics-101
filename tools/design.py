@@ -9,7 +9,7 @@ NAMES = {'da': 'Анализ данных', 'bi': 'Визуализация да
 NAV = ('<course-nav><a href="index.html">Аналитика 101</a> · '
        '<a href="course.html">Оглавление</a> · <a href="personal.html">Моё обучение</a></course-nav>\n')
 FOOT = ('<nav class="endNav" aria-label="Навигация по курсу"><div><a href="index.html">Аналитика 101</a>'
-        '<a href="index.html#program">Программа</a><a href="index.html#about">О курсе</a>'
+        '<a href="index.html#program">Программа</a><a href="index.html#faq">О курсе</a>'
         '<a href="course.html">Оглавление</a></div></nav>')
 
 
