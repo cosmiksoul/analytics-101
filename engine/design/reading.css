@@ -141,3 +141,35 @@ body[data-screen] a.curator-link{
   .course .curator-scope{display:none}
 }
 @media print{body[data-screen] a.curator-link{display:none}}
+
+/* Одно приглашение под справочниками, вне списка глав и счётчиков прогресса. */
+.survey-invite{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+  background:color-mix(in srgb,#ffb553 13%,var(--surface));
+  border:1px solid color-mix(in srgb,#ffb553 42%,var(--surface));border-radius:13px;
+  color:var(--brand);text-decoration:none;font:550 15px/1.35 var(--ui);letter-spacing:-.012em;
+}
+.survey-invite:is(:hover,:focus-visible){border-color:var(--brand)}
+.survey-invite:is(:hover,:focus-visible) .survey-prompt>span{text-decoration:underline;text-underline-offset:3px}
+.survey-invite .survey-paper{flex:none;width:39px;height:38px}
+.survey-invite .i-right{flex:none;width:19px;height:19px}
+.survey-prompt{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 16px}
+.survey-prompt strong{color:var(--ink);font-size:17px;font-weight:625;letter-spacing:-.02em}
+.course .survey-invite{margin-bottom:20px}
+.course .survey-invite~.topic:first-of-type h2{margin-top:34px}
+body[data-screen=lesson] .side .module-links{border-bottom:0}
+.side .survey-invite{font-size:13px;padding:11px 9px;gap:8px}
+.side .survey-prompt{display:grid;gap:3px}
+.side .survey-prompt strong{font-size:14px}
+.side .survey-invite .survey-paper{width:32px;height:32px}
+.side .survey-invite .i-right{width:16px;height:16px}
+@media(min-width:981px) and (max-width:1260px){
+  .side .survey-invite .i-right{display:none}
+}
+@media(max-width:580px){
+  .course .survey-invite{padding:12px;gap:10px;font-size:14px}
+  .course .survey-prompt{display:grid}
+  .course .survey-prompt strong{font-size:16px}
+  .course .survey-invite .survey-paper{width:34px;height:34px}
+}
+@media print{.survey-invite{display:none}}

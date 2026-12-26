@@ -473,7 +473,9 @@ def course_html():
                 + f'  <div class="meta-row">{route_counts(b["topics"], pages, "pill")}'
                 f'{route_text(timing, core_time + " чтения", "pill")}'
                 f'<span class="pill prog" data-pages="{ids}" data-fmt="пройдено {{n}} из {{t}}">пройдено 0 из {len(pages)}</span></div>\n'
-                f'  {route_switch(pages, short=True)}<p class="route-alert" hidden></p><div class="toc-tools">{module_links(k)}{design.curator_invite(b)}<label><input type="checkbox" class="compact-toggle">Только названия</label></div>\n  <p class="note">{coverage}<a href="personal.html">Моё обучение</a> · <a href="index.html#progress">Перенести на другое устройство</a></p>\n'
+                f'  {route_switch(pages, short=True)}<p class="route-alert" hidden></p><div class="toc-tools">{module_links(k)}{design.curator_invite(b)}<label><input type="checkbox" class="compact-toggle">Только названия</label></div>\n'
+                f'  {design.SURVEY_INVITE}\n'
+                f'  <p class="note">{coverage}<a href="personal.html">Моё обучение</a> · <a href="index.html#progress">Перенести на другое устройство</a></p>\n'
                 + '\n'.join(cards) + '\n</section>')
         else:
             toc = '\n'.join(f'      <li><span><b class="n">{t["n"]}</b>{esc(t["name"])}</span></li>' for t in b['topics'])

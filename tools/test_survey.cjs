@@ -6,7 +6,7 @@ const root = 'https://cosmiksoul.github.io/analytics-101/';
 const endpoint = 'https://datxbpfntlimmscbtmzf.supabase.co/functions/v1/course-survey';
 const site = path.resolve(__dirname, '../site');
 
-async function check(browser, width, mode) {
+async function check(browser, width, mode, moduleKey) {
   const page = await browser.newPage({ viewport: {width, height: 820}, reducedMotion:'reduce', serviceWorkers:'block' });
   const posts = [], errors = [];
   const live = process.env.A101_TEST_URL;
@@ -36,7 +36,21 @@ async function check(browser, width, mode) {
   const choose = (name, value) => el('input[name=' + name + '][value=' + value + ']').check();
   const next = () => el('#pollNext').click();
   const fits = async () => assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow ' + width);
-  await page.goto(root + 'survey.html');
+  // В каждом модуле проверяем вход из оглавления и из меню первого урока.
+  await page.goto(root + 'course.html#' + moduleKey);
+  const mod = el('#m-' + moduleKey);
+  const lesson = await mod.locator('.lesson .lt').first().getAttribute('href');
+  const invite = '.survey-invite[href="survey.html"]';
+  assert.equal(await el(invite + ':visible').count(), 1);
+  await mod.locator('.toc-tools + ' + invite).click();
+  await el('#surveyForm').waitFor();
+  await page.goto(root + lesson);
+  if (width <= 980) await el('#menuBtn').click();
+  const sideInvite = el('.side .module-links + ' + invite);
+  await sideInvite.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  assert((await sideInvite.boundingBox()).height <= 72, 'Перенос текста опроса в меню ' + width);
+  await sideInvite.click();
   await el('#surveyForm').waitFor();
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await el('course-nav a[href="survey.html"][aria-current="page"]').count(), 2);
@@ -118,8 +132,9 @@ async function check(browser, width, mode) {
 }
 
 async function survey(browser) {
-  for (const [width,mode] of [[320,'free'],[390,'once'],[768,'unsure'],[1024,'unknown_price'],[1366,'month']]) {
-    await check(browser, width, mode);
+  for (const [width,mode,key] of [[320,'free','da'],[390,'once','bi'],[768,'unsure','de'],
+    [1024,'unknown_price','ml'],[1366,'month','ai']]) {
+    await check(browser, width, mode, key);
   }
 }
 module.exports = survey;
