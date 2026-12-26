@@ -4,19 +4,24 @@ function startCourseSync(config) {
   if(!['http:','https:'].includes(location.protocol))return;
   const KEY='a101-cloud-v1', GUEST='a101-guest-v1', stash=id=>'a101-device-'+id;
   const model=courseModel(config);
-  const {snapshot,project,materialize,merge,equal,commit}=model;
+  const {snapshot,materialize,merge,equal,commit}=model;
+  const project=(raw,session=current())=>model.project(raw,session?.positions===1);
   const read=k=>JSON.parse(localStorage.getItem(k)||'null');
   // Legacy tabs compare base with the old set of fields. Keep their comparison
   // stable while exposing the full snapshot to the new merge logic.
   function current(){
     const s=read(KEY);
     if(s?.awards)Object.assign(s.base,s.awards);
+    if(s?.point && s.positions===1)Object.assign(s.base,s.point);
     return s;
   }
   function sessionJSON(s){
-    const base={},awards={};
-    for(const [k,v] of Object.entries(s.base))(awardKey(k)?awards:base)[k]=v;
-    return JSON.stringify({...s,base,awards});
+    const base={},awards={},point={};
+    for(const [k,v] of Object.entries(s.base)){
+      const fields=awardKey(k)?awards:k.startsWith('position/')?point:base;
+      fields[k]=v;
+    }
+    return JSON.stringify({...s,base,awards,point});
   }
   let profile;
   try { profile=current()?.token; } catch { return; }
@@ -32,7 +37,7 @@ function startCourseSync(config) {
     if(token)headers['X-Course-Session']=token;
     let r,data;
     try {
-      r=await fetch(config.url,{method:'POST',headers,body:JSON.stringify({op,...body,awards:1}),
+      r=await fetch(config.url,{method:'POST',headers,body:JSON.stringify({op,...body,awards:1,positions:1}),
         credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
       data=await r.json();
     } catch { throw Error('network'); }
@@ -48,13 +53,14 @@ function startCourseSync(config) {
   }
   const sessionState=(r,source)=>({
     id:r.id,login:r.login,linked:r.linked,mail:r.mail??source.mail,
-    base:r.data,version:r.version,token:source.token,at:Date.now(),paused:false
+    base:r.data,version:r.version,token:source.token,at:Date.now(),paused:false,
+    positions:r.positions===1 ? 1 : 0
   });
   async function authenticate(op,body) {
     const r=await request(op,body);
     pending=r;
     const saved=read(stash(r.id));
-    const local=project(saved?.raw||snapshot());
+    const local=project(saved?.raw||snapshot(),r);
     return {account:r.login,local,cloud:r.data,known:!!saved};
   }
   async function cancel() {
@@ -70,9 +76,11 @@ function startCourseSync(config) {
       const guest=snapshot(), saved=read(stash(r.id));
       const local=saved?.raw || (which==='cloud'?{}:guest);
       const base=saved?.base||{};
-      const data=merge(base,project(local),r.data,'local').data;
+      const data=merge(base,project(local,r),r.data,'local').data;
       // Use the cloud reading position on a new device when it already exists.
       if(!saved && r.data.last) data.last=r.data.last;
+      const point='position/'+data.path;
+      if(!saved && r.data[point])data[point]=r.data[point];
       const s=sessionState(r,r);
       changing=true;
       try{
@@ -127,9 +135,10 @@ function startCourseSync(config) {
     if(s.paused){refresh('paused');return;}
     if(conflict&&!choice){refresh('conflict');return;}
     for(let i=0;i<4;i++){
-      const data=project(snapshot()), writing=!equal(data,s.base);
+      // An existing session must learn the server version before replacing a snapshot.
+      const data=project(snapshot(),s), writing=s.positions!==undefined && !equal(data,s.base);
       const n=localCount(data,s.base);
-      if(!force&&!writing) {refresh('ready');return;}
+      if(!force&&!writing && s.positions!==undefined) {refresh('ready');return;}
       if(!navigator.onLine) {refresh('offline',n);return;}
       refresh('busy',n);
       // A stale device receives a full snapshot before the next write.
@@ -137,14 +146,14 @@ function startCourseSync(config) {
       checkIdentity(s.token);
       if(changing || current().paused)return;
       if(res.id && res.id!==s.id)throw Error('switched');
-      const raw=snapshot(), now=project(raw);
+      const raw=snapshot(), now=project(raw,res);
       const base=writing&&!res.conflict?data:s.base;
       const result=merge(base,now,res.data,choice);
       if(result.conflicts.length&&!choice) {
         conflict={local:now,remote:res.data}; refresh('conflict');return;
       }
       conflict=null;
-      const next=sessionState({...s,...res},s);
+      const next=sessionState({...s,...res,positions:res.positions},s);
       const keys=commit(materialize(raw,result.data),{[KEY]:sessionJSON(next)});
       s=next;
       notify(keys);
@@ -243,5 +252,5 @@ function startCourseSync(config) {
   });
   for(const name of ['click','change'])document.addEventListener(name,()=>schedule(),{passive:true});
   setInterval(tick,4500);
-  schedule(!!ui || Date.now()-current().at>60000);
+  schedule(!!ui || current().positions===undefined || Date.now()-current().at>60000);
 }

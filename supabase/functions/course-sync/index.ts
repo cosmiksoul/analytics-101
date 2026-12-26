@@ -182,13 +182,27 @@ async function processRequest(req: Request, b: Body) {
     if (typeof b.version !== "number" || !Number.isSafeInteger(b.version) || b.version < 0 ||
         !validData(b.data)) throw new Fault("invalid");
     const data = b.data as Body;
-    if (b.awards !== 1) {
-      // Old tabs replace the entire snapshot. Preserve the awards they cannot see.
+    if (b.awards !== 1 || b.positions !== 1) {
+      // Old tabs replace the entire snapshot. Preserve fields they cannot see.
       // Keep the submitted version for the atomic CAS, including after this read.
       const current = await rpc("read", proof);
       if (!current) throw new Fault("expired", 401);
-      for (const k of Object.keys(data)) if (awardKey(k)) delete data[k];
-      Object.assign(data, mergeAwards(current.data));
+      if (b.awards !== 1) {
+        for (const k of Object.keys(data)) if (awardKey(k)) delete data[k];
+        Object.assign(data, mergeAwards(current.data));
+      }
+      if (b.positions !== 1 && typeof data.path === "string") {
+        const key = "position/" + data.path;
+        delete data[key];
+        if (data.path === current.data.path) {
+          // Only a new visit within this route supersedes its saved position.
+          const last = data.last;
+          if (typeof last === "string" && last !== current.data.last && last.endsWith("#" + data.path))
+            data[key] = last.slice(0, last.lastIndexOf("#"));
+          else if (current.data[key] !== undefined) data[key] = current.data[key];
+        }
+      }
+      if (!validData(data)) throw new Fault("invalid");
     }
     const result = await rpc("write", { ...proof, version: b.version, data });
     if (!result) throw new Fault("expired", 401);
@@ -256,8 +270,12 @@ Deno.serve(async (req: Request) => {
     if (!b || typeof b.op !== "string") throw new Fault("invalid");
     const result = await processRequest(req, b);
     // Legacy clients would see every unknown field as a pending deletion.
-    if (b.awards !== 1 && result?.data) {
-      for (const key of Object.keys(result.data)) if (awardKey(key)) delete result.data[key];
+    if (result?.data && b.positions === 1) result.positions = 1;
+    if (result?.data && (b.awards !== 1 || b.positions !== 1)) {
+      for (const key of Object.keys(result.data)) {
+        if ((b.awards !== 1 && awardKey(key)) || (b.positions !== 1 && key.startsWith("position/")))
+          delete result.data[key];
+      }
     }
     return Response.json(result, { headers });
   } catch (e) {

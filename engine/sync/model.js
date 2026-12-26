@@ -35,7 +35,21 @@ function courseModel(catalog) {
     }
     return raw;
   }
-  function project(raw) {
+  // Only lesson IDs from the active part of the selected route may leave the device.
+  const sectionId = s => typeof s==='string' && /^[a-z0-9-]{1,40}$/.test(s) ? s : '';
+  function positions(raw) {
+    try {
+      const byPath=JSON.parse(raw['a101-path-positions']||'{}');
+      if(byPath && typeof byPath==='object' && !Array.isArray(byPath))return byPath;
+    } catch {}
+    return {};
+  }
+  function inRoute(data,id) {
+    const key=data.path;
+    return own(paths,key) && own(files,id) &&
+      paths[key].slice(data['start/'+key]||0).some(stage=>stage.includes(id));
+  }
+  function project(raw,includePosition=true) {
     const data = awardsOf(raw);
     const get = k => raw[k] ? JSON.parse(raw[k]) : null;
     for(const [k,type] of Object.entries(sets)) {
@@ -45,13 +59,18 @@ function courseModel(catalog) {
     }
     const last=get('a101-last'), path=get('a101-path');
     if(last && typeof last.id==='string' && own(files,last.id)) {
-      const section=typeof last.section==='string' && /^[a-z0-9-]{1,40}$/.test(last.section)?last.section:'';
+      const section=sectionId(last.section);
       data.last=[last.id,section,typeof last.path==='string' && own(paths,last.path)?last.path:''].join('#');
     }
     if(typeof path==='string' && own(paths,path)) data.path=path;
     if(['core','all'].includes(raw['a101-route'])) data.route=raw['a101-route'];
     const starts=get('a101-path-starts')||{};
-    for(const [key,n] of Object.entries(starts)) if(own(paths,key)&&Number.isInteger(n)&&n>=0&&n<paths[key]) data['start/'+key]=n;
+    for(const [key,n] of Object.entries(starts)) if(own(paths,key)&&Number.isInteger(n)&&n>=0&&n<paths[key].length) data['start/'+key]=n;
+    if(includePosition && data.path) {
+      // The current lesson also covers accounts created before per-route positions.
+      const here=last?.path===path && inRoute(data,last.id) ? last : positions(raw)[path];
+      if(inRoute(data,here?.id)) data['position/'+path]=here.id+'#'+sectionId(here.section);
+    }
     for(const id of ltv) if(raw['a101-ltv-ok-'+id]==='1') data['case/ltv-'+id]=1;
     for(const key of labs.sql) if(raw['a101-sql-ok-'+key]==='1') data['sql/'+key]=1;
     for(const [key,max] of Object.entries(labs.cases)) {
@@ -87,6 +106,15 @@ function courseModel(catalog) {
       save('a101-last',own(files,id)?{id,file:files[id],section:section||undefined,path:path||undefined}:undefined);
     }
     save('a101-path',own(paths,data.path)?data.path:undefined);
+    const point=data['position/'+data.path];
+    if(typeof point==='string') {
+      const [id,section]=point.split('#');
+      const saved=positions(raw);
+      if(inRoute(data,id)) {
+        saved[data.path]={id,section:sectionId(section)||undefined};
+        save('a101-path-positions',saved);
+      }
+    }
     if(data.route) next['a101-route']=data.route; else delete next['a101-route'];
     const starts={};
     for(const key of Object.keys(paths)) if(data['start/'+key]!==undefined) starts[key]=data['start/'+key];
@@ -105,7 +133,7 @@ function courseModel(catalog) {
     // Unlocks are permanent. A gap filled on a different device can extend a series.
     const result=mergeAwards(base,local,remote), conflicts=[];
     for(const key of new Set([...Object.keys(local),...Object.keys(remote)])) {
-      if(awardKey(key))continue;
+      if(awardKey(key)||key.startsWith('position/'))continue;
       const l=local[key],r=remote[key],old=base[key];
       let value;
       if(l===old) value=r;
@@ -117,6 +145,16 @@ function courseModel(catalog) {
         value=choice==='remote'?r:l;
       }
       if(value!==undefined) result[key]=value;
+    }
+    // Resolve the route first. A different route's cursor must never follow it.
+    // As with last, simultaneous edits of the same cursor prefer the current reader.
+    if(result.path) {
+      const key='position/'+result.path;
+      // During upgrade a derived position is not a new edit. The confirmed
+      // snapshot may predate this field, even when another device has already sent it.
+      const backfill=base[key]===undefined && local.last===base.last && remote[key]!==undefined;
+      const point=backfill || local[key]===base[key] ? remote[key] : local[key];
+      if(typeof point==='string' && inRoute(result,point.split('#')[0]))result[key]=point;
     }
     return {data:result,conflicts};
   }

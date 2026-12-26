@@ -34,7 +34,7 @@ function courseAccount(api) {
   const otp=field('code','Код из письма','text','one-time-code','inputmode="numeric"');
   const privacy='<a href="privacy.html#cloud" target="_blank" rel="noopener">Конфиденциальность</a>';
   const awards='<p class="sync-note">Награды и серии занятий синхронизируются. «Помощь проекту» показывает, что вы когда-то разрешили сбор статистики. Разрешение между браузерами не переносится. После отключения сбора значок остаётся. «Голос читателя» означает, что вы отправили анкету. Ответы с аккаунтом не связаны.</p>';
-  const warn='<p class="sync-note">Supabase хранит отметки уроков и заданий, закладки, маршрут и место чтения. Заметки, ответы на вопросы уроков и история чтения остаются здесь. При входе сервис обрабатывает IP-адрес. '+privacy+'</p>';
+  const warn='<p class="sync-note">Supabase хранит отметки уроков и заданий, закладки, место чтения в выбранном маршруте и последний открытый урок. Заметки, ответы на вопросы уроков и история чтения остаются здесь. При входе сервис обрабатывает IP-адрес. '+privacy+'</p>';
   function summary(title,data) {
     const n=p=>Object.keys(data).filter(k=>k.startsWith(p+'/')).length;
     const best=Number.isSafeInteger(data['streak-best'])?data['streak-best']:0;

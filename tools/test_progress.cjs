@@ -337,5 +337,11 @@ async function checkCatalog(browser, catalog) {
       if (width === 1366 && process.argv.includes('--catalog')) await checkCatalog(browser, catalog);
     }
     assert.deepEqual(errors, []);
+    // Check cross-device progress only against the local build and a simulated service.
+    if (!process.env.A101_TEST_URL && require('node:fs').existsSync(path.join(__dirname, '../site/course-sync.js'))) {
+      require('./test_sync_model.cjs');
+      await require('./test_sync_position_api.cjs')();
+      await require('./test_sync_positions.cjs')(browser);
+    }
   } finally { await browser.close(); }
 })().catch(err => {console.error(err); process.exitCode = 1;});

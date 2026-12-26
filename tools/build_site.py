@@ -590,15 +590,15 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
-    decorate = prepare_cloud(SITE, COURSE, stage_counts(COURSE), lab_catalog())
+    paths = compact_paths(COURSE)
+    decorate = prepare_cloud(SITE, COURSE, {key: p['stages'] for key, p in paths.items()}, lab_catalog())
     for name, text in {**built, **study}.items():
         (SITE / name).write_text(decorate(name, text), encoding='utf-8')
         (DIST / 'standalone' / name).write_text(text, encoding='utf-8')
     (SITE / '.nojekyll').write_text('', encoding='utf-8')
-    badge_paths = compact_paths(COURSE)
     for folder in (SITE, DIST / 'standalone'):
         design.install(folder)
-        install_badges(folder, COURSE, badge_paths, lab_catalog())
+        install_badges(folder, COURSE, paths, lab_catalog())
         (folder / 'outcomes.csv').write_bytes(evidence)
         shutil.copytree(ROOT / 'engine/labs/files', folder / 'case-files', dirs_exist_ok=True)
         shutil.copyfile(ROOT / 'LICENSE', folder / 'LICENSE.txt')

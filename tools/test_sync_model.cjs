@@ -11,10 +11,10 @@ const storage={
   setItem(k,v){if(denied===k)throw Error('quota');store.set(k,v)},
   removeItem:k=>store.delete(k)
 };
-const helpers=fs.readFileSync('supabase/functions/course-sync/awards.js','utf8').replaceAll('export function ', 'function ');
-const factory=vm.runInNewContext(helpers+'\n'+fs.readFileSync('engine/sync/model.js','utf8')+'\ncourseModel',{localStorage:storage});
+const helpers=fs.readFileSync(__dirname+'/../supabase/functions/course-sync/awards.js','utf8').replaceAll('export function ', 'function ');
+const factory=vm.runInNewContext(helpers+'\n'+fs.readFileSync(__dirname+'/../engine/sync/model.js','utf8')+'\ncourseModel',{localStorage:storage});
 const {snapshot,project,materialize,merge,commit}=factory({
-  files:{'da-3-2':'join','da-12-1':'audit'},labs:{ltv:['forecast'],sql:['march'],cases:{payments:4}},paths:{analyst:7,bi:4}
+  files:{'da-3-2':'join','da-12-1':'audit'},labs:{ltv:['forecast'],sql:['march'],cases:{payments:4}},paths:{analyst:[[],[],[],[],[],[],['da-3-2']],bi:[['da-12-1']]}
 });
 const clean=o=>JSON.parse(JSON.stringify(o));
 const put=(key,v)=>store.set(key,JSON.stringify(v));
@@ -36,7 +36,7 @@ assert.ok(!raw['quackbook.sqlHistory']&&!raw['a101-cloud-v1']);
 assert.ok(raw['da-3-2-answers']);
 assert.ok(raw['a101-path-positions']);
 assert.deepEqual(clean(state),{'mark/da-3-2':1,'task/da-12-1':1,path:'analyst','start/analyst':6,
-  last:'da-3-2#method#analyst','case/payments':3,'sql/march':1,'case/ltv-forecast':1});
+  last:'da-3-2#method#analyst','position/analyst':'da-3-2#method','case/payments':3,'sql/march':1,'case/ltv-forecast':1});
 assert.ok(!raw['a101-ltv-ok-unknown']);
 assert.equal(materialize(raw,{})['a101-ltv-ok-forecast'],undefined);
 assert.equal(materialize({},state)['a101-ltv-ok-forecast'],'1');
@@ -44,8 +44,46 @@ assert.deepEqual(clean(project(materialize({},state))),clean(state));
 assert.deepEqual(clean(merge(state,state,{}).data),{});
 assert.deepEqual(clean(merge(state,{},state).data),{});
 assert.deepEqual(clean(merge(state,{},{}).data),{});
+// Only the selected path has a cloud position. Older servers receive the old schema.
+const detached={...raw,'a101-last':JSON.stringify({id:'da-12-1',section:'method'}),
+  'a101-path-positions':JSON.stringify({analyst:{id:'da-3-2',section:'code',title:'private'},bi:{id:'da-12-1',section:'intro'}})};
+const off=project(detached), pos='position/analyst';
+assert.equal(off.last,'da-12-1#method#');
+assert.equal(off[pos],'da-3-2#code');
+assert.equal(off['position/bi'],undefined);
+assert.equal(project(detached,false)[pos],undefined);
+assert.ok(!JSON.stringify(off).includes('private'));
+const fresh=materialize({},off);
+assert.deepEqual(JSON.parse(fresh['a101-path-positions']),{analyst:{id:'da-3-2',section:'code'}});
+assert.deepEqual(clean(project(fresh)),clean(off));
+assert.deepEqual(clean(project(materialize(detached,project(detached,false)))),clean(off));
+assert.equal(project({...detached,'a101-path':'""'})[pos],undefined);
+for(const value of ['invalid','null','{"analyst":{"id":"da-12-1"}}','{"analyst":{"id":"fake"}}']) {
+  assert.equal(project({...detached,'a101-path-positions':value})[pos],undefined);
+}
+const localPage={...off,[pos]:'da-3-2#idea'}, cloudPage={...off,[pos]:'da-3-2#check'};
+assert.equal(merge(off,off,cloudPage).data[pos],cloudPage[pos]);
+// Opening an unchanged older profile must not roll the cloud cursor back.
+const legacy={path:'analyst',last:'da-3-2#idea#analyst'};
+const oldBrowser={...legacy,[pos]:'da-3-2#idea'};
+assert.equal(merge(legacy,oldBrowser,off).data[pos],off[pos]);
+assert.equal(merge(legacy,oldBrowser,legacy).data[pos],oldBrowser[pos]);
+const readOffline={...legacy,last:'da-3-2#check#analyst',[pos]:'da-3-2#check'};
+assert.equal(merge(legacy,readOffline,off).data[pos],readOffline[pos]);
+assert.equal(merge(off,localPage,cloudPage).data[pos],localPage[pos]);
+assert.deepEqual(clean(merge(off,localPage,cloudPage).conflicts),[]);
+const changedPath={...off,path:'bi','position/bi':'da-12-1#intro'};
+delete changedPath[pos];
+const switched=merge(off,localPage,changedPath).data;
+assert.equal(switched[pos],undefined);
+assert.equal(switched['position/bi'],'da-12-1#intro');
+const other=JSON.parse(materialize(detached,switched)['a101-path-positions']);
+assert.equal(other.analyst.id,'da-3-2');
+assert.equal(other.bi.id,'da-12-1');
+console.log('Active path, detours, legacy snapshots and simultaneous reading OK');
 const remote={...state,'case/payments':4,path:'bi'};
 delete remote['mark/da-3-2'];
+delete remote[pos];
 const local={...state,'case/payments':2,path:'product','done/da-12-1':1};
 const m=merge(state,local,remote,'remote');
 assert.deepEqual(clean(m.conflicts),['path']);
