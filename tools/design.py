@@ -41,16 +41,18 @@ def head(screen):
     styles = ['font', 'shared']
     if screen == 'home':
         styles.extend(['home', 'join'])
-    styles += [screen] if screen in ('curators', 'outcomes', 'notebooks', 'survey') else ['pages', 'reading', 'responsive']
+    styles += [screen] if screen in ('curators', 'outcomes', 'notebooks', 'survey', 'start') else ['pages', 'reading', 'responsive']
     if screen == 'practice':
         styles.append('practice-hub')
     scripts = ['nav']
-    if screen in ('home', 'practice', 'paths', 'review', 'personal', 'sql', 'ltv', 'cases', 'map'):
+    if screen in ('home', 'practice', 'paths', 'review', 'personal', 'sql', 'ltv', 'cases', 'map', 'start'):
         scripts.append('drawings')
     if screen == 'home':
         scripts.append('book')
     deferred = ['pages', 'join'] if screen == 'home' else ['pages']
-    if screen not in ('404', 'license', 'badge'):
+    if screen == 'start':
+        deferred.extend(['profile-catalog', 'start'])
+    elif screen not in ('404', 'license', 'badge'):
         styles.append('awards')
         (scripts if screen == 'personal' else deferred).append('badges')
     if screen == 'personal':

@@ -1,0 +1,225 @@
+<header class="welcome">
+  <div class="wrap">
+    <div class="welcome-copy">
+      <p class="eyebrow"><span class="time-mark" aria-hidden="true"></span>Знакомство за 3 минуты</p>
+      <h1>Как устроен<br>учебник</h1>
+      <p>Попробуйте задание из первого урока. По пути узнаете, за что дают награды, как сохранить прогресс и где потренироваться на данных учебного магазина.</p>
+      <a class="btn accent" href="#lesson">Попробовать на примере <i data-icon="down"></i></a>
+    </div>
+    <div class="journey" aria-hidden="true">
+      <img src="design/tour-map.svg" width="560" height="326" alt="">
+    </div>
+  </div>
+</header>
+<nav class="tour" aria-label="Шаги знакомства">
+  <div class="wrap">
+    <button class="tour-menu" type="button" aria-expanded="false" aria-controls="tour-links"><span>1 из 5</span><strong>Урок</strong><i data-icon="down"></i></button>
+    <div id="tour-links">
+      <a href="#lesson" aria-current="location"><span>1</span>Урок</a>
+      <a href="#badges"><span>2</span>Награды</a>
+      <a href="#account"><span>3</span>Личный кабинет</a>
+      <a href="#route"><span>4</span>Маршрут</a>
+      <a href="#practice"><span>5</span>Практика</a>
+    </div>
+  </div>
+</nav>
+<section id="lesson" class="step" aria-labelledby="lesson-title">
+  <div class="wrap pair">
+    <div class="explain">
+      <p class="eyebrow">01 &nbsp; / &nbsp; Урок</p>
+      <h2 id="lesson-title">Сколько заплатили покупатели?</h2>
+      <p>Менеджер сложил суммы пяти заказов. Вышло <b>6&nbsp;740&nbsp;₽</b>. Вчера на всё действовала скидка 10%. Какую выручку указать в отчёте?</p>
+      <p class="nudge"><i data-icon="options"></i>Выберите, откуда взялись суммы, и проверьте ответ. Затем смените источник данных.</p>
+    </div>
+    <div class="demo receipt">
+      <div class="receipt-head"><h3>Заказы за вчера</h3><span>Скидка 10%</span></div>
+      <div class="orders" role="group" aria-label="Суммы пяти заказов в рублях">
+        <div><b>1&nbsp;200</b><span></span></div>
+        <div><b>850</b><span></span></div>
+        <div><b>2&nbsp;300</b><span></span></div>
+        <div><b>640</b><span></span></div>
+        <div><b>1&nbsp;750</b><span></span></div>
+      </div>
+      <div class="switch" role="group" aria-label="Что в выгрузке?" id="source-choice">
+        <button aria-pressed="true" type="button">Цены до скидки</button>
+        <button aria-pressed="false" type="button">Суммы из чеков</button>
+      </div>
+      <p id="question">Какую сумму поставить в отчёт?</p>
+      <div class="answers" role="group" aria-labelledby="question">
+        <button class="btn ghost" type="button" value="6066">6&nbsp;066&nbsp;₽</button>
+        <button class="btn ghost" type="button" value="6740">6&nbsp;740&nbsp;₽</button>
+      </div>
+      <div class="verdict" role="status">Пробный вопрос. Ответ не повлияет на ваш прогресс.</div>
+    </div>
+    <div class="after">
+      <p>В уроке можно остановить анимацию на любом шаге, поменять данные в примере и сверить расчёт с выводом кода. В конце вас ждут вопросы с разбором ответов.</p>
+      <a class="go" href="$first">Открыть первый урок <i data-icon="right"></i></a>
+      <details>
+        <summary>Если что-то непонятно<i data-icon="plus"></i></summary>
+        <p>Нажмите на термин в тексте или загляните в <a href="da-glossary.html">глоссарий</a>. В каждом модуле есть и <a href="da-links.html">подборка источников</a>.</p>
+        <p>В меню «Обсудить с ИИ» откройте блокнот главы в NotebookLM или скопируйте раздел для своего чата. <a href="notebooks.html">Как проверить ответ ИИ</a></p>
+        <p>Нашли ошибку? Выделите фрагмент в уроке и нажмите «Предложить исправление».</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="badges" class="step tinted" aria-labelledby="badges-title">
+  <div class="wrap pair">
+    <div class="explain">
+      <p class="eyebrow">02 &nbsp; / &nbsp; Награды</p>
+      <h2 id="badges-title">Первый урок — первый значок</h2>
+      <p>В конце урока нажмите <b>«Отметить пройденной»</b>. В личной коллекции появится «Первый шаг». Когда пройдёте все уроки главы, получите её значок.</p>
+      <p>Выберите любой значок и посмотрите, за что его дают. Есть награды за первую заметку, решение задач и занятия несколько дней подряд.</p>
+    </div>
+    <div class="demo showcase">
+      <h3>Примеры наград</h3>
+      <div class="badges-row" role="group" aria-label="Выберите награду">
+        <button type="button" data-prize="first" aria-pressed="true">Отметьте первый урок пройденным.</button>
+        <button type="button" data-prize="pin" aria-pressed="false">Добавьте урок в закладки, чтобы быстро к нему вернуться.</button>
+        <button type="button" data-prize="note" aria-pressed="false">Сохраните свою первую заметку в уроке.</button>
+        <button type="button" data-prize="sql-1" aria-pressed="false">Решите задание по SQL в Warpbook и вернитесь в учебник.</button>
+        <button type="button" data-prize="streak-3" aria-pressed="false">Занимайтесь три дня подряд. Например, каждый день отвечайте на вопрос самопроверки.</button>
+      </div>
+      <div class="show-prize" role="status" aria-atomic="true"><div aria-hidden="true"></div><p><strong></strong><span></span></p></div>
+    </div>
+    <div class="after">
+      <a class="go" href="personal.html" id="my-badges">Мои награды <i data-icon="right"></i></a>
+      <details>
+        <summary>Кто увидит мои награды<i data-icon="plus"></i></summary>
+        <p>По умолчанию коллекция закрыта. Можно поделиться одним значком или после входа открыть всю коллекцию по ссылке. Все, у кого есть ссылка, увидят награды, а также никнейм и аватар, если вы их добавите. Доступ можно закрыть в любой момент.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="account" class="step" aria-labelledby="account-title">
+  <div class="wrap pair">
+    <div class="explain">
+      <p class="eyebrow">03 &nbsp; / &nbsp; Личный кабинет</p>
+      <h2 id="account-title">Продолжайте с того места, где остановились</h2>
+      <p>В разделе <b>«Моё обучение»</b> вас ждут последний урок, закладки, заметки и результаты самопроверки. Если времени мало, загляните в блок «Есть 15 минут?» и выберите короткое задание.</p>
+      <p>Начать можно без регистрации. Если читаете с телефона, а задания решаете за компьютером, удобно завести аккаунт.</p>
+    </div>
+    <div class="demo storage">
+      <h3>Как сохранить прогресс</h3>
+      <div class="switch" role="group" aria-label="Способ сохранения">
+        <button type="button" aria-pressed="true">Без входа</button>
+        <button type="button" aria-pressed="false">Аккаунт</button>
+        <button type="button" aria-pressed="false">Файл</button>
+      </div>
+      <div class="storage-info" aria-live="polite">
+        <div>
+          <div class="devices" aria-hidden="true"><span class="desktop"><i data-icon="check"></i></span></div>
+          <h4>В этом браузере</h4>
+          <p>Прогресс сохраняется автоматически. В следующий раз на главной появится кнопка «Продолжить урок». Перед очисткой данных браузера скачайте файл прогресса.</p>
+          <a href="index.html#progress" class="go">Где скачать файл <i data-icon="right"></i></a>
+        </div>
+        <div hidden>
+          <div class="devices" aria-hidden="true"><span class="desktop"><i data-icon="check"></i></span><i data-icon="refresh"></i><span class="phone"><i data-icon="check"></i></span></div>
+          <h4>На всех ваших устройствах</h4>
+          <p>Войдите по логину и паролю. Вы увидите свой маршрут, последний урок, закладки, награды, серии занятий и результаты практики. Почта нужна только для восстановления доступа.</p>
+          <a href="personal.html?auth=signup" class="go">Создать аккаунт <i data-icon="right"></i></a>
+        </div>
+        <div hidden>
+          <div class="devices" aria-hidden="true"><span class="desktop"></span><i data-icon="right"></i><span class="file">JSON</span><i data-icon="right"></i><span class="phone"></span></div>
+          <h4>На другом устройстве, даже без входа</h4>
+          <p>На главной нажмите «Скачать прогресс». На другом устройстве нажмите «Выбрать файл .json». Вместе с уроками вы перенесёте заметки, ответы, историю чтения, расписание повторений и отметки об исследованиях.</p>
+          <a href="index.html#progress" class="go">Перенести прогресс <i data-icon="right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="after">
+      <a class="go" href="personal.html">Открыть личный кабинет <i data-icon="right"></i></a>
+      <details>
+        <summary>Что остаётся только в браузере<i data-icon="plus"></i></summary>
+        <p>Аккаунт синхронизирует отметки о заданиях к урокам, SQL, LTV и коротких кейсах. Для переноса заметок, ответов, истории чтения, повторений и отметок об исследованиях нужен <a href="index.html#progress">файл прогресса</a>.</p>
+      </details>
+      <details>
+        <summary>Как вернуться к сложным вопросам<i data-icon="plus"></i></summary>
+        <p>В разделе <a href="review.html">«Повторение»</a> можно ещё раз ответить на вопросы, в которых вы ошиблись, и прочитать разбор.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="route" class="step tinted" aria-labelledby="route-title">
+  <div class="wrap pair">
+    <div class="explain">
+      <p class="eyebrow">04 &nbsp; / &nbsp; Маршрут</p>
+      <h2 id="route-title">Выберите цель</h2>
+      <p>Для первого отчёта и для работы с моделями нужны разные навыки. Выберите цель и посмотрите, с каких тем начнётся ваш маршрут.</p>
+      <p>Короткая проверка в конструкторе подскажет, какие этапы можно пропустить. Если нужна одна тема, введите её название в поиске по <a href="index.html#program">программе</a>.</p>
+    </div>
+    <div class="demo planner">
+      <label for="career">Какая цель вам ближе?</label>
+      <select id="career"></select>
+      <div aria-live="polite" aria-atomic="true">
+        <ol></ol>
+        <a class="go" id="open-route" href="paths.html">Посмотреть весь маршрут <i data-icon="right"></i></a>
+      </div>
+    </div>
+    <div class="after">
+      <a class="go" href="map.html">Посмотреть карту знаний <i data-icon="right"></i></a>
+      <details>
+        <summary>Как читать карту<i data-icon="plus"></i></summary>
+        <p>Откройте интересующую тему. На карте видно, какие уроки пригодятся для неё и куда можно пойти дальше. В <a href="outcomes.html">списке навыков</a> есть примеры задач, которые вы научитесь решать.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="practice" class="step" aria-labelledby="practice-title">
+  <div class="wrap practice-copy">
+    <div class="explain">
+      <p class="eyebrow">05 &nbsp; / &nbsp; Практика</p>
+      <h2 id="practice-title">От одного расчёта до исследования</h2>
+      <p>С пятью заказами можно разобраться вручную. А если их тысячи и суммы в двух отчётах расходятся? Выберите формат и посмотрите, что предстоит сделать.</p>
+    </div>
+    <div class="lab-picker">
+      <div class="ladder" role="group" aria-label="Формат практики">
+        <button type="button" aria-pressed="true"><i data-icon="book"></i>Задания к урокам <span>$tasks</span></button>
+        <button type="button" aria-pressed="false"><i data-icon="sql"></i>SQL в Warpbook <span>$sql</span></button>
+        <button type="button" aria-pressed="false"><i data-icon="ltv"></i>Калькулятор LTV <span>$ltv</span></button>
+        <button type="button" aria-pressed="false"><i data-icon="cases"></i>Сквозные кейсы <span>$cases</span></button>
+        <button type="button" aria-pressed="false"><i data-icon="search"></i>Исследования <span>$investigations</span></button>
+      </div>
+      <div class="lab-examples" aria-live="polite">
+        <div>
+          <div data-figure="practice" aria-hidden="true"></div>
+          <h3>Закрепите то, что узнали на уроке</h3>
+          <p>Откройте задание из пройденного урока. Сначала решите его сами, потом сверьтесь с разбором и отметьте задание выполненным.</p>
+          <a href="practice.html#catalog" class="go">Выбрать задание <i data-icon="right"></i></a>
+        </div>
+        <div hidden>
+          <div data-figure="sql" aria-hidden="true"></div>
+          <h3>Соберите отчёт по заказам</h3>
+          <p>Напишите запрос в браузере и запустите его на учебной базе. Warpbook проверит результат. Задание можно повторить с другим запросом.</p>
+          <a href="sql.html" class="go">Перейти к SQL <i data-icon="right"></i></a>
+        </div>
+        <div hidden>
+          <div data-figure="ltv" aria-hidden="true"></div>
+          <h3>Что изменится, если клиенты вернутся?</h3>
+          <p>В калькуляторе измените долю клиентов, которые возвращаются за покупкой. Сравните, сколько в среднем приносит один клиент за всё время.</p>
+          <a href="ltv.html" class="go">Выбрать задачу на LTV <i data-icon="right"></i></a>
+        </div>
+        <div hidden>
+          <div data-figure="cases" aria-hidden="true"></div>
+          <h3>Откуда в отчёте лишние 2 400 ₽?</h3>
+          <p>За заказ заплатили 1&nbsp;200&nbsp;₽, а в отчёте оказалось 3&nbsp;600&nbsp;₽. За четыре шага найдите причину расхождения и объясните, как проверить исправление.</p>
+          <a href="cases.html?case=payments" class="go">Разобрать кейс <i data-icon="right"></i></a>
+        </div>
+        <div hidden>
+          <div data-figure="notebook" aria-hidden="true"></div>
+          <h3>Проверьте свою версию в Warpbook</h3>
+          <p>Откройте данные того же магазина в блокноте. Меняйте SQL и параметры, записывайте выводы. Затем сравните их с разбором и отметьте исследование пройденным.</p>
+          <p>Файл прогресса хранит отметку. Саму работу сохраните отдельно в Warpbook.</p>
+          <a href="practice.html#book-payments" class="go">К исследованию платежей <i data-icon="right"></i></a>
+        </div>
+      </div>
+    </div>
+    <a class="go" href="practice.html">Вся практика <i data-icon="right"></i></a>
+  </div>
+</section>
+<div class="begin">
+  <div class="wrap">
+    <h2>С чего начнём?</h2>
+    <div><a class="btn accent" href="$first">С первого урока <i data-icon="right"></i></a><a href="paths.html" class="btn ghost">С выбора маршрута</a></div>
+  </div>
+</div>

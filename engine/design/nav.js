@@ -56,7 +56,7 @@ customElements.define('course-nav',class extends HTMLElement{
    const i=window.CourseUI.icon;
    const navLink=(to,label,active)=>`<a href="${to}" ${active?'aria-current="page"':''}>${label}</a>`;
    const links=items=>items.map(([a,b,c])=>navLink(a,i(c)+b,page+'.html'===a)).join('');
-   const learner=[['personal.html#overview','Обзор обучения','user'],['personal.html#badges','Награды','medal'],['personal.html#marks','Закладки','saved'],['personal.html#notes','Мои заметки','book'],['review.html','Повторение','refresh'],['notebooks.html','Как учиться с ИИ','about'],['survey.html','Опрос об учебнике','list'],['index.html#progress','Перенос прогресса','move']];
+   const learner=[['personal.html#overview','Обзор обучения','user'],['personal.html#badges','Награды','medal'],['personal.html#marks','Закладки','saved'],['personal.html#notes','Мои заметки','book'],['review.html','Повторение','refresh'],['start.html','Как устроен учебник','book'],['notebooks.html','Как учиться с ИИ','about'],['survey.html','Опрос об учебнике','list'],['index.html#progress','Перенос прогресса','move']];
    const practiceList=[['practice.html','Вся практика','list'],['practice.html#catalog','Задания к урокам','book'],['sql.html','SQL в Warpbook','sql'],['ltv.html','Калькулятор LTV','ltv'],['cases.html','Сквозные кейсы','cases'],['practice.html#investigations','Исследования','search']];
    const prog=(home?'':'index.html')+'#program',about=(home?'':'index.html')+'#faq';
    shadow.innerHTML=`<style>
@@ -81,7 +81,7 @@ customElements.define('course-nav',class extends HTMLElement{
    .ico{width:19px;height:19px}.i-down{width:15px;height:15px}
    .icon .ico{width:21px;height:21px}.more{position:relative}
    [aria-expanded=true] .i-down{transform:rotate(180deg)}
-   .pop{position:absolute;z-index:1;top:calc(100% + 10px);right:0;background:var(--bg);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--dp);padding:7px;min-width:244px}
+   .pop{position:absolute;z-index:1;top:calc(100% + 10px);right:0;background:var(--bg);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--dp);padding:7px;min-width:244px;max-height:calc(100dvh - var(--bar) - 14px);overflow-y:auto;overscroll-behavior:contain}
    .pop a,.pop button,.phone a{padding:8px 12px;gap:12px;border-radius:8px}
    .pop a:hover,.pop button:hover,.phone a:hover{background:var(--sky)}
    .pop .ico,.phone .ico{color:var(--sub)}

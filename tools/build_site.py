@@ -27,6 +27,7 @@ from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVIC
 
 from tools import design, outcomes  # noqa: E402
 from tools import investigations  # noqa: E402
+from tools.learning_paths import compile_paths  # noqa: E402
 from tools.course_labs import build_labs, lab_catalog, lab_nav, cases, searchable_labs  # noqa: E402
 from tools.module_guides import collect, guide_body  # noqa: E402
 
@@ -113,10 +114,15 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     if cls.startswith('guide '):
         screen = 'guide'
     css = (ROOT / 'engine' / 'base.css').read_text(encoding='utf-8')
-    if screen not in ('home', 'curators', 'outcomes', 'notebooks', 'survey'):
+    if screen not in ('home', 'curators', 'outcomes', 'notebooks', 'survey', 'start'):
         css += '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
     data = {'storageKey': COURSE['storageKey']}
+    if cls == 'start':
+        routes, _ = compile_paths(COURSE)
+        data = {'routes': {key: {'title': route['title'], 'stages': [s['title'] for s in route['stages']]}
+                           for key, route in routes.items()}}
+        js = ''
     if cls == 'curators':
         data['modules'] = [
             dict(key=b['key'], name=design.NAMES.get(b['key'], b['name']),
@@ -197,13 +203,13 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         if screen == 'practice':
             hub = (ROOT / 'engine/practice-hub.html').read_text('utf8')
             main = investigations.overview(hub, data['books']) + main
-    if cls in ('course', 'personal', 'outcomes', 'notebooks', 'survey') or study_data is not None:
+    if cls in ('course', 'personal', 'outcomes', 'notebooks', 'survey', 'start') or study_data is not None:
         main += '\n' + LICENSE_FOOTER
     if side is not None:
         body = (top + f'<div class="shell {cls}">\n<nav class="side" id="side" aria-label="Оглавление">\n{side}\n</nav>\n'
                 f'<main class="main" id="top">\n<article class="article">\n{main}\n</article>\n</main>\n</div>\n'
                 '<div class="scrim" id="scrim" hidden></div>\n')
-    elif screen in ('home', 'curators', 'outcomes', 'notebooks', 'survey'):
+    elif screen in ('home', 'curators', 'outcomes', 'notebooks', 'survey', 'start'):
         body = top + f'<main class="{screen}" id="top">\n{main}\n</main>\n'
     else:
         body = top + f'<main class="wrap {cls}">\n{main}\n</main>\n' + design.FOOT
@@ -542,6 +548,13 @@ def main():
     study = study_pages(COURSE, page, article, progress_catalog(), tasks, search)
     print('Учебные разделы: ' + ', '.join(study))
     built['index.html'] = index_html(vocabulary, tasks, examples)
+    first = next(p for b in COURSE['blocks'] for p in ready_pages(b))
+    welcome = Template((ROOT / 'engine' / 'start.html').read_text(encoding='utf-8'))
+    built['start.html'] = page('Как устроен учебник · Аналитика 101',
+                               'Попробуйте задание из первого урока, узнайте, как получить награду, сохранить прогресс и выбрать практику.',
+                               welcome.substitute(first=first['file'] + '.html', tasks=len(tasks),
+                                                  **{k: len(v) for k, v in lab_catalog().items()}),
+                               cls='start', share_path='start.html')
     built['survey.html'] = page('Чего вам не хватает в курсе? · Аналитика 101',
                                 'Короткий опрос о том, что помогает учиться и какие дополнительные возможности нужны ученикам.',
                                 (ROOT / 'engine' / 'survey.html').read_text(encoding='utf-8'),
@@ -597,6 +610,8 @@ def main():
     for name, text in public_pages(SITE, design, share_meta, FAVICON_TAG):
         (SITE / name).write_text(text, encoding='utf8')
         (DIST / 'standalone' / name).write_text(text, encoding='utf8')
+    # The introductory page uses the read-only artwork catalog in both builds.
+    shutil.copyfile(SITE / 'design/profile-catalog.js', DIST / 'standalone/design/profile-catalog.js')
     if endpoint():
         (SITE / 'profile.html').write_text(public_profile(design, share_meta, FAVICON_TAG, endpoint()), encoding='utf8')
     print('Практикум и карта знаний: ' + ', '.join(labs))

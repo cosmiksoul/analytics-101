@@ -34,7 +34,10 @@ h1{font-size:clamp(60px,5.55vw,81px);line-height:1.01;font-weight:665;letter-spa
 .exampleLink{display:flex;align-items:center;gap:6px;grid-column:1/-1;width:fit-content;min-height:44px;margin:6px 0 -9px;color:var(--brand);font-weight:525;font-size:15px}
 .exampleLink .ico{width:17px;height:17px}
 .exampleLink:hover{text-decoration:underline;text-underline-offset:4px}
-.return .exampleLink{display:none}
+.intro-guide{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:-5px 0 11px;color:var(--brand);font-size:15px;font-weight:555}
+.intro-guide:hover{text-decoration:underline;text-underline-offset:4px}
+.intro-guide .ico{width:18px;height:18px}
+.return .intro-guide,.return .exampleLink{display:none}
 .book{width:97%;margin:-5px -.5% -5px auto;pointer-events:none}
 .book>svg{width:100%;height:auto;overflow:visible}
 .resume-meta{display:flex;align-items:center;gap:9px;color:var(--brand);font-weight:560;font-size:16px;margin-bottom:17px}
@@ -132,6 +135,10 @@ h2{font-size:37px;letter-spacing:-.035em;font-weight:655}
   .opening{min-height:unset;display:grid;grid-template-columns:59% 41%;gap:0;align-items:center;padding:30px 0 32px}
   .intro{padding:0;width:100%;display:contents}
   .openingText{display:contents}
+  .intro-guide{grid-row:1;grid-column:1/-1;justify-self:start;margin:-12px 0 9px;font-size:14px}
+  body:not(.return) .openingText h1,body:not(.return) .book{grid-row:2}
+  body:not(.return) .openingText p{grid-row:3}
+  body:not(.return) .start{grid-row:4}
   .openingText h1{grid-column:1;grid-row:1;z-index:1}
   .openingText p{grid-row:2;grid-column:1/-1}
   .return .openingText h1{grid-row:2;font-size:clamp(29px,7vw,46px)}

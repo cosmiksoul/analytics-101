@@ -44,7 +44,7 @@ def prepare(site, course, paths, labs):
                 html = html.replace('</head>', '<link rel="stylesheet" href="stats.css">\n</head>', 1)
             scripts = (f'<script src="stats.js" defer data-stats="{screen}" '
                        f'data-stats-lesson="{lesson}"></script>\n')
-        if name not in ('privacy.html', 'curators.html', 'notebooks.html'):
+        if name not in ('privacy.html', 'curators.html', 'notebooks.html', 'start.html'):
             scripts += '<script src="course-sync.js" defer></script>\n'
         if name == 'personal.html':
             html = html.replace('</head>', '<style>\n' + css + '\n</style>\n</head>', 1)
