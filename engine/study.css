@@ -112,6 +112,21 @@ body:has(.study) .top-in { max-width:1080px; margin:auto; padding:0 28px; min-he
 .task summary { grid-template-columns:minmax(0,1fr) auto 16px; }
 .task-info { display:grid; gap:4px; }
 .task-info small { color:var(--ink-2); }
+.task-info, .task-content { overflow-wrap:anywhere; }
+.task-result { margin-top:3px; font:400 15px/1.45 var(--ui); color:var(--ink-2); }
+.task-start { padding:16px 18px; border-radius:14px; background:var(--sunk); }
+.task-start .study-actions { justify-content:flex-start; margin:0; gap:10px; }
+.task-start .btn { max-width:100%; white-space:normal; text-align:center; }
+.task-content .task-start h4 { margin:0 0 6px; }
+.task-content .task-start p, .task-content .task-check p { font:420 16px/1.5 var(--ui); }
+.task-check { border-left:3px solid var(--accent); padding-left:15px; }
+.task-check .solution { margin:0; }
+.task-start code { white-space:normal; }
+@media(max-width:600px) {
+  .task-result {font-size:14px}
+  .task-start {padding:14px}
+  .task-start .btn {width:100%}
+}
 .task-content { max-width:780px; padding:0 0 28px; }
 .task-content p { font:400 17px/1.65 var(--read); margin:0 0 14px; }
 .task-content .task-files { font:500 14px/1.35 var(--ui); color:var(--accent); }

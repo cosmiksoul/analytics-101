@@ -23,6 +23,18 @@ const cases = {
     const home = await ctx.newPage();
     await home.goto(course + 'practice.html');
     assert.equal(await home.locator('.hub-formats a').count(), 5);
+    assert.equal(await home.locator('#hub-next').evaluate(a=>a.href),base+'support');
+    assert.equal(await home.locator('.hub-book [download]').count(),5);
+    assert.equal(await home.locator('.hub-book details li').count(),15);
+    await home.evaluate(() => {
+      for (const id of ['discount','forecast']) localStorage.setItem('a101.warpbook.book.'+id+'.work.quackbook.report',JSON.stringify({blocks:[{}]}));
+    });
+    await home.reload();
+    assert.deepEqual(await home.locator('#hub-resume a').evaluateAll(as=>as.map(a=>a.href)),[base+'discount',base+'forecast']);
+    await home.evaluate(() => {
+      for (const id of ['discount','forecast']) localStorage.removeItem('a101.warpbook.book.'+id+'.work.quackbook.report');
+    });
+    await home.reload();
     assert.deepEqual(await home.locator('[data-investigate]').evaluateAll(els => els.map(el => el.dataset.investigate)), Object.keys(cases));
     const legacy = ['quackbook.report', 'a101.warpbook.quackbook.report'];
     await home.evaluate(keys => keys.forEach(key => localStorage.setItem(key, 'untouched')), legacy);
@@ -108,6 +120,27 @@ const cases = {
       await fit(p);
       await p.locator('.lab-chapters button').click();
       await p.locator('.lab-index [href="#decision"]').click();
+      assert.equal(await p.locator('.lab-selfcheck li').count(),3);
+      assert.match(await p.locator('#brief').innerText(),/Ваш результат/);
+      await p.locator('.lab-finish').click();
+      await p.locator('.lab-selfcheck [role=alert]').waitFor();
+      assert.equal(await p.evaluate(id=>localStorage.getItem('a101-wb-done-'+id),id),null);
+      assert.equal(await p.locator('.lab-finish').getAttribute('aria-pressed'),'false');
+      if (id === 'discount') {
+        await p.locator('.lab-selfcheck input').check();
+      } else {
+        const answer = p.locator('#answer');
+        if (id === 'support') {
+          await answer.locator('.text-block').click();
+          await answer.locator('textarea').fill('   …  ');
+          await answer.locator('textarea').press('Tab');
+          await p.locator('.lab-finish').click();
+          assert.equal(await p.locator('.lab-finish').getAttribute('aria-pressed'),'false');
+        }
+        await answer.locator('.text-block').click();
+        await answer.locator('textarea').fill('Проверил расчёт и записал вывод по данным ' + id);
+        await answer.locator('textarea').press('Tab');
+      }
       await p.locator('.lab-finish').click();
       await row.locator('[data-investigate]').filter({hasText:'Пройдено'}).waitFor();
       await p.close();
@@ -121,6 +154,7 @@ const cases = {
     await home.locator('[data-format=tasks]').click();
     await home.locator('#taskQuery').fill('Конверсия упала после релиза');
     await home.locator('#taskList a[href="#book-funnel"]').waitFor();
+    assert.match(await home.locator('#taskCount').innerText(),/Исследования — [1-5]/);
     // Перенос в другой профиль браузера с уже открытым блокнотом.
     await home.goto(course + 'index.html#progress');
     const [download] = await Promise.all([home.waitForEvent('download'),home.locator('#downloadProgress').click()]);

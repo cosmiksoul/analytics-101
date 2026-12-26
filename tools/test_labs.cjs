@@ -103,11 +103,43 @@ async function run(browser, width) {
   await go('cases.html');
   await fit('case list');
   assert.equal(await el('.case-entry').count(),cases.length);
+  // Переносы между абзацами и неразрывные пробелы не меняют постановку.
+  const normalize = text => text.replace(/\s+/g,'');
   for (const c of (width===320||width===1366 ? cases : cases.slice(0,1))) {
-    await el('[data-case="'+c.key+'"]').click();
+    const entry = el('[data-case="'+c.key+'"]');
+    const lead = normalize(c.lead);
+    assert.ok(normalize(await entry.innerText()).includes(lead),c.key+' · превью');
+    async function checkBrief(index) {
+      const step = c.steps[index];
+      const where = c.key+' · '+(step ? 'шаг '+(index+1) : 'итог');
+      const brief = el('#investigation .case-brief');
+      assert.equal(await brief.count(),1,where);
+      assert.ok(await brief.isVisible(),where);
+      assert.equal(normalize(await brief.locator('p').innerText()),lead,where);
+      assert.equal(normalize(await brief.locator('strong').innerText()),normalize(c.lead.split('\n')[1]),where);
+      const prior=el('.case-findings li');
+      assert.deepEqual((await prior.allInnerTexts()).map(normalize),
+        c.steps.slice(0,index).map(s=>normalize(s.finding)),where+' · только пройденные шаги');
+      await el(step ? '.case-answer button' : '#restart-case').scrollIntoViewIfNeeded();
+      const {top,bottom}=await brief.evaluate(node=>{
+        const box=node.getBoundingClientRect();
+        return {top:box.top-document.querySelector('course-nav').getBoundingClientRect().bottom,
+          bottom:box.bottom-innerHeight};
+      });
+      assert.ok(top>=-1 && bottom<=1,where+' · условие видно при прокрутке');
+      if (step) {
+        const question = el('.case-answer legend');
+        assert.ok(await question.isVisible(),where);
+        assert.equal(normalize(await question.innerText()),normalize(step.question),where);
+      } else {
+        assert.ok(await el('.case-report').isVisible(),where);
+      }
+    }
+    await entry.click();
     await el('#case-work h2').waitFor();
     for (let i=0;i<c.steps.length;i++) {
       const s=c.steps[i], button=el('.case-answer button');
+      await checkBrief(i);
       assert.equal((await el('#case-work h2').innerText()).replaceAll('\u00a0',' '),s.title);
       if (s.guide) {
         await el('.case-guide summary').click();
@@ -132,6 +164,7 @@ async function run(browser, width) {
       }
       await button.click();
       assert.equal(await el('#feedback.again').count(),1);
+      assert.equal(await el('.case-findings li').count(),i);
       assert.ok(await el('.step-nav button').nth(i+1).isDisabled());
       if (s.options) await el('input[name=answer]').nth(s.options.findIndex(o=>!o[1])).check();
       else await el('input[name=answer]').fill(String(s.answer).replace('.',','));
@@ -141,6 +174,7 @@ async function run(browser, width) {
       await button.click();
       if (i===0) await page.reload();
     }
+    await checkBrief(c.steps.length);
     if (c.pandas) {
       await el('.case-report summary').first().click();
       assert.equal(await el('.case-report code').textContent(),c.pandas.join('\n'));
@@ -148,10 +182,19 @@ async function run(browser, width) {
     }
     await el('.case-report summary').last().click();
     assert.equal(await el('.case-report .lab-lesson').count(),c.steps.length);
+    await checkBrief(c.steps.length);
     await fit('report');
     await el('.case-report .btn').click();
     await el('#case-list').waitFor();
-    assert.match(await el('[data-case="'+c.key+'"]').innerText(),/✓ Разбор/);
+    assert.match(await entry.innerText(),/✓ Разбор/);
+    // После прохождения доступны прямые ссылки на каждый шаг и итог.
+    for (let i=0;i<=c.steps.length;i++) {
+      await go('cases.html?case='+c.key+'&step='+(i+1));
+      await checkBrief(i);
+    }
+    await el('#restart-case').click();
+    await checkBrief(0);
+    await go('cases.html');
   }
   console.log(width,'OK');
   await page.close();

@@ -82,7 +82,53 @@ html[data-theme="light"] .case-entry .lab-tag[data-mod="de"] { color: #c43b1d; }
 .case-entry:hover { border-color: var(--case); }
 .case-entry:hover h2 { color: var(--case); }
 #investigation { padding-top: 24px; }
-#investigation h1 { margin: 20px 0 28px; font-size: clamp(32px,3.8vw,45px); }
+#investigation h1 { margin: 18px 0 0; padding-bottom: 18px; font-size: clamp(30px,3.6vw,43px); }
+html:has(#investigation:not([hidden])) { scroll-padding-top: calc(var(--case-offset, var(--bar)) + 12px); }
+.case-context { background:var(--bg); position:sticky; top:var(--bar); z-index:3; }
+.case-context.brief-only { display:contents; }
+.case-context.brief-only:not(.unpin) .case-brief { position:sticky; top:var(--bar); z-index:3; }
+.case-brief {
+  display:flex; align-items:center; justify-content:space-between; gap:30px;
+  padding:15px 20px; border-left:3px solid var(--brand); background:var(--sky);
+  color:var(--body); font:430 17px/1.48 var(--ui);
+}
+.case-brief p { max-width:860px; }
+.case-brief strong { color:var(--ink); font-weight:620; }
+.case-brief svg { width:138px; flex:none; --case:var(--teal); stroke:var(--case); stroke-width:2.5; stroke-linejoin:round; fill:none; }
+.case-brief svg text { fill:var(--body); stroke:none; font:14px var(--mono); }
+.case-brief svg circle { fill:var(--paper); }
+.case-findings {
+  display:flex; align-items:baseline; gap:24px; padding:12px 0;
+  font:430 15px/1.42 var(--ui); color:var(--body); border-bottom:1px solid var(--rule); background:var(--bg);
+}
+.case-findings b { flex:none; color:var(--teal); font-weight:610; }
+.case-findings ol { padding-left:1.55em; margin:0; }
+.case-findings li+li { margin-top:4px; }
+.case-findings li::marker { color:var(--teal); font:550 .88em var(--mono); }
+#investigation .step-nav { margin-block:22px 30px; }
+@media(max-width:1050px) {
+  body.lab-cases:has(#investigation:not([hidden])) #courseAward {
+    top:auto; bottom:calc(10px + env(safe-area-inset-bottom,0px)); padding-block:5px;
+  }
+  body.lab-cases #courseAward svg { width:42px; height:44px; }
+}
+@media(max-width:900px) {
+  .case-brief svg { display:none; }
+  .case-brief { font-size:16px; padding:13px 15px; }
+}
+@media(max-width:640px) {
+  .case-brief { font-size:15px; line-height:1.4; padding:10px 12px; }
+  .case-findings { display:block; font-size:14px; padding:10px 0; }
+  .case-findings ol { margin-top:4px; }
+  #investigation .step-nav { margin-block:16px; }
+}
+@media(max-height:540px) {
+  body.lab-cases:has(#investigation:not([hidden])) course-nav { position:relative; }
+  .case-context, .case-context.brief-only:not(.unpin) .case-brief { top:0; }
+}
+@media print {
+  .case-context, .case-context.brief-only:not(.unpin) .case-brief { position:static; }
+}
 .step-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: clamp(24px,4vw,48px); }
 .step-nav button { border: 0; border-top: 3px solid var(--line-2); background: none; padding: 12px 0 0; display: flex; flex-direction: column; text-align: left; gap: 5px; font: 500 14px/1.4 var(--ui); cursor: pointer; color: var(--ink-2); }
 .step-nav button span:first-child { font: 500 13px/1.5 var(--mono); }

@@ -244,6 +244,68 @@ ${box('set', 'set', 'unique', '{ }', sCells)}
     };
   }
 
+  // Опыты 6 и 7 из refs_demo.py начинаются с независимых списков заказов.
+  function buildNested(box, { hl }) {
+    box.innerHTML = `<div class="block-hd">
+      <span class="t">Копируем вложенные списки <i>интерактив</i></span>
+      <button type="button" class="btn ghost small" data-reset>Сбросить</button>
+    </div>
+    <div class="rc-left">
+      <p class="hint">В каждом опыте сумма первого заказа в копии станет нулевой. Предскажите, что покажет исходный список rows. Затем выполните команды и сравните результаты.</p>
+      <div class="rc-experiments">
+        <div class="rc-experiment">
+          <strong>Опыт 6. Поверхностная копия</strong>
+          <pre class="rc-pre" data-code="shallow"></pre>
+          <button type="button" class="btn small" data-run="shallow">Изменить сумму в c</button>
+          <div data-result="shallow" role="status"></div>
+        </div>
+        <div class="rc-experiment">
+          <strong>Опыт 7. Глубокая копия</strong>
+          <pre class="rc-pre" data-code="deep"></pre>
+          <button type="button" class="btn small" data-run="deep">Изменить сумму в d</button>
+          <div data-result="deep" role="status"></div>
+        </div>
+      </div>
+    </div>`;
+    const show = rows => JSON.stringify(rows).replaceAll(',', ', ');
+    const start = () => [[1200, 'Сова'], [850, 'Кедр']];
+    const initial = 'rows = ' + show(start());
+    const programs = {
+      shallow: [initial, 'c = rows[:]', 'c.append([640, "Луч"])', 'c[0][0] = 0'],
+      deep: ['import copy', initial, 'd = copy.deepcopy(rows)', 'd[0][0] = 0']
+    };
+    const results = {};
+    for (const [mode, lines] of Object.entries(programs)) {
+      box.querySelector('[data-code="' + mode + '"]').innerHTML = lines.map(hl).join('\n');
+      const output = box.querySelector('[data-result="' + mode + '"]');
+      box.querySelector('[data-run="' + mode + '"]').onclick = () => {
+        const rows = start();
+        const shallow = mode === 'shallow';
+        const copy = shallow ? rows.slice() : rows.map(order => order.slice());
+        if (shallow) copy.push([640, 'Луч']);
+        copy[0][0] = 0;
+        const name = shallow ? 'c' : 'd';
+        const values = 'rows = ' + show(rows) + '\n' + name + ' = ' + show(copy);
+        const reason = rows[0] === copy[0]
+          ? 'Третий заказ появился только в c. Первый заказ у обоих списков общий, поэтому сумма изменилась и в rows.'
+          : 'У d своя копия первого заказа. В rows сохранилась исходная сумма.';
+        results[mode] = values + '\n' + reason;
+        output.innerHTML = '<pre class="rc-pre"></pre><p class="hint"></p>';
+        output.querySelector('pre').textContent = values;
+        output.querySelector('p').textContent = reason;
+      };
+    }
+    box.querySelector('[data-reset]').onclick = () => {
+      box.querySelectorAll('[data-result]').forEach(output => output.replaceChildren());
+      for (const mode of Object.keys(results)) delete results[mode];
+    };
+    return {
+      describe() {
+        return Object.values(results).join('\n') || 'Сравниваем поверхностную и глубокую копии списка заказов.';
+      }
+    };
+  }
+
   /* ===================== Данные страницы ===================== */
   window.PAGE = {
     id: 'da-1-2',
@@ -252,7 +314,7 @@ ${box('set', 'set', 'unique', '{ }', sCells)}
     where: 'блок «Дата аналитика», тема 01 «Python для анализа», страница 1.2',
     aiData: "Пять заказов магазина за март и апрель 2026 года имеют номера с 1041 по 1045. Бренды в порядке заказов — «Сова», «Кедр», «Сова», «Луч», «Сова». Суммы — 1 200, 850, 2 300, 640 и 1 750 ₽. Заказ 1043 не оплачен.",
     scene,
-    widgets: { refs: buildRefs },
+    widgets: { refs: buildRefs, nested: buildNested },
     code: {
       json: { title: 'Как прочитать ответ API в формате JSON', badge: 'проверено: Python 3.13', lang: 'python',
         code: `import json

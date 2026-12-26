@@ -122,6 +122,11 @@
 @keyframes rcHot { 0% { transform: scale(1.12); } 100% { transform: none; } }
 .rc-pre { margin: 0; background: var(--sunk); border-radius: 8px; padding: 8px 10px; font: 12.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
 .rc-pre .err { color: var(--bad); }
+.rc-experiments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.rc-experiment { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.rc-experiment .btn { justify-self: start; }
+.rc-experiment [role="status"] .hint { margin: 8px 0 0; }
+#practice-lab { scroll-margin-top: 70px; }
 .rc-o { color: var(--muted); margin-right: 1ch; }
 .rc-tasks { margin: 0 !important; padding: 0 !important; list-style: none; display: grid; gap: 6px; }
 .rc-tasks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px; margin: 0 !important; padding: 0; color: var(--ink-2); }

@@ -31,12 +31,43 @@ function downloads(c) {
     `<a class="lab-text" download href="case-files/${encodeURIComponent(file)}">${esc(label)} ↓</a>`
   ).join('') + '</div>';
 }
+function caseContext(c, idx) {
+  const [situation, task] = c.lead.split('\n');
+  // При возврате к шагу показываем только то, что ученик знал к его началу.
+  const findings = c.steps.slice(0, idx).map(step => `<li>${prose(step.finding)}</li>`).join('');
+  return `<div class="case-context">
+    <div class="case-brief" role="note" aria-label="Условие и задача кейса">
+      <p>${prose(situation)} <strong>${prose(task)}</strong></p>
+      <svg viewBox="0 0 165 64" aria-hidden="true">${diagrams[c.key]}</svg>
+    </div>
+    ${findings ? `<div class="case-findings"><b id="findings-title">Уже выяснили</b>
+      <ol aria-labelledby="findings-title">${findings}</ol></div>` : ''}
+  </div>`;
+}
 function investigate(c) {
   $('case-index').hidden = true;
   const panel = $('investigation');
   panel.hidden = false;
   document.title = c.title + ' · Аналитика 101';
   const steps = c.steps;
+  const root = document.documentElement;
+  const bar = document.querySelector('course-nav');
+  // На маленьком экране выводы прокручиваются, а условие остаётся над заданием.
+  function fitContext() {
+    const context = panel.querySelector('.case-context');
+    const brief = context.querySelector('.case-brief').offsetHeight;
+    const findings = context.querySelector('.case-findings')?.offsetHeight || 0;
+    const header = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0;
+    const space = window.innerHeight - header;
+    const pinAll = brief + findings <= space * 0.32;
+    const pinBrief = brief <= space * 0.6;
+    context.classList.toggle('brief-only', !pinAll);
+    context.classList.toggle('unpin', !pinBrief);
+    const pinned = pinAll ? brief + findings : pinBrief ? brief : 0;
+    root.style.setProperty('--case-offset', (header + pinned) + 'px');
+  }
+  const resize = new ResizeObserver(fitContext);
+  window.addEventListener('resize', fitContext);
   const asked = Number(query('step')) - 1;
   let idx = Number.isInteger(asked) && asked >= 0 && asked <= progress(c) ? asked : progress(c);
   function move(i) {
@@ -49,6 +80,7 @@ function investigate(c) {
     const n = progress(c);
     panel.innerHTML = `<div class="lab-row"><a class="lab-text" href="cases.html">← Все кейсы</a>${s ? notebook(c) : ''}</div>
       <h1>${prose(c.title)}</h1>
+      ${caseContext(c, idx)}
       <nav class="step-nav" aria-label="Шаги кейса">${[...steps, null].map((step,i) => `<button type="button" data-i="${i}"
         ${i > n ? 'disabled' : ''} ${idx === i ? 'aria-current="step"' : ''}>
         <span>${i < n ? '✓ ' : ''}${step ? (i + 1) + ' · ' + labels[lessons[step.lesson].mod] : 'Итог'}</span>
@@ -115,7 +147,18 @@ function investigate(c) {
         }
       };
     }
-    if (focus) focusHeading(work.querySelector('h2'));
+    resize.disconnect();
+    resize.observe(bar);
+    panel.querySelectorAll('.case-brief, .case-findings').forEach(el => resize.observe(el));
+    fitContext();
+    if (focus) {
+      const heading = work.querySelector('h2');
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+      const start = panel.querySelector('h1').getBoundingClientRect().bottom;
+      const top = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0;
+      window.scrollBy({top:start - top, behavior:'instant'});
+    }
   }
   display();
 }

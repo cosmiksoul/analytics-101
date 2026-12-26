@@ -20,6 +20,7 @@ const errors = [];
 
 function coverage() {
   const starts = {}, all = Object.keys(byId);
+  assert.deepEqual(Object.keys(tasks).sort(),[...all].sort());
   let count = 0, links = 0;
   assert.equal(Object.keys(routes).length, 7);
   for (const [k,r] of Object.entries(routes)) {
@@ -36,6 +37,10 @@ function coverage() {
   }
   for(const id of all){
     const source = html(byId[id].file);
+    for (const field of ['action','result','start','check'])
+      assert.ok(tasks[id][field]?.trim(),id + ' · ' + field);
+    assert.equal(tasks[id].requirements,tasks[id].files.includes('requirements.txt'),id);
+    if(tasks[id].browser) assert.match(source,/id="practice-lab" data-w="(?:lab|nested)"/,id);
     assert.ok(tasks[id].body && tasks[id].tools.length,id);
     for(const [,file] of tasks[id].downloads) {
       assert.ok(fs.statSync(path.join(root,file)).size > 0,file);
@@ -209,6 +214,33 @@ async function browserTest(browser,width){
   await el('.task[open]').waitFor();
   assert.equal(await el('.task[open]').getAttribute('data-task'),firstProduct.id);
   await fit();
+  for (const id of ['da-3-1','da-9-4','de-1-2','ml-3-1','bi-1-2','ai-2-2']) {
+    await go('practice.html#' + id);
+    const card = el('[data-task="'+id+'"][open]');
+    await card.waitFor();
+    assert.equal(await card.locator('.task-result').innerText(),tasks[id].result);
+    assert.ok(await card.locator('.task-start').isVisible());
+    assert.ok(await card.locator('.task-check').isVisible());
+    assert.equal(await card.locator('.solution[open]').count(),0);
+    if(id==='da-3-1') {
+      assert.match(await card.innerText(),/data\/shop\/shop.sqlite/);
+      assert.match(await card.locator('[download]').last().innerText(),/Нужно для задания/);
+      assert.doesNotMatch(await card.innerText(),/1191/);
+      await card.locator('.solution summary').click();
+      assert.match(await card.innerText(),/1191/);
+    }
+    if(id==='da-9-4') assert.match(await card.locator('[download]').last().innerText(),/Дополнительно/);
+    if(id==='de-1-2') {
+      assert.doesNotMatch(await card.innerText(),/Нет заказов|6 500|9 360|Проверьте заказ 1068/);
+      assert.equal(await card.locator('.solution').count(),3);
+      await card.locator('.solution summary').first().click();
+      assert.match(await card.innerText(),/Нет заказов/);
+      assert.doesNotMatch(await card.innerText(),/9 360/);
+    }
+    if(id==='ml-3-1') assert.match(await card.locator('.task-setup').textContent(),/pip install -r requirements.txt/);
+    if(id==='bi-1-2') assert.match(await card.locator('.study-actions a').first().getAttribute('href'),/#practice-lab$/);
+    await fit();
+  }
   await go('practice.html');
   if (await el('#practiceFilters').isHidden()) await el('#toggleFilters').click();
   await el('#taskModule').selectOption('da');

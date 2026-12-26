@@ -115,10 +115,15 @@ def build_labs(course, head, social, license_footer):
                    for t in ltv()['tasks'])):
         raise ValueError('Проверьте версию, коды и уроки заданий LTV')
     for case in cases():
+        parts = case['lead'].split('\n')
+        if len(parts) != 2 or not all(p.strip() for p in parts):
+            raise ValueError(f'Вводные и задачу кейса {case["key"]} разделите переносом строки')
         for filename, label in case.get('files', []):
             if not label or not (LAB / 'files' / filename).is_file():
                 raise ValueError(f'Проверьте файл кейса {case["key"]}: {filename}')
         for step in case['steps']:
+            if not step.get('finding', '').strip():
+                raise ValueError(f'Нет краткого вывода к шагу «{step["title"]}»')
             if step['lesson'] not in lessons or ('task' in step and step['task'] not in tasks):
                 raise ValueError(step['title'])
             if 'options' in step and sum(not opt[1] for opt in step['options']) != 1:
@@ -154,13 +159,14 @@ def build_labs(course, head, social, license_footer):
             out['ltv.json'] = payload
         intro, rest = contents(key + '.html').split('</header>', 1)
         hero = design.intro(key, intro + '</header>')
+        trainer_css = contents('trainers.css') if key in ('sql', 'ltv') else ''
         if key != 'map':
             rest = rest.replace('<!--lab-tabs-->', design.practice_nav(key, catalog))
         out[filename] = f'''<!doctype html>
 <html lang="ru" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(name)}</title>{social(filename, name, title)}{head}
-<style>{contents('labs.css')}</style>{design.head(key)}</head>
+<style>{contents('labs.css')}</style>{design.head(key)}<style>{trainer_css}</style></head>
 <body class="lab-page lab-{key}" data-screen="{key}">
 {design.NAV}{hero}
 <main id="lab" class="lab-wrap">{rest}</main>

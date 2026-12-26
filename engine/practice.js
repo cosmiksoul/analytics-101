@@ -19,8 +19,9 @@
         const {p,t} = row;
         const text = document.createElement('div');
         text.innerHTML = t.body;
+        text.querySelectorAll('details').forEach(node => node.remove());
         return {...row, mod:p.module, chapter:p.name, label:labels[p.module] + ' ' + window.A101.modules[p.module],
-          terms:terms[p.id] || [], task:[t.action,text.textContent].join(' '), files:[...t.files,...t.tools].join(' ')};
+          terms:terms[p.id] || [], task:[t.action,t.result,text.textContent].join(' '), files:[...t.files,...t.tools].join(' ')};
       });
       search = window.A101.searchIndex(records, cases, labs);
     }
@@ -36,22 +37,39 @@
   // Без явного path каталог остаётся самостоятельным, даже если на главной выбран маршрут.
   const lessonLink = () => window.A101.continuation(lessons, new Set(), key || '').href;
   let href = lessonLink();
+  function prepare(p,t) {
+    const tools = t.browser ? 'Без установки · архив по желанию'
+      : 'В архиве · ' + t.tools.join(' · ') + (t.requirements ? ' · Для запуска кода нужны библиотеки' : '');
+    const install = t.requirements ? '<p class="task-setup">Время на установку в оценку не входит. '
+      + 'Перед запуском кода откройте терминал в распакованной папке и выполните '
+      + '<code>python -m pip install -r requirements.txt</code></p>' : '';
+    const open = t.browser ? '<a href="' + esc(href(p)) + '#practice-lab" target="_blank" rel="noopener" '
+      + 'class="btn accent" data-browser>Решить в браузере ↗</a>' : '';
+    const files = t.downloads.map(([name,path],i) =>
+      '<a download href="' + esc(path) + '" class="btn ' + (i || open ? 'ghost' : 'accent') + '">'
+      + esc(name) + '</a>').join('');
+    return '<div class="task-start"><h4>С чего начать</h4><p class="task-files">' + esc(tools)
+      + '</p>' + install + '<p>' + esc(t.start) + '</p><div class="study-actions">' + open + files + '</div></div>';
+  }
   function task({p,t,minutes,level,step}) {
     const section = at.startsWith(p.id + '.') ? at.slice(p.id.length + 1) : '';
     const url = href(p, section);
     const done = saved.has(p.id);
     return '<details class="task' + (done ? ' done' : '') + '" data-task="' + p.id + '"><summary>'
       + CourseUI.volume(p.module) + '<span class="task-info"><small>' + (done ? '✓ Выполнено · ' : '') + esc(label(p)) + '</small>'
-      + '<b>' + esc(t.action || p.title) + '</b>' + (t.action ? '<small>' + esc(p.title) + '</small>' : '')
+      + '<b>' + esc(t.action) + '</b><small>' + esc(p.title) + '</small>'
+      + '<span class="task-result">' + esc(t.result) + '</span>'
       + (step ? '<small>В кейсе · ' + esc(step) + '</small>' : '')
       + '</span><span class="difficulty">' + levelNames[level]
       + '</span><span class="task-meta">' + (minutes === 60 ? 'от часа' : '≈ ' + minutes + ' мин')
       + '</span>' + CourseUI.icon('down') + '</summary>'
-      + '<div class="task-content"><p class="task-files">' + esc(t.tools.join(' · ')) + '</p>' + t.body + '<div class="study-actions">'
-      + t.downloads.map(([name,path],i) => '<a download href="' + esc(path) + '" class="btn '
-        + (i ? 'ghost' : 'accent') + '">' + esc(name) + '</a>').join('') + '</div>'
+      + '<div class="task-content">' + prepare(p,t)
+      + '<h4>Задание</h4>' + t.body
+      + '<div class="task-check"><h4>Как проверить</h4><p>' + esc(t.check) + '</p>'
+      + (t.solution ? '<details class="solution"><summary>Сверить результат</summary>' + t.solution + '</details>' : '')
+      + '</div>'
       + '<div class="task-bottom"><label><input type="checkbox" data-practice="' + p.id + '"'
-      + (done ? ' checked' : '') + '>Выполнено</label>'
+      + (done ? ' checked' : '') + '>Я проверил решение</label>'
       + '<a href="' + url + '">Перейти к уроку</a></div></div></details>';
   }
   function render() {
@@ -82,18 +100,19 @@
     if (index >= limit) limit = Math.ceil((index+1)/size)*size;
     const open = new Set([...document.querySelectorAll('.task[open]')].map(e => e.dataset.task));
     const relatedCases = cases.filter(c => c.steps.some(([id]) => relevant(lessons[id])))
-      .map(c => '<a class="task-case" href="cases.html?case=' + esc(c.key) + '">' + esc(c.title) + '</a>');
+      .map(c => '<a class="task-case" href="cases.html?case=' + esc(c.key) + '">' + esc(c.title) + ' · четыре вопроса</a>');
     const relatedLabs = trainers.filter(({trainer,lab}) => trainer.lesson ? relevant(lessons[trainer.lesson])
       : lab.tasks.some(t => relevant(lessons[t.lesson])))
       .map(({trainer,lab}) => '<a class="task-case" href="' + esc(trainer.href) + '">'
         + esc(trainer === lab ? trainer.title : lab.title + ' · ' + trainer.title) + '</a>');
     const group = (title, links) => links.length ? '<h3>' + title + '</h3>' + links.join('') : '';
     const books = cases.filter(c => window.A101.books[c.key] && c.steps.some(([id]) => relevant(lessons[id])))
-      .map(c => '<a class="task-case" href="#book-' + esc(c.key) + '">' + esc(c.title) + '</a>');
+      .map(c => '<a class="task-case" href="#book-' + esc(c.key) + '">' + esc(c.title) + ' · свой вывод и разбор</a>');
     const related = group('Тренажёры', relatedLabs) + group('Кейсы', relatedCases) + group('Исследования в Warpbook', books);
     $('taskCount').textContent = [selected.length || !related ? tally : '',
       relatedLabs.length && 'Тренажёры — ' + relatedLabs.length,
       relatedCases.length && 'Кейсы — ' + relatedCases.length,
+      books.length && 'Исследования — ' + books.length,
       correction && (selected.length || related) && 'По запросу «' + correction + '»'].filter(Boolean).join(' · ');
     const empty = selected.length && status.value
       ? (status.value === 'new' ? 'Все задания в этой выборке выполнены.' : 'В этой выборке ещё нет выполненных заданий.')

@@ -2103,7 +2103,7 @@
   "de-1-2": {
    "file": "de-1-2-first-load",
    "zip": "materials/de-1-2-first-load.zip",
-   "zipBytes": 15916,
+   "zipBytes": 16391,
    "files": [
     {
      "path": "materials/de-1-2-first-load/LICENSE.txt",
@@ -2138,7 +2138,7 @@
     {
      "path": "materials/de-1-2-first-load/practice.md",
      "name": "practice.md",
-     "bytes": 2051,
+     "bytes": 3613,
      "about": "Два задания, ответы и пример ошибки, которую пропускает реестр"
     },
     {

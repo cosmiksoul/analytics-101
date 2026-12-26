@@ -136,8 +136,9 @@
       return;
     }
     hint.textContent = '';
-    const {action,tools} = shortTasks[task.id];
-    $('meQuickLabel').textContent = [label(task), ...tools, 'скачать файлы'].join(' · ');
+    const {action,tools,browser} = shortTasks[task.id];
+    $('meQuickLabel').textContent = browser ? label(task) + ' · в браузере без установки'
+      : [label(task), ...tools, 'скачать файлы'].join(' · ');
     // На прямой ссылке фильтр «Осталось выполнить» скрыл бы решение сразу после отметки.
     const link = $('meQuickOpen');
     link.href = state.practiceHref(task);

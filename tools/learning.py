@@ -116,9 +116,30 @@ def paragraphs(text):
     return ''.join(result)
 
 
+BROWSER_TASKS = {'da-1-2', 'bi-1-1', 'bi-1-2', 'bi-1-3', 'ai-1-1', 'ai-1-2', 'ai-1-3'}
+# Данные, которые нужны только для расширенного примера из урока.
+EXTRA_DATA = {'da-3-3', 'da-3-4', 'da-4-2', 'da-6-5', 'da-7-1', 'da-8-4', 'da-9-4'}
+
+
+def practice_guides(lessons):
+    guides = {}
+    for path in sorted((ENGINE / 'practice-guides').glob('*.tsv')):
+        for i, line in enumerate(read(path).splitlines(), 1):
+            fields = line.split('\t')
+            if len(fields) != 5 or not all(f.strip() for f in fields):
+                raise ValueError(f'{path}:{i}: нужны код, действие, результат, проверка и первый шаг')
+            pid, action, result, check, start = fields
+            if pid in guides or pid not in lessons or lessons[pid]['module'] != path.stem:
+                raise ValueError(f'{path}:{i}: повтор или неверный код {pid}')
+            guides[pid] = dict(action=action, result=result, check=check, start=start)
+    if set(lessons) != set(guides):
+        raise ValueError(f'Нет инструкций к заданиям: {sorted(set(lessons) - set(guides))}')
+    return guides
+
+
 def practice(lessons):
     materials = json.loads(read(MATERIALS / 'index.json'))
-    actions = dict(line.split('\t', 1) for line in read(ENGINE / 'short-tasks.tsv').splitlines())
+    guides = practice_guides(lessons)
     da = {}
     for line in read(ENGINE / 'da-practice.tsv').splitlines():
         num, filename, task = line.split('\t')
@@ -129,13 +150,26 @@ def practice(lessons):
         names = [f['name'] for f in entry['files']]
         if 'practice.md' in names:
             body = read(MATERIALS / p['file'] / 'practice.md').split('\n', 1)[1].strip()
+            # В архиве эти подсказки нужны. На карточке запуск и сверка имеют свои разделы.
+            prompt, _, last = body.rpartition('\n\n')
+            if prompt and last.startswith(('Попробуйте решить задачу по таблицам или на странице урока.',
+                                           'Выполните задание сначала в уроке или на бумаге.',
+                                           'Запишите, какого результата вы ожидаете и почему. Проверьте свою догадку расчётом.',
+                                           'Прежде чем запускать программу, запишите, какой результат вы ожидаете и почему.',
+                                           'Запишите, какой результат вы ожидаете и почему. Проверьте себя в интерактивном примере')):
+                body = prompt
         elif p['module'] == 'da' and p['num'] in da:
             filename, task = da[p['num']]
             if not any(n == filename or n.startswith(filename + '/') for n in names):
                 raise ValueError(f'{pid}: не найден файл для практики {filename}')
-            body = task + f'\n\nНачните с `{filename}` в архиве урока. Инструкция по запуску есть в `README.md`.'
+            body = task
         else:
-            continue
+            raise ValueError(f'{pid}: не найдено условие задания')
+        if pid in BROWSER_TASKS:
+            # Вторая часть этих памяток описывает только CSV из дополнительного архива.
+            if p['module'] in ('bi', 'ai'):
+                body = body.partition('\n\n')[0]
+            body = body.replace('Найдите в orders.csv два заказа', 'Найдите в интерактиве два заказа')
         parts = re.split(r'^## (?:Разбор|Решение)\s*$', body, maxsplit=1, flags=re.M)
         # В задачах на постановку вопроса читатель сначала формулирует его сам.
         start, reply, tail = parts[0].partition('\n## Ответ заказчика\n')
@@ -144,18 +178,42 @@ def practice(lessons):
             answer, next_heading, rest = tail.partition('\n## ')
             content += '<details class="solution clarification"><summary>Прочитать ответ заказчика</summary>'
             content += paragraphs(answer) + '</details>' + paragraphs(next_heading.lstrip() + rest)
-        if len(parts) == 2:
-            content += '<details class="solution"><summary>Показать разбор</summary>' + paragraphs(parts[1]) + '</details>'
+        solution = ''
+        if pid == 'de-1-2':
+            # В архиве все прогнозы идут до разбора. На сайте каждый опыт можно сверить отдельно.
+            def experiments(text):
+                return re.split(r'^## (?=\d+\. )', text, flags=re.M)
+            _, *prompts = experiments(parts[0])
+            _, *answers = experiments(parts[1])
+            content = paragraphs('Запишите сумму и дату среза из таблицы `daily`. В конце первого запуска '
+                                 'скрипт сам имитирует сбой. Обратите внимание, когда появляется сообщение. '
+                                 'Перед каждым новым запуском `python load.py` предскажите, изменится ли '
+                                 'сумма оплат и удастся ли записать срез в витрину.')
+            if len(prompts) != 3 or len(answers) != 3:
+                raise ValueError('DE 1.2: нужны три опыта с разборами')
+            for prompt, answer in zip(prompts, answers):
+                if prompt.splitlines()[0] != answer.splitlines()[0]:
+                    raise ValueError('DE 1.2: заголовок разбора не совпадает с опытом')
+                content += paragraphs('## ' + prompt) + '<details class="solution"><summary>Сверить результат</summary>'
+                content += paragraphs(answer.partition('\n')[2]) + '</details>'
+        elif len(parts) == 2:
+            solution = paragraphs(parts[1])
+        elif pid == 'da-3-1':
+            solution = paragraphs('Исходный запрос вернёт пять заказов. Первым идёт заказ 1191 на 18 390 ₽. '
+                                  'Дальше идут 1112, 1041, 1052 и 1114. Если порядок другой, проверьте '
+                                  '`WHERE status = \'paid\'` и `ORDER BY amount DESC, order_id`.')
         extensions = {Path(f).suffix for f in names}
         tools = [label for label, ext in [('SQL', {'.sql', '.sqlite'}), ('Python', {'.py', '.ipynb'}),
                                           ('Jupyter', {'.ipynb'}), ('CSV', {'.csv'}), ('JSON', {'.json'})]
                  if extensions & ext]
-        downloads = [['Скачать файлы урока', entry['zip']]]
+        browser = pid in BROWSER_TASKS
+        downloads = [['Дополнительно · файлы урока' if browser else 'Скачать файлы урока', entry['zip']]]
         for data in entry.get('shared', []):
-            downloads.append(['Общие данные · ' + data, materials['data'][data]['zip']])
-        tasks[pid] = dict(body=content, files=names, tools=tools, downloads=downloads, level=workload(p))
-        if pid in actions:
-            tasks[pid]['action'] = actions[pid]
+            label = 'Дополнительно' if pid in EXTRA_DATA else 'Нужно для задания'
+            downloads.append([label + ' · ' + data, materials['data'][data]['zip']])
+        tasks[pid] = dict(**guides[pid], body=content, solution=solution, files=names, tools=tools,
+                          downloads=downloads, level=workload(p), browser=browser,
+                          requirements='requirements.txt' in names)
     return tasks
 
 
@@ -170,7 +228,7 @@ def task_prompts(tasks):
     prompts = {}
     for pid, row in tasks.items():
         text = re.split(r'<details|<h4>|<p>Начните с <code>', row['body'], maxsplit=1)[0]
-        prompts[pid] = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', text)).split())
+        prompts[pid] = row['action'] + ' ' + ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', text)).split())
     return prompts
 
 

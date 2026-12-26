@@ -42,7 +42,11 @@
 .hub-guide {display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px 0 0}
 .hub-guide a {display:inline-flex;align-items:center;gap:7px;color:var(--body);text-decoration:none;font:500 15px/1.4 var(--ui)}
 .hub-guide a:hover,.hub-book a:hover {color:var(--brand);text-decoration:underline}
-#hub-next {margin-right:auto;color:var(--brand)}
+#hub-resume {margin-right:auto;display:grid;gap:10px}
+#hub-resume a {color:var(--brand);overflow-wrap:anywhere}
+.hub-book details {font:410 15px/1.45 var(--ui);color:var(--body);max-width:645px;margin-top:8px}
+.hub-book summary {color:var(--brand);cursor:pointer;width:fit-content}
+.hub-book ul {padding-left:20px;margin-top:6px;list-style:disc}
 .hub-guide svg {width:17px}
 #investigations,#catalog {margin-top:50px}
 #investigations>p,#catalog p {max-width:760px;margin:12px 0 22px;font:420 17px/1.52 var(--ui);color:var(--body);letter-spacing:-.01em}
@@ -86,7 +90,7 @@
   .hub-formats strong {padding-right:21px}
   .hub-formats p {margin:3px 0 6px}
   .hub-formats a:last-child {grid-column:1/-1}
-  .hub-guide a:first-child {flex-basis:100%}
+  #hub-resume {flex-basis:100%}
   .hub-book {grid-template-columns:1fr auto}
   .hub-book svg {display:none}
 }

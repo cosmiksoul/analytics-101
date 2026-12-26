@@ -43,23 +43,35 @@ function refreshHub() {
     link.setAttribute('aria-label', link.textContent + ' · ' + books[id][0]);
   }
   const next = $('hub-next');
-  const active = keys.find(id => !finished(id) && draft(id));
+  const active = keys.filter(id => !finished(id) && draft(id));
+  const resume = $('hub-resume');
+  for (const old of resume.querySelectorAll('a:not(#hub-next)')) old.remove();
+  next.removeAttribute('target');
+  next.removeAttribute('rel');
+  function launch(link, id, label) {
+    link.href = href(id);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = label + ' ↗';
+  }
   const pending = window.A101.search.cases.find(c => read('a101-case-' + c.key) > 0 && !completed.cases[1](c.key));
   const related = keys.find(id => !finished(id) && completed.cases[1](id));
-  if (active || related) {
-    const id = active || related;
-    next.href = '#book-' + id;
-    next.textContent = (active ? 'Продолжить исследование «' : 'Исследовать пройденный кейс «') + books[id][0] + '» →';
+  if (active.length) {
+    active.forEach((id, i) => {
+      const link = i ? resume.appendChild(document.createElement('a')) : next;
+      launch(link, id, 'Продолжить исследование «' + books[id][0] + '»');
+    });
   } else if (pending) {
     next.href = 'cases.html?case=' + pending.key;
     next.textContent = 'Продолжить кейс «' + pending.title + '» →';
+  } else if (related) {
+    launch(next, related, 'Исследовать пройденный кейс «' + books[related][0] + '»');
   } else if (keys.every(finished)) {
     next.href = 'personal.html#overview';
     next.textContent = 'Перейти к результатам →';
   } else {
     const id = keys.find(id => !finished(id));
-    next.href = '#book-' + id;
-    next.textContent = 'Попробовать исследование за ' + books[id][2] + ' минут →';
+    launch(next, id, 'Открыть исследование «' + books[id][0] + '» · ' + books[id][2] + ' мин');
   }
 }
 refreshHub();

@@ -110,7 +110,9 @@ async function personal(browser,width) {
   await page.waitForLoadState('load');
   assert.ok((await el('#meDone').textContent()).startsWith('Прочитано уроков 0 из '));
   assert.equal(await el('.me-module').count(),5);
-  assert.match(await el('#meQuickLabel').innerText(),/скачать файлы/);
+  assert.match(await el('#meQuickOpen').getAttribute('href'),/#da-1-2$/);
+  assert.match(await el('#meQuickLabel').innerText(),/в браузере без установки/);
+  assert.doesNotMatch(await el('#meQuickLabel').innerText(),/скачать файлы/);
   assert.match(await el('#meNoInstall').getAttribute('href'),/^cases\.html\?case=/);
   assert.equal(await el('#meTabs a:last-child').textContent(),'Опрос об учебнике');
   await el('#meTabs a[href="#marks"]').click();

@@ -8,11 +8,29 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 # The keys are also the short cases' URLs. Keep their order stable on the practice page.
 TOPICS = {
-    'support': ('Поддержка', 15, 'Сравните две команды и проверьте, как сложность обращений влияет на скорость ответа.'),
+    'support': ('Поддержка', 15, 'Объясните, почему доля быстрых ответов снизилась в каждой из двух команд. Дайте руководителю рекомендацию по вечерней смене.'),
     'funnel': ('Воронка', 20, 'Сведите события сайта с кассой и решите, стоит ли возвращать старую форму оплаты.'),
-    'discount': ('Эксперимент', 15, 'Найдите цену доставки, при которой акция ещё окупается.'),
-    'payments': ('Проверка данных', 20, 'Проследите, где умножились платежи, и поймайте ошибку, которую скроет общая сумма.'),
-    'forecast': ('Машинное обучение', 20, 'Восстановите очередь на момент заказа и оцените точность прогноза по районам.'),
+    'discount': ('Эксперимент', 15, 'Найдите предельную цену доставки и решите, стоит ли расширять акцию.'),
+    'payments': ('Проверка данных', 20, 'Найдите причину завышенной выручки и предложите бухгалтеру способ сверки платежей по заказам.'),
+    'forecast': ('Машинное обучение', 20, 'Восстановите очередь на момент заказа. По ошибкам прогноза в разных районах решите, готова ли модель к запуску.'),
+}
+
+CHECKS = {
+    'support': ['Для каждой команды указана причина снижения доли быстрых ответов.',
+                'Есть расчёт для первой команды при прежнем составе обращений.',
+                'Есть рекомендация по смене и список данных, которые нужны по часам.'],
+    'funnel': ['Покупки до и после релиза посчитаны по одному правилу.',
+               'Заказы сверены с кассой в обе стороны.',
+               'Вы объяснили, стоит ли откатывать релиз и как проверить влияние формы.'],
+    'discount': ['Вклад рассчитан на одного участника в обеих группах.',
+                 'Вы назвали предельную цену доставки и проверили соседнее значение.',
+                 'Есть решение по акции и условие, при котором оно изменится.'],
+    'payments': ['На одном заказе показано, откуда взялась лишняя сумма.',
+                 'Исправленный расчёт проверен на двух равных платежах.',
+                 'Вы назвали заказы с расхождениями и объяснили, как сверить отчёт.'],
+    'forecast': ['Вы указали, какой замер был доступен в полдень и почему.',
+                 'Сравнили ошибки по районам и проверили другой состав заказов.',
+                 'Есть решение о запуске и список проверок для модели.'],
 }
 
 
@@ -62,7 +80,8 @@ def investigation(case, files, intro, headings, questions, explanations, queries
     steps = list(zip(('hypothesis', 'split', 'scenario', 'decision'), headings))
 
     def report(review):
-        blocks = [text('brief', '# ' + title + '\n\n' + intro)]
+        brief = intro if review else intro + '\n\n**Ваш результат**\n\n' + description + ' Запишите вывод в поле «Мой ответ» в конце блокнота.'
+        blocks = [text('brief', '# ' + title + '\n\n' + brief)]
 
         def widget(i):
             q = queries[i]
@@ -85,7 +104,7 @@ def investigation(case, files, intro, headings, questions, explanations, queries
         return dict(version=1, blocks=blocks)
 
     return dict(version=1, id=key, title=title, topic=topic, minutes=minutes, description=description,
-                steps=steps, files=files, controls=controls, work=report(False), review=report(True))
+                checklist=CHECKS[key], steps=steps, files=files, controls=controls, work=report(False), review=report(True))
 
 
 def support(case):
@@ -409,15 +428,18 @@ def overview(template, books):
     items = []
     for key, (title, topic, minutes, description) in books.items():
         href = f'https://cosmiksoul.github.io/warpbook/?course=analytics-101&amp;case={key}'
+        checks = ''.join(f'<li>{escape(item)}</li>' for item in CHECKS[key])
         items.append(f'''<article id="book-{key}" class="hub-book">
   <svg viewBox="0 0 165 64" aria-hidden="true"></svg>
   <div><small>{escape(topic)} · {minutes} мин</small>
     <h3><a href="{href}" target="_blank" rel="noopener">{escape(title)}</a></h3>
     <p>{escape(description)}</p>
+    <details><summary>Как проверить вывод</summary><ul>{checks}</ul></details>
   </div>
   <div class="hub-launch">
     <a data-investigate="{key}" target="_blank" rel="noopener" href="{href}">Открыть блокнот ↗</a>
     <a href="cases.html?case={key}">Короткий кейс →</a>
+    <a download href="investigations/{key}.zip">Скачать данные и блокнот</a>
   </div>
 </article>''')
     return template.replace('<!--books-->', '\n'.join(items))
@@ -442,6 +464,7 @@ def install(folder, cases):
             values = ', '.join(f'{n} = {label}' for n, label in ctrl['options'])
             guide.append(f'{ctrl["param"]} ({ctrl["label"]}): {values}')
         guide.append('4. Сохраните работу в JSON. Для сверки откройте review.json с теми же данными.')
+        guide.extend(['Проверьте вывод', *CHECKS[key]])
         entries['start.txt'] = '\n\n'.join(guide)
         with ZipFile(target / (key + '.zip'), 'w') as archive:
             for filename, value in entries.items():

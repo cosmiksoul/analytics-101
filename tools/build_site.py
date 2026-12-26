@@ -580,7 +580,7 @@ def main():
     built['personal.html'] = page('Моё обучение · Аналитика 101', 'Мой маршрут, самопроверка и заметки.',
                                   (ROOT / 'engine' / 'personal.html').read_text(encoding='utf-8'),
                                   cls='personal', short_tasks={
-                                      pid: dict(tools=t['tools'], action=t.get('action', ''))
+                                      pid: dict(tools=t['tools'], action=t['action'], browser=t['browser'])
                                       for pid, t in tasks.items() if t['level'] == 1})
     files = [p['file'] for b in COURSE['blocks'] for p in ready_pages(b)]
     missing = [f for f in files if not (DIST / 'standalone' / f'{f}.html').exists()]

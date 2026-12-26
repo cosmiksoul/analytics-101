@@ -1,0 +1,28 @@
+/* Компактный вход в SQL и LTV. Условие и запуск остаются перед редактором. */
+:is(.lab-sql,.lab-ltv) .introBand-in { min-height: 0; padding-block: 12px; }
+:is(.lab-sql,.lab-ltv) .introBand h1 { font-size: clamp(30px,3vw,42px); }
+:is(.lab-sql,.lab-ltv) .introBand .helper { margin-top: 8px; font-size: 16px; line-height: 1.4; }
+:is(.lab-sql,.lab-ltv) .introBand .chapterArt { max-height: 100px; }
+:is(.lab-sql,.lab-ltv) #task .lab-prose { margin: 10px 0 12px; line-height: 1.48; }
+:is(.lab-sql,.lab-ltv) #task { padding: clamp(16px,2vw,24px); }
+:is(.lab-sql,.lab-ltv) #task h2 { margin-top: 5px; }
+.trainer-brief { display: grid; gap: 5px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--sunk); }
+.trainer-brief p { color: var(--ink-2); font: 440 15px/1.42 var(--ui); overflow-wrap: anywhere; }
+.trainer-brief b { color: var(--ink); margin-right: 5px; }
+.trainer-launch, .lab-ltv .task-cta { margin-top: 15px; }
+#task .trainer-help, #task .trainer-check, #task .trainer-warning { margin: 7px 0 0; color: var(--ink-2); font: 430 14px/1.4 var(--ui); }
+#task .trainer-warning { border-left: 2px solid var(--accent); padding-left: 9px; }
+#task .trainer-check { color: var(--soft); }
+#task .lab-code { margin-top: 16px; }
+#task #all-solved:not([hidden]) { margin: 6px 0; font: 550 15px/1.4 var(--ui); }
+@media (max-width: 760px) {
+  :is(.lab-sql,.lab-ltv) .introBand-in { padding-block: 8px; }
+  :is(.lab-sql,.lab-ltv) .introBand h1 { font-size: clamp(26px,7vw,34px); }
+  :is(.lab-sql,.lab-ltv) .introBand .helper { margin-top: 4px; font-size: 15px; }
+  :is(.lab-sql,.lab-ltv) .introBand .chapterArt { display: none; }
+  :is(.lab-sql,.lab-ltv) .introBand-in { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  :is(.lab-sql,.lab-ltv) #task { padding: 14px; }
+  :is(.lab-sql,.lab-ltv) .task-cta .btn { flex: 1 1 auto; justify-content: center; }
+  .trainer-brief { padding: 8px 10px; }
+  .trainer-brief p { font-size: 14px; }
+}
