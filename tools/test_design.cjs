@@ -178,8 +178,12 @@ async function check(browser, width) {
       }), 'Подпись рекламы или выноска перекрывает рисунок');
       await click('#sc-fs');
       await show('.scene.fs #sc-close');
-      assert(await page.evaluate(() => document.querySelector('.sc-hud').getBoundingClientRect().right <
-        document.querySelector('#sc-close').getBoundingClientRect().left), 'Кнопка закрытия перекрыла показатели');
+      assert(await page.evaluate(() => {
+        const hud = document.querySelector('.sc-hud').getBoundingClientRect();
+        const close = document.querySelector('#sc-close').getBoundingClientRect();
+        // На телефоне выход над счётчиками, на большом экране справа от них.
+        return hud.width > 0 && close.width > 0 && (close.bottom < hud.top || hud.right < close.left);
+      }), 'Кнопка закрытия перекрыла показатели');
       await click('#sc-close');
     }
   }
