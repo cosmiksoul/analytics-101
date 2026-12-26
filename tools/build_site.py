@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVICON_TAG,  # noqa: E402
                    FONTS, SHARE_IMAGE, SHARE_FILENAME, SHARE_MODULES, SHARE_LESSONS,
-                   CARD_DIR, lesson_card, esc, share_meta, module_links)
+                   CARD_DIR, lesson_card, esc, share_meta, module_links, NOTEBOOKS)
 
 from tools import design, outcomes  # noqa: E402
 from tools.course_labs import build_labs, lab_catalog, lab_nav, cases  # noqa: E402
@@ -111,7 +111,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     if cls.startswith('guide '):
         screen = 'guide'
     css = (ROOT / 'engine' / 'base.css').read_text(encoding='utf-8')
-    if screen not in ('home', 'curators', 'outcomes'):
+    if screen not in ('home', 'curators', 'outcomes', 'notebooks'):
         css += '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
     data = {'storageKey': COURSE['storageKey']}
@@ -124,6 +124,15 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         js = (ROOT / 'engine' / 'curators' / 'page.js').read_text(encoding='utf-8')
     if cls == 'outcomes':
         js = (ROOT / 'engine' / 'outcomes' / 'page.js').read_text(encoding='utf-8')
+    if cls == 'notebooks':
+        data = {'modules': [
+            dict(key=b['key'], name=design.NAMES[b['key']], topics=[
+                dict(name=t['name'], url=NOTEBOOKS[f'{b["key"]}-{t["n"]}']['url'],
+                     lessons=[{k: p[k] for k in ('id', 'num', 'title', 'file')} for p in topic_pages(t)])
+                for t in b['topics'] if topic_pages(t)])
+            for b in COURSE['blocks'] if ready_pages(b)
+        ]}
+        js = (ROOT / 'engine' / 'notebooks.js').read_text(encoding='utf-8')
     if cls in ('license', 'privacy'):
         css += '\n' + (ROOT / 'engine' / 'license.css').read_text(encoding='utf-8')
         js = ''
@@ -174,13 +183,13 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         top += design.intro(screen, heading + '</header>')
         if screen == 'practice':
             main = design.practice_nav(screen, len(data['tasks']), lab_catalog()) + main
-    if cls in ('course', 'personal', 'outcomes') or study_data is not None:
+    if cls in ('course', 'personal', 'outcomes', 'notebooks') or study_data is not None:
         main += '\n' + LICENSE_FOOTER
     if side is not None:
         body = (top + f'<div class="shell {cls}">\n<nav class="side" id="side" aria-label="Оглавление">\n{side}\n</nav>\n'
                 f'<main class="main" id="top">\n<article class="article">\n{main}\n</article>\n</main>\n</div>\n'
                 '<div class="scrim" id="scrim" hidden></div>\n')
-    elif screen in ('home', 'curators', 'outcomes'):
+    elif screen in ('home', 'curators', 'outcomes', 'notebooks'):
         body = top + f'<main class="{screen}" id="top">\n{main}\n</main>\n'
     else:
         body = top + f'<main class="wrap {cls}">\n{main}\n</main>\n' + design.FOOT
@@ -516,6 +525,12 @@ def main():
     study = study_pages(COURSE, page, article, progress_catalog(), tasks, search)
     print('Учебные разделы: ' + ', '.join(study))
     built['index.html'] = index_html(vocabulary, tasks, examples)
+    example = next(p for b in COURSE['blocks'] for p in ready_pages(b) if p['id'] == 'bi-11-3')
+    built['notebooks.html'] = page('Как учиться с ИИ · Аналитика 101',
+                                   'Как пользоваться блокнотами NotebookLM и другими чатами, попросить подсказку и проверить ответ на примере из BI.',
+                                   Template((ROOT / 'engine' / 'notebooks.html').read_text(encoding='utf-8')).substitute(
+                                       example=example['file'] + '.html'),
+                                   cls='notebooks', share_path='notebooks.html')
     built['curators.html'] = curators_html()
     comparison, evidence = outcomes.comparison(COURSE, SITE_URL)
     built['outcomes.html'] = page('Чему учит этот учебник · Аналитика 101',

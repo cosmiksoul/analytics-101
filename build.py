@@ -185,11 +185,13 @@ def build(pid):
     blocks = ''.join(f'<span class="on">{esc(design.short_name(b))}</span>' if b is block else f'<a href="course.html#{b["key"]}">{esc(design.short_name(b))}</a>'
                      for b in COURSE['blocks'])
     nlm_item, nlm_inline, nlm_state = nlm_parts(block, topic)
+    ai_guide = f'<a href="notebooks.html?lesson={pid}" target="_blank" rel="noopener">Как учиться с ИИ</a>'
     article = (d / 'article.html').read_text(encoding='utf-8')
     # соседние сноски без текста между ними разделяем запятой (CSS не видит текстовые узлы, поэтому делаем это при сборке)
     article = re.sub(r'(<a class="ref"[^>]*>[^<]*</a>)\s*(?=<a class="ref")', r'\1<span class="ref-sep">,</span>', article)
     article = (article.replace('<span class="nlm-open"></span>', f'<span class="nlm-open">{nlm_inline}</span>')
-                      .replace('<span class="nlm-state"></span>', nlm_state))
+                      .replace('<span class="nlm-state"></span>', nlm_state)
+                      .replace('<ol class="nlm-steps">', f'<p>{ai_guide} · Подсказки и примеры запросов</p>\n<ol class="nlm-steps">'))
     article = lesson_context.render(anchor_terms(article), pid, LESSON_PAGES, CONTEXTS)
     article = RELATED.place(pid, article)
     for section, kind, label in (('glossary', 'glossary', 'Все термины модуля'),
@@ -204,6 +206,7 @@ def build(pid):
     body = (shell.replace('{{CRUMBS}}', esc(f'{block["name"]} · {topic["name"]} · {num} {page["title"]}'))
                  .replace('{{QN}}', str(qn)).replace('{{BLOCKS}}', blocks)
                  .replace('{{TOC_ANCHOR}}', f'{block["key"]}-{topic["n"]}').replace('{{NLM_ITEM}}', nlm_item)
+                 .replace('{{AI_GUIDE}}', ai_guide)
                  .replace('{{MODULE_LINKS}}', module_links(block['key']))
                  .replace('{{LAB_RELATED}}', lesson_labs(pid))
                  .replace('{{LICENSE_FOOTER}}', LICENSE_FOOTER.replace('license.html', f'license.html?lesson={pid}'))

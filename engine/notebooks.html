@@ -1,0 +1,102 @@
+<header class="ai-intro">
+  <div class="ai-width ai-spread">
+    <div>
+      <p class="ai-kicker">Памятка к урокам</p>
+      <h1>Как учиться с&nbsp;ИИ</h1>
+      <p class="ai-lead">В NotebookLM уже есть материалы целой главы. В ChatGPT, Claude, Gemini или другой чат можно скопировать текст нужного раздела вместе с готовым промптом. Так ИИ сразу получит контекст задачи, а вам не придётся пересказывать урок. Сначала попробуйте решить задачу сами. Если застряли, попросите одну подсказку.</p>
+      <aside class="ai-caution" aria-label="Как проверять ответы NotebookLM">
+        <strong>Блокнот может ошибаться.</strong>
+        <p>Даже если NotebookLM ссылается на нужный урок, он может взять число из другого примера. Нажмите на номер источника и сверьте данные с условием задачи.</p>
+      </aside>
+      <div class="ai-actions">
+        <a class="btn accent" href="#request">Составить запрос <i data-icon="down"></i></a>
+        <a href="#tools">Где найти ИИ в уроке</a>
+      </div>
+    </div>
+    <figure class="ai-case" aria-labelledby="caseTitle">
+      <a href="$example" class="ai-example">Пример из BI · Урок 11.3 <i data-icon="out"></i></a>
+      <h2 id="caseTitle">Придёт ли второе письмо?</h2>
+      <p>При доле отмен от 15% дежурный получает письмо. Дальше уведомления отключены, пока доля не упадёт ниже порога восстановления.</p>
+      <p>В 14 часов доля упала до <strong>12%</strong>, а в 15 часов выросла до <strong>16%</strong>. Смените порог восстановления.</p>
+      <div class="ai-switch" role="group" aria-label="Порог восстановления" hidden>
+        <button type="button" data-threshold="15" aria-pressed="true">В разборе · 15%</button>
+        <button type="button" data-threshold="10" aria-pressed="false">В задании · 10%</button>
+      </div>
+      <div class="ai-scale" aria-hidden="true">
+        <span class="ai-limit">Порог <b id="guideLimit">15%</b></span>
+        <span class="ai-point">12%</span>
+        <span class="ai-start">0%</span><span class="ai-end">20%</span>
+      </div>
+      <figcaption id="guideVerdict" aria-live="polite">Да. В 14 часов доля упала ниже 15%, и уведомления включились. В 15 часов придёт второе письмо.</figcaption>
+      <noscript>В задании порог восстановления равен 10%. При 12% уведомления ещё отключены, поэтому второго письма не будет.</noscript>
+    </figure>
+  </div>
+</header>
+
+<section class="ai-width ai-section ai-checks" aria-labelledby="assumptions">
+  <h2 id="assumptions">Какие допущения проверить</h2>
+  <ol>
+    <li><h3>О какой задаче речь?</h3>
+      <p>В блокноте несколько уроков. Укажите номер урока и уточните, какое условие вы взяли. «Я решаю задание из BI 11.3. Порог восстановления у меня 10%. Как проверить, что я выбрал его верно?»</p></li>
+    <li><h3>Что видит помощник?</h3>
+      <p>Блокнот не видит ваш экран. Если вы меняли параметры графика, укажите новые значения. Для расчёта добавьте период, единицы измерения и формулу.</p></li>
+    <li><h3>На чём основан вывод?</h3>
+      <p>Попросите ИИ показать ход расчёта и проверьте его самостоятельно. В примере с уведомлениями сравните 12% сначала с 15%, затем с 10%. Почему вывод изменился?</p></li>
+  </ol>
+</section>
+
+<section class="ai-width ai-section ai-tools" id="tools" aria-labelledby="toolsTitle">
+  <div>
+    <h2 id="toolsTitle">Где найти ИИ в&nbsp;уроке</h2>
+    <p>Откройте меню <strong>«Обсудить с ИИ»</strong> вверху страницы. На телефоне кнопка называется <strong>«ИИ»</strong>.</p>
+  </div>
+  <div class="ai-options">
+    <h3>Задать вопрос по главе в NotebookLM</h3>
+    <p>Выберите «NotebookLM». Откроется блокнот главы. Google может попросить войти в аккаунт. В конце урока, в «Материалах», есть ссылка на тот же блокнот и готовые вопросы. Скопируйте один из них, вставьте в чат и добавьте номер урока.</p>
+    <p>В источниках есть и готовые разборы. Чтобы случайно не увидеть решение раньше времени, попробуйте сначала ответить сами.</p>
+    <h3>Обсудить фрагмент в другом чате</h3>
+    <p>Нажмите «Обсудить текущий раздел». Скопируются текст раздела и просьба объяснить его. Если непонятна одна фраза, выделите её в тексте урока и нажмите «Спросить ИИ об этом». В запрос войдут и цитата, и весь раздел. У анимации есть отдельная кнопка «Обсудить этот шаг с ИИ».</p>
+    <p>Откройте <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> или свой чат. Вставьте текст и проверьте его перед отправкой. Если выбрали <strong>«Обсудить всю страницу»</strong>, в запрос войдут также код, глоссарий, настройки интерактивных примеров и ваши ответы на вопросы.</p>
+    <h3>Разобраться в вопросе самопроверки</h3>
+    <p>Пока вы выбираете ответ, кнопка «Подсказка от ИИ» копирует задание с вариантами и просьбу задать наводящий вопрос. После ответа «Разобрать с ИИ» добавляет ваш выбор и объяснение из урока. Вставьте запрос в чат и попробуйте объяснить ход решения своими словами.</p>
+  </div>
+</section>
+
+<section class="ai-workshop" id="request" aria-labelledby="requestTitle">
+  <div class="ai-width ai-section">
+    <h2 id="requestTitle">Составьте запрос к уроку</h2>
+    <div id="guideBuilder" hidden>
+      <div class="ai-form">
+        <div class="ai-fields">
+          <label>Модуль<select id="guideModule"></select></label>
+          <label>Урок<select id="guideLesson"></select></label>
+          <a id="guideReturn">Открыть урок <i data-icon="right"></i></a>
+          <p>Скопируйте запрос, откройте блокнот или другой чат и вставьте текст. При переходе в чат запрос автоматически не отправляется.</p>
+        </div>
+        <div class="ai-draft">
+          <div class="ai-switch" role="group" aria-label="Что вы хотите получить">
+            <button type="button" data-goal="hint" aria-pressed="true">Подсказка</button>
+            <button type="button" data-goal="review" aria-pressed="false">Разбор попытки</button>
+            <button type="button" data-goal="practice" aria-pressed="false">Новая задача</button>
+          </div>
+          <textarea id="guidePrompt" readonly rows="5" aria-label="Текст запроса"></textarea>
+          <p id="guideTip"></p>
+          <div class="ai-actions">
+            <button type="button" class="btn accent" id="guideCopy">Скопировать запрос</button>
+            <a id="guideNotebook" target="_blank" rel="noopener">Открыть NotebookLM <i data-icon="out"></i></a>
+          </div>
+          <span id="guideStatus" role="status"></span>
+        </div>
+      </div>
+    </div>
+    <noscript>Включите JavaScript для выбора урока или возьмите этот пример. «Разбираю задание из BI 11.3. Доля отмен составила 12%. Какое условие мне нужно проверить в первую очередь? Задай один наводящий вопрос и подожди моего ответа».</noscript>
+  </div>
+</section>
+
+<aside class="ai-width ai-section ai-safety" aria-label="Как заниматься самостоятельно">
+  <h2>Курс можно пройти и&nbsp;без&nbsp;ИИ</h2>
+  <div>
+    <p>Если чат просит войти в аккаунт или закончился лимит, вернитесь к заданию. Запишите свой ответ, откройте разбор в уроке и найдите первый шаг, где ваши решения расходятся.</p>
+    <p>У внешних сервисов <a href="privacy.html#services">свои правила обработки данных</a>. Для примеров берите учебные данные. Не отправляйте в чат рабочие файлы, имена клиентов, пароли и ключи доступа.</p>
+  </div>
+</aside>

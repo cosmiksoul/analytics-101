@@ -55,7 +55,7 @@ customElements.define('course-nav',class extends HTMLElement{
    const i=window.CourseUI.icon;
    const navLink=(to,label,active)=>`<a href="${to}" ${active?'aria-current="page"':''}>${label}</a>`;
    const links=items=>items.map(([a,b,c])=>navLink(a,i(c)+b,page+'.html'===a)).join('');
-   const learner=[['personal.html#overview','Обзор обучения','user'],['personal.html#marks','Закладки','saved'],['personal.html#notes','Мои заметки','book'],['review.html','Повторение','refresh'],['index.html#progress','Перенос прогресса','move']];
+   const learner=[['personal.html#overview','Обзор обучения','user'],['personal.html#marks','Закладки','saved'],['personal.html#notes','Мои заметки','book'],['review.html','Повторение','refresh'],['notebooks.html','Как учиться с ИИ','about'],['index.html#progress','Перенос прогресса','move']];
    const practiceList=[['practice.html','Каталог заданий','list'],['sql.html','SQL в Warpbook','sql'],['cases.html','Сквозные кейсы','cases']];
    const prog=(home?'':'index.html')+'#program',about=(home?'':'index.html')+'#faq';
    shadow.innerHTML=`<style>
