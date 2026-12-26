@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVICON_TAG,  # noqa: E402
                    FONTS, SHARE_IMAGE, SHARE_FILENAME, SHARE_MODULES, SHARE_LESSONS,
-                   esc, share_meta, module_links)
+                   CARD_DIR, lesson_card, esc, share_meta, module_links)
 
 from tools import design, outcomes  # noqa: E402
 from tools.course_labs import build_labs, lab_catalog, lab_nav, cases  # noqa: E402
@@ -559,7 +559,11 @@ def main():
     # Прежний адрес для ссылок, сохранённых до обновления.
     shutil.copyfile(SHARE_IMAGE, SITE / 'share-preview.png')
     lessons = [(b, t, p) for b in COURSE['blocks'] for t in b['topics'] for p in topic_pages(t)]
+    (SITE / 'share').mkdir()
     for block, topic, lesson in lessons:
+        cover = lesson_card(block, topic, lesson)
+        if cover:
+            shutil.copyfile(CARD_DIR / (lesson['id'] + '.png'), SITE / cover[0])
         name = lesson['file'] + '.html'
         text = (DIST / 'standalone' / name).read_text('utf8')
         text = design.lesson(text, block, topic, lesson, FONTS)

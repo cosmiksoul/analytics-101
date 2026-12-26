@@ -4,6 +4,55 @@
   const { $, esc, read, save, subjects, count, label, sync, button, focus } = study;
   const key = 'a101-repeats';
   const intervals = [1,3,7,30];
+  // Альтернативные условия DA 3.2. У каждого вопроса одна попытка и одно расписание.
+  const examples = {
+    'da-3-2:q1': {
+      text: "У журнала «Маяк» есть только черновики. Редактор запросил список журналов и опубликованных статей. Что будет с «Маяком», если перенести условие о статусе из ON в WHERE?",
+      code: "SELECT j.name, a.title\nFROM journals j\nLEFT JOIN articles a\n  ON a.journal_id = j.id\n AND a.status = 'published';",
+      options: ['Исчезнет из отчёта', 'Останется с пустыми полями статьи', 'Попадёт в отчёт с каждым черновиком', 'Останется только с последним черновиком'],
+      correct: 0,
+      why: 'В ON условие ограничивало подбор статей. Опубликованных статей у «Маяка» нет, поэтому LEFT JOIN сохранял журнал с NULL справа. После переноса в WHERE к журналу присоединятся черновики, а фильтр отбросит их все.'
+    },
+    'da-3-2:q2': {
+      text: 'В справочнике по одной строке для курсов A и B. В заявках на обучение стоят коды A, A, B, B, B, B, C. Сколько строк вернёт INNER JOIN по коду курса?',
+      options: ['2', '7', '14', '6'],
+      correct: 3,
+      why: 'Для курса A найдутся две заявки, для B — четыре. Код C в справочнике отсутствует. Получается 2 + 4 = 6 пар строк.'
+    },
+    'da-3-2:q3': {
+      text: 'Нужны все филиалы и их доставки за июнь. У одного филиала доставки были только в мае, у другого их ещё не было. Куда поместить проверку даты при LEFT JOIN, чтобы сохранить оба филиала?',
+      options: ['В WHERE после соединения', 'В ON вместе с условием по номеру филиала', 'В WHERE, добавив «или дата равна NULL»', 'В WHERE, добавив «или месяц — май»'],
+      correct: 1,
+      why: 'В ON мы отбираем июньские доставки при поиске пар. Для обоих филиалов подходящих строк нет, и LEFT JOIN оставит их с NULL справа. Проверка на NULL в WHERE не спасёт первый филиал. К нему уже присоединились майские доставки, у которых дата заполнена.'
+    },
+    'da-3-2:q4': {
+      text: 'В таблице камер есть номера 7, 8 и 9. В журнале ремонта в поле camera_id стоят 8 и NULL. Какие номера вернут два запроса?',
+      code: 'SELECT id FROM cameras\nWHERE id NOT IN (\n  SELECT camera_id\n  FROM repairs\n);\n\nSELECT id FROM cameras c\nWHERE NOT EXISTS (\n  SELECT 1 FROM repairs r\n  WHERE r.camera_id = c.id\n);',
+      options: ['Оба вернут 7 и 9', 'Первый вернёт 7 и 9, второй — ни одного', 'Первый не вернёт строк, второй вернёт 7 и 9', 'Оба вернут только 8'],
+      correct: 2,
+      why: 'Номер 8 есть в журнале. Для 7 и 9 сравнение с NULL даёт неопределённый результат, поэтому NOT IN не пропустит и их. NOT EXISTS проверяет, нашлась ли строка с равным номером. Такая строка есть только для 8.'
+    },
+    'da-3-2:q5': {
+      text: 'В одном справочнике три размера футболок, в другом четыре цвета. Как получить все 12 сочетаний размера и цвета, даже если некоторые ещё не продавались?',
+      options: ['Объединить два списка через UNION ALL', 'Сопоставить строки по их порядковым номерам', 'Сгруппировать продажи по размеру и цвету', 'Соединить справочники через CROSS JOIN'],
+      correct: 3,
+      why: 'CROSS JOIN сопоставит каждый из трёх размеров с каждым из четырёх цветов. Если начать с продаж, в выборке не окажется сочетаний, которые ещё никто не купил.'
+    },
+    'da-3-2:q6': {
+      text: 'Билет за 400 ₽ оплатили двумя платежами, билет за 700 ₽ — одним. В таблице билетов по строке на билет, в таблице платежей — по строке на платёж. Какую сумму вернёт запрос?',
+      code: 'SELECT SUM(t.price)\nFROM tickets t\nJOIN payments p\n  ON p.ticket_id = t.id;',
+      options: ['1 100 ₽', '1 500 ₽', '1 800 ₽', '2 200 ₽'],
+      correct: 1,
+      why: 'У первого билета две пары с платежами. В обеих строках стоит полная цена билета. Запрос сложит 400 + 400 + 700 = 1 500 ₽. Чтобы получить выручку в 1 100 ₽, достаточно сложить цены в таблице этих двух билетов до соединения.'
+    },
+    'da-3-2:q7': {
+      text: 'В штате десять человек. У директора и двух стажёров руководитель не указан. Остальные подчиняются директору. Номер сотрудника уникален. Сколько строк вернёт запрос?',
+      code: 'SELECT e.id, m.id\nFROM staff e\nJOIN staff m\n  ON m.id = e.manager_id;',
+      options: ['7', '1', '3', '10'],
+      correct: 0,
+      why: 'Слева в каждой паре сотрудник, справа его руководитель. Семь сотрудников найдут одну и ту же строку директора. У остальных троих manager_id равен NULL, поэтому пары для них нет.'
+    }
+  };
   // Местные календарные дни. Перевод часов не меняет интервал повторения.
   const day = () => {
     const d = new Date();
@@ -110,7 +159,7 @@
     if (!save(key, all)) return 'Ответ не сохранён';
     return correct ? when(next) : 'Вернёмся к вопросу в следующей тренировке';
   }
-  function ask() {
+  function ask(useExample = false) {
     const body = $('reviewBody');
     $('sessionBar').max = session.length;
     $('sessionBar').value = attempt;
@@ -122,16 +171,33 @@
       focus(body.querySelector('h2'));
       return;
     }
-    const item = session[attempt], {q, p} = item;
+    const item = session[attempt], {p} = item;
+    const example = examples[item.key];
+    const q = useExample && example ? example : item.q;
+    const format = example ? (useExample ? 'Новый пример' : 'Вопрос из урока') : '';
+    const switcher = example
+      ? '<p class="study-actions"><button type="button" class="btn ghost" id="switchExample" aria-describedby="exampleHint">'
+        + (useExample ? 'Вернуться к вопросу из урока' : 'Решить на новом примере') + '</button>'
+        + '<small id="exampleHint">Для повторения достаточно ответить на один из двух вопросов.</small></p>'
+      : '';
     $('sessionProgress').textContent = 'Вопрос ' + (attempt + 1) + ' из ' + session.length;
-    body.innerHTML = '<p class="study-context">' + esc(label(p)) + ' · ' + esc(p.title) + '</p>'
+    body.innerHTML = '<p class="study-context">' + esc(label(p)) + ' · ' + esc(p.title)
+      + (format ? ' · ' + format : '') + '</p>'
       + '<h2 tabindex="-1">' + esc(q.text) + '</h2>' + (q.code ? '<pre><code>' + esc(q.code) + '</code></pre>' : '')
+      + switcher
       + '<div class="study-choices">' + q.options.map(button).join('') + '</div>'
-      + '<a href="' + p.file + '.html?from=review#idea" target="_blank" rel="noopener">Открыть условие урока в новой вкладке</a>'
+      + '<a href="' + p.file + '.html?from=review#idea" target="_blank" rel="noopener">'
+      + (useExample ? 'Открыть объяснение в уроке' : 'Открыть условие урока в новой вкладке') + '</a>'
       + '<div id="reviewFeedback" role="status"></div>';
     focus(body.querySelector('h2'));
+    const toggle = $('switchExample');
+    if (toggle) toggle.onclick = () => {
+      if (!toggle.disabled && toggle.isConnected) ask(!useExample);
+    };
     const choices = [...body.querySelectorAll('[data-choice]')];
     for (const option of choices) option.onclick = () => {
+      if (option.disabled || !option.isConnected) return;
+      if (toggle) toggle.disabled = true;
       const correct = Number(option.dataset.choice) === q.correct;
       if (correct) right++;
       choices.forEach((b, i) => {
@@ -143,8 +209,8 @@
       const feedback = $('reviewFeedback');
       feedback.innerHTML = '<div class="review-answer"><b>' + (correct ? 'Верно' :
         'Правильный ответ — «' + esc(q.options[q.correct]) + '»') + '</b><p>' + esc(q.why) + '</p>'
-        + '<a href="' + p.file + '.html?from=review#' + q.section[0] + '" target="_blank" rel="noopener">Раздел «'
-        + esc(q.section[1]) + '» в уроке</a><p>' + esc(note) + '.</p></div>'
+        + '<a href="' + p.file + '.html?from=review#' + item.q.section[0] + '" target="_blank" rel="noopener">Раздел «'
+        + esc(item.q.section[1]) + '» в уроке</a><p>' + esc(note) + '.</p></div>'
         + '<button type="button" class="btn accent">' + (attempt + 1 === session.length ? 'Посмотреть итог' : 'Дальше') + '</button>';
       feedback.querySelector('button').onclick = () => { attempt++; ask(); };
       $('sessionBar').value = attempt + 1;

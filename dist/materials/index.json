@@ -2053,7 +2053,7 @@
   "de-1-1": {
    "file": "de-1-1-order-history",
    "zip": "materials/de-1-1-order-history.zip",
-   "zipBytes": 40950,
+   "zipBytes": 41017,
    "files": [
     {
      "path": "materials/de-1-1-order-history/LICENSE.txt",
@@ -2064,7 +2064,7 @@
     {
      "path": "materials/de-1-1-order-history/de-1-1-order-history.md",
      "name": "de-1-1-order-history.md",
-     "bytes": 27578,
+     "bytes": 28108,
      "about": "Текст урока, анимация по шагам, вопросы и глоссарий"
     },
     {
@@ -2103,7 +2103,7 @@
   "de-1-2": {
    "file": "de-1-2-first-load",
    "zip": "materials/de-1-2-first-load.zip",
-   "zipBytes": 15844,
+   "zipBytes": 15916,
    "files": [
     {
      "path": "materials/de-1-2-first-load/LICENSE.txt",
@@ -2120,7 +2120,7 @@
     {
      "path": "materials/de-1-2-first-load/de-1-2-first-load.md",
      "name": "de-1-2-first-load.md",
-     "bytes": 29100,
+     "bytes": 29540,
      "about": "Текст урока, анимация по шагам, вопросы и глоссарий"
     },
     {
@@ -2153,7 +2153,7 @@
   "de-2-1": {
    "file": "de-2-1-run-options",
    "zip": "materials/de-2-1-run-options.zip",
-   "zipBytes": 13326,
+   "zipBytes": 13455,
    "files": [
     {
      "path": "materials/de-2-1-run-options/LICENSE.txt",
@@ -2176,7 +2176,7 @@
     {
      "path": "materials/de-2-1-run-options/de-2-1-run-options.md",
      "name": "de-2-1-run-options.md",
-     "bytes": 25493,
+     "bytes": 26018,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2203,7 +2203,7 @@
   "de-3-1": {
    "file": "de-3-1-receipt-lines",
    "zip": "materials/de-3-1-receipt-lines.zip",
-   "zipBytes": 12188,
+   "zipBytes": 12295,
    "files": [
     {
      "path": "materials/de-3-1-receipt-lines/LICENSE.txt",
@@ -2214,7 +2214,7 @@
     {
      "path": "materials/de-3-1-receipt-lines/de-3-1-receipt-lines.md",
      "name": "de-3-1-receipt-lines.md",
-     "bytes": 25549,
+     "bytes": 25968,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2241,7 +2241,7 @@
   "de-6-1": {
    "file": "de-6-1-warehouse-layers",
    "zip": "materials/de-6-1-warehouse-layers.zip",
-   "zipBytes": 13058,
+   "zipBytes": 13222,
    "files": [
     {
      "path": "materials/de-6-1-warehouse-layers/LICENSE.txt",
@@ -2252,7 +2252,7 @@
     {
      "path": "materials/de-6-1-warehouse-layers/de-6-1-warehouse-layers.md",
      "name": "de-6-1-warehouse-layers.md",
-     "bytes": 25649,
+     "bytes": 26297,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2285,7 +2285,7 @@
   "de-10-1": {
    "file": "de-10-1-parquet",
    "zip": "materials/de-10-1-parquet.zip",
-   "zipBytes": 13675,
+   "zipBytes": 13797,
    "files": [
     {
      "path": "materials/de-10-1-parquet/LICENSE.txt",
@@ -2296,7 +2296,7 @@
     {
      "path": "materials/de-10-1-parquet/de-10-1-parquet.md",
      "name": "de-10-1-parquet.md",
-     "bytes": 25110,
+     "bytes": 25630,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2335,7 +2335,7 @@
   "de-2-2": {
    "file": "de-2-2-git-review",
    "zip": "materials/de-2-2-git-review.zip",
-   "zipBytes": 12810,
+   "zipBytes": 12910,
    "files": [
     {
      "path": "materials/de-2-2-git-review/LICENSE.txt",
@@ -2352,7 +2352,7 @@
     {
      "path": "materials/de-2-2-git-review/de-2-2-git-review.md",
      "name": "de-2-2-git-review.md",
-     "bytes": 23255,
+     "bytes": 23794,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2391,7 +2391,7 @@
   "de-2-3": {
    "file": "de-2-3-pytest-retry",
    "zip": "materials/de-2-3-pytest-retry.zip",
-   "zipBytes": 13220,
+   "zipBytes": 13390,
    "files": [
     {
      "path": "materials/de-2-3-pytest-retry/LICENSE.txt",
@@ -2402,7 +2402,7 @@
     {
      "path": "materials/de-2-3-pytest-retry/de-2-3-pytest-retry.md",
      "name": "de-2-3-pytest-retry.md",
-     "bytes": 25694,
+     "bytes": 26437,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2447,7 +2447,7 @@
   "de-3-2": {
    "file": "de-3-2-sale-price",
    "zip": "materials/de-3-2-sale-price.zip",
-   "zipBytes": 13676,
+   "zipBytes": 13760,
    "files": [
     {
      "path": "materials/de-3-2-sale-price/LICENSE.txt",
@@ -2458,7 +2458,7 @@
     {
      "path": "materials/de-3-2-sale-price/de-3-2-sale-price.md",
      "name": "de-3-2-sale-price.md",
-     "bytes": 28138,
+     "bytes": 28682,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2491,7 +2491,7 @@
   "de-3-3": {
    "file": "de-3-3-adding-currency",
    "zip": "materials/de-3-3-adding-currency.zip",
-   "zipBytes": 13619,
+   "zipBytes": 13687,
    "files": [
     {
      "path": "materials/de-3-3-adding-currency/LICENSE.txt",
@@ -2502,7 +2502,7 @@
     {
      "path": "materials/de-3-3-adding-currency/de-3-3-adding-currency.md",
      "name": "de-3-3-adding-currency.md",
-     "bytes": 26162,
+     "bytes": 26536,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2535,7 +2535,7 @@
   "de-3-4": {
    "file": "de-3-4-last-vase",
    "zip": "materials/de-3-4-last-vase.zip",
-   "zipBytes": 13125,
+   "zipBytes": 13270,
    "files": [
     {
      "path": "materials/de-3-4-last-vase/LICENSE.txt",
@@ -2546,7 +2546,7 @@
     {
      "path": "materials/de-3-4-last-vase/de-3-4-last-vase.md",
      "name": "de-3-4-last-vase.md",
-     "bytes": 26206,
+     "bytes": 26927,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2579,7 +2579,7 @@
   "de-3-5": {
    "file": "de-3-5-status-trigger",
    "zip": "materials/de-3-5-status-trigger.zip",
-   "zipBytes": 14222,
+   "zipBytes": 14312,
    "files": [
     {
      "path": "materials/de-3-5-status-trigger/LICENSE.txt",
@@ -2590,7 +2590,7 @@
     {
      "path": "materials/de-3-5-status-trigger/de-3-5-status-trigger.md",
      "name": "de-3-5-status-trigger.md",
-     "bytes": 26906,
+     "bytes": 27360,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2629,7 +2629,7 @@
   "de-4-1": {
    "file": "de-4-1-buyer-index",
    "zip": "materials/de-4-1-buyer-index.zip",
-   "zipBytes": 14221,
+   "zipBytes": 14353,
    "files": [
     {
      "path": "materials/de-4-1-buyer-index/LICENSE.txt",
@@ -2640,7 +2640,7 @@
     {
      "path": "materials/de-4-1-buyer-index/de-4-1-buyer-index.md",
      "name": "de-4-1-buyer-index.md",
-     "bytes": 26305,
+     "bytes": 26785,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2679,7 +2679,7 @@
   "de-6-2": {
    "file": "de-6-2-facts-dimensions",
    "zip": "materials/de-6-2-facts-dimensions.zip",
-   "zipBytes": 12361,
+   "zipBytes": 12498,
    "files": [
     {
      "path": "materials/de-6-2-facts-dimensions/LICENSE.txt",
@@ -2690,7 +2690,7 @@
     {
      "path": "materials/de-6-2-facts-dimensions/de-6-2-facts-dimensions.md",
      "name": "de-6-2-facts-dimensions.md",
-     "bytes": 25257,
+     "bytes": 25947,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2717,7 +2717,7 @@
   "de-6-3": {
    "file": "de-6-3-product-history",
    "zip": "materials/de-6-3-product-history.zip",
-   "zipBytes": 13018,
+   "zipBytes": 13126,
    "files": [
     {
      "path": "materials/de-6-3-product-history/LICENSE.txt",
@@ -2728,7 +2728,7 @@
     {
      "path": "materials/de-6-3-product-history/de-6-3-product-history.md",
      "name": "de-6-3-product-history.md",
-     "bytes": 26794,
+     "bytes": 27376,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2761,7 +2761,7 @@
   "de-6-4": {
    "file": "de-6-4-combine-sources",
    "zip": "materials/de-6-4-combine-sources.zip",
-   "zipBytes": 12349,
+   "zipBytes": 12479,
    "files": [
     {
      "path": "materials/de-6-4-combine-sources/LICENSE.txt",
@@ -2772,7 +2772,7 @@
     {
      "path": "materials/de-6-4-combine-sources/de-6-4-combine-sources.md",
      "name": "de-6-4-combine-sources.md",
-     "bytes": 27247,
+     "bytes": 27885,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2799,7 +2799,7 @@
   "de-7-1": {
    "file": "de-7-1-dbt-graph",
    "zip": "materials/de-7-1-dbt-graph.zip",
-   "zipBytes": 13950,
+   "zipBytes": 14132,
    "files": [
     {
      "path": "materials/de-7-1-dbt-graph/LICENSE.txt",
@@ -2810,7 +2810,7 @@
     {
      "path": "materials/de-7-1-dbt-graph/de-7-1-dbt-graph.md",
      "name": "de-7-1-dbt-graph.md",
-     "bytes": 27758,
+     "bytes": 28476,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2849,7 +2849,7 @@
   "de-7-2": {
    "file": "de-7-2-dbt-data-tests",
    "zip": "materials/de-7-2-dbt-data-tests.zip",
-   "zipBytes": 13716,
+   "zipBytes": 13890,
    "files": [
     {
      "path": "materials/de-7-2-dbt-data-tests/LICENSE.txt",
@@ -2860,7 +2860,7 @@
     {
      "path": "materials/de-7-2-dbt-data-tests/de-7-2-dbt-data-tests.md",
      "name": "de-7-2-dbt-data-tests.md",
-     "bytes": 25805,
+     "bytes": 26472,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2899,7 +2899,7 @@
   "de-7-3": {
    "file": "de-7-3-rebuild-dates",
    "zip": "materials/de-7-3-rebuild-dates.zip",
-   "zipBytes": 13778,
+   "zipBytes": 13904,
    "files": [
     {
      "path": "materials/de-7-3-rebuild-dates/LICENSE.txt",
@@ -2910,7 +2910,7 @@
     {
      "path": "materials/de-7-3-rebuild-dates/de-7-3-rebuild-dates.md",
      "name": "de-7-3-rebuild-dates.md",
-     "bytes": 25453,
+     "bytes": 26170,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2949,7 +2949,7 @@
   "de-10-2": {
    "file": "de-10-2-mergetree",
    "zip": "materials/de-10-2-mergetree.zip",
-   "zipBytes": 12991,
+   "zipBytes": 13060,
    "files": [
     {
      "path": "materials/de-10-2-mergetree/LICENSE.txt",
@@ -2960,7 +2960,7 @@
     {
      "path": "materials/de-10-2-mergetree/de-10-2-mergetree.md",
      "name": "de-10-2-mergetree.md",
-     "bytes": 26066,
+     "bytes": 26494,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -2993,7 +2993,7 @@
   "de-10-3": {
    "file": "de-10-3-iceberg",
    "zip": "materials/de-10-3-iceberg.zip",
-   "zipBytes": 13182,
+   "zipBytes": 13319,
    "files": [
     {
      "path": "materials/de-10-3-iceberg/LICENSE.txt",
@@ -3004,7 +3004,7 @@
     {
      "path": "materials/de-10-3-iceberg/de-10-3-iceberg.md",
      "name": "de-10-3-iceberg.md",
-     "bytes": 26152,
+     "bytes": 26745,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3037,7 +3037,7 @@
   "de-10-4": {
    "file": "de-10-4-compaction",
    "zip": "materials/de-10-4-compaction.zip",
-   "zipBytes": 13341,
+   "zipBytes": 13480,
    "files": [
     {
      "path": "materials/de-10-4-compaction/LICENSE.txt",
@@ -3048,7 +3048,7 @@
     {
      "path": "materials/de-10-4-compaction/de-10-4-compaction.md",
      "name": "de-10-4-compaction.md",
-     "bytes": 25923,
+     "bytes": 26638,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3081,7 +3081,7 @@
   "de-11-1": {
    "file": "de-11-1-stream-or-batch",
    "zip": "materials/de-11-1-stream-or-batch.zip",
-   "zipBytes": 11895,
+   "zipBytes": 12001,
    "files": [
     {
      "path": "materials/de-11-1-stream-or-batch/LICENSE.txt",
@@ -3092,7 +3092,7 @@
     {
      "path": "materials/de-11-1-stream-or-batch/de-11-1-stream-or-batch.md",
      "name": "de-11-1-stream-or-batch.md",
-     "bytes": 26039,
+     "bytes": 26529,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3119,7 +3119,7 @@
   "de-11-2": {
    "file": "de-11-2-kafka-order",
    "zip": "materials/de-11-2-kafka-order.zip",
-   "zipBytes": 13338,
+   "zipBytes": 13437,
    "files": [
     {
      "path": "materials/de-11-2-kafka-order/LICENSE.txt",
@@ -3136,7 +3136,7 @@
     {
      "path": "materials/de-11-2-kafka-order/de-11-2-kafka-order.md",
      "name": "de-11-2-kafka-order.md",
-     "bytes": 26810,
+     "bytes": 27350,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3163,7 +3163,7 @@
   "de-2-4": {
    "file": "de-2-4-postgres-compose",
    "zip": "materials/de-2-4-postgres-compose.zip",
-   "zipBytes": 24957,
+   "zipBytes": 25070,
    "files": [
     {
      "path": "materials/de-2-4-postgres-compose/LICENSE.txt",
@@ -3186,7 +3186,7 @@
     {
      "path": "materials/de-2-4-postgres-compose/de-2-4-postgres-compose.md",
      "name": "de-2-4-postgres-compose.md",
-     "bytes": 24903,
+     "bytes": 25439,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3225,7 +3225,7 @@
   "de-4-2": {
    "file": "de-4-2-estimate-vs-actual",
    "zip": "materials/de-4-2-estimate-vs-actual.zip",
-   "zipBytes": 14836,
+   "zipBytes": 14953,
    "files": [
     {
      "path": "materials/de-4-2-estimate-vs-actual/LICENSE.txt",
@@ -3236,7 +3236,7 @@
     {
      "path": "materials/de-4-2-estimate-vs-actual/de-4-2-estimate-vs-actual.md",
      "name": "de-4-2-estimate-vs-actual.md",
-     "bytes": 26801,
+     "bytes": 27310,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3275,7 +3275,7 @@
   "de-7-4": {
    "file": "de-7-4-dbt-release",
    "zip": "materials/de-7-4-dbt-release.zip",
-   "zipBytes": 13820,
+   "zipBytes": 13936,
    "files": [
     {
      "path": "materials/de-7-4-dbt-release/LICENSE.txt",
@@ -3286,7 +3286,7 @@
     {
      "path": "materials/de-7-4-dbt-release/de-7-4-dbt-release.md",
      "name": "de-7-4-dbt-release.md",
-     "bytes": 26279,
+     "bytes": 26912,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3325,7 +3325,7 @@
   "de-11-3": {
    "file": "de-11-3-late-events",
    "zip": "materials/de-11-3-late-events.zip",
-   "zipBytes": 12712,
+   "zipBytes": 12852,
    "files": [
     {
      "path": "materials/de-11-3-late-events/LICENSE.txt",
@@ -3336,7 +3336,7 @@
     {
      "path": "materials/de-11-3-late-events/de-11-3-late-events.md",
      "name": "de-11-3-late-events.md",
-     "bytes": 26095,
+     "bytes": 26792,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3363,7 +3363,7 @@
   "de-4-3": {
    "file": "de-4-3-quarterly-sales",
    "zip": "materials/de-4-3-quarterly-sales.zip",
-   "zipBytes": 14592,
+   "zipBytes": 14729,
    "files": [
     {
      "path": "materials/de-4-3-quarterly-sales/LICENSE.txt",
@@ -3374,7 +3374,7 @@
     {
      "path": "materials/de-4-3-quarterly-sales/de-4-3-quarterly-sales.md",
      "name": "de-4-3-quarterly-sales.md",
-     "bytes": 26293,
+     "bytes": 26883,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3413,7 +3413,7 @@
   "de-4-4": {
    "file": "de-4-4-sqlalchemy-query-count",
    "zip": "materials/de-4-4-sqlalchemy-query-count.zip",
-   "zipBytes": 14816,
+   "zipBytes": 14951,
    "files": [
     {
      "path": "materials/de-4-4-sqlalchemy-query-count/LICENSE.txt",
@@ -3424,7 +3424,7 @@
     {
      "path": "materials/de-4-4-sqlalchemy-query-count/de-4-4-sqlalchemy-query-count.md",
      "name": "de-4-4-sqlalchemy-query-count.md",
-     "bytes": 27747,
+     "bytes": 28313,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3463,7 +3463,7 @@
   "de-5-1": {
    "file": "de-5-1-snapshot-manifest",
    "zip": "materials/de-5-1-snapshot-manifest.zip",
-   "zipBytes": 15142,
+   "zipBytes": 15271,
    "files": [
     {
      "path": "materials/de-5-1-snapshot-manifest/LICENSE.txt",
@@ -3474,7 +3474,7 @@
     {
      "path": "materials/de-5-1-snapshot-manifest/de-5-1-snapshot-manifest.md",
      "name": "de-5-1-snapshot-manifest.md",
-     "bytes": 28543,
+     "bytes": 29174,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3531,7 +3531,7 @@
   "de-5-2": {
    "file": "de-5-2-resumable-api",
    "zip": "materials/de-5-2-resumable-api.zip",
-   "zipBytes": 15701,
+   "zipBytes": 15811,
    "files": [
     {
      "path": "materials/de-5-2-resumable-api/LICENSE.txt",
@@ -3548,7 +3548,7 @@
     {
      "path": "materials/de-5-2-resumable-api/de-5-2-resumable-api.md",
      "name": "de-5-2-resumable-api.md",
-     "bytes": 26909,
+     "bytes": 27487,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3587,7 +3587,7 @@
   "de-8-1": {
    "file": "de-8-1-airflow-calendar",
    "zip": "materials/de-8-1-airflow-calendar.zip",
-   "zipBytes": 13426,
+   "zipBytes": 13509,
    "files": [
     {
      "path": "materials/de-8-1-airflow-calendar/LICENSE.txt",
@@ -3610,7 +3610,7 @@
     {
      "path": "materials/de-8-1-airflow-calendar/de-8-1-airflow-calendar.md",
      "name": "de-8-1-airflow-calendar.md",
-     "bytes": 26078,
+     "bytes": 26497,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3637,7 +3637,7 @@
   "de-8-2": {
    "file": "de-8-2-airflow-retries",
    "zip": "materials/de-8-2-airflow-retries.zip",
-   "zipBytes": 13634,
+   "zipBytes": 13767,
    "files": [
     {
      "path": "materials/de-8-2-airflow-retries/LICENSE.txt",
@@ -3654,7 +3654,7 @@
     {
      "path": "materials/de-8-2-airflow-retries/de-8-2-airflow-retries.md",
      "name": "de-8-2-airflow-retries.md",
-     "bytes": 26126,
+     "bytes": 26862,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3687,7 +3687,7 @@
   "de-8-3": {
    "file": "de-8-3-airflow-backfill",
    "zip": "materials/de-8-3-airflow-backfill.zip",
-   "zipBytes": 13187,
+   "zipBytes": 13261,
    "files": [
     {
      "path": "materials/de-8-3-airflow-backfill/LICENSE.txt",
@@ -3698,7 +3698,7 @@
     {
      "path": "materials/de-8-3-airflow-backfill/de-8-3-airflow-backfill.md",
      "name": "de-8-3-airflow-backfill.md",
-     "bytes": 27144,
+     "bytes": 27642,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3731,7 +3731,7 @@
   "de-8-4": {
    "file": "de-8-4-airflow-files",
    "zip": "materials/de-8-4-airflow-files.zip",
-   "zipBytes": 14203,
+   "zipBytes": 14339,
    "files": [
     {
      "path": "materials/de-8-4-airflow-files/LICENSE.txt",
@@ -3748,7 +3748,7 @@
     {
      "path": "materials/de-8-4-airflow-files/de-8-4-airflow-files.md",
      "name": "de-8-4-airflow-files.md",
-     "bytes": 26928,
+     "bytes": 27534,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3781,7 +3781,7 @@
   "de-8-5": {
    "file": "de-8-5-dagster-assets",
    "zip": "materials/de-8-5-dagster-assets.zip",
-   "zipBytes": 12931,
+   "zipBytes": 12954,
    "files": [
     {
      "path": "materials/de-8-5-dagster-assets/LICENSE.txt",
@@ -3792,7 +3792,7 @@
     {
      "path": "materials/de-8-5-dagster-assets/de-8-5-dagster-assets.md",
      "name": "de-8-5-dagster-assets.md",
-     "bytes": 26117,
+     "bytes": 26244,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3825,7 +3825,7 @@
   "de-11-4": {
    "file": "de-11-4-flink-state",
    "zip": "materials/de-11-4-flink-state.zip",
-   "zipBytes": 13920,
+   "zipBytes": 14091,
    "files": [
     {
      "path": "materials/de-11-4-flink-state/LICENSE.txt",
@@ -3836,7 +3836,7 @@
     {
      "path": "materials/de-11-4-flink-state/de-11-4-flink-state.md",
      "name": "de-11-4-flink-state.md",
-     "bytes": 26832,
+     "bytes": 27677,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3875,7 +3875,7 @@
   "de-12-1": {
    "file": "de-12-1-chunked-files",
    "zip": "materials/de-12-1-chunked-files.zip",
-   "zipBytes": 13366,
+   "zipBytes": 13578,
    "files": [
     {
      "path": "materials/de-12-1-chunked-files/LICENSE.txt",
@@ -3886,7 +3886,7 @@
     {
      "path": "materials/de-12-1-chunked-files/de-12-1-chunked-files.md",
      "name": "de-12-1-chunked-files.md",
-     "bytes": 26730,
+     "bytes": 27656,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3919,7 +3919,7 @@
   "de-12-2": {
    "file": "de-12-2-spark-plan",
    "zip": "materials/de-12-2-spark-plan.zip",
-   "zipBytes": 14913,
+   "zipBytes": 15112,
    "files": [
     {
      "path": "materials/de-12-2-spark-plan/LICENSE.txt",
@@ -3930,7 +3930,7 @@
     {
      "path": "materials/de-12-2-spark-plan/de-12-2-spark-plan.md",
      "name": "de-12-2-spark-plan.md",
-     "bytes": 26921,
+     "bytes": 27806,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -3969,7 +3969,7 @@
   "de-13-1": {
    "file": "de-13-1-view-roles",
    "zip": "materials/de-13-1-view-roles.zip",
-   "zipBytes": 12991,
+   "zipBytes": 13105,
    "files": [
     {
      "path": "materials/de-13-1-view-roles/LICENSE.txt",
@@ -3986,7 +3986,7 @@
     {
      "path": "materials/de-13-1-view-roles/de-13-1-view-roles.md",
      "name": "de-13-1-view-roles.md",
-     "bytes": 26141,
+     "bytes": 26794,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4019,7 +4019,7 @@
   "de-13-2": {
    "file": "de-13-2-safe-logs",
    "zip": "materials/de-13-2-safe-logs.zip",
-   "zipBytes": 12594,
+   "zipBytes": 12824,
    "files": [
     {
      "path": "materials/de-13-2-safe-logs/LICENSE.txt",
@@ -4036,7 +4036,7 @@
     {
      "path": "materials/de-13-2-safe-logs/de-13-2-safe-logs.md",
      "name": "de-13-2-safe-logs.md",
-     "bytes": 25991,
+     "bytes": 26843,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4063,7 +4063,7 @@
   "de-13-3": {
    "file": "de-13-3-retention",
    "zip": "materials/de-13-3-retention.zip",
-   "zipBytes": 12818,
+   "zipBytes": 12985,
    "files": [
     {
      "path": "materials/de-13-3-retention/LICENSE.txt",
@@ -4086,7 +4086,7 @@
     {
      "path": "materials/de-13-3-retention/de-13-3-retention.md",
      "name": "de-13-3-retention.md",
-     "bytes": 26316,
+     "bytes": 26990,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4113,7 +4113,7 @@
   "de-13-4": {
    "file": "de-13-4-restore-drill",
    "zip": "materials/de-13-4-restore-drill.zip",
-   "zipBytes": 13930,
+   "zipBytes": 14087,
    "files": [
     {
      "path": "materials/de-13-4-restore-drill/LICENSE.txt",
@@ -4124,7 +4124,7 @@
     {
      "path": "materials/de-13-4-restore-drill/de-13-4-restore-drill.md",
      "name": "de-13-4-restore-drill.md",
-     "bytes": 23747,
+     "bytes": 24445,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4169,7 +4169,7 @@
   "de-5-3": {
    "file": "de-5-3-incremental-load",
    "zip": "materials/de-5-3-incremental-load.zip",
-   "zipBytes": 14263,
+   "zipBytes": 14330,
    "files": [
     {
      "path": "materials/de-5-3-incremental-load/LICENSE.txt",
@@ -4180,7 +4180,7 @@
     {
      "path": "materials/de-5-3-incremental-load/de-5-3-incremental-load.md",
      "name": "de-5-3-incremental-load.md",
-     "bytes": 28223,
+     "bytes": 28535,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4213,7 +4213,7 @@
   "de-12-3": {
    "file": "de-12-3-spark-skew",
    "zip": "materials/de-12-3-spark-skew.zip",
-   "zipBytes": 13921,
+   "zipBytes": 14126,
    "files": [
     {
      "path": "materials/de-12-3-spark-skew/LICENSE.txt",
@@ -4224,7 +4224,7 @@
     {
      "path": "materials/de-12-3-spark-skew/de-12-3-spark-skew.md",
      "name": "de-12-3-spark-skew.md",
-     "bytes": 27006,
+     "bytes": 28002,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4263,7 +4263,7 @@
   "de-5-4": {
    "file": "de-5-4-change-log-delete",
    "zip": "materials/de-5-4-change-log-delete.zip",
-   "zipBytes": 14573,
+   "zipBytes": 14690,
    "files": [
     {
      "path": "materials/de-5-4-change-log-delete/LICENSE.txt",
@@ -4280,7 +4280,7 @@
     {
      "path": "materials/de-5-4-change-log-delete/de-5-4-change-log-delete.md",
      "name": "de-5-4-change-log-delete.md",
-     "bytes": 29365,
+     "bytes": 29870,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4313,7 +4313,7 @@
   "de-5-5": {
    "file": "de-5-5-ssis-package",
    "zip": "materials/de-5-5-ssis-package.zip",
-   "zipBytes": 16566,
+   "zipBytes": 16656,
    "files": [
     {
      "path": "materials/de-5-5-ssis-package/LICENSE.txt",
@@ -4330,7 +4330,7 @@
     {
      "path": "materials/de-5-5-ssis-package/de-5-5-ssis-package.md",
      "name": "de-5-5-ssis-package.md",
-     "bytes": 29291,
+     "bytes": 29708,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4375,7 +4375,7 @@
   "de-9-1": {
    "file": "de-9-1-delivery-slo",
    "zip": "materials/de-9-1-delivery-slo.zip",
-   "zipBytes": 13484,
+   "zipBytes": 13630,
    "files": [
     {
      "path": "materials/de-9-1-delivery-slo/LICENSE.txt",
@@ -4386,7 +4386,7 @@
     {
      "path": "materials/de-9-1-delivery-slo/de-9-1-delivery-slo.md",
      "name": "de-9-1-delivery-slo.md",
-     "bytes": 26101,
+     "bytes": 26805,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4425,7 +4425,7 @@
   "de-9-2": {
    "file": "de-9-2-supplier-contract",
    "zip": "materials/de-9-2-supplier-contract.zip",
-   "zipBytes": 16171,
+   "zipBytes": 16290,
    "files": [
     {
      "path": "materials/de-9-2-supplier-contract/LICENSE.txt",
@@ -4442,7 +4442,7 @@
     {
      "path": "materials/de-9-2-supplier-contract/de-9-2-supplier-contract.md",
      "name": "de-9-2-supplier-contract.md",
-     "bytes": 26542,
+     "bytes": 27001,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4493,7 +4493,7 @@
   "de-9-3": {
    "file": "de-9-3-openlineage-history",
    "zip": "materials/de-9-3-openlineage-history.zip",
-   "zipBytes": 13520,
+   "zipBytes": 13640,
    "files": [
     {
      "path": "materials/de-9-3-openlineage-history/LICENSE.txt",
@@ -4504,7 +4504,7 @@
     {
      "path": "materials/de-9-3-openlineage-history/de-9-3-openlineage-history.md",
      "name": "de-9-3-openlineage-history.md",
-     "bytes": 26240,
+     "bytes": 26742,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4537,7 +4537,7 @@
   "de-9-4": {
    "file": "de-9-4-report-recovery",
    "zip": "materials/de-9-4-report-recovery.zip",
-   "zipBytes": 13996,
+   "zipBytes": 14217,
    "files": [
     {
      "path": "materials/de-9-4-report-recovery/LICENSE.txt",
@@ -4548,7 +4548,7 @@
     {
      "path": "materials/de-9-4-report-recovery/de-9-4-report-recovery.md",
      "name": "de-9-4-report-recovery.md",
-     "bytes": 27718,
+     "bytes": 28470,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4581,7 +4581,7 @@
   "de-12-4": {
    "file": "de-12-4-storage-models",
    "zip": "materials/de-12-4-storage-models.zip",
-   "zipBytes": 13690,
+   "zipBytes": 13882,
    "files": [
     {
      "path": "materials/de-12-4-storage-models/LICENSE.txt",
@@ -4598,7 +4598,7 @@
     {
      "path": "materials/de-12-4-storage-models/de-12-4-storage-models.md",
      "name": "de-12-4-storage-models.md",
-     "bytes": 27259,
+     "bytes": 28180,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4625,7 +4625,7 @@
   "de-14-1": {
    "file": "de-14-1-cloud-compute",
    "zip": "materials/de-14-1-cloud-compute.zip",
-   "zipBytes": 14166,
+   "zipBytes": 14272,
    "files": [
     {
      "path": "materials/de-14-1-cloud-compute/LICENSE.txt",
@@ -4636,7 +4636,7 @@
     {
      "path": "materials/de-14-1-cloud-compute/de-14-1-cloud-compute.md",
      "name": "de-14-1-cloud-compute.md",
-     "bytes": 27303,
+     "bytes": 27790,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4675,7 +4675,7 @@
   "de-14-2": {
    "file": "de-14-2-backfill-cost",
    "zip": "materials/de-14-2-backfill-cost.zip",
-   "zipBytes": 12660,
+   "zipBytes": 12760,
    "files": [
     {
      "path": "materials/de-14-2-backfill-cost/LICENSE.txt",
@@ -4686,7 +4686,7 @@
     {
      "path": "materials/de-14-2-backfill-cost/de-14-2-backfill-cost.md",
      "name": "de-14-2-backfill-cost.md",
-     "bytes": 25775,
+     "bytes": 26254,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4719,7 +4719,7 @@
   "de-14-3": {
    "file": "de-14-3-terraform-plan",
    "zip": "materials/de-14-3-terraform-plan.zip",
-   "zipBytes": 14066,
+   "zipBytes": 14161,
    "files": [
     {
      "path": "materials/de-14-3-terraform-plan/LICENSE.txt",
@@ -4736,7 +4736,7 @@
     {
      "path": "materials/de-14-3-terraform-plan/de-14-3-terraform-plan.md",
      "name": "de-14-3-terraform-plan.md",
-     "bytes": 25813,
+     "bytes": 26191,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4775,7 +4775,7 @@
   "de-14-4": {
    "file": "de-14-4-cloud-routes",
    "zip": "materials/de-14-4-cloud-routes.zip",
-   "zipBytes": 14298,
+   "zipBytes": 14463,
    "files": [
     {
      "path": "materials/de-14-4-cloud-routes/LICENSE.txt",
@@ -4792,7 +4792,7 @@
     {
      "path": "materials/de-14-4-cloud-routes/de-14-4-cloud-routes.md",
      "name": "de-14-4-cloud-routes.md",
-     "bytes": 27082,
+     "bytes": 27800,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4831,7 +4831,7 @@
   "de-15-1": {
    "file": "de-15-1-sales-contract",
    "zip": "materials/de-15-1-sales-contract.zip",
-   "zipBytes": 15008,
+   "zipBytes": 15222,
    "files": [
     {
      "path": "materials/de-15-1-sales-contract/LICENSE.txt",
@@ -4848,7 +4848,7 @@
     {
      "path": "materials/de-15-1-sales-contract/de-15-1-sales-contract.md",
      "name": "de-15-1-sales-contract.md",
-     "bytes": 24012,
+     "bytes": 24974,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4899,7 +4899,7 @@
   "de-15-2": {
    "file": "de-15-2-sales-delivery",
    "zip": "materials/de-15-2-sales-delivery.zip",
-   "zipBytes": 36978,
+   "zipBytes": 37136,
    "files": [
     {
      "path": "materials/de-15-2-sales-delivery/LICENSE.txt",
@@ -4916,7 +4916,7 @@
     {
      "path": "materials/de-15-2-sales-delivery/de-15-2-sales-delivery.md",
      "name": "de-15-2-sales-delivery.md",
-     "bytes": 25570,
+     "bytes": 26260,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -4991,7 +4991,7 @@
   "de-15-3": {
    "file": "de-15-3-sales-recovery",
    "zip": "materials/de-15-3-sales-recovery.zip",
-   "zipBytes": 39213,
+   "zipBytes": 39428,
    "files": [
     {
      "path": "materials/de-15-3-sales-recovery/LICENSE.txt",
@@ -5014,7 +5014,7 @@
     {
      "path": "materials/de-15-3-sales-recovery/de-15-3-sales-recovery.md",
      "name": "de-15-3-sales-recovery.md",
-     "bytes": 26498,
+     "bytes": 27554,
      "about": "Урок с кодом, вопросами и глоссарием в Markdown"
     },
     {
@@ -5095,7 +5095,7 @@
   "ml-1-1": {
    "file": "ml-1-1-prediction-time",
    "zip": "materials/ml-1-1-prediction-time.zip",
-   "zipBytes": 13993,
+   "zipBytes": 13998,
    "files": [
     {
      "path": "materials/ml-1-1-prediction-time/LICENSE.txt",
@@ -5124,7 +5124,7 @@
     {
      "path": "materials/ml-1-1-prediction-time/ml-1-1-prediction-time.md",
      "name": "ml-1-1-prediction-time.md",
-     "bytes": 28250,
+     "bytes": 28325,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5157,7 +5157,7 @@
   "ml-1-2": {
    "file": "ml-1-2-delivery-model",
    "zip": "materials/ml-1-2-delivery-model.zip",
-   "zipBytes": 13502,
+   "zipBytes": 13512,
    "files": [
     {
      "path": "materials/ml-1-2-delivery-model/LICENSE.txt",
@@ -5180,7 +5180,7 @@
     {
      "path": "materials/ml-1-2-delivery-model/ml-1-2-delivery-model.md",
      "name": "ml-1-2-delivery-model.md",
-     "bytes": 26146,
+     "bytes": 26298,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5213,7 +5213,7 @@
   "ml-1-3": {
    "file": "ml-1-3-unseen-orders",
    "zip": "materials/ml-1-3-unseen-orders.zip",
-   "zipBytes": 14112,
+   "zipBytes": 14104,
    "files": [
     {
      "path": "materials/ml-1-3-unseen-orders/LICENSE.txt",
@@ -5242,7 +5242,7 @@
     {
      "path": "materials/ml-1-3-unseen-orders/ml-1-3-unseen-orders.md",
      "name": "ml-1-3-unseen-orders.md",
-     "bytes": 26630,
+     "bytes": 26768,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5275,7 +5275,7 @@
   "ml-2-1": {
    "file": "ml-2-1-one-attempt",
    "zip": "materials/ml-2-1-one-attempt.zip",
-   "zipBytes": 12910,
+   "zipBytes": 12957,
    "files": [
     {
      "path": "materials/ml-2-1-one-attempt/LICENSE.txt",
@@ -5310,7 +5310,7 @@
     {
      "path": "materials/ml-2-1-one-attempt/ml-2-1-one-attempt.md",
      "name": "ml-2-1-one-attempt.md",
-     "bytes": 22998,
+     "bytes": 23327,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5343,7 +5343,7 @@
   "ml-2-2": {
    "file": "ml-2-2-history-at-dispatch",
    "zip": "materials/ml-2-2-history-at-dispatch.zip",
-   "zipBytes": 12277,
+   "zipBytes": 12309,
    "files": [
     {
      "path": "materials/ml-2-2-history-at-dispatch/LICENSE.txt",
@@ -5372,7 +5372,7 @@
     {
      "path": "materials/ml-2-2-history-at-dispatch/ml-2-2-history-at-dispatch.md",
      "name": "ml-2-2-history-at-dispatch.md",
-     "bytes": 21647,
+     "bytes": 21964,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5399,7 +5399,7 @@
   "ml-2-3": {
    "file": "ml-2-3-split-by-deployment",
    "zip": "materials/ml-2-3-split-by-deployment.zip",
-   "zipBytes": 12544,
+   "zipBytes": 12676,
    "files": [
     {
      "path": "materials/ml-2-3-split-by-deployment/LICENSE.txt",
@@ -5428,7 +5428,7 @@
     {
      "path": "materials/ml-2-3-split-by-deployment/ml-2-3-split-by-deployment.md",
      "name": "ml-2-3-split-by-deployment.md",
-     "bytes": 22719,
+     "bytes": 23338,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5455,7 +5455,7 @@
   "ml-2-4": {
    "file": "ml-2-4-fit-the-pipeline",
    "zip": "materials/ml-2-4-fit-the-pipeline.zip",
-   "zipBytes": 13132,
+   "zipBytes": 13206,
    "files": [
     {
      "path": "materials/ml-2-4-fit-the-pipeline/LICENSE.txt",
@@ -5478,7 +5478,7 @@
     {
      "path": "materials/ml-2-4-fit-the-pipeline/ml-2-4-fit-the-pipeline.md",
      "name": "ml-2-4-fit-the-pipeline.md",
-     "bytes": 23382,
+     "bytes": 23709,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5517,7 +5517,7 @@
   "ml-3-1": {
    "file": "ml-3-1-minutes-per-kilometre",
    "zip": "materials/ml-3-1-minutes-per-kilometre.zip",
-   "zipBytes": 12123,
+   "zipBytes": 12233,
    "files": [
     {
      "path": "materials/ml-3-1-minutes-per-kilometre/LICENSE.txt",
@@ -5546,7 +5546,7 @@
     {
      "path": "materials/ml-3-1-minutes-per-kilometre/ml-3-1-minutes-per-kilometre.md",
      "name": "ml-3-1-minutes-per-kilometre.md",
-     "bytes": 20699,
+     "bytes": 21149,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5579,7 +5579,7 @@
   "ml-5-1": {
    "file": "ml-5-1-first-split",
    "zip": "materials/ml-5-1-first-split.zip",
-   "zipBytes": 12259,
+   "zipBytes": 12293,
    "files": [
     {
      "path": "materials/ml-5-1-first-split/LICENSE.txt",
@@ -5602,7 +5602,7 @@
     {
      "path": "materials/ml-5-1-first-split/ml-5-1-first-split.md",
      "name": "ml-5-1-first-split.md",
-     "bytes": 21230,
+     "bytes": 21282,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5641,7 +5641,7 @@
   "ml-5-2": {
    "file": "ml-5-2-forest-votes",
    "zip": "materials/ml-5-2-forest-votes.zip",
-   "zipBytes": 16058,
+   "zipBytes": 16122,
    "files": [
     {
      "path": "materials/ml-5-2-forest-votes/LICENSE.txt",
@@ -5670,7 +5670,7 @@
     {
      "path": "materials/ml-5-2-forest-votes/ml-5-2-forest-votes.md",
      "name": "ml-5-2-forest-votes.md",
-     "bytes": 23166,
+     "bytes": 23538,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5709,7 +5709,7 @@
   "ml-5-3": {
    "file": "ml-5-3-residual-trees",
    "zip": "materials/ml-5-3-residual-trees.zip",
-   "zipBytes": 12752,
+   "zipBytes": 12802,
    "files": [
     {
      "path": "materials/ml-5-3-residual-trees/LICENSE.txt",
@@ -5732,7 +5732,7 @@
     {
      "path": "materials/ml-5-3-residual-trees/ml-5-3-residual-trees.md",
      "name": "ml-5-3-residual-trees.md",
-     "bytes": 22199,
+     "bytes": 22590,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5771,7 +5771,7 @@
   "ml-6-1": {
    "file": "ml-6-1-district-errors",
    "zip": "materials/ml-6-1-district-errors.zip",
-   "zipBytes": 12503,
+   "zipBytes": 12617,
    "files": [
     {
      "path": "materials/ml-6-1-district-errors/LICENSE.txt",
@@ -5800,7 +5800,7 @@
     {
      "path": "materials/ml-6-1-district-errors/ml-6-1-district-errors.md",
      "name": "ml-6-1-district-errors.md",
-     "bytes": 21406,
+     "bytes": 21930,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5833,7 +5833,7 @@
   "ml-6-2": {
    "file": "ml-6-2-paired-bootstrap",
    "zip": "materials/ml-6-2-paired-bootstrap.zip",
-   "zipBytes": 12624,
+   "zipBytes": 12741,
    "files": [
     {
      "path": "materials/ml-6-2-paired-bootstrap/LICENSE.txt",
@@ -5856,7 +5856,7 @@
     {
      "path": "materials/ml-6-2-paired-bootstrap/ml-6-2-paired-bootstrap.md",
      "name": "ml-6-2-paired-bootstrap.md",
-     "bytes": 21877,
+     "bytes": 22426,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5895,7 +5895,7 @@
   "ml-6-3": {
    "file": "ml-6-3-feature-effects",
    "zip": "materials/ml-6-3-feature-effects.zip",
-   "zipBytes": 12290,
+   "zipBytes": 12422,
    "files": [
     {
      "path": "materials/ml-6-3-feature-effects/LICENSE.txt",
@@ -5918,7 +5918,7 @@
     {
      "path": "materials/ml-6-3-feature-effects/ml-6-3-feature-effects.md",
      "name": "ml-6-3-feature-effects.md",
-     "bytes": 22174,
+     "bytes": 22679,
      "about": "Текст урока в Markdown"
     },
     {
@@ -5957,7 +5957,7 @@
   "ml-6-4": {
    "file": "ml-6-4-delivery-window",
    "zip": "materials/ml-6-4-delivery-window.zip",
-   "zipBytes": 12536,
+   "zipBytes": 12665,
    "files": [
     {
      "path": "materials/ml-6-4-delivery-window/LICENSE.txt",
@@ -5986,7 +5986,7 @@
     {
      "path": "materials/ml-6-4-delivery-window/ml-6-4-delivery-window.md",
      "name": "ml-6-4-delivery-window.md",
-     "bytes": 22259,
+     "bytes": 22786,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6019,7 +6019,7 @@
   "ml-7-1": {
    "file": "ml-7-1-kmeans-zones",
    "zip": "materials/ml-7-1-kmeans-zones.zip",
-   "zipBytes": 12065,
+   "zipBytes": 12150,
    "files": [
     {
      "path": "materials/ml-7-1-kmeans-zones/LICENSE.txt",
@@ -6048,7 +6048,7 @@
     {
      "path": "materials/ml-7-1-kmeans-zones/ml-7-1-kmeans-zones.md",
      "name": "ml-7-1-kmeans-zones.md",
-     "bytes": 21046,
+     "bytes": 21496,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6081,7 +6081,7 @@
   "ml-7-2": {
    "file": "ml-7-2-roads-dbscan",
    "zip": "materials/ml-7-2-roads-dbscan.zip",
-   "zipBytes": 12025,
+   "zipBytes": 12091,
    "files": [
     {
      "path": "materials/ml-7-2-roads-dbscan/LICENSE.txt",
@@ -6104,7 +6104,7 @@
     {
      "path": "materials/ml-7-2-roads-dbscan/ml-7-2-roads-dbscan.md",
      "name": "ml-7-2-roads-dbscan.md",
-     "bytes": 21721,
+     "bytes": 22119,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6143,7 +6143,7 @@
   "ml-10-1": {
    "file": "ml-10-1-relay-neurons",
    "zip": "materials/ml-10-1-relay-neurons.zip",
-   "zipBytes": 11968,
+   "zipBytes": 12049,
    "files": [
     {
      "path": "materials/ml-10-1-relay-neurons/LICENSE.txt",
@@ -6166,7 +6166,7 @@
     {
      "path": "materials/ml-10-1-relay-neurons/ml-10-1-relay-neurons.md",
      "name": "ml-10-1-relay-neurons.md",
-     "bytes": 20929,
+     "bytes": 21325,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6205,7 +6205,7 @@
   "ml-10-2": {
    "file": "ml-10-2-backward-step",
    "zip": "materials/ml-10-2-backward-step.zip",
-   "zipBytes": 12272,
+   "zipBytes": 12337,
    "files": [
     {
      "path": "materials/ml-10-2-backward-step/LICENSE.txt",
@@ -6228,7 +6228,7 @@
     {
      "path": "materials/ml-10-2-backward-step/ml-10-2-backward-step.md",
      "name": "ml-10-2-backward-step.md",
-     "bytes": 21084,
+     "bytes": 21464,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6267,7 +6267,7 @@
   "ml-10-3": {
    "file": "ml-10-3-batch-loop",
    "zip": "materials/ml-10-3-batch-loop.zip",
-   "zipBytes": 12969,
+   "zipBytes": 12970,
    "files": [
     {
      "path": "materials/ml-10-3-batch-loop/LICENSE.txt",
@@ -6290,7 +6290,7 @@
     {
      "path": "materials/ml-10-3-batch-loop/ml-10-3-batch-loop.md",
      "name": "ml-10-3-batch-loop.md",
-     "bytes": 21765,
+     "bytes": 21877,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6335,7 +6335,7 @@
   "ml-10-4": {
    "file": "ml-10-4-restore-network",
    "zip": "materials/ml-10-4-restore-network.zip",
-   "zipBytes": 13800,
+   "zipBytes": 13889,
    "files": [
     {
      "path": "materials/ml-10-4-restore-network/LICENSE.txt",
@@ -6358,7 +6358,7 @@
     {
      "path": "materials/ml-10-4-restore-network/ml-10-4-restore-network.md",
      "name": "ml-10-4-restore-network.md",
-     "bytes": 22309,
+     "bytes": 22674,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6403,7 +6403,7 @@
   "ml-10-5": {
    "file": "ml-10-5-reuse-features",
    "zip": "materials/ml-10-5-reuse-features.zip",
-   "zipBytes": 13291,
+   "zipBytes": 13410,
    "files": [
     {
      "path": "materials/ml-10-5-reuse-features/LICENSE.txt",
@@ -6438,7 +6438,7 @@
     {
      "path": "materials/ml-10-5-reuse-features/ml-10-5-reuse-features.md",
      "name": "ml-10-5-reuse-features.md",
-     "bytes": 22884,
+     "bytes": 23429,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6471,7 +6471,7 @@
   "ml-3-2": {
    "file": "ml-3-2-cost-of-a-minute",
    "zip": "materials/ml-3-2-cost-of-a-minute.zip",
-   "zipBytes": 12388,
+   "zipBytes": 12533,
    "files": [
     {
      "path": "materials/ml-3-2-cost-of-a-minute/LICENSE.txt",
@@ -6494,7 +6494,7 @@
     {
      "path": "materials/ml-3-2-cost-of-a-minute/ml-3-2-cost-of-a-minute.md",
      "name": "ml-3-2-cost-of-a-minute.md",
-     "bytes": 22035,
+     "bytes": 22724,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6527,7 +6527,7 @@
   "ml-3-3": {
    "file": "ml-3-3-gradient-steps",
    "zip": "materials/ml-3-3-gradient-steps.zip",
-   "zipBytes": 12570,
+   "zipBytes": 12648,
    "files": [
     {
      "path": "materials/ml-3-3-gradient-steps/LICENSE.txt",
@@ -6550,7 +6550,7 @@
     {
      "path": "materials/ml-3-3-gradient-steps/ml-3-3-gradient-steps.md",
      "name": "ml-3-3-gradient-steps.md",
-     "bytes": 21796,
+     "bytes": 22231,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6589,7 +6589,7 @@
   "ml-3-4": {
    "file": "ml-3-4-complexity-and-penalties",
    "zip": "materials/ml-3-4-complexity-and-penalties.zip",
-   "zipBytes": 13857,
+   "zipBytes": 13895,
    "files": [
     {
      "path": "materials/ml-3-4-complexity-and-penalties/LICENSE.txt",
@@ -6612,7 +6612,7 @@
     {
      "path": "materials/ml-3-4-complexity-and-penalties/ml-3-4-complexity-and-penalties.md",
      "name": "ml-3-4-complexity-and-penalties.md",
-     "bytes": 23179,
+     "bytes": 23304,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6651,7 +6651,7 @@
   "ml-5-4": {
    "file": "ml-5-4-districts",
    "zip": "materials/ml-5-4-districts.zip",
-   "zipBytes": 16607,
+   "zipBytes": 16738,
    "files": [
     {
      "path": "materials/ml-5-4-districts/LICENSE.txt",
@@ -6680,7 +6680,7 @@
     {
      "path": "materials/ml-5-4-districts/ml-5-4-districts.md",
      "name": "ml-5-4-districts.md",
-     "bytes": 22891,
+     "bytes": 23311,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6719,7 +6719,7 @@
   "ml-5-5": {
    "file": "ml-5-5-selection",
    "zip": "materials/ml-5-5-selection.zip",
-   "zipBytes": 17739,
+   "zipBytes": 17785,
    "files": [
     {
      "path": "materials/ml-5-5-selection/LICENSE.txt",
@@ -6742,7 +6742,7 @@
     {
      "path": "materials/ml-5-5-selection/ml-5-5-selection.md",
      "name": "ml-5-5-selection.md",
-     "bytes": 23109,
+     "bytes": 23690,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6799,7 +6799,7 @@
   "ml-7-3": {
    "file": "ml-7-3-anomaly-queue",
    "zip": "materials/ml-7-3-anomaly-queue.zip",
-   "zipBytes": 13494,
+   "zipBytes": 13615,
    "files": [
     {
      "path": "materials/ml-7-3-anomaly-queue/LICENSE.txt",
@@ -6828,7 +6828,7 @@
     {
      "path": "materials/ml-7-3-anomaly-queue/ml-7-3-anomaly-queue.md",
      "name": "ml-7-3-anomaly-queue.md",
-     "bytes": 22417,
+     "bytes": 22945,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6873,7 +6873,7 @@
   "ml-7-4": {
    "file": "ml-7-4-projection-neighbours",
    "zip": "materials/ml-7-4-projection-neighbours.zip",
-   "zipBytes": 17035,
+   "zipBytes": 17145,
    "files": [
     {
      "path": "materials/ml-7-4-projection-neighbours/LICENSE.txt",
@@ -6896,7 +6896,7 @@
     {
      "path": "materials/ml-7-4-projection-neighbours/ml-7-4-projection-neighbours.md",
      "name": "ml-7-4-projection-neighbours.md",
-     "bytes": 22528,
+     "bytes": 23031,
      "about": "Текст урока в Markdown"
     },
     {
@@ -6977,7 +6977,7 @@
   "ml-11-1": {
    "file": "ml-11-1-ticket-vocabulary",
    "zip": "materials/ml-11-1-ticket-vocabulary.zip",
-   "zipBytes": 13562,
+   "zipBytes": 13597,
    "files": [
     {
      "path": "materials/ml-11-1-ticket-vocabulary/LICENSE.txt",
@@ -7000,7 +7000,7 @@
     {
      "path": "materials/ml-11-1-ticket-vocabulary/ml-11-1-ticket-vocabulary.md",
      "name": "ml-11-1-ticket-vocabulary.md",
-     "bytes": 23476,
+     "bytes": 23740,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7039,7 +7039,7 @@
   "ml-11-2": {
    "file": "ml-11-2-role-vectors",
    "zip": "materials/ml-11-2-role-vectors.zip",
-   "zipBytes": 12387,
+   "zipBytes": 12413,
    "files": [
     {
      "path": "materials/ml-11-2-role-vectors/LICENSE.txt",
@@ -7062,7 +7062,7 @@
     {
      "path": "materials/ml-11-2-role-vectors/ml-11-2-role-vectors.md",
      "name": "ml-11-2-role-vectors.md",
-     "bytes": 22013,
+     "bytes": 22202,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7101,7 +7101,7 @@
   "ml-11-3": {
    "file": "ml-11-3-long-memory",
    "zip": "materials/ml-11-3-long-memory.zip",
-   "zipBytes": 13063,
+   "zipBytes": 13187,
    "files": [
     {
      "path": "materials/ml-11-3-long-memory/LICENSE.txt",
@@ -7124,7 +7124,7 @@
     {
      "path": "materials/ml-11-3-long-memory/ml-11-3-long-memory.md",
      "name": "ml-11-3-long-memory.md",
-     "bytes": 23152,
+     "bytes": 23640,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7169,7 +7169,7 @@
   "ml-11-4": {
    "file": "ml-11-4-attention-row",
    "zip": "materials/ml-11-4-attention-row.zip",
-   "zipBytes": 12486,
+   "zipBytes": 12607,
    "files": [
     {
      "path": "materials/ml-11-4-attention-row/LICENSE.txt",
@@ -7198,7 +7198,7 @@
     {
      "path": "materials/ml-11-4-attention-row/ml-11-4-attention-row.md",
      "name": "ml-11-4-attention-row.md",
-     "bytes": 21810,
+     "bytes": 22281,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7231,7 +7231,7 @@
   "ml-3-5": {
    "file": "ml-3-5-support-vectors",
    "zip": "materials/ml-3-5-support-vectors.zip",
-   "zipBytes": 12935,
+   "zipBytes": 13020,
    "files": [
     {
      "path": "materials/ml-3-5-support-vectors/LICENSE.txt",
@@ -7254,7 +7254,7 @@
     {
      "path": "materials/ml-3-5-support-vectors/ml-3-5-support-vectors.md",
      "name": "ml-3-5-support-vectors.md",
-     "bytes": 22268,
+     "bytes": 22573,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7293,7 +7293,7 @@
   "ml-4-1": {
    "file": "ml-4-1-probability-of-delay",
    "zip": "materials/ml-4-1-probability-of-delay.zip",
-   "zipBytes": 12507,
+   "zipBytes": 12536,
    "files": [
     {
      "path": "materials/ml-4-1-probability-of-delay/LICENSE.txt",
@@ -7322,7 +7322,7 @@
     {
      "path": "materials/ml-4-1-probability-of-delay/ml-4-1-probability-of-delay.md",
      "name": "ml-4-1-probability-of-delay.md",
-     "bytes": 21164,
+     "bytes": 21366,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7355,7 +7355,7 @@
   "ml-8-1": {
    "file": "ml-8-1-hourly-demand",
    "zip": "materials/ml-8-1-hourly-demand.zip",
-   "zipBytes": 13323,
+   "zipBytes": 13412,
    "files": [
     {
      "path": "materials/ml-8-1-hourly-demand/LICENSE.txt",
@@ -7384,7 +7384,7 @@
     {
      "path": "materials/ml-8-1-hourly-demand/ml-8-1-hourly-demand.md",
      "name": "ml-8-1-hourly-demand.md",
-     "bytes": 22014,
+     "bytes": 22546,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7417,7 +7417,7 @@
   "ml-8-2": {
    "file": "ml-8-2-smoothing-demand",
    "zip": "materials/ml-8-2-smoothing-demand.zip",
-   "zipBytes": 12212,
+   "zipBytes": 12285,
    "files": [
     {
      "path": "materials/ml-8-2-smoothing-demand/LICENSE.txt",
@@ -7446,7 +7446,7 @@
     {
      "path": "materials/ml-8-2-smoothing-demand/ml-8-2-smoothing-demand.md",
      "name": "ml-8-2-smoothing-demand.md",
-     "bytes": 21821,
+     "bytes": 22344,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7473,7 +7473,7 @@
   "ml-8-3": {
    "file": "ml-8-3-schedule-features",
    "zip": "materials/ml-8-3-schedule-features.zip",
-   "zipBytes": 13547,
+   "zipBytes": 13609,
    "files": [
     {
      "path": "materials/ml-8-3-schedule-features/LICENSE.txt",
@@ -7502,7 +7502,7 @@
     {
      "path": "materials/ml-8-3-schedule-features/ml-8-3-schedule-features.md",
      "name": "ml-8-3-schedule-features.md",
-     "bytes": 21232,
+     "bytes": 21516,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7535,7 +7535,7 @@
   "ml-11-5": {
    "file": "ml-11-5-ticket-encoder",
    "zip": "materials/ml-11-5-ticket-encoder.zip",
-   "zipBytes": 14794,
+   "zipBytes": 14879,
    "files": [
     {
      "path": "materials/ml-11-5-ticket-encoder/LICENSE.txt",
@@ -7576,7 +7576,7 @@
     {
      "path": "materials/ml-11-5-ticket-encoder/ml-11-5-ticket-encoder.md",
      "name": "ml-11-5-ticket-encoder.md",
-     "bytes": 24082,
+     "bytes": 24343,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7615,7 +7615,7 @@
   "ml-14-1": {
    "file": "ml-14-1-repeat-run",
    "zip": "materials/ml-14-1-repeat-run.zip",
-   "zipBytes": 13249,
+   "zipBytes": 13364,
    "files": [
     {
      "path": "materials/ml-14-1-repeat-run/LICENSE.txt",
@@ -7656,7 +7656,7 @@
     {
      "path": "materials/ml-14-1-repeat-run/ml-14-1-repeat-run.md",
      "name": "ml-14-1-repeat-run.md",
-     "bytes": 23129,
+     "bytes": 23783,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7689,7 +7689,7 @@
   "ml-4-2": {
    "file": "ml-4-2-which-delays-were-missed",
    "zip": "materials/ml-4-2-which-delays-were-missed.zip",
-   "zipBytes": 13426,
+   "zipBytes": 13439,
    "files": [
     {
      "path": "materials/ml-4-2-which-delays-were-missed/LICENSE.txt",
@@ -7718,7 +7718,7 @@
     {
      "path": "materials/ml-4-2-which-delays-were-missed/ml-4-2-which-delays-were-missed.md",
      "name": "ml-4-2-which-delays-were-missed.md",
-     "bytes": 21838,
+     "bytes": 21944,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7751,7 +7751,7 @@
   "ml-8-4": {
    "file": "ml-8-4-rolling-shifts",
    "zip": "materials/ml-8-4-rolling-shifts.zip",
-   "zipBytes": 12628,
+   "zipBytes": 12728,
    "files": [
     {
      "path": "materials/ml-8-4-rolling-shifts/LICENSE.txt",
@@ -7774,7 +7774,7 @@
     {
      "path": "materials/ml-8-4-rolling-shifts/ml-8-4-rolling-shifts.md",
      "name": "ml-8-4-rolling-shifts.md",
-     "bytes": 22178,
+     "bytes": 22688,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7813,7 +7813,7 @@
   "ml-9-1": {
    "file": "ml-9-1-missing-interactions",
    "zip": "materials/ml-9-1-missing-interactions.zip",
-   "zipBytes": 12994,
+   "zipBytes": 13079,
    "files": [
     {
      "path": "materials/ml-9-1-missing-interactions/LICENSE.txt",
@@ -7842,7 +7842,7 @@
     {
      "path": "materials/ml-9-1-missing-interactions/ml-9-1-missing-interactions.md",
      "name": "ml-9-1-missing-interactions.md",
-     "bytes": 22836,
+     "bytes": 23364,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7881,7 +7881,7 @@
   "ml-12-1": {
    "file": "ml-12-1-fold-filter",
    "zip": "materials/ml-12-1-fold-filter.zip",
-   "zipBytes": 12480,
+   "zipBytes": 12592,
    "files": [
     {
      "path": "materials/ml-12-1-fold-filter/LICENSE.txt",
@@ -7910,7 +7910,7 @@
     {
      "path": "materials/ml-12-1-fold-filter/ml-12-1-fold-filter.md",
      "name": "ml-12-1-fold-filter.md",
-     "bytes": 21925,
+     "bytes": 22456,
      "about": "Текст урока в Markdown"
     },
     {
@@ -7943,7 +7943,7 @@
   "ml-12-2": {
    "file": "ml-12-2-parcel-split",
    "zip": "materials/ml-12-2-parcel-split.zip",
-   "zipBytes": 13789,
+   "zipBytes": 13906,
    "files": [
     {
      "path": "materials/ml-12-2-parcel-split/LICENSE.txt",
@@ -7972,7 +7972,7 @@
     {
      "path": "materials/ml-12-2-parcel-split/ml-12-2-parcel-split.md",
      "name": "ml-12-2-parcel-split.md",
-     "bytes": 22606,
+     "bytes": 23138,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8011,7 +8011,7 @@
   "ml-14-2": {
    "file": "ml-14-2-serving",
    "zip": "materials/ml-14-2-serving.zip",
-   "zipBytes": 13431,
+   "zipBytes": 13594,
    "files": [
     {
      "path": "materials/ml-14-2-serving/LICENSE.txt",
@@ -8040,7 +8040,7 @@
     {
      "path": "materials/ml-14-2-serving/ml-14-2-serving.md",
      "name": "ml-14-2-serving.md",
-     "bytes": 22286,
+     "bytes": 22902,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8079,7 +8079,7 @@
   "ml-14-3": {
    "file": "ml-14-3-delayed-monitoring",
    "zip": "materials/ml-14-3-delayed-monitoring.zip",
-   "zipBytes": 12772,
+   "zipBytes": 12865,
    "files": [
     {
      "path": "materials/ml-14-3-delayed-monitoring/LICENSE.txt",
@@ -8108,7 +8108,7 @@
     {
      "path": "materials/ml-14-3-delayed-monitoring/ml-14-3-delayed-monitoring.md",
      "name": "ml-14-3-delayed-monitoring.md",
-     "bytes": 22461,
+     "bytes": 22975,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8141,7 +8141,7 @@
   "ml-4-3": {
    "file": "ml-4-3-call-queue",
    "zip": "materials/ml-4-3-call-queue.zip",
-   "zipBytes": 12660,
+   "zipBytes": 12768,
    "files": [
     {
      "path": "materials/ml-4-3-call-queue/LICENSE.txt",
@@ -8164,7 +8164,7 @@
     {
      "path": "materials/ml-4-3-call-queue/ml-4-3-call-queue.md",
      "name": "ml-4-3-call-queue.md",
-     "bytes": 23342,
+     "bytes": 23842,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8197,7 +8197,7 @@
   "ml-4-4": {
    "file": "ml-4-4-reliability-of-risk",
    "zip": "materials/ml-4-4-reliability-of-risk.zip",
-   "zipBytes": 12989,
+   "zipBytes": 13012,
    "files": [
     {
      "path": "materials/ml-4-4-reliability-of-risk/LICENSE.txt",
@@ -8220,7 +8220,7 @@
     {
      "path": "materials/ml-4-4-reliability-of-risk/ml-4-4-reliability-of-risk.md",
      "name": "ml-4-4-reliability-of-risk.md",
-     "bytes": 23261,
+     "bytes": 23548,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8259,7 +8259,7 @@
   "ml-9-2": {
    "file": "ml-9-2-item-candidates",
    "zip": "materials/ml-9-2-item-candidates.zip",
-   "zipBytes": 12879,
+   "zipBytes": 12975,
    "files": [
     {
      "path": "materials/ml-9-2-item-candidates/LICENSE.txt",
@@ -8294,7 +8294,7 @@
     {
      "path": "materials/ml-9-2-item-candidates/ml-9-2-item-candidates.md",
      "name": "ml-9-2-item-candidates.md",
-     "bytes": 22084,
+     "bytes": 22499,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8327,7 +8327,7 @@
   "ml-9-3": {
    "file": "ml-9-3-latent-ranking",
    "zip": "materials/ml-9-3-latent-ranking.zip",
-   "zipBytes": 12665,
+   "zipBytes": 12783,
    "files": [
     {
      "path": "materials/ml-9-3-latent-ranking/LICENSE.txt",
@@ -8350,7 +8350,7 @@
     {
      "path": "materials/ml-9-3-latent-ranking/ml-9-3-latent-ranking.md",
      "name": "ml-9-3-latent-ranking.md",
-     "bytes": 22236,
+     "bytes": 22780,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8389,7 +8389,7 @@
   "ml-12-3": {
    "file": "ml-12-3-defect-overlap",
    "zip": "materials/ml-12-3-defect-overlap.zip",
-   "zipBytes": 12459,
+   "zipBytes": 12462,
    "files": [
     {
      "path": "materials/ml-12-3-defect-overlap/LICENSE.txt",
@@ -8424,7 +8424,7 @@
     {
      "path": "materials/ml-12-3-defect-overlap/ml-12-3-defect-overlap.md",
      "name": "ml-12-3-defect-overlap.md",
-     "bytes": 21866,
+     "bytes": 22057,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8457,7 +8457,7 @@
   "ml-12-4": {
    "file": "ml-12-4-conveyor-frames",
    "zip": "materials/ml-12-4-conveyor-frames.zip",
-   "zipBytes": 12193,
+   "zipBytes": 12325,
    "files": [
     {
      "path": "materials/ml-12-4-conveyor-frames/LICENSE.txt",
@@ -8486,7 +8486,7 @@
     {
      "path": "materials/ml-12-4-conveyor-frames/ml-12-4-conveyor-frames.md",
      "name": "ml-12-4-conveyor-frames.md",
-     "bytes": 21698,
+     "bytes": 22116,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8519,7 +8519,7 @@
   "ml-13-1": {
    "file": "ml-13-1-window-spectrum",
    "zip": "materials/ml-13-1-window-spectrum.zip",
-   "zipBytes": 12761,
+   "zipBytes": 12786,
    "files": [
     {
      "path": "materials/ml-13-1-window-spectrum/LICENSE.txt",
@@ -8542,7 +8542,7 @@
     {
      "path": "materials/ml-13-1-window-spectrum/ml-13-1-window-spectrum.md",
      "name": "ml-13-1-window-spectrum.md",
-     "bytes": 22530,
+     "bytes": 22721,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8581,7 +8581,7 @@
   "ml-14-4": {
    "file": "ml-14-4-launch-test",
    "zip": "materials/ml-14-4-launch-test.zip",
-   "zipBytes": 12281,
+   "zipBytes": 12357,
    "files": [
     {
      "path": "materials/ml-14-4-launch-test/LICENSE.txt",
@@ -8604,7 +8604,7 @@
     {
      "path": "materials/ml-14-4-launch-test/ml-14-4-launch-test.md",
      "name": "ml-14-4-launch-test.md",
-     "bytes": 22846,
+     "bytes": 23318,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8637,7 +8637,7 @@
   "ml-4-5": {
    "file": "ml-4-5-rare-delays",
    "zip": "materials/ml-4-5-rare-delays.zip",
-   "zipBytes": 14745,
+   "zipBytes": 14802,
    "files": [
     {
      "path": "materials/ml-4-5-rare-delays/LICENSE.txt",
@@ -8660,7 +8660,7 @@
     {
      "path": "materials/ml-4-5-rare-delays/ml-4-5-rare-delays.md",
      "name": "ml-4-5-rare-delays.md",
-     "bytes": 24008,
+     "bytes": 24456,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8699,7 +8699,7 @@
   "ml-9-4": {
    "file": "ml-9-4-shelf-ranking-metrics",
    "zip": "materials/ml-9-4-shelf-ranking-metrics.zip",
-   "zipBytes": 13117,
+   "zipBytes": 13208,
    "files": [
     {
      "path": "materials/ml-9-4-shelf-ranking-metrics/LICENSE.txt",
@@ -8722,7 +8722,7 @@
     {
      "path": "materials/ml-9-4-shelf-ranking-metrics/ml-9-4-shelf-ranking-metrics.md",
      "name": "ml-9-4-shelf-ranking-metrics.md",
-     "bytes": 22820,
+     "bytes": 23193,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8755,7 +8755,7 @@
   "ml-13-2": {
    "file": "ml-13-2-device-split",
    "zip": "materials/ml-13-2-device-split.zip",
-   "zipBytes": 12972,
+   "zipBytes": 13139,
    "files": [
     {
      "path": "materials/ml-13-2-device-split/LICENSE.txt",
@@ -8790,7 +8790,7 @@
     {
      "path": "materials/ml-13-2-device-split/ml-13-2-device-split.md",
      "name": "ml-13-2-device-split.md",
-     "bytes": 22750,
+     "bytes": 23358,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8823,7 +8823,7 @@
   "ml-13-3": {
    "file": "ml-13-3-order-transcript",
    "zip": "materials/ml-13-3-order-transcript.zip",
-   "zipBytes": 13540,
+   "zipBytes": 13644,
    "files": [
     {
      "path": "materials/ml-13-3-order-transcript/LICENSE.txt",
@@ -8846,7 +8846,7 @@
     {
      "path": "materials/ml-13-3-order-transcript/ml-13-3-order-transcript.md",
      "name": "ml-13-3-order-transcript.md",
-     "bytes": 23451,
+     "bytes": 23873,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8885,7 +8885,7 @@
   "ml-14-5": {
    "file": "ml-14-5-serving-budget",
    "zip": "materials/ml-14-5-serving-budget.zip",
-   "zipBytes": 12854,
+   "zipBytes": 12980,
    "files": [
     {
      "path": "materials/ml-14-5-serving-budget/LICENSE.txt",
@@ -8920,7 +8920,7 @@
     {
      "path": "materials/ml-14-5-serving-budget/ml-14-5-serving-budget.md",
      "name": "ml-14-5-serving-budget.md",
-     "bytes": 22290,
+     "bytes": 22886,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8947,7 +8947,7 @@
   "ml-14-6": {
    "file": "ml-14-6-rollback",
    "zip": "materials/ml-14-6-rollback.zip",
-   "zipBytes": 13654,
+   "zipBytes": 13817,
    "files": [
     {
      "path": "materials/ml-14-6-rollback/LICENSE.txt",
@@ -8988,7 +8988,7 @@
     {
      "path": "materials/ml-14-6-rollback/ml-14-6-rollback.md",
      "name": "ml-14-6-rollback.md",
-     "bytes": 23221,
+     "bytes": 23953,
      "about": "Текст урока в Markdown"
     },
     {
@@ -9021,7 +9021,7 @@
   "ml-15-1": {
    "file": "ml-15-1-project-contract",
    "zip": "materials/ml-15-1-project-contract.zip",
-   "zipBytes": 17504,
+   "zipBytes": 17627,
    "files": [
     {
      "path": "materials/ml-15-1-project-contract/LICENSE.txt",
@@ -9062,7 +9062,7 @@
     {
      "path": "materials/ml-15-1-project-contract/ml-15-1-project-contract.md",
      "name": "ml-15-1-project-contract.md",
-     "bytes": 21905,
+     "bytes": 22455,
      "about": "Текст урока в Markdown"
     },
     {
@@ -9095,7 +9095,7 @@
   "ml-15-2": {
    "file": "ml-15-2-project-defense",
    "zip": "materials/ml-15-2-project-defense.zip",
-   "zipBytes": 22326,
+   "zipBytes": 22407,
    "files": [
     {
      "path": "materials/ml-15-2-project-defense/LICENSE.txt",
@@ -9154,7 +9154,7 @@
     {
      "path": "materials/ml-15-2-project-defense/ml-15-2-project-defense.md",
      "name": "ml-15-2-project-defense.md",
-     "bytes": 22369,
+     "bytes": 22726,
      "about": "Текст урока в Markdown"
     },
     {
@@ -9211,7 +9211,7 @@
   "ml-15-3": {
    "file": "ml-15-3-project-failure",
    "zip": "materials/ml-15-3-project-failure.zip",
-   "zipBytes": 17068,
+   "zipBytes": 17187,
    "files": [
     {
      "path": "materials/ml-15-3-project-failure/LICENSE.txt",
@@ -9246,7 +9246,7 @@
     {
      "path": "materials/ml-15-3-project-failure/ml-15-3-project-failure.md",
      "name": "ml-15-3-project-failure.md",
-     "bytes": 22159,
+     "bytes": 22744,
      "about": "Текст урока в Markdown"
     },
     {
@@ -9297,7 +9297,7 @@
   "bi-1-1": {
    "file": "bi-1-1-sales-snapshot",
    "zip": "materials/bi-1-1-sales-snapshot.zip",
-   "zipBytes": 11740,
+   "zipBytes": 11854,
    "files": [
     {
      "path": "materials/bi-1-1-sales-snapshot/LICENSE.txt",
@@ -9308,7 +9308,7 @@
     {
      "path": "materials/bi-1-1-sales-snapshot/bi-1-1-sales-snapshot.md",
      "name": "bi-1-1-sales-snapshot.md",
-     "bytes": 17751,
+     "bytes": 18235,
      "about": "Текст урока в Markdown"
     },
     {
@@ -9359,7 +9359,7 @@
   "bi-1-2": {
    "file": "bi-1-2-sales-changes",
    "zip": "materials/bi-1-2-sales-changes.zip",
-   "zipBytes": 11762,
+   "zipBytes": 11817,
    "files": [
     {
      "path": "materials/bi-1-2-sales-changes/LICENSE.txt",
@@ -9370,7 +9370,7 @@
     {
      "path": "materials/bi-1-2-sales-changes/bi-1-2-sales-changes.md",
      "name": "bi-1-2-sales-changes.md",
-     "bytes": 18236,
+     "bytes": 18566,
      "about": "Текст урока в Markdown"
     },
     {
@@ -9415,7 +9415,7 @@
   "bi-1-3": {
    "file": "bi-1-3-paid-share",
    "zip": "materials/bi-1-3-paid-share.zip",
-   "zipBytes": 11240,
+   "zipBytes": 11297,
    "files": [
     {
      "path": "materials/bi-1-3-paid-share/LICENSE.txt",
@@ -9426,7 +9426,7 @@
     {
      "path": "materials/bi-1-3-paid-share/bi-1-3-paid-share.md",
      "name": "bi-1-3-paid-share.md",
-     "bytes": 18185,
+     "bytes": 18409,
      "about": "Текст урока в Markdown"
     },
     {
@@ -9471,7 +9471,7 @@
   "bi-2-1": {
    "file": "bi-2-1-position-length-area",
    "zip": "materials/bi-2-1-position-length-area.zip",
-   "zipBytes": 9927,
+   "zipBytes": 9969,
    "files": [
     {
      "path": "materials/bi-2-1-position-length-area/LICENSE.txt",
@@ -9482,7 +9482,7 @@
     {
      "path": "materials/bi-2-1-position-length-area/bi-2-1-position-length-area.md",
      "name": "bi-2-1-position-length-area.md",
-     "bytes": 15339,
+     "bytes": 15623,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9521,7 +9521,7 @@
   "bi-2-2": {
    "file": "bi-2-2-axis-baseline",
    "zip": "materials/bi-2-2-axis-baseline.zip",
-   "zipBytes": 9541,
+   "zipBytes": 9622,
    "files": [
     {
      "path": "materials/bi-2-2-axis-baseline/LICENSE.txt",
@@ -9532,7 +9532,7 @@
     {
      "path": "materials/bi-2-2-axis-baseline/bi-2-2-axis-baseline.md",
      "name": "bi-2-2-axis-baseline.md",
-     "bytes": 14160,
+     "bytes": 14497,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9571,7 +9571,7 @@
   "bi-2-3": {
    "file": "bi-2-3-sorting-and-spacing",
    "zip": "materials/bi-2-3-sorting-and-spacing.zip",
-   "zipBytes": 10168,
+   "zipBytes": 10248,
    "files": [
     {
      "path": "materials/bi-2-3-sorting-and-spacing/LICENSE.txt",
@@ -9582,7 +9582,7 @@
     {
      "path": "materials/bi-2-3-sorting-and-spacing/bi-2-3-sorting-and-spacing.md",
      "name": "bi-2-3-sorting-and-spacing.md",
-     "bytes": 14504,
+     "bytes": 14748,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9627,7 +9627,7 @@
   "bi-2-4": {
    "file": "bi-2-4-color-and-labels",
    "zip": "materials/bi-2-4-color-and-labels.zip",
-   "zipBytes": 9765,
+   "zipBytes": 9852,
    "files": [
     {
      "path": "materials/bi-2-4-color-and-labels/LICENSE.txt",
@@ -9638,7 +9638,7 @@
     {
      "path": "materials/bi-2-4-color-and-labels/bi-2-4-color-and-labels.md",
      "name": "bi-2-4-color-and-labels.md",
-     "bytes": 14848,
+     "bytes": 15342,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9677,7 +9677,7 @@
   "bi-5-1": {
    "file": "bi-5-1-evidence-in-titles",
    "zip": "materials/bi-5-1-evidence-in-titles.zip",
-   "zipBytes": 9991,
+   "zipBytes": 10110,
    "files": [
     {
      "path": "materials/bi-5-1-evidence-in-titles/LICENSE.txt",
@@ -9688,7 +9688,7 @@
     {
      "path": "materials/bi-5-1-evidence-in-titles/bi-5-1-evidence-in-titles.md",
      "name": "bi-5-1-evidence-in-titles.md",
-     "bytes": 14968,
+     "bytes": 15464,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9727,7 +9727,7 @@
   "bi-5-2": {
    "file": "bi-5-2-rounding-and-units",
    "zip": "materials/bi-5-2-rounding-and-units.zip",
-   "zipBytes": 10301,
+   "zipBytes": 10460,
    "files": [
     {
      "path": "materials/bi-5-2-rounding-and-units/LICENSE.txt",
@@ -9738,7 +9738,7 @@
     {
      "path": "materials/bi-5-2-rounding-and-units/bi-5-2-rounding-and-units.md",
      "name": "bi-5-2-rounding-and-units.md",
-     "bytes": 14558,
+     "bytes": 15137,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9783,7 +9783,7 @@
   "bi-5-3": {
    "file": "bi-5-3-focus-and-context",
    "zip": "materials/bi-5-3-focus-and-context.zip",
-   "zipBytes": 9865,
+   "zipBytes": 10048,
    "files": [
     {
      "path": "materials/bi-5-3-focus-and-context/LICENSE.txt",
@@ -9794,7 +9794,7 @@
     {
      "path": "materials/bi-5-3-focus-and-context/bi-5-3-focus-and-context.md",
      "name": "bi-5-3-focus-and-context.md",
-     "bytes": 15033,
+     "bytes": 15660,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9833,7 +9833,7 @@
   "bi-5-4": {
    "file": "bi-5-4-maps-and-rankings",
    "zip": "materials/bi-5-4-maps-and-rankings.zip",
-   "zipBytes": 10390,
+   "zipBytes": 10429,
    "files": [
     {
      "path": "materials/bi-5-4-maps-and-rankings/LICENSE.txt",
@@ -9850,7 +9850,7 @@
     {
      "path": "materials/bi-5-4-maps-and-rankings/bi-5-4-maps-and-rankings.md",
      "name": "bi-5-4-maps-and-rankings.md",
-     "bytes": 15709,
+     "bytes": 15965,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9883,7 +9883,7 @@
   "bi-8-1": {
    "file": "bi-8-1-filter-scope",
    "zip": "materials/bi-8-1-filter-scope.zip",
-   "zipBytes": 9612,
+   "zipBytes": 9720,
    "files": [
     {
      "path": "materials/bi-8-1-filter-scope/LICENSE.txt",
@@ -9894,7 +9894,7 @@
     {
      "path": "materials/bi-8-1-filter-scope/bi-8-1-filter-scope.md",
      "name": "bi-8-1-filter-scope.md",
-     "bytes": 14398,
+     "bytes": 14966,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9933,7 +9933,7 @@
   "bi-8-2": {
    "file": "bi-8-2-share-denominator",
    "zip": "materials/bi-8-2-share-denominator.zip",
-   "zipBytes": 10157,
+   "zipBytes": 10262,
    "files": [
     {
      "path": "materials/bi-8-2-share-denominator/LICENSE.txt",
@@ -9944,7 +9944,7 @@
     {
      "path": "materials/bi-8-2-share-denominator/bi-8-2-share-denominator.md",
      "name": "bi-8-2-share-denominator.md",
-     "bytes": 14121,
+     "bytes": 14520,
      "about": "Урок в формате Markdown"
     },
     {
@@ -9983,7 +9983,7 @@
   "bi-8-3": {
    "file": "bi-8-3-drill-through",
    "zip": "materials/bi-8-3-drill-through.zip",
-   "zipBytes": 10409,
+   "zipBytes": 10581,
    "files": [
     {
      "path": "materials/bi-8-3-drill-through/LICENSE.txt",
@@ -9994,7 +9994,7 @@
     {
      "path": "materials/bi-8-3-drill-through/bi-8-3-drill-through.md",
      "name": "bi-8-3-drill-through.md",
-     "bytes": 15250,
+     "bytes": 15909,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10033,7 +10033,7 @@
   "bi-8-4": {
    "file": "bi-8-4-scenario-parameter",
    "zip": "materials/bi-8-4-scenario-parameter.zip",
-   "zipBytes": 9643,
+   "zipBytes": 9805,
    "files": [
     {
      "path": "materials/bi-8-4-scenario-parameter/LICENSE.txt",
@@ -10044,7 +10044,7 @@
     {
      "path": "materials/bi-8-4-scenario-parameter/bi-8-4-scenario-parameter.md",
      "name": "bi-8-4-scenario-parameter.md",
-     "bytes": 13296,
+     "bytes": 13898,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10083,7 +10083,7 @@
   "bi-3-1": {
    "file": "bi-3-1-table-or-chart",
    "zip": "materials/bi-3-1-table-or-chart.zip",
-   "zipBytes": 9687,
+   "zipBytes": 9837,
    "files": [
     {
      "path": "materials/bi-3-1-table-or-chart/LICENSE.txt",
@@ -10094,7 +10094,7 @@
     {
      "path": "materials/bi-3-1-table-or-chart/bi-3-1-table-or-chart.md",
      "name": "bi-3-1-table-or-chart.md",
-     "bytes": 14001,
+     "bytes": 14643,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10133,7 +10133,7 @@
   "bi-3-2": {
    "file": "bi-3-2-calendar-and-measures",
    "zip": "materials/bi-3-2-calendar-and-measures.zip",
-   "zipBytes": 9961,
+   "zipBytes": 10107,
    "files": [
     {
      "path": "materials/bi-3-2-calendar-and-measures/LICENSE.txt",
@@ -10144,7 +10144,7 @@
     {
      "path": "materials/bi-3-2-calendar-and-measures/bi-3-2-calendar-and-measures.md",
      "name": "bi-3-2-calendar-and-measures.md",
-     "bytes": 14321,
+     "bytes": 14873,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10183,7 +10183,7 @@
   "bi-3-3": {
    "file": "bi-3-3-parts-and-totals",
    "zip": "materials/bi-3-3-parts-and-totals.zip",
-   "zipBytes": 9779,
+   "zipBytes": 9886,
    "files": [
     {
      "path": "materials/bi-3-3-parts-and-totals/LICENSE.txt",
@@ -10194,7 +10194,7 @@
     {
      "path": "materials/bi-3-3-parts-and-totals/bi-3-3-parts-and-totals.md",
      "name": "bi-3-3-parts-and-totals.md",
-     "bytes": 14012,
+     "bytes": 14555,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10233,7 +10233,7 @@
   "bi-3-4": {
    "file": "bi-3-4-distribution-and-tails",
    "zip": "materials/bi-3-4-distribution-and-tails.zip",
-   "zipBytes": 9827,
+   "zipBytes": 9919,
    "files": [
     {
      "path": "materials/bi-3-4-distribution-and-tails/LICENSE.txt",
@@ -10244,7 +10244,7 @@
     {
      "path": "materials/bi-3-4-distribution-and-tails/bi-3-4-distribution-and-tails.md",
      "name": "bi-3-4-distribution-and-tails.md",
-     "bytes": 13932,
+     "bytes": 14407,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10283,7 +10283,7 @@
   "bi-3-5": {
    "file": "bi-3-5-scatter-and-groups",
    "zip": "materials/bi-3-5-scatter-and-groups.zip",
-   "zipBytes": 10534,
+   "zipBytes": 10596,
    "files": [
     {
      "path": "materials/bi-3-5-scatter-and-groups/LICENSE.txt",
@@ -10294,7 +10294,7 @@
     {
      "path": "materials/bi-3-5-scatter-and-groups/bi-3-5-scatter-and-groups.md",
      "name": "bi-3-5-scatter-and-groups.md",
-     "bytes": 15961,
+     "bytes": 16298,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10333,7 +10333,7 @@
   "bi-6-1": {
    "file": "bi-6-1-from-checkout-to-report",
    "zip": "materials/bi-6-1-from-checkout-to-report.zip",
-   "zipBytes": 10649,
+   "zipBytes": 10726,
    "files": [
     {
      "path": "materials/bi-6-1-from-checkout-to-report/LICENSE.txt",
@@ -10344,7 +10344,7 @@
     {
      "path": "materials/bi-6-1-from-checkout-to-report/bi-6-1-from-checkout-to-report.md",
      "name": "bi-6-1-from-checkout-to-report.md",
-     "bytes": 15368,
+     "bytes": 15884,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10389,7 +10389,7 @@
   "bi-6-2": {
    "file": "bi-6-2-one-row-one-grain",
    "zip": "materials/bi-6-2-one-row-one-grain.zip",
-   "zipBytes": 10422,
+   "zipBytes": 10570,
    "files": [
     {
      "path": "materials/bi-6-2-one-row-one-grain/LICENSE.txt",
@@ -10400,7 +10400,7 @@
     {
      "path": "materials/bi-6-2-one-row-one-grain/bi-6-2-one-row-one-grain.md",
      "name": "bi-6-2-one-row-one-grain.md",
-     "bytes": 14937,
+     "bytes": 15556,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10451,7 +10451,7 @@
   "bi-6-3": {
    "file": "bi-6-3-facts-and-dimensions",
    "zip": "materials/bi-6-3-facts-and-dimensions.zip",
-   "zipBytes": 11039,
+   "zipBytes": 11168,
    "files": [
     {
      "path": "materials/bi-6-3-facts-and-dimensions/LICENSE.txt",
@@ -10462,7 +10462,7 @@
     {
      "path": "materials/bi-6-3-facts-and-dimensions/bi-6-3-facts-and-dimensions.md",
      "name": "bi-6-3-facts-and-dimensions.md",
-     "bytes": 15552,
+     "bytes": 16131,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10513,7 +10513,7 @@
   "bi-6-4": {
    "file": "bi-6-4-allocating-order-totals",
    "zip": "materials/bi-6-4-allocating-order-totals.zip",
-   "zipBytes": 10925,
+   "zipBytes": 11013,
    "files": [
     {
      "path": "materials/bi-6-4-allocating-order-totals/LICENSE.txt",
@@ -10530,7 +10530,7 @@
     {
      "path": "materials/bi-6-4-allocating-order-totals/bi-6-4-allocating-order-totals.md",
      "name": "bi-6-4-allocating-order-totals.md",
-     "bytes": 15927,
+     "bytes": 16373,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10563,7 +10563,7 @@
   "bi-9-1": {
    "file": "bi-9-1-dashboard-brief",
    "zip": "materials/bi-9-1-dashboard-brief.zip",
-   "zipBytes": 10392,
+   "zipBytes": 10496,
    "files": [
     {
      "path": "materials/bi-9-1-dashboard-brief/LICENSE.txt",
@@ -10574,7 +10574,7 @@
     {
      "path": "materials/bi-9-1-dashboard-brief/bi-9-1-dashboard-brief.md",
      "name": "bi-9-1-dashboard-brief.md",
-     "bytes": 16058,
+     "bytes": 16521,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10613,7 +10613,7 @@
   "bi-9-2": {
    "file": "bi-9-2-morning-layout",
    "zip": "materials/bi-9-2-morning-layout.zip",
-   "zipBytes": 10363,
+   "zipBytes": 10441,
    "files": [
     {
      "path": "materials/bi-9-2-morning-layout/LICENSE.txt",
@@ -10624,7 +10624,7 @@
     {
      "path": "materials/bi-9-2-morning-layout/bi-9-2-morning-layout.md",
      "name": "bi-9-2-morning-layout.md",
-     "bytes": 15245,
+     "bytes": 15614,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10663,7 +10663,7 @@
   "bi-9-3": {
    "file": "bi-9-3-mobile-report",
    "zip": "materials/bi-9-3-mobile-report.zip",
-   "zipBytes": 10515,
+   "zipBytes": 10714,
    "files": [
     {
      "path": "materials/bi-9-3-mobile-report/LICENSE.txt",
@@ -10674,7 +10674,7 @@
     {
      "path": "materials/bi-9-3-mobile-report/bi-9-3-mobile-report.md",
      "name": "bi-9-3-mobile-report.md",
-     "bytes": 14941,
+     "bytes": 15742,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10713,7 +10713,7 @@
   "bi-9-4": {
    "file": "bi-9-4-reader-test",
    "zip": "materials/bi-9-4-reader-test.zip",
-   "zipBytes": 10617,
+   "zipBytes": 10766,
    "files": [
     {
      "path": "materials/bi-9-4-reader-test/LICENSE.txt",
@@ -10724,7 +10724,7 @@
     {
      "path": "materials/bi-9-4-reader-test/bi-9-4-reader-test.md",
      "name": "bi-9-4-reader-test.md",
-     "bytes": 14899,
+     "bytes": 15467,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10769,7 +10769,7 @@
   "bi-11-1": {
    "file": "bi-11-1-report-release",
    "zip": "materials/bi-11-1-report-release.zip",
-   "zipBytes": 9668,
+   "zipBytes": 9874,
    "files": [
     {
      "path": "materials/bi-11-1-report-release/LICENSE.txt",
@@ -10780,7 +10780,7 @@
     {
      "path": "materials/bi-11-1-report-release/bi-11-1-report-release.md",
      "name": "bi-11-1-report-release.md",
-     "bytes": 13933,
+     "bytes": 15068,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10819,7 +10819,7 @@
   "bi-11-2": {
    "file": "bi-11-2-reproduce-a-number",
    "zip": "materials/bi-11-2-reproduce-a-number.zip",
-   "zipBytes": 9817,
+   "zipBytes": 9985,
    "files": [
     {
      "path": "materials/bi-11-2-reproduce-a-number/LICENSE.txt",
@@ -10830,7 +10830,7 @@
     {
      "path": "materials/bi-11-2-reproduce-a-number/bi-11-2-reproduce-a-number.md",
      "name": "bi-11-2-reproduce-a-number.md",
-     "bytes": 13451,
+     "bytes": 14256,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10869,7 +10869,7 @@
   "bi-11-3": {
    "file": "bi-11-3-actionable-alerts",
    "zip": "materials/bi-11-3-actionable-alerts.zip",
-   "zipBytes": 10303,
+   "zipBytes": 10544,
    "files": [
     {
      "path": "materials/bi-11-3-actionable-alerts/LICENSE.txt",
@@ -10880,7 +10880,7 @@
     {
      "path": "materials/bi-11-3-actionable-alerts/bi-11-3-actionable-alerts.md",
      "name": "bi-11-3-actionable-alerts.md",
-     "bytes": 14217,
+     "bytes": 15362,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10925,7 +10925,7 @@
   "bi-4-1": {
    "file": "bi-4-1-calendar-baseline",
    "zip": "materials/bi-4-1-calendar-baseline.zip",
-   "zipBytes": 10344,
+   "zipBytes": 10446,
    "files": [
     {
      "path": "materials/bi-4-1-calendar-baseline/LICENSE.txt",
@@ -10936,7 +10936,7 @@
     {
      "path": "materials/bi-4-1-calendar-baseline/bi-4-1-calendar-baseline.md",
      "name": "bi-4-1-calendar-baseline.md",
-     "bytes": 14947,
+     "bytes": 15402,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10981,7 +10981,7 @@
   "bi-4-2": {
    "file": "bi-4-2-shared-scale-and-index",
    "zip": "materials/bi-4-2-shared-scale-and-index.zip",
-   "zipBytes": 9963,
+   "zipBytes": 10013,
    "files": [
     {
      "path": "materials/bi-4-2-shared-scale-and-index/LICENSE.txt",
@@ -10992,7 +10992,7 @@
     {
      "path": "materials/bi-4-2-shared-scale-and-index/bi-4-2-shared-scale-and-index.md",
      "name": "bi-4-2-shared-scale-and-index.md",
-     "bytes": 14606,
+     "bytes": 14891,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11031,7 +11031,7 @@
   "bi-4-3": {
    "file": "bi-4-3-zero-or-missing",
    "zip": "materials/bi-4-3-zero-or-missing.zip",
-   "zipBytes": 10332,
+   "zipBytes": 10460,
    "files": [
     {
      "path": "materials/bi-4-3-zero-or-missing/LICENSE.txt",
@@ -11042,7 +11042,7 @@
     {
      "path": "materials/bi-4-3-zero-or-missing/bi-4-3-zero-or-missing.md",
      "name": "bi-4-3-zero-or-missing.md",
-     "bytes": 14831,
+     "bytes": 15283,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11081,7 +11081,7 @@
   "bi-7-1": {
    "file": "bi-7-1-metric-definition",
    "zip": "materials/bi-7-1-metric-definition.zip",
-   "zipBytes": 10999,
+   "zipBytes": 11063,
    "files": [
     {
      "path": "materials/bi-7-1-metric-definition/LICENSE.txt",
@@ -11092,7 +11092,7 @@
     {
      "path": "materials/bi-7-1-metric-definition/bi-7-1-metric-definition.md",
      "name": "bi-7-1-metric-definition.md",
-     "bytes": 16572,
+     "bytes": 17017,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11131,7 +11131,7 @@
   "bi-7-2": {
    "file": "bi-7-2-summing-flows-and-balances",
    "zip": "materials/bi-7-2-summing-flows-and-balances.zip",
-   "zipBytes": 10861,
+   "zipBytes": 10965,
    "files": [
     {
      "path": "materials/bi-7-2-summing-flows-and-balances/LICENSE.txt",
@@ -11142,7 +11142,7 @@
     {
      "path": "materials/bi-7-2-summing-flows-and-balances/bi-7-2-summing-flows-and-balances.md",
      "name": "bi-7-2-summing-flows-and-balances.md",
-     "bytes": 16152,
+     "bytes": 16706,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11181,7 +11181,7 @@
   "bi-7-3": {
    "file": "bi-7-3-row-and-group-calculations",
    "zip": "materials/bi-7-3-row-and-group-calculations.zip",
-   "zipBytes": 10393,
+   "zipBytes": 10448,
    "files": [
     {
      "path": "materials/bi-7-3-row-and-group-calculations/LICENSE.txt",
@@ -11192,7 +11192,7 @@
     {
      "path": "materials/bi-7-3-row-and-group-calculations/bi-7-3-row-and-group-calculations.md",
      "name": "bi-7-3-row-and-group-calculations.md",
-     "bytes": 15132,
+     "bytes": 15502,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11231,7 +11231,7 @@
   "bi-10-1": {
    "file": "bi-10-1-reconcile-keys",
    "zip": "materials/bi-10-1-reconcile-keys.zip",
-   "zipBytes": 10365,
+   "zipBytes": 10452,
    "files": [
     {
      "path": "materials/bi-10-1-reconcile-keys/LICENSE.txt",
@@ -11242,7 +11242,7 @@
     {
      "path": "materials/bi-10-1-reconcile-keys/bi-10-1-reconcile-keys.md",
      "name": "bi-10-1-reconcile-keys.md",
-     "bytes": 14226,
+     "bytes": 14718,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11287,7 +11287,7 @@
   "bi-10-2": {
    "file": "bi-10-2-data-freshness",
    "zip": "materials/bi-10-2-data-freshness.zip",
-   "zipBytes": 10578,
+   "zipBytes": 10710,
    "files": [
     {
      "path": "materials/bi-10-2-data-freshness/LICENSE.txt",
@@ -11304,7 +11304,7 @@
     {
      "path": "materials/bi-10-2-data-freshness/bi-10-2-data-freshness.md",
      "name": "bi-10-2-data-freshness.md",
-     "bytes": 14823,
+     "bytes": 15410,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11343,7 +11343,7 @@
   "bi-10-3": {
    "file": "bi-10-3-report-roles",
    "zip": "materials/bi-10-3-report-roles.zip",
-   "zipBytes": 10713,
+   "zipBytes": 10855,
    "files": [
     {
      "path": "materials/bi-10-3-report-roles/LICENSE.txt",
@@ -11354,7 +11354,7 @@
     {
      "path": "materials/bi-10-3-report-roles/bi-10-3-report-roles.md",
      "name": "bi-10-3-report-roles.md",
-     "bytes": 15106,
+     "bytes": 15515,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11411,7 +11411,7 @@
   "bi-11-4": {
    "file": "bi-11-4-retire-a-report",
    "zip": "materials/bi-11-4-retire-a-report.zip",
-   "zipBytes": 9965,
+   "zipBytes": 10176,
    "files": [
     {
      "path": "materials/bi-11-4-retire-a-report/LICENSE.txt",
@@ -11422,7 +11422,7 @@
     {
      "path": "materials/bi-11-4-retire-a-report/bi-11-4-retire-a-report.md",
      "name": "bi-11-4-retire-a-report.md",
-     "bytes": 13698,
+     "bytes": 14630,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11473,7 +11473,7 @@
   "bi-12-1": {
    "file": "bi-12-1-morning-brief",
    "zip": "materials/bi-12-1-morning-brief.zip",
-   "zipBytes": 11790,
+   "zipBytes": 11916,
    "files": [
     {
      "path": "materials/bi-12-1-morning-brief/LICENSE.txt",
@@ -11490,7 +11490,7 @@
     {
      "path": "materials/bi-12-1-morning-brief/bi-12-1-morning-brief.md",
      "name": "bi-12-1-morning-brief.md",
-     "bytes": 14447,
+     "bytes": 15102,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11535,7 +11535,7 @@
   "bi-4-4": {
    "file": "bi-4-4-uncertainty-in-rates",
    "zip": "materials/bi-4-4-uncertainty-in-rates.zip",
-   "zipBytes": 10610,
+   "zipBytes": 10703,
    "files": [
     {
      "path": "materials/bi-4-4-uncertainty-in-rates/LICENSE.txt",
@@ -11546,7 +11546,7 @@
     {
      "path": "materials/bi-4-4-uncertainty-in-rates/bi-4-4-uncertainty-in-rates.md",
      "name": "bi-4-4-uncertainty-in-rates.md",
-     "bytes": 16304,
+     "bytes": 16835,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11585,7 +11585,7 @@
   "bi-7-4": {
    "file": "bi-7-4-calendar-roles",
    "zip": "materials/bi-7-4-calendar-roles.zip",
-   "zipBytes": 10222,
+   "zipBytes": 10311,
    "files": [
     {
      "path": "materials/bi-7-4-calendar-roles/LICENSE.txt",
@@ -11596,7 +11596,7 @@
     {
      "path": "materials/bi-7-4-calendar-roles/bi-7-4-calendar-roles.md",
      "name": "bi-7-4-calendar-roles.md",
-     "bytes": 15163,
+     "bytes": 15606,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11635,7 +11635,7 @@
   "bi-10-4": {
    "file": "bi-10-4-report-performance",
    "zip": "materials/bi-10-4-report-performance.zip",
-   "zipBytes": 10841,
+   "zipBytes": 10939,
    "files": [
     {
      "path": "materials/bi-10-4-report-performance/LICENSE.txt",
@@ -11646,7 +11646,7 @@
     {
      "path": "materials/bi-10-4-report-performance/bi-10-4-report-performance.md",
      "name": "bi-10-4-report-performance.md",
-     "bytes": 14955,
+     "bytes": 15372,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11697,7 +11697,7 @@
   "bi-12-2": {
    "file": "bi-12-2-morning-report",
    "zip": "materials/bi-12-2-morning-report.zip",
-   "zipBytes": 11159,
+   "zipBytes": 11307,
    "files": [
     {
      "path": "materials/bi-12-2-morning-report/LICENSE.txt",
@@ -11720,7 +11720,7 @@
     {
      "path": "materials/bi-12-2-morning-report/bi-12-2-morning-report.md",
      "name": "bi-12-2-morning-report.md",
-     "bytes": 13185,
+     "bytes": 13824,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11759,7 +11759,7 @@
   "bi-12-3": {
    "file": "bi-12-3-morning-handover",
    "zip": "materials/bi-12-3-morning-handover.zip",
-   "zipBytes": 12351,
+   "zipBytes": 12455,
    "files": [
     {
      "path": "materials/bi-12-3-morning-handover/LICENSE.txt",
@@ -11776,7 +11776,7 @@
     {
      "path": "materials/bi-12-3-morning-handover/bi-12-3-morning-handover.md",
      "name": "bi-12-3-morning-handover.md",
-     "bytes": 13803,
+     "bytes": 14320,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11833,7 +11833,7 @@
   "ai-1-1": {
    "file": "ai-1-1-delivery-evidence",
    "zip": "materials/ai-1-1-delivery-evidence.zip",
-   "zipBytes": 11492,
+   "zipBytes": 11547,
    "files": [
     {
      "path": "materials/ai-1-1-delivery-evidence/LICENSE.txt",
@@ -11844,7 +11844,7 @@
     {
      "path": "materials/ai-1-1-delivery-evidence/ai-1-1-delivery-evidence.md",
      "name": "ai-1-1-delivery-evidence.md",
-     "bytes": 20109,
+     "bytes": 20357,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11883,7 +11883,7 @@
   "ai-1-2": {
    "file": "ai-1-2-next-token",
    "zip": "materials/ai-1-2-next-token.zip",
-   "zipBytes": 11114,
+   "zipBytes": 11140,
    "files": [
     {
      "path": "materials/ai-1-2-next-token/LICENSE.txt",
@@ -11894,7 +11894,7 @@
     {
      "path": "materials/ai-1-2-next-token/ai-1-2-next-token.md",
      "name": "ai-1-2-next-token.md",
-     "bytes": 18978,
+     "bytes": 19144,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11933,7 +11933,7 @@
   "ai-1-3": {
    "file": "ai-1-3-context-budget",
    "zip": "materials/ai-1-3-context-budget.zip",
-   "zipBytes": 11416,
+   "zipBytes": 11496,
    "files": [
     {
      "path": "materials/ai-1-3-context-budget/LICENSE.txt",
@@ -11944,7 +11944,7 @@
     {
      "path": "materials/ai-1-3-context-budget/ai-1-3-context-budget.md",
      "name": "ai-1-3-context-budget.md",
-     "bytes": 19831,
+     "bytes": 20195,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -11983,7 +11983,7 @@
   "ai-2-1": {
    "file": "ai-2-1-message-roles",
    "zip": "materials/ai-2-1-message-roles.zip",
-   "zipBytes": 10382,
+   "zipBytes": 10447,
    "files": [
     {
      "path": "materials/ai-2-1-message-roles/LICENSE.txt",
@@ -11994,7 +11994,7 @@
     {
      "path": "materials/ai-2-1-message-roles/ai-2-1-message-roles.md",
      "name": "ai-2-1-message-roles.md",
-     "bytes": 16278,
+     "bytes": 16587,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12033,7 +12033,7 @@
   "ai-2-2": {
    "file": "ai-2-2-json-contract",
    "zip": "materials/ai-2-2-json-contract.zip",
-   "zipBytes": 10686,
+   "zipBytes": 10715,
    "files": [
     {
      "path": "materials/ai-2-2-json-contract/LICENSE.txt",
@@ -12044,7 +12044,7 @@
     {
      "path": "materials/ai-2-2-json-contract/ai-2-2-json-contract.md",
      "name": "ai-2-2-json-contract.md",
-     "bytes": 16577,
+     "bytes": 16663,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12083,7 +12083,7 @@
   "ai-2-3": {
    "file": "ai-2-3-evidence-match",
    "zip": "materials/ai-2-3-evidence-match.zip",
-   "zipBytes": 10082,
+   "zipBytes": 10055,
    "files": [
     {
      "path": "materials/ai-2-3-evidence-match/LICENSE.txt",
@@ -12094,7 +12094,7 @@
     {
      "path": "materials/ai-2-3-evidence-match/ai-2-3-evidence-match.md",
      "name": "ai-2-3-evidence-match.md",
-     "bytes": 15274,
+     "bytes": 15290,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12133,7 +12133,7 @@
   "ai-2-4": {
    "file": "ai-2-4-exchange-cost",
    "zip": "materials/ai-2-4-exchange-cost.zip",
-   "zipBytes": 9858,
+   "zipBytes": 9918,
    "files": [
     {
      "path": "materials/ai-2-4-exchange-cost/LICENSE.txt",
@@ -12144,7 +12144,7 @@
     {
      "path": "materials/ai-2-4-exchange-cost/ai-2-4-exchange-cost.md",
      "name": "ai-2-4-exchange-cost.md",
-     "bytes": 14981,
+     "bytes": 15400,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12183,7 +12183,7 @@
   "ai-3-1": {
    "file": "ai-3-1-answer-rubric",
    "zip": "materials/ai-3-1-answer-rubric.zip",
-   "zipBytes": 9687,
+   "zipBytes": 9761,
    "files": [
     {
      "path": "materials/ai-3-1-answer-rubric/LICENSE.txt",
@@ -12194,7 +12194,7 @@
     {
      "path": "materials/ai-3-1-answer-rubric/ai-3-1-answer-rubric.md",
      "name": "ai-3-1-answer-rubric.md",
-     "bytes": 15287,
+     "bytes": 15645,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12233,7 +12233,7 @@
   "ai-3-2": {
    "file": "ai-3-2-case-coverage",
    "zip": "materials/ai-3-2-case-coverage.zip",
-   "zipBytes": 10247,
+   "zipBytes": 10330,
    "files": [
     {
      "path": "materials/ai-3-2-case-coverage/LICENSE.txt",
@@ -12244,7 +12244,7 @@
     {
      "path": "materials/ai-3-2-case-coverage/ai-3-2-case-coverage.md",
      "name": "ai-3-2-case-coverage.md",
-     "bytes": 15410,
+     "bytes": 15732,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12283,7 +12283,7 @@
   "ai-3-3": {
    "file": "ai-3-3-rater-agreement",
    "zip": "materials/ai-3-3-rater-agreement.zip",
-   "zipBytes": 9841,
+   "zipBytes": 9968,
    "files": [
     {
      "path": "materials/ai-3-3-rater-agreement/LICENSE.txt",
@@ -12294,7 +12294,7 @@
     {
      "path": "materials/ai-3-3-rater-agreement/ai-3-3-rater-agreement.md",
      "name": "ai-3-3-rater-agreement.md",
-     "bytes": 15453,
+     "bytes": 16024,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12333,7 +12333,7 @@
   "ai-3-4": {
    "file": "ai-3-4-group-holdout",
    "zip": "materials/ai-3-4-group-holdout.zip",
-   "zipBytes": 10609,
+   "zipBytes": 10717,
    "files": [
     {
      "path": "materials/ai-3-4-group-holdout/LICENSE.txt",
@@ -12344,7 +12344,7 @@
     {
      "path": "materials/ai-3-4-group-holdout/ai-3-4-group-holdout.md",
      "name": "ai-3-4-group-holdout.md",
-     "bytes": 16140,
+     "bytes": 16592,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12383,7 +12383,7 @@
   "ai-4-1": {
    "file": "ai-4-1-evaluation-run",
    "zip": "materials/ai-4-1-evaluation-run.zip",
-   "zipBytes": 11211,
+   "zipBytes": 11286,
    "files": [
     {
      "path": "materials/ai-4-1-evaluation-run/LICENSE.txt",
@@ -12394,7 +12394,7 @@
     {
      "path": "materials/ai-4-1-evaluation-run/ai-4-1-evaluation-run.md",
      "name": "ai-4-1-evaluation-run.md",
-     "bytes": 16134,
+     "bytes": 16479,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12433,7 +12433,7 @@
   "ai-4-2": {
    "file": "ai-4-2-failure-trace",
    "zip": "materials/ai-4-2-failure-trace.zip",
-   "zipBytes": 10318,
+   "zipBytes": 10357,
    "files": [
     {
      "path": "materials/ai-4-2-failure-trace/LICENSE.txt",
@@ -12444,7 +12444,7 @@
     {
      "path": "materials/ai-4-2-failure-trace/ai-4-2-failure-trace.md",
      "name": "ai-4-2-failure-trace.md",
-     "bytes": 15744,
+     "bytes": 15901,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12483,7 +12483,7 @@
   "ai-4-3": {
    "file": "ai-4-3-abstention-rate",
    "zip": "materials/ai-4-3-abstention-rate.zip",
-   "zipBytes": 10102,
+   "zipBytes": 10136,
    "files": [
     {
      "path": "materials/ai-4-3-abstention-rate/LICENSE.txt",
@@ -12494,7 +12494,7 @@
     {
      "path": "materials/ai-4-3-abstention-rate/ai-4-3-abstention-rate.md",
      "name": "ai-4-3-abstention-rate.md",
-     "bytes": 14952,
+     "bytes": 15204,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12533,7 +12533,7 @@
   "ai-4-4": {
    "file": "ai-4-4-paired-results",
    "zip": "materials/ai-4-4-paired-results.zip",
-   "zipBytes": 10138,
+   "zipBytes": 10195,
    "files": [
     {
      "path": "materials/ai-4-4-paired-results/LICENSE.txt",
@@ -12544,7 +12544,7 @@
     {
      "path": "materials/ai-4-4-paired-results/ai-4-4-paired-results.md",
      "name": "ai-4-4-paired-results.md",
-     "bytes": 15191,
+     "bytes": 15388,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12583,7 +12583,7 @@
   "ai-4-5": {
    "file": "ai-4-5-paired-bootstrap",
    "zip": "materials/ai-4-5-paired-bootstrap.zip",
-   "zipBytes": 10659,
+   "zipBytes": 10731,
    "files": [
     {
      "path": "materials/ai-4-5-paired-bootstrap/LICENSE.txt",
@@ -12594,7 +12594,7 @@
     {
      "path": "materials/ai-4-5-paired-bootstrap/ai-4-5-paired-bootstrap.md",
      "name": "ai-4-5-paired-bootstrap.md",
-     "bytes": 16419,
+     "bytes": 16797,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12633,7 +12633,7 @@
   "ai-5-1": {
    "file": "ai-5-1-instruction-parts",
    "zip": "materials/ai-5-1-instruction-parts.zip",
-   "zipBytes": 10563,
+   "zipBytes": 10577,
    "files": [
     {
      "path": "materials/ai-5-1-instruction-parts/LICENSE.txt",
@@ -12644,7 +12644,7 @@
     {
      "path": "materials/ai-5-1-instruction-parts/ai-5-1-instruction-parts.md",
      "name": "ai-5-1-instruction-parts.md",
-     "bytes": 16325,
+     "bytes": 16519,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12683,7 +12683,7 @@
   "ai-5-2": {
    "file": "ai-5-2-contrastive-examples",
    "zip": "materials/ai-5-2-contrastive-examples.zip",
-   "zipBytes": 10287,
+   "zipBytes": 10337,
    "files": [
     {
      "path": "materials/ai-5-2-contrastive-examples/LICENSE.txt",
@@ -12694,7 +12694,7 @@
     {
      "path": "materials/ai-5-2-contrastive-examples/ai-5-2-contrastive-examples.md",
      "name": "ai-5-2-contrastive-examples.md",
-     "bytes": 17248,
+     "bytes": 17602,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12733,7 +12733,7 @@
   "ai-5-3": {
    "file": "ai-5-3-prompt-regression",
    "zip": "materials/ai-5-3-prompt-regression.zip",
-   "zipBytes": 10286,
+   "zipBytes": 10328,
    "files": [
     {
      "path": "materials/ai-5-3-prompt-regression/LICENSE.txt",
@@ -12744,7 +12744,7 @@
     {
      "path": "materials/ai-5-3-prompt-regression/ai-5-3-prompt-regression.md",
      "name": "ai-5-3-prompt-regression.md",
-     "bytes": 16044,
+     "bytes": 16338,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12783,7 +12783,7 @@
   "ai-5-4": {
    "file": "ai-5-4-conversation-state",
    "zip": "materials/ai-5-4-conversation-state.zip",
-   "zipBytes": 10282,
+   "zipBytes": 10327,
    "files": [
     {
      "path": "materials/ai-5-4-conversation-state/LICENSE.txt",
@@ -12794,7 +12794,7 @@
     {
      "path": "materials/ai-5-4-conversation-state/ai-5-4-conversation-state.md",
      "name": "ai-5-4-conversation-state.md",
-     "bytes": 15859,
+     "bytes": 16211,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12833,7 +12833,7 @@
   "ai-6-1": {
    "file": "ai-6-1-document-chunks",
    "zip": "materials/ai-6-1-document-chunks.zip",
-   "zipBytes": 12279,
+   "zipBytes": 12382,
    "files": [
     {
      "path": "materials/ai-6-1-document-chunks/LICENSE.txt",
@@ -12844,7 +12844,7 @@
     {
      "path": "materials/ai-6-1-document-chunks/ai-6-1-document-chunks.md",
      "name": "ai-6-1-document-chunks.md",
-     "bytes": 17338,
+     "bytes": 17648,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12889,7 +12889,7 @@
   "ai-6-2": {
    "file": "ai-6-2-words-and-vectors",
    "zip": "materials/ai-6-2-words-and-vectors.zip",
-   "zipBytes": 11035,
+   "zipBytes": 11090,
    "files": [
     {
      "path": "materials/ai-6-2-words-and-vectors/LICENSE.txt",
@@ -12900,7 +12900,7 @@
     {
      "path": "materials/ai-6-2-words-and-vectors/ai-6-2-words-and-vectors.md",
      "name": "ai-6-2-words-and-vectors.md",
-     "bytes": 16332,
+     "bytes": 16569,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12939,7 +12939,7 @@
   "ai-6-3": {
    "file": "ai-6-3-eligible-records",
    "zip": "materials/ai-6-3-eligible-records.zip",
-   "zipBytes": 10730,
+   "zipBytes": 10800,
    "files": [
     {
      "path": "materials/ai-6-3-eligible-records/LICENSE.txt",
@@ -12950,7 +12950,7 @@
     {
      "path": "materials/ai-6-3-eligible-records/ai-6-3-eligible-records.md",
      "name": "ai-6-3-eligible-records.md",
-     "bytes": 16759,
+     "bytes": 17191,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12989,7 +12989,7 @@
   "ai-6-4": {
    "file": "ai-6-4-retrieval-depth",
    "zip": "materials/ai-6-4-retrieval-depth.zip",
-   "zipBytes": 10787,
+   "zipBytes": 10851,
    "files": [
     {
      "path": "materials/ai-6-4-retrieval-depth/LICENSE.txt",
@@ -13000,7 +13000,7 @@
     {
      "path": "materials/ai-6-4-retrieval-depth/ai-6-4-retrieval-depth.md",
      "name": "ai-6-4-retrieval-depth.md",
-     "bytes": 16156,
+     "bytes": 16459,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13045,7 +13045,7 @@
   "ai-6-5": {
    "file": "ai-6-5-rank-fusion",
    "zip": "materials/ai-6-5-rank-fusion.zip",
-   "zipBytes": 10605,
+   "zipBytes": 10656,
    "files": [
     {
      "path": "materials/ai-6-5-rank-fusion/LICENSE.txt",
@@ -13056,7 +13056,7 @@
     {
      "path": "materials/ai-6-5-rank-fusion/ai-6-5-rank-fusion.md",
      "name": "ai-6-5-rank-fusion.md",
-     "bytes": 14768,
+     "bytes": 15009,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13101,7 +13101,7 @@
   "ai-7-1": {
    "file": "ai-7-1-supported-claims",
    "zip": "materials/ai-7-1-supported-claims.zip",
-   "zipBytes": 10615,
+   "zipBytes": 10687,
    "files": [
     {
      "path": "materials/ai-7-1-supported-claims/LICENSE.txt",
@@ -13112,7 +13112,7 @@
     {
      "path": "materials/ai-7-1-supported-claims/ai-7-1-supported-claims.md",
      "name": "ai-7-1-supported-claims.md",
-     "bytes": 16257,
+     "bytes": 16655,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13157,7 +13157,7 @@
   "ai-7-2": {
    "file": "ai-7-2-citation-check",
    "zip": "materials/ai-7-2-citation-check.zip",
-   "zipBytes": 11725,
+   "zipBytes": 11722,
    "files": [
     {
      "path": "materials/ai-7-2-citation-check/LICENSE.txt",
@@ -13168,7 +13168,7 @@
     {
      "path": "materials/ai-7-2-citation-check/ai-7-2-citation-check.md",
      "name": "ai-7-2-citation-check.md",
-     "bytes": 16650,
+     "bytes": 16690,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13213,7 +13213,7 @@
   "ai-7-3": {
    "file": "ai-7-3-when-to-clarify",
    "zip": "materials/ai-7-3-when-to-clarify.zip",
-   "zipBytes": 10225,
+   "zipBytes": 10293,
    "files": [
     {
      "path": "materials/ai-7-3-when-to-clarify/LICENSE.txt",
@@ -13224,7 +13224,7 @@
     {
      "path": "materials/ai-7-3-when-to-clarify/ai-7-3-when-to-clarify.md",
      "name": "ai-7-3-when-to-clarify.md",
-     "bytes": 16013,
+     "bytes": 16322,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13263,7 +13263,7 @@
   "ai-7-4": {
    "file": "ai-7-4-judge-bias",
    "zip": "materials/ai-7-4-judge-bias.zip",
-   "zipBytes": 11088,
+   "zipBytes": 11098,
    "files": [
     {
      "path": "materials/ai-7-4-judge-bias/LICENSE.txt",
@@ -13274,7 +13274,7 @@
     {
      "path": "materials/ai-7-4-judge-bias/ai-7-4-judge-bias.md",
      "name": "ai-7-4-judge-bias.md",
-     "bytes": 16708,
+     "bytes": 16815,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13319,7 +13319,7 @@
   "ai-8-1": {
    "file": "ai-8-1-receipt-photo",
    "zip": "materials/ai-8-1-receipt-photo.zip",
-   "zipBytes": 12056,
+   "zipBytes": 12132,
    "files": [
     {
      "path": "materials/ai-8-1-receipt-photo/LICENSE.txt",
@@ -13330,7 +13330,7 @@
     {
      "path": "materials/ai-8-1-receipt-photo/ai-8-1-receipt-photo.md",
      "name": "ai-8-1-receipt-photo.md",
-     "bytes": 16097,
+     "bytes": 16351,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13375,7 +13375,7 @@
   "ai-8-2": {
    "file": "ai-8-2-table-cells",
    "zip": "materials/ai-8-2-table-cells.zip",
-   "zipBytes": 12030,
+   "zipBytes": 12122,
    "files": [
     {
      "path": "materials/ai-8-2-table-cells/LICENSE.txt",
@@ -13386,7 +13386,7 @@
     {
      "path": "materials/ai-8-2-table-cells/ai-8-2-table-cells.md",
      "name": "ai-8-2-table-cells.md",
-     "bytes": 15771,
+     "bytes": 16047,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13437,7 +13437,7 @@
   "ai-8-3": {
    "file": "ai-8-3-voice-intent",
    "zip": "materials/ai-8-3-voice-intent.zip",
-   "zipBytes": 11800,
+   "zipBytes": 11832,
    "files": [
     {
      "path": "materials/ai-8-3-voice-intent/LICENSE.txt",
@@ -13448,7 +13448,7 @@
     {
      "path": "materials/ai-8-3-voice-intent/ai-8-3-voice-intent.md",
      "name": "ai-8-3-voice-intent.md",
-     "bytes": 16753,
+     "bytes": 17149,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13499,7 +13499,7 @@
   "ai-8-4": {
    "file": "ai-8-4-source-conflicts",
    "zip": "materials/ai-8-4-source-conflicts.zip",
-   "zipBytes": 11713,
+   "zipBytes": 11718,
    "files": [
     {
      "path": "materials/ai-8-4-source-conflicts/LICENSE.txt",
@@ -13510,7 +13510,7 @@
     {
      "path": "materials/ai-8-4-source-conflicts/ai-8-4-source-conflicts.md",
      "name": "ai-8-4-source-conflicts.md",
-     "bytes": 16947,
+     "bytes": 17065,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13555,7 +13555,7 @@
   "ai-9-1": {
    "file": "ai-9-1-tool-choice",
    "zip": "materials/ai-9-1-tool-choice.zip",
-   "zipBytes": 10734,
+   "zipBytes": 10833,
    "files": [
     {
      "path": "materials/ai-9-1-tool-choice/LICENSE.txt",
@@ -13566,7 +13566,7 @@
     {
      "path": "materials/ai-9-1-tool-choice/ai-9-1-tool-choice.md",
      "name": "ai-9-1-tool-choice.md",
-     "bytes": 16483,
+     "bytes": 16915,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13611,7 +13611,7 @@
   "ai-9-2": {
    "file": "ai-9-2-tool-contract",
    "zip": "materials/ai-9-2-tool-contract.zip",
-   "zipBytes": 11147,
+   "zipBytes": 11172,
    "files": [
     {
      "path": "materials/ai-9-2-tool-contract/LICENSE.txt",
@@ -13622,7 +13622,7 @@
     {
      "path": "materials/ai-9-2-tool-contract/ai-9-2-tool-contract.md",
      "name": "ai-9-2-tool-contract.md",
-     "bytes": 16390,
+     "bytes": 16415,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13667,7 +13667,7 @@
   "ai-9-3": {
    "file": "ai-9-3-tool-result",
    "zip": "materials/ai-9-3-tool-result.zip",
-   "zipBytes": 10075,
+   "zipBytes": 10132,
    "files": [
     {
      "path": "materials/ai-9-3-tool-result/LICENSE.txt",
@@ -13678,7 +13678,7 @@
     {
      "path": "materials/ai-9-3-tool-result/ai-9-3-tool-result.md",
      "name": "ai-9-3-tool-result.md",
-     "bytes": 15138,
+     "bytes": 15405,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13717,7 +13717,7 @@
   "ai-9-4": {
    "file": "ai-9-4-mcp-messages",
    "zip": "materials/ai-9-4-mcp-messages.zip",
-   "zipBytes": 11078,
+   "zipBytes": 11068,
    "files": [
     {
      "path": "materials/ai-9-4-mcp-messages/LICENSE.txt",
@@ -13728,7 +13728,7 @@
     {
      "path": "materials/ai-9-4-mcp-messages/ai-9-4-mcp-messages.md",
      "name": "ai-9-4-mcp-messages.md",
-     "bytes": 16592,
+     "bytes": 16595,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13767,7 +13767,7 @@
   "ai-10-1": {
    "file": "ai-10-1-choose-workflow",
    "zip": "materials/ai-10-1-choose-workflow.zip",
-   "zipBytes": 10540,
+   "zipBytes": 10603,
    "files": [
     {
      "path": "materials/ai-10-1-choose-workflow/LICENSE.txt",
@@ -13778,7 +13778,7 @@
     {
      "path": "materials/ai-10-1-choose-workflow/ai-10-1-choose-workflow.md",
      "name": "ai-10-1-choose-workflow.md",
-     "bytes": 16206,
+     "bytes": 16485,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13817,7 +13817,7 @@
   "ai-10-2": {
    "file": "ai-10-2-task-state",
    "zip": "materials/ai-10-2-task-state.zip",
-   "zipBytes": 10461,
+   "zipBytes": 10564,
    "files": [
     {
      "path": "materials/ai-10-2-task-state/LICENSE.txt",
@@ -13828,7 +13828,7 @@
     {
      "path": "materials/ai-10-2-task-state/ai-10-2-task-state.md",
      "name": "ai-10-2-task-state.md",
-     "bytes": 16106,
+     "bytes": 16546,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13867,7 +13867,7 @@
   "ai-10-3": {
    "file": "ai-10-3-stop-search",
    "zip": "materials/ai-10-3-stop-search.zip",
-   "zipBytes": 10725,
+   "zipBytes": 10803,
    "files": [
     {
      "path": "materials/ai-10-3-stop-search/LICENSE.txt",
@@ -13878,7 +13878,7 @@
     {
      "path": "materials/ai-10-3-stop-search/ai-10-3-stop-search.md",
      "name": "ai-10-3-stop-search.md",
-     "bytes": 16901,
+     "bytes": 17291,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13917,7 +13917,7 @@
   "ai-10-4": {
    "file": "ai-10-4-second-review",
    "zip": "materials/ai-10-4-second-review.zip",
-   "zipBytes": 10167,
+   "zipBytes": 10214,
    "files": [
     {
      "path": "materials/ai-10-4-second-review/LICENSE.txt",
@@ -13928,7 +13928,7 @@
     {
      "path": "materials/ai-10-4-second-review/ai-10-4-second-review.md",
      "name": "ai-10-4-second-review.md",
-     "bytes": 15915,
+     "bytes": 16265,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -13967,7 +13967,7 @@
   "ai-11-1": {
    "file": "ai-11-1-order-access",
    "zip": "materials/ai-11-1-order-access.zip",
-   "zipBytes": 10615,
+   "zipBytes": 10703,
    "files": [
     {
      "path": "materials/ai-11-1-order-access/LICENSE.txt",
@@ -13984,7 +13984,7 @@
     {
      "path": "materials/ai-11-1-order-access/ai-11-1-order-access.md",
      "name": "ai-11-1-order-access.md",
-     "bytes": 16402,
+     "bytes": 16844,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14017,7 +14017,7 @@
   "ai-11-2": {
    "file": "ai-11-2-document-authority",
    "zip": "materials/ai-11-2-document-authority.zip",
-   "zipBytes": 10478,
+   "zipBytes": 10504,
    "files": [
     {
      "path": "materials/ai-11-2-document-authority/LICENSE.txt",
@@ -14028,7 +14028,7 @@
     {
      "path": "materials/ai-11-2-document-authority/ai-11-2-document-authority.md",
      "name": "ai-11-2-document-authority.md",
-     "bytes": 16613,
+     "bytes": 16884,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14067,7 +14067,7 @@
   "ai-11-3": {
    "file": "ai-11-3-confirmed-change",
    "zip": "materials/ai-11-3-confirmed-change.zip",
-   "zipBytes": 10740,
+   "zipBytes": 10802,
    "files": [
     {
      "path": "materials/ai-11-3-confirmed-change/LICENSE.txt",
@@ -14078,7 +14078,7 @@
     {
      "path": "materials/ai-11-3-confirmed-change/ai-11-3-confirmed-change.md",
      "name": "ai-11-3-confirmed-change.md",
-     "bytes": 16908,
+     "bytes": 17207,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14117,7 +14117,7 @@
   "ai-11-4": {
    "file": "ai-11-4-minimal-log",
    "zip": "materials/ai-11-4-minimal-log.zip",
-   "zipBytes": 10963,
+   "zipBytes": 10957,
    "files": [
     {
      "path": "materials/ai-11-4-minimal-log/LICENSE.txt",
@@ -14128,7 +14128,7 @@
     {
      "path": "materials/ai-11-4-minimal-log/ai-11-4-minimal-log.md",
      "name": "ai-11-4-minimal-log.md",
-     "bytes": 16527,
+     "bytes": 16536,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14167,7 +14167,7 @@
   "ai-12-1": {
    "file": "ai-12-1-model-benchmark",
    "zip": "materials/ai-12-1-model-benchmark.zip",
-   "zipBytes": 10386,
+   "zipBytes": 10451,
    "files": [
     {
      "path": "materials/ai-12-1-model-benchmark/LICENSE.txt",
@@ -14178,7 +14178,7 @@
     {
      "path": "materials/ai-12-1-model-benchmark/ai-12-1-model-benchmark.md",
      "name": "ai-12-1-model-benchmark.md",
-     "bytes": 16239,
+     "bytes": 16542,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14217,7 +14217,7 @@
   "ai-12-2": {
    "file": "ai-12-2-hosting-cost",
    "zip": "materials/ai-12-2-hosting-cost.zip",
-   "zipBytes": 10604,
+   "zipBytes": 10665,
    "files": [
     {
      "path": "materials/ai-12-2-hosting-cost/LICENSE.txt",
@@ -14228,7 +14228,7 @@
     {
      "path": "materials/ai-12-2-hosting-cost/ai-12-2-hosting-cost.md",
      "name": "ai-12-2-hosting-cost.md",
-     "bytes": 16504,
+     "bytes": 16911,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14267,7 +14267,7 @@
   "ai-12-3": {
    "file": "ai-12-3-weight-precision",
    "zip": "materials/ai-12-3-weight-precision.zip",
-   "zipBytes": 10829,
+   "zipBytes": 10849,
    "files": [
     {
      "path": "materials/ai-12-3-weight-precision/LICENSE.txt",
@@ -14278,7 +14278,7 @@
     {
      "path": "materials/ai-12-3-weight-precision/ai-12-3-weight-precision.md",
      "name": "ai-12-3-weight-precision.md",
-     "bytes": 16018,
+     "bytes": 16221,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14323,7 +14323,7 @@
   "ai-12-4": {
    "file": "ai-12-4-adapt-or-retrieve",
    "zip": "materials/ai-12-4-adapt-or-retrieve.zip",
-   "zipBytes": 11491,
+   "zipBytes": 11527,
    "files": [
     {
      "path": "materials/ai-12-4-adapt-or-retrieve/LICENSE.txt",
@@ -14334,7 +14334,7 @@
     {
      "path": "materials/ai-12-4-adapt-or-retrieve/ai-12-4-adapt-or-retrieve.md",
      "name": "ai-12-4-adapt-or-retrieve.md",
-     "bytes": 16721,
+     "bytes": 16941,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14385,7 +14385,7 @@
   "ai-13-1": {
    "file": "ai-13-1-chat-queue",
    "zip": "materials/ai-13-1-chat-queue.zip",
-   "zipBytes": 10091,
+   "zipBytes": 10239,
    "files": [
     {
      "path": "materials/ai-13-1-chat-queue/LICENSE.txt",
@@ -14396,7 +14396,7 @@
     {
      "path": "materials/ai-13-1-chat-queue/ai-13-1-chat-queue.md",
      "name": "ai-13-1-chat-queue.md",
-     "bytes": 15497,
+     "bytes": 16034,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14435,7 +14435,7 @@
   "ai-13-2": {
    "file": "ai-13-2-resolution-cost",
    "zip": "materials/ai-13-2-resolution-cost.zip",
-   "zipBytes": 9970,
+   "zipBytes": 10055,
    "files": [
     {
      "path": "materials/ai-13-2-resolution-cost/LICENSE.txt",
@@ -14446,7 +14446,7 @@
     {
      "path": "materials/ai-13-2-resolution-cost/ai-13-2-resolution-cost.md",
      "name": "ai-13-2-resolution-cost.md",
-     "bytes": 14805,
+     "bytes": 15188,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14485,7 +14485,7 @@
   "ai-13-3": {
    "file": "ai-13-3-reuse-boundary",
    "zip": "materials/ai-13-3-reuse-boundary.zip",
-   "zipBytes": 10427,
+   "zipBytes": 10501,
    "files": [
     {
      "path": "materials/ai-13-3-reuse-boundary/LICENSE.txt",
@@ -14496,7 +14496,7 @@
     {
      "path": "materials/ai-13-3-reuse-boundary/ai-13-3-reuse-boundary.md",
      "name": "ai-13-3-reuse-boundary.md",
-     "bytes": 16222,
+     "bytes": 16563,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14535,7 +14535,7 @@
   "ai-13-4": {
    "file": "ai-13-4-model-routing",
    "zip": "materials/ai-13-4-model-routing.zip",
-   "zipBytes": 10167,
+   "zipBytes": 10192,
    "files": [
     {
      "path": "materials/ai-13-4-model-routing/LICENSE.txt",
@@ -14546,7 +14546,7 @@
     {
      "path": "materials/ai-13-4-model-routing/ai-13-4-model-routing.md",
      "name": "ai-13-4-model-routing.md",
-     "bytes": 15469,
+     "bytes": 15798,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14585,7 +14585,7 @@
   "ai-14-1": {
    "file": "ai-14-1-retry-budget",
    "zip": "materials/ai-14-1-retry-budget.zip",
-   "zipBytes": 9933,
+   "zipBytes": 10018,
    "files": [
     {
      "path": "materials/ai-14-1-retry-budget/LICENSE.txt",
@@ -14596,7 +14596,7 @@
     {
      "path": "materials/ai-14-1-retry-budget/ai-14-1-retry-budget.md",
      "name": "ai-14-1-retry-budget.md",
-     "bytes": 15289,
+     "bytes": 15705,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14635,7 +14635,7 @@
   "ai-14-2": {
    "file": "ai-14-2-service-fallback",
    "zip": "materials/ai-14-2-service-fallback.zip",
-   "zipBytes": 10308,
+   "zipBytes": 10439,
    "files": [
     {
      "path": "materials/ai-14-2-service-fallback/LICENSE.txt",
@@ -14646,7 +14646,7 @@
     {
      "path": "materials/ai-14-2-service-fallback/ai-14-2-service-fallback.md",
      "name": "ai-14-2-service-fallback.md",
-     "bytes": 16228,
+     "bytes": 16709,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14685,7 +14685,7 @@
   "ai-14-3": {
    "file": "ai-14-3-release-manifest",
    "zip": "materials/ai-14-3-release-manifest.zip",
-   "zipBytes": 10350,
+   "zipBytes": 10486,
    "files": [
     {
      "path": "materials/ai-14-3-release-manifest/LICENSE.txt",
@@ -14696,7 +14696,7 @@
     {
      "path": "materials/ai-14-3-release-manifest/ai-14-3-release-manifest.md",
      "name": "ai-14-3-release-manifest.md",
-     "bytes": 15794,
+     "bytes": 16312,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14735,7 +14735,7 @@
   "ai-14-4": {
    "file": "ai-14-4-canary",
    "zip": "materials/ai-14-4-canary.zip",
-   "zipBytes": 10183,
+   "zipBytes": 10254,
    "files": [
     {
      "path": "materials/ai-14-4-canary/LICENSE.txt",
@@ -14746,7 +14746,7 @@
     {
      "path": "materials/ai-14-4-canary/ai-14-4-canary.md",
      "name": "ai-14-4-canary.md",
-     "bytes": 16330,
+     "bytes": 16622,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14785,7 +14785,7 @@
   "ai-15-1": {
    "file": "ai-15-1-delayed-reviews",
    "zip": "materials/ai-15-1-delayed-reviews.zip",
-   "zipBytes": 10077,
+   "zipBytes": 10199,
    "files": [
     {
      "path": "materials/ai-15-1-delayed-reviews/LICENSE.txt",
@@ -14796,7 +14796,7 @@
     {
      "path": "materials/ai-15-1-delayed-reviews/ai-15-1-delayed-reviews.md",
      "name": "ai-15-1-delayed-reviews.md",
-     "bytes": 15492,
+     "bytes": 16078,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14835,7 +14835,7 @@
   "ai-15-2": {
    "file": "ai-15-2-case-mix",
    "zip": "materials/ai-15-2-case-mix.zip",
-   "zipBytes": 9943,
+   "zipBytes": 10060,
    "files": [
     {
      "path": "materials/ai-15-2-case-mix/LICENSE.txt",
@@ -14846,7 +14846,7 @@
     {
      "path": "materials/ai-15-2-case-mix/ai-15-2-case-mix.md",
      "name": "ai-15-2-case-mix.md",
-     "bytes": 15313,
+     "bytes": 15683,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14885,7 +14885,7 @@
   "ai-15-3": {
    "file": "ai-15-3-incident-trace",
    "zip": "materials/ai-15-3-incident-trace.zip",
-   "zipBytes": 10389,
+   "zipBytes": 10479,
    "files": [
     {
      "path": "materials/ai-15-3-incident-trace/LICENSE.txt",
@@ -14896,7 +14896,7 @@
     {
      "path": "materials/ai-15-3-incident-trace/ai-15-3-incident-trace.md",
      "name": "ai-15-3-incident-trace.md",
-     "bytes": 15747,
+     "bytes": 16278,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14935,7 +14935,7 @@
   "ai-15-4": {
    "file": "ai-15-4-regression-suite",
    "zip": "materials/ai-15-4-regression-suite.zip",
-   "zipBytes": 10542,
+   "zipBytes": 10617,
    "files": [
     {
      "path": "materials/ai-15-4-regression-suite/LICENSE.txt",
@@ -14946,7 +14946,7 @@
     {
      "path": "materials/ai-15-4-regression-suite/ai-15-4-regression-suite.md",
      "name": "ai-15-4-regression-suite.md",
-     "bytes": 15388,
+     "bytes": 15761,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -14985,7 +14985,7 @@
   "ai-16-1": {
    "file": "ai-16-1-delivery-brief",
    "zip": "materials/ai-16-1-delivery-brief.zip",
-   "zipBytes": 21401,
+   "zipBytes": 21463,
    "files": [
     {
      "path": "materials/ai-16-1-delivery-brief/LICENSE.txt",
@@ -14996,7 +14996,7 @@
     {
      "path": "materials/ai-16-1-delivery-brief/ai-16-1-delivery-brief.md",
      "name": "ai-16-1-delivery-brief.md",
-     "bytes": 15295,
+     "bytes": 15673,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -15083,7 +15083,7 @@
   "ai-16-2": {
    "file": "ai-16-2-model-defense",
    "zip": "materials/ai-16-2-model-defense.zip",
-   "zipBytes": 23288,
+   "zipBytes": 23358,
    "files": [
     {
      "path": "materials/ai-16-2-model-defense/LICENSE.txt",
@@ -15094,7 +15094,7 @@
     {
      "path": "materials/ai-16-2-model-defense/ai-16-2-model-defense.md",
      "name": "ai-16-2-model-defense.md",
-     "bytes": 16952,
+     "bytes": 17286,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -15187,7 +15187,7 @@
   "ai-16-3": {
    "file": "ai-16-3-shift-recovery",
    "zip": "materials/ai-16-3-shift-recovery.zip",
-   "zipBytes": 24078,
+   "zipBytes": 24129,
    "files": [
     {
      "path": "materials/ai-16-3-shift-recovery/LICENSE.txt",
@@ -15198,7 +15198,7 @@
     {
      "path": "materials/ai-16-3-shift-recovery/ai-16-3-shift-recovery.md",
      "name": "ai-16-3-shift-recovery.md",
-     "bytes": 16578,
+     "bytes": 16855,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {

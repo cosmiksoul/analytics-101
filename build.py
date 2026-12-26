@@ -81,11 +81,30 @@ def anchor_terms(markup):
     return re.sub(r'<span\b[^>]*\bdata-g="([\w-]+)"[^>]*>', mark, markup)
 
 
-def share_meta(path, title, description, *, kind='website'):
+CARD_DIR = ROOT / 'engine' / 'lesson-cards'
+CARDS = json.loads((CARD_DIR / 'index.json').read_text(encoding='utf8'))
+
+
+def lesson_card(block, topic, page):
+    """После переименования урока показываем общую обложку до обновления его PNG."""
+    pid = page['id']
+    card = CARDS.get(pid)
+    module = design.NAMES.get(block['key'], block['name'])
+    if (not card or card['module'] != module or card['chapter'] != topic['name']
+            or card['title'] != page['title'] or card['num'] != page['num']):
+        return None
+    digest = hashlib.sha256((CARD_DIR / f'{pid}.png').read_bytes()).hexdigest()[:12]
+    alt = (f'{module}. Урок {page["num"]} «{page["title"]}». '
+           f'Шаг {card["step"]} «{card["caption"]}».')
+    return f'share/{pid}-{digest}.png', alt
+
+
+def share_meta(path, title, description, *, kind='website', cover=None):
     """Метаданные ссылки для соцсетей. Пустой путь означает главную."""
     url = SITE_URL + path
-    image = SITE_URL + SHARE_FILENAME
-    alt = 'Бесплатный курс «Аналитика 101». Синий график поднимается над страницами раскрытой книги.'
+    filename, alt = cover or (
+        SHARE_FILENAME, 'Бесплатный курс «Аналитика 101». Синий график поднимается над страницами раскрытой книги.')
+    image = SITE_URL + filename
     short_description = description
     if len(description) > 200:
         short_description = description[:199].rsplit(maxsplit=1)[0] + '…'
@@ -225,6 +244,7 @@ def build(pid):
     name = meta['file']
     title = f'{meta["title"]} · {COURSE["title"]}'
     desc = meta['description']
+    social = share_meta(name + '.html', title, desc, kind='article', cover=lesson_card(block, topic, page))
     head = (f'<title>{esc(title)}</title>\n'
             f'<meta name="description" content="{esc(desc)}">\n{FONTS}\n<style>\n{css}</style>')
     tail = (f'<script>window.A101 = {json.dumps(a101, ensure_ascii=False, separators=(",", ":"))};</script>\n'
@@ -233,7 +253,7 @@ def build(pid):
     standalone = ('<!doctype html>\n<html lang="ru" prefix="og: https://ogp.me/ns#" data-theme="dark">\n<head>\n<meta charset="utf-8">\n'
                   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
                   f'{FAVICON_TAG}'
-                  f'{share_meta(name + ".html", title, desc, kind="article")}{head}\n'
+                  f'{social}{head}\n'
                   f'</head>\n<body>\n{body}\n{tail}\n</body>\n</html>\n')
     for sub in ('artifact', 'standalone'):
         (ROOT / 'dist' / sub).mkdir(parents=True, exist_ok=True)

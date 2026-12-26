@@ -58,26 +58,30 @@ function coverage() {
 }
 
 // Ищем подсказки для угадывания, не фиксируя буквы отдельных ответов.
-function checkDABank() {
+function checkBank(prefix) {
   const groups = new Map();
   for (const [id,questions] of Object.entries(quizzes)) {
-    if (!id.startsWith('da-')) continue;
+    if (!id.startsWith(prefix)) continue;
     const keys = new Set();
     for (const {options,correct} of Object.values(questions)) {
       const n = options.length;
-      if (!groups.has(n)) groups.set(n,{counts:Array(n).fill(0), longest:0});
+      if (!groups.has(n)) groups.set(n,{counts:Array(n).fill(0), longest:0, shortest:0});
       const group = groups.get(n);
       keys.add(correct);
       group.counts[correct]++;
       if (options.every((o,i) => i===correct || o.trim().length < options[correct].trim().length)) group.longest++;
+      if (options.every((o,i) => i===correct || o.trim().length > options[correct].trim().length)) group.shortest++;
     }
     assert.ok(keys.size>1, id+' · все ответы на одной позиции');
   }
-  for (const [n,{counts,longest}] of groups) {
+  assert.ok(groups.size, 'Нет вопросов для проверки: '+prefix);
+  for (const [n,{counts,longest,shortest}] of groups) {
     const total = counts.reduce((x,y)=>x+y,0);
     // Допускаем изменение отдельных вопросов, ловим заметный перекос в банке.
-    assert.ok(Math.max(...counts) <= total/n + Math.sqrt(total), 'Позиции DA: '+counts);
-    assert.ok(longest <= total/n + Math.sqrt(total), 'Слишком часто верен длинный вариант: '+longest+'/'+total);
+    const limit = total/n + Math.sqrt(total);
+    assert.ok(Math.max(...counts) <= limit, prefix+' · позиции: '+counts);
+    assert.ok(longest <= limit, prefix+' · слишком часто верен самый длинный вариант: '+longest+'/'+total);
+    assert.ok(shortest <= limit, prefix+' · слишком часто верен самый короткий вариант: '+shortest+'/'+total);
   }
 }
 
@@ -257,7 +261,7 @@ async function browserTest(browser,width){
 }
 (async()=>{
   coverage();
-  checkDABank();
+  for (const block of course.blocks.filter(b=>b.ready)) checkBank(block.key+'-');
   const browser=await chromium.launch();
   try{
     for(const w of [320,1366]) await browserTest(browser,w);
