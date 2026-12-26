@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import re
+from tools.badges import award_helpers
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / 'engine' / 'sync'
@@ -18,7 +19,7 @@ def prepare(site, course, paths, labs):
     config = dict(url=url, paths=paths, labs=labs,
                   files={p['id']: p['file'] for b in course['blocks'] for t in b['topics']
                          for p in t['pages'] if p.get('file')})
-    bundle = '\n'.join((ENGINE / name).read_text('utf8') for name in ['model.js', 'account.js', 'client.js'])
+    bundle = award_helpers() + '\n' + '\n'.join((ENGINE / name).read_text('utf8') for name in ['model.js', 'account.js', 'client.js'])
     end = 'startCourseSync(' + json.dumps(config, separators=(',', ':')) + ');\n})();\n'
     (site / 'course-sync.js').write_text("(()=>{\n'use strict';\n" + bundle + end, 'utf8')
     css = (ENGINE / 'account.css').read_text('utf8')

@@ -86,6 +86,13 @@ def main():
     cover = check_cover()
     cards = lesson_covers()
     print(f'Индивидуальных обложек уроков: {len(cards)}')
+    badges = {f'badge-{f.stem}.html': f for f in (SITE / 'design/badge-cards').glob('*.png')}
+    if not badges or badges.keys() != {p.name for p in ids if p.name.startswith('badge-')}:
+        raise SystemExit('Наборы наград и их обложек не совпадают')
+    if len({cover_digest(p) for p in badges.values()}) != len(badges):
+        raise SystemExit('Повтор обложки награды')
+    cards.update({page: f'design/badge-cards/{f.name}' for page, f in badges.items()})
+    print(f'Индивидуальных обложек наград: {len(badges)}')
     bad, links, mats = [], 0, set()
     for page, own in sorted(ids.items()):
         text = page.read_text(encoding='utf-8')

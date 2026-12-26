@@ -33,11 +33,13 @@ function courseAccount(api) {
   const mail=field('email','Электронная почта','email','email');
   const otp=field('code','Код из письма','text','one-time-code','inputmode="numeric"');
   const privacy='<a href="privacy.html#cloud" target="_blank" rel="noopener">Конфиденциальность</a>';
-  const warn='<p class="sync-note">Ответы, заметки и история чтения остаются в этом браузере. С Supabase синхронизируются отметки уроков и заданий, закладки, маршрут и место чтения. При входе сервис также обрабатывает IP-адрес. '+privacy+'</p>';
-  const nItems=data=>Object.keys(data).filter(k=>/^(done|mark|task|case|sql)\//.test(k)).length;
+  const awards='<p class="sync-note">Награды и серии занятий синхронизируются. «Помощь проекту» показывает, что вы когда-то разрешили сбор статистики. Разрешение между браузерами не переносится. После отключения сбора значок остаётся. «Голос читателя» означает, что вы отправили анкету. Ответы с аккаунтом не связаны.</p>';
+  const warn='<p class="sync-note">Supabase хранит отметки уроков и заданий, закладки, маршрут и место чтения. Заметки, ответы на вопросы уроков и история чтения остаются здесь. При входе сервис обрабатывает IP-адрес. '+privacy+'</p>';
   function summary(title,data) {
     const n=p=>Object.keys(data).filter(k=>k.startsWith(p+'/')).length;
-    return `<div class="sync-count"><strong>${title}</strong><span>Уроки · ${n('done')} 　Закладки · ${n('mark')} 　Практика · ${n('task')+n('case')+n('sql')}</span></div>`;
+    const best=Number.isSafeInteger(data['streak-best'])?data['streak-best']:0;
+    return `<div class="sync-count"><strong>${title}</strong><span>Уроки · ${n('done')} 　Закладки · ${n('mark')} 　Практика · ${n('task')+n('case')+n('sql')}</span>
+      <span>Награды · ${n('badge')} 　Рекорд · ${best} дн.</span></div>`;
   }
   let mode, busy=false, emailEnabled=false, address='', statusLabel='';
   function screen(key,title,html) {
@@ -51,16 +53,16 @@ function courseAccount(api) {
   }
   function view(key) {
     const user=api.current();
-    if(key==='signin') screen(key,'Вход в кабинет',`<p>Войдите под тем же логином на другом устройстве, чтобы продолжить с места остановки.</p>
-      ${login}${password}${submit('Войти')}${button('signup','Создать аккаунт')}${button('forgot','Забыли пароль?','plain')}
+    if(key==='signin') screen(key,'Вход в кабинет',`<p>Войдите под тем же логином, чтобы продолжить на другом устройстве.</p>
+      ${login}${password}${awards}${submit('Войти')}${button('signup','Создать аккаунт')}${button('forgot','Забыли пароль?','plain')}
       <p class="sync-note">Без входа прогресс остаётся на устройстве. На общем компьютере после занятия удалите локальные данные курса. ${privacy}</p>`);
     if(key==='signup')screen(key,'Создать аккаунт',`<p>Придумайте псевдоним. Имя и почта не нужны.</p>
       ${login}<small>От 3 до 30 символов. Можно использовать русские и латинские буквы, цифры, дефис и подчёркивание.</small>
       ${field('password','Пароль','password','new-password','minlength="10"')}<small>Не меньше 10 символов.</small>
-      ${field('repeat','Повторите пароль','password','new-password')}${warn}
+      ${field('repeat','Повторите пароль','password','new-password')}${awards}${warn}
       <p>После входа сохраните резервный код в настройках. Он понадобится, если вы забудете пароль.</p>
       ${submit('Создать аккаунт')}${button('signin','У меня есть аккаунт','plain')}`);
-    if(key==='settings' && user)screen(key,'Аккаунт · '+user.login,`<p>${esc(statusLabel)}</p>${warn}
+    if(key==='settings' && user)screen(key,'Аккаунт · '+user.login,`<p>${esc(statusLabel)}</p>${awards}${warn}
       ${button(user.paused?'resume':'pause', user.paused?'Возобновить синхронизацию':'Приостановить синхронизацию')}
       <h3>Восстановление доступа</h3><p>Сохраните одноразовый код в надёжном месте. ${user.linked?'Почта привязана. Если забудете пароль, восстановить доступ можно по письму или резервному коду.':'Без резервного кода'+(user.mail?' или привязанной почты':'')+' восстановить доступ не получится.'}</p>
       ${button('rescue','Получить резервный код')}
@@ -68,7 +70,7 @@ function courseAccount(api) {
       <h3>Это устройство</h3><p>После выхода откроется локальный профиль. Ваши заметки и ответы снова появятся при входе на этом устройстве.</p>
       ${button('leave','Выйти из аккаунта')}${button('delete','Удалить аккаунт','plain danger')}`);
     if(key==='leave')screen(key,'Выйти из аккаунта?',`<p>${api.changed()?'Есть изменения, которые ещё не попали в облако. Они сохранятся здесь до следующего входа.':'Прогресс в облаке сохранится.'} Вернём локальный профиль, который был здесь до входа.</p>${submit('Выйти')}${button('settings','Отмена')}`);
-    if(key==='delete')screen(key,'Удалить аккаунт?',`<p>Из облака исчезнут аккаунт и весь его прогресс. На этом устройстве удалятся и его локальные записи. Восстановить их можно будет только из заранее скачанного файла.</p><a href="index.html#progress">Сначала скачать копию</a>
+    if(key==='delete')screen(key,'Удалить аккаунт?',`<p>Из облака исчезнут аккаунт и весь его прогресс. На этом устройстве удалятся и его локальные записи. В файл прогресса не входят коллекция наград и серии занятий.</p><a href="index.html#progress">Сначала скачать копию</a>
       ${password}<label class="sync-check"><input type="checkbox" required>Понимаю, что отменить удаление нельзя</label>
       ${submit('Удалить аккаунт','danger ghost')}${button('settings','Отмена')}`);
     if(key==='rescue')screen(key,'Резервный код',`<p>Новый код заменит предыдущий. Сохраните его отдельно от пароля.</p>${password}${submit('Создать код')}${button('settings','Назад')}`);
@@ -99,12 +101,14 @@ function courseAccount(api) {
     if(['signin','signup'].includes(mode)) {
       const first=mode==='signup';
       const r=await api.authenticate(mode,b);
-      const text=r.known?'В этом браузере уже есть данные этого аккаунта. Сверим их с облаком.':nItems(r.local)?
-        'Выберите, добавить ли в аккаунт отметки из этого браузера. Локальный профиль сохранится.':'После входа появятся сохранённые в облаке отметки.';
-      return screen('preview','Синхронизация · '+r.account,`<p>${text}</p>${summary('В браузере',r.local)}${summary('В облаке',r.cloud)}${warn}
+      const local=Object.keys(r.local).length>0;
+      const text=r.known?'Сверим сохранённые здесь данные этого аккаунта с облаком.':local?
+        'Выберите, переносить ли в аккаунт прогресс из этого браузера. Гостевой профиль сохранится.':'После входа загрузим ваш прогресс из облака.';
+      return screen('preview','Синхронизация · '+r.account,`<p>${text}</p>${summary('В браузере',r.local)}${summary('В облаке',r.cloud)}
+        ${local?'<p>При объединении сохранятся все награды. Один день занятий на двух устройствах засчитается один раз.</p>':''}${warn}
         ${first?'<p>Аккаунт создан. После входа сохраните резервный код в настройках.</p>':''}
-        ${submit(nItems(r.local)?'Объединить и войти':'Включить синхронизацию')}
-        ${!r.known && Object.keys(r.local).length?button('cloud','Войти без переноса'):''}${button('close','Отмена','plain')}`);
+        ${submit(local?'Объединить и войти':'Включить синхронизацию')}
+        ${!r.known && local?button('cloud','Войти без переноса'):''}${button('close','Отмена','plain')}`);
     }
     if(mode==='preview')return api.connect('merge');
     if(mode==='delete'||mode==='leave')return api.leave(mode==='delete',b.password);

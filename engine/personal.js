@@ -8,7 +8,7 @@
   const known = id => typeof id === 'string' && Object.hasOwn(lessons,id);
   const count = (n,forms=['урок','урока','уроков']) => n+' '+forms[n%100>=11 && n%100<=14?2:n%10===1?0:n%10>=2 && n%10<=4?1:2];
   const duration = minutes => { const m = 5*Math.round(minutes/5); return [m>=60 ? Math.floor(m/60)+' ч':'', m%60 ? m%60+' мин':''].filter(Boolean).join(' ') || '0 мин'; };
-  const sections = {overview:'Обзор',review:'Самопроверка',marks:'Закладки',notes:'Заметки',practice:'Практика',history:'История'};
+  const sections = {overview:'Обзор',badges:'Награды',review:'Самопроверка',marks:'Закладки',notes:'Заметки',practice:'Практика',history:'История'};
   const date = t => new Date(t).toLocaleDateString('ru-RU',{day:'numeric', month:'long',year:'numeric'});
   const label = p => modules[p.mod]+' · '+p.num;
   const fold = t => t.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
@@ -83,7 +83,7 @@
     $('meChoose').href=Object.keys(paths).length ? 'paths.html'+(key?'#'+key:''):'index.html#program';
     $('meChoose').textContent=path?'К маршруту →':Object.keys(paths).length?'Выбрать маршрут →':'К программе →';
     const {active:view}=tab();
-    const stats={review:state.due,notes:state.notes.length,
+    const stats={badges:state.awards?.won.length,review:state.due,notes:state.notes.length,
       marks:all.filter(p=>state.marks.has(p.id)).length};
     $('meTabs').innerHTML=Object.entries(sections).map(([k,name])=>`<a href="#${k}" ${view===k?'aria-current="page"':''}>${name}${stats[k]?'<small>'+stats[k]+'</small>':''}</a>`).join('')
       + '<a class="me-survey" href="survey.html">Опрос об учебнике</a>';
@@ -199,7 +199,17 @@
     if (!$('meQuick').hidden) quickPractice();
     $('mePractice').hidden = active!=='practice';
     $('meControls').hidden = true;
-    if(active==='overview'){ overview();return; }
+    if(active==='overview'){
+      overview();
+      if(state.awards)rows.insertAdjacentHTML('afterbegin',window.A101.badgeShelf.preview(state.awards));
+      return;
+    }
+    if(active==='badges'){
+      head('Коллекция наград','Откройте значок, чтобы узнать условия и перейти к следующему заданию.');
+      if(state.awards)window.A101.badgeShelf.show(state.awards);
+      else rows.textContent='Не удалось загрузить коллекцию. Обновите страницу.';
+      return;
+    }
     let items=[], empty='', tools=Object.keys(paths).length>0;
     if(active==='review'){
       head('Самопроверка','Учитываются первые ответы во всех модулях. Сначала показаны уроки с вопросами для повторения.',
@@ -250,7 +260,12 @@
     }
     if (visible.length>limit)rows.innerHTML+=button('more','','Показать ещё');
   }
-  function refresh() { state=measure();summary();render(); }
+  function refresh() {
+    state=measure();
+    if(window.A101.badgeShelf)state.awards=window.CourseBadges.collect();
+    if(state.awards?.failed)warning('Награды видны, но браузер не смог сохранить коллекцию.');
+    summary();render();
+  }
   for(const [key,name] of [['','Все модули'],...Object.entries(modules)])filter.add(new Option(name,key));
   filter.onchange=find.oninput=()=>{limit=20;feedback.replaceChildren();render();};
   function remove(key,id) {
@@ -297,13 +312,15 @@
     }
   };
   const showData = () => $('local-data').scrollIntoView({block:'start'});
+  const sectionStart = () => tab().active==='badges' && matchMedia('(max-width:680px)').matches ?
+    $('meContent') : $('meQuick').hidden ? $('meTabs') : $('meQuick');
   window.addEventListener('hashchange',()=>{
     feedback.replaceChildren();
     if(location.hash==='#local-data'){showData();return;}
     find.value='';filter.value='';limit=20;refresh();
     const heading = $('meQuick').hidden ? $('meHeading') : $('meQuickTitle');
     heading.focus({preventScroll:true});
-    ($('meQuick').hidden ? $('meTabs') : $('meQuick')).scrollIntoView({block:'start'});
+    sectionStart().scrollIntoView({block:'start'});
   });
   let timer;
   window.addEventListener('storage',()=>{clearTimeout(timer);timer=setTimeout(refresh,100);});
@@ -318,5 +335,5 @@
   catch { warning('Браузер ограничил хранение данных. Для сохранения прогресса откройте курс в обычном режиме.'); }
   refresh();
   if (location.hash==='#local-data') showData();
-  else if (location.hash && $('meQuick').hidden) $('meTabs').scrollIntoView({block:'start'});
+  else if (location.hash && $('meQuick').hidden) sectionStart().scrollIntoView({block:'start'});
 })();

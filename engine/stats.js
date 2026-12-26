@@ -118,6 +118,7 @@
     try {
       const value = button.dataset.choice;
       localStorage.setItem(choiceKey, value);
+      if (value === 'on') window.dispatchEvent(new Event('a101-stats-allowed'));
       if (value === 'off') localStorage.removeItem(monthKey);
     } catch {
       // If the quota is exhausted, removing consent must still work.

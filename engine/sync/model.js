@@ -5,12 +5,28 @@ function courseModel(catalog) {
   // Генератор каталога проверяет, что имена этих кейсов зарезервированы.
   const ltv = labs.ltv || [];
   const sets = {'a101-done':'done','a101-marks':'mark','a101-practice':'task'};
-  const extras = ['a101-notes','a101-recent','a101-repeats','a101-path-positions'];
+  const extras = ['a101-notes','a101-recent','a101-repeats','a101-path-positions','a101-badges-v1'];
   const keys = new Set([...Object.keys(sets), ...extras, 'a101-last','a101-path',
     'a101-path-starts','a101-route', ...labs.sql.map(id=>'a101-sql-ok-'+id),
     ...ltv.map(id=>'a101-ltv-ok-'+id),
     ...Object.keys(labs.cases).map(id=>'a101-case-'+id)]);
   const own = (obj,k) => Object.hasOwn(obj,k);
+  const badgeKey='a101-badges-v1';
+  function localAwards(raw) {
+    let s;
+    try {s=JSON.parse(raw[badgeKey]||'null');} catch {return {};}
+    if(!s)return {};
+    const won=Array.isArray(s.won)?s.won.filter(id=>typeof id==='string' && badgeCodes.has(id)):[];
+    return {...studyRuns(s),won};
+  }
+  function awardsOf(raw){
+    const s=localAwards(raw);
+    if(!s.won)return {};
+    const out=Object.fromEntries(s.won.map(id=>['badge/'+id,1]));
+    if(s.best)out['streak-best']=s.best;
+    for(const [end,length] of [...s.previous,[s.last,s.chain]])if(length)out['streak/'+end]=length;
+    return out;
+  }
   function snapshot() {
     const raw = {};
     for(let i=0;i<localStorage.length;i++) {
@@ -20,7 +36,7 @@ function courseModel(catalog) {
     return raw;
   }
   function project(raw) {
-    const data = {};
+    const data = awardsOf(raw);
     const get = k => raw[k] ? JSON.parse(raw[k]) : null;
     for(const [k,type] of Object.entries(sets)) {
       const list=get(k)??[];
@@ -49,6 +65,17 @@ function courseModel(catalog) {
     function save(k,v) {
       if(v===undefined) delete next[k]; else next[k]=JSON.stringify(v);
     }
+    // Keep local collection order. A remote unlock must not be a new study day.
+    const awards=mergeAwards(before,data);
+    if(Object.keys(awards).length){
+      const won=new Set(localAwards(raw).won);
+      const previous=[];
+      for(const [k,v] of Object.entries(awards)){
+        if(k.startsWith('badge/'))won.add(k.slice(6));
+        if(k.startsWith('streak/'))previous.push([Number(k.slice(7)),v]);
+      }
+      save(badgeKey,{...studyRuns({previous,best:awards['streak-best']}),won:[...won]});
+    }
     for(const [k,type] of Object.entries(sets)) {
       const list=Object.keys(files).filter(id=>data[type+'/'+id]===1);
       const old=JSON.parse(raw[k]||'[]');
@@ -75,8 +102,10 @@ function courseModel(catalog) {
   // Diff from the last acknowledged cloud snapshot. Absence after a previous
   // value represents a removal. A second device with old data cannot revive it.
   function merge(base,local,remote,choice) {
-    const result={}, conflicts=[];
+    // Unlocks are permanent. A gap filled on a different device can extend a series.
+    const result=mergeAwards(base,local,remote), conflicts=[];
     for(const key of new Set([...Object.keys(local),...Object.keys(remote)])) {
+      if(awardKey(key))continue;
       const l=local[key],r=remote[key],old=base[key];
       let value;
       if(l===old) value=r;

@@ -1,0 +1,17 @@
+/* A short, non-blocking invitation to the collection. */
+#courseAward {
+  position:fixed;z-index:79;right:20px;bottom:calc(22px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;width:min(342px,calc(100% - 32px));padding:10px 8px 10px 12px;
+  color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:17px;
+  box-shadow:var(--dp);font:500 15px/1.3 var(--ui);
+}
+#courseAward a {display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:inherit;text-decoration:none}
+#courseAward small {display:block;color:var(--brand);font-weight:550;margin-bottom:3px}
+#courseAward b {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:650}
+#courseAward svg {flex:none;width:60px;height:63px}
+#courseAward button {width:38px;height:42px;border:0;background:none;color:var(--body);font:24px/1 var(--ui);cursor:pointer}
+#courseAward :focus-visible {outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:1050px) {#courseAward {right:16px;bottom:auto;top:calc(var(--bar,70px) + 8px + env(safe-area-inset-top,0px))}}
+@keyframes pin-up {from {transform:translateY(12px);opacity:0}to {transform:none;opacity:1}}
+@media (prefers-reduced-motion:no-preference){#courseAward {animation:pin-up .27s ease-out}}
+@media print {#courseAward{display:none}}

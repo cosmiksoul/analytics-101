@@ -6,7 +6,18 @@ function startCourseSync(config) {
   const model=courseModel(config);
   const {snapshot,project,materialize,merge,equal,commit}=model;
   const read=k=>JSON.parse(localStorage.getItem(k)||'null');
-  const current=()=>read(KEY);
+  // Legacy tabs compare base with the old set of fields. Keep their comparison
+  // stable while exposing the full snapshot to the new merge logic.
+  function current(){
+    const s=read(KEY);
+    if(s?.awards)Object.assign(s.base,s.awards);
+    return s;
+  }
+  function sessionJSON(s){
+    const base={},awards={};
+    for(const [k,v] of Object.entries(s.base))(awardKey(k)?awards:base)[k]=v;
+    return JSON.stringify({...s,base,awards});
+  }
   let profile;
   try { profile=current()?.token; } catch { return; }
   let pending=null, running=false, changing=false, conflict=null, retry=0, nextTry=0;
@@ -21,7 +32,7 @@ function startCourseSync(config) {
     if(token)headers['X-Course-Session']=token;
     let r,data;
     try {
-      r=await fetch(config.url,{method:'POST',headers,body:JSON.stringify({op,...body}),
+      r=await fetch(config.url,{method:'POST',headers,body:JSON.stringify({op,...body,awards:1}),
         credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
       data=await r.json();
     } catch { throw Error('network'); }
@@ -65,7 +76,7 @@ function startCourseSync(config) {
       const s=sessionState(r,r);
       changing=true;
       try{
-        commit(materialize(local,data),{[stash(r.id)]:null,[GUEST]:JSON.stringify(guest),[KEY]:JSON.stringify(s)});
+        commit(materialize(local,data),{[stash(r.id)]:null,[GUEST]:JSON.stringify(guest),[KEY]:sessionJSON(s)});
       }catch(e){changing=false;throw e;}
       pending=null;
       location.reload();
@@ -93,7 +104,7 @@ function startCourseSync(config) {
   async function pause(paused) {
     await lock(async()=>{
       checkIdentity(profile);
-      localStorage.setItem(KEY,JSON.stringify({...current(),paused}));
+      localStorage.setItem(KEY,sessionJSON({...current(),paused}));
     });
     if(!paused)await sync(true);else refresh('paused');
   }
@@ -104,7 +115,7 @@ function startCourseSync(config) {
       // Account settings apply even when uploading course marks is paused.
       await lock(async()=>{
         checkIdentity(s.token);
-        localStorage.setItem(KEY,JSON.stringify({...current(),linked:op==='confirm'}));
+        localStorage.setItem(KEY,sessionJSON({...current(),linked:op==='confirm'}));
       });
     }
     return res;
@@ -134,7 +145,7 @@ function startCourseSync(config) {
       }
       conflict=null;
       const next=sessionState({...s,...res},s);
-      const keys=commit(materialize(raw,result.data),{[KEY]:JSON.stringify(next)});
+      const keys=commit(materialize(raw,result.data),{[KEY]:sessionJSON(next)});
       s=next;
       notify(keys);
       retry=nextTry=0;

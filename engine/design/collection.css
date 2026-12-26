@@ -1,0 +1,129 @@
+/* Personal collection */
+#meTabs {column-gap:clamp(14px,1.9vw,28px)}
+#meContent:has(#badges) {scroll-margin-top:8px}
+#meTabs a[href="#badges"] {color:var(--brand)}
+.pin-da {--tone:#4266e7}
+.pin-bi {--tone:#e7653c}
+.pin-de {--tone:#119a88}
+.pin-ml {--tone:#8752d7}
+.pin-ai {--tone:#1996cb}
+.medal-art {display:block;overflow:visible;flex:none;filter:drop-shadow(0 5px 3px #18335922)}
+.medal-art.unearned {filter:saturate(.48);opacity:.65}
+#badgePreview {display:flex;align-items:center;gap:18px;padding:12px 18px 12px 12px;border:1px solid var(--border);
+  border-radius:16px;margin:17px 0 10px;color:var(--ink);text-decoration:none;background:var(--ice)}
+#badgePreview:hover {border-color:var(--brand)}
+#badgePreview b,#badgePreview small {display:block}
+#badgePreview small {color:var(--body);margin-top:3px;font-size:14px}
+.pin-stack,#badgePreview .pin-streak,.pin-chain {display:flex;align-items:center}
+.pin-stack .medal-art {width:56px;transform:rotate(-9deg)}
+.pin-stack .medal-art:nth-child(2) {transform:translateY(-3px);z-index:1}
+.pin-stack .medal-art:last-child {transform:rotate(9deg)}
+.pin-stack .medal-art+.medal-art {margin-left:-17px}
+#badgePreview .pin-streak {margin-left:auto;gap:9px;font-size:15px}
+.badge-fire {display:block;flex:none;width:27px}
+.pin-arrow {font-size:23px;color:var(--brand)}
+#badges {scroll-margin-top:162px;color:var(--ink);font:450 16px/1.45 var(--ui)}
+@media(max-width:680px) {#badges {scroll-margin-top:104px}}
+.pin-overview {background:var(--ice);border-radius:17px;padding:19px 26px;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:38px;align-items:center}
+.pin-overview strong {font-size:23px;line-height:1.2;font-weight:660;letter-spacing:-.03em}
+.pin-overview small {font-size:16px;font-weight:500;letter-spacing:0;color:var(--body)}
+.pin-overview span {color:var(--body);font-size:14px;display:block;margin-top:3px}
+.pin-total {display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.pin-meter {display:block;overflow:hidden;height:6px;max-width:100%;border-radius:20px;background:var(--border)}
+.pin-meter i {display:block;height:100%;border-radius:inherit;background:var(--tone,var(--brand))}
+.pin-total .pin-meter {flex:1 0 100%}
+.pin-chain {border-left:1px solid var(--border);padding-left:32px;gap:16px}
+.pin-chain .badge-fire {width:36px}
+.pin-help {font-size:15px;margin-top:12px;color:var(--body);max-width:78ch}
+.pin-help summary {cursor:pointer;color:var(--brand)}
+.pin-help p {font:inherit;margin:10px 0;text-wrap:pretty}
+.pin-filters,.pin-filters label {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.pin-filters {justify-content:space-between;margin:22px 0 14px;gap:12px}
+.pin-filters label {font-size:15px;cursor:pointer}
+.pin-filters select {font:inherit;color:var(--ink);border:1px solid var(--border);border-radius:10px;min-height:42px;
+  padding:7px 10px;background:var(--bg);cursor:pointer}
+.pin-filters input {margin:0;width:18px;height:18px;accent-color:var(--brand)}
+.pin-empty {padding:24px 0;color:var(--body)}
+.pin-empty button {font:inherit;border:0;background:none;color:var(--brand);cursor:pointer}
+#pinGroups .pin-group {margin:0;padding:24px 0;border-top:1px solid var(--rule)}
+.pin-group h3,.pin-group summary {display:flex;gap:12px;align-items:baseline;color:var(--ink);margin:0;
+  font:625 22px/1.25 var(--ui);letter-spacing:-.025em}
+.pin-group summary {list-style:none;cursor:pointer;font-size:19px}
+.pin-group summary::-webkit-details-marker {display:none}
+.pin-group summary:after {content:'+';margin-left:auto;color:var(--brand)}
+.pin-group[open] summary:after {content:'−'}
+.pin-group small {font:500 14px/1.3 var(--ui);color:var(--sub);white-space:nowrap;letter-spacing:normal}
+.pin-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 12px;margin-top:15px}
+.pin-path .pin-grid {grid-template-columns:repeat(7,minmax(0,1fr))}
+.pin-explore .pin-grid {grid-template-columns:repeat(7,minmax(0,1fr))}
+.pin-streak .pin-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+.pin-tile {width:100%;border-radius:18px;padding:14px 6px;display:flex;align-items:center;flex-direction:column;gap:8px;
+  cursor:pointer;text-align:center;border:1px solid transparent;background:none;color:var(--ink);font:575 16px/1.3 var(--ui)}
+.pin-tile:hover,.pin-tile:focus-visible {background:var(--ice);border-color:var(--border)}
+.pin-tile .medal-art {width:98px;max-width:92%;margin-bottom:4px}
+.pin-module .medal-art {width:150px}
+.pin-module .unearned {filter:saturate(.7);opacity:.83}
+.pin-module .pin-label {font-size:18px;letter-spacing:-.025em}
+.pin-label {overflow-wrap:anywhere;max-width:100%;text-wrap:balance;flex:1}
+.pin-status {color:var(--body);font:470 14px/1.4 var(--ui);display:flex;gap:8px;align-items:center;justify-content:center;max-width:100%;width:100%}
+.pin-status .pin-meter {flex:0 1 54px}
+.pin-status.got {color:var(--teal);font-weight:600}
+.pin-tile.earned {background:color-mix(in srgb,var(--tone) 6%,var(--bg))}
+.pin-tile.earned:hover {border-color:var(--tone)}
+#pinDialog {width:min(410px,calc(100% - 28px));max-height:90dvh;padding:0;box-shadow:var(--dp);border:none;
+  border-radius:22px;color:var(--ink);background:var(--surface);text-align:center;overscroll-behavior:contain}
+#pinDialog::backdrop {background:#0d1b3d92}
+.pin-detail>button {position:absolute;inset:12px 12px auto auto;z-index:1;width:40px;height:40px;border-radius:50%;
+  color:var(--ink);background:var(--bg);border:1px solid var(--border);font:24px/1 var(--ui);cursor:pointer}
+.pin-display {display:flex;justify-content:center;padding:22px 0;
+  background:radial-gradient(ellipse at 50% 80%,var(--surface),color-mix(in srgb,var(--tone) 17%,var(--surface)))}
+.pin-display .medal-art {width:clamp(116px,23vh,186px)}
+.pin-info {padding:5px 24px 24px}
+.pin-info small {color:var(--brand);font:550 14px/1.4 var(--ui)}
+.pin-info h2 {font:650 26px/1.13 var(--ui);margin:6px 0 12px;letter-spacing:-.035em;text-wrap:balance}
+.pin-info p {color:var(--body);margin:12px 0;font:440 16px/1.45 var(--ui)}
+.pin-info .pin-meter {margin:12px auto;width:72%}
+.pin-info .pin-lesson {font-size:14px;margin-bottom:0}
+.pin-info .btn {margin-top:18px;width:100%;text-decoration:none}
+@media (prefers-reduced-motion:no-preference) {
+  .pin-tile .medal-art {transition:transform .22s}
+  .pin-tile:is(:hover,:focus-visible) .medal-art {transform:translateY(-4px) rotate(-4deg);opacity:1;filter:none}
+  #pinDialog[open] .pin-display svg {animation:pin-up .24s ease-out}
+}
+@media(max-width:1050px) {
+  .pin-path .pin-grid,.pin-explore .pin-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pin-overview {gap:18px;padding:18px;grid-template-columns:1fr 1.6fr 1fr}
+  .pin-chain {padding-left:16px;gap:12px}
+}
+@media(max-width:800px) {
+  .pin-grid,.pin-path .pin-grid,.pin-explore .pin-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pin-streak .pin-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pin-overview {grid-template-columns:1fr 1.5fr}
+  .pin-best {grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+  .pin-overview strong {font-size:19px}
+  .pin-module .medal-art {width:126px}
+  .pin-module .pin-label {font-size:16px}
+}
+@media(max-width:560px) {
+  .pin-grid,.pin-path .pin-grid,.pin-explore .pin-grid,.pin-streak .pin-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 6px}
+  .pin-tile {font-size:15px;padding:10px 4px;gap:6px}
+  .pin-status {font-size:13px;gap:5px}
+  .pin-status .pin-meter {flex-basis:40px}
+  .pin-group h3 {font-size:20px}
+  .pin-group summary {font-size:17px}
+  .pin-overview {padding:14px;display:flex;align-items:stretch;flex-direction:column;gap:12px}
+  .pin-chain {border:0;border-top:1px solid var(--border);padding:12px 0 0}
+  .pin-chain .badge-fire {width:27px}
+  .pin-best {gap:4px 14px}
+  .pin-filters {gap:6px;margin-block:15px}
+  .pin-filters label {min-height:36px;gap:6px;font-size:13px}
+  .pin-filters select {padding-inline:6px;max-width:134px}
+  .pin-filters label>span {display:none}
+  #badgePreview {display:grid;grid-template-columns:auto 1fr auto;gap:5px 9px;padding:10px}
+  .pin-stack .medal-art {width:39px}
+  .pin-stack .medal-art+.medal-art {margin-left:-16px}
+  #badgePreview .pin-streak {margin-left:0;grid-column:2/4;font-size:13px;gap:6px}
+  .pin-streak .badge-fire {width:14px}
+  #badgePreview small {font-size:13px}
+  #badgePreview b {font-size:15px}
+}

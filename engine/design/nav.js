@@ -14,6 +14,7 @@ const icons={
   list:'M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3',
   cases:'M3 5h6l2 3h10v12H3Z M3 11h18',saved:'M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5Z',
   move:'M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4',check:'m4 12 5 5L20 6',
+  medal:'M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM8 15 6 22l6-3 6 3-2-7M10 9l2 2 3-4',
   about:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 16v-5M12 7.5v.1'
 };
 const icon=id=>`<svg aria-hidden="true" class="ico i-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[id]}"/></svg>`;
@@ -55,7 +56,7 @@ customElements.define('course-nav',class extends HTMLElement{
    const i=window.CourseUI.icon;
    const navLink=(to,label,active)=>`<a href="${to}" ${active?'aria-current="page"':''}>${label}</a>`;
    const links=items=>items.map(([a,b,c])=>navLink(a,i(c)+b,page+'.html'===a)).join('');
-   const learner=[['personal.html#overview','Обзор обучения','user'],['personal.html#marks','Закладки','saved'],['personal.html#notes','Мои заметки','book'],['review.html','Повторение','refresh'],['notebooks.html','Как учиться с ИИ','about'],['survey.html','Опрос об учебнике','list'],['index.html#progress','Перенос прогресса','move']];
+   const learner=[['personal.html#overview','Обзор обучения','user'],['personal.html#badges','Награды','medal'],['personal.html#marks','Закладки','saved'],['personal.html#notes','Мои заметки','book'],['review.html','Повторение','refresh'],['notebooks.html','Как учиться с ИИ','about'],['survey.html','Опрос об учебнике','list'],['index.html#progress','Перенос прогресса','move']];
    const practiceList=[['practice.html','Каталог заданий','list'],['sql.html','SQL в Warpbook','sql'],['ltv.html','Калькулятор LTV','ltv'],['cases.html','Сквозные кейсы','cases']];
    const prog=(home?'':'index.html')+'#program',about=(home?'':'index.html')+'#faq';
    shadow.innerHTML=`<style>

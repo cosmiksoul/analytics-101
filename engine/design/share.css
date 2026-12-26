@@ -1,0 +1,44 @@
+/* Sharing uses public URLs. Reuse the lesson bookmark's size and palette. */
+.share-lesson {display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:40px;padding:0 10px;font:550 14px/1.35 var(--ui);border:none;border-radius:10px;
+  cursor:pointer;color:var(--brand);background:transparent}
+.lesson-overline .share-lesson {flex:none;width:39px;height:39px;min-height:0;
+  color:var(--sub);padding:0;background:var(--bg);border:1px solid var(--border)}
+.share-lesson:hover {color:var(--brand);background:var(--selected);border-color:transparent}
+.share-lesson svg {flex:none}
+.pin-info .pin-share+.btn {margin-top:8px}
+#shareDialog {padding:0;border:0;border-radius:20px;box-shadow:var(--dp);
+  color:var(--ink);background:var(--surface);font:450 16px/1.45 var(--ui);text-align:left;
+  width:min(452px,calc(100% - 28px));max-height:90dvh;overscroll-behavior:contain}
+#shareDialog::backdrop {background:#0d1b3d92}
+#shareDialog .share-panel {padding:26px}
+#shareDialog .share-close {position:absolute;top:14px;right:14px;width:40px;height:40px;
+  font:440 24px/1 var(--ui);color:var(--ink);background:var(--ice);border:none;border-radius:50%;cursor:pointer}
+#shareDialog .share-close:hover {background:var(--selected);color:var(--brand)}
+#shareHeading {font:645 23px/1.18 var(--ui);letter-spacing:-.03em;margin:0 38px 12px 0}
+#shareSummary {font:450 16px/1.44 var(--ui);color:var(--body);margin:0 0 20px;overflow-wrap:anywhere}
+.share-copy {display:flex;align-items:stretch;gap:8px}
+#shareDialog input {min-width:0;width:100%;padding:10px 12px;border-radius:11px;
+  background:var(--ice);color:var(--ink);border:1px solid var(--border);font:440 15px/1.35 var(--ui)}
+.share-status {font-size:14px;color:var(--teal)}
+.share-status:not(:empty) {margin-top:9px}
+.share-networks {display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.share-networks a {display:flex;align-items:center;justify-content:center;gap:5px;
+  border-radius:11px;background:var(--selected);font:555 14px/1.3 var(--ui);color:var(--brand);
+  text-decoration:none;min-height:44px;padding:7px 10px;flex:1}
+.share-networks a:after {content:"↗";font-size:15px}
+.share-networks a:hover {background:var(--btn);color:var(--btn-txt)}
+@media(max-width:720px){
+  .lesson-overline:has(.share-lesson) {grid-template-columns:minmax(0,1fr) 39px 39px;gap:7px}
+  .lesson-overline:has(.share-lesson) a {grid-column:1}
+  .lesson-overline:has(.share-lesson) .quickMark {grid-area:1/2/2/3}
+  .lesson-overline .share-lesson {grid-area:1/3/2/4}
+  .lesson-overline:has(.share-lesson) b {grid-area:2/2/3/4;justify-self:end}
+  .lesson-overline:has(.share-lesson) span:nth-of-type(2) {grid-area:2/1/3/2;overflow-wrap:anywhere}
+}
+@media(max-width:450px){
+  #shareDialog .share-panel {padding:20px 16px}
+  .share-copy {flex-direction:column}
+  #shareDialog input {font-size:16px;box-sizing:border-box}
+}
+@media print {.share-lesson,#shareDialog,.pin-share {display:none!important}}

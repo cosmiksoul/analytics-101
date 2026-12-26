@@ -43,6 +43,7 @@ async function check(browser, width, mode, moduleKey) {
   const invite = '.survey-invite';
   const link = 'a[href="survey.html"]';
   const hiddenKey = 'a101-survey-hidden';
+  const awarded = () => page.evaluate(() => JSON.parse(localStorage.getItem('a101-badges-v1'))?.won.includes('survey') ?? false);
   await mod.locator(invite).waitFor();
   assert.equal(await el(invite + ':visible').count(), 1);
   assert.equal(await mod.locator(invite + ' strong').textContent(), 'Помогите улучшить учебник');
@@ -65,6 +66,7 @@ async function check(browser, width, mode, moduleKey) {
     await page.reload();
     assert.equal(await el(invite + ':visible').count(), 0);
     assert.equal(await page.evaluate(k => localStorage.getItem(k),hiddenKey), '1');
+    assert.equal(await awarded(), false, 'Скрытие приглашения не считается ответом');
     assert.equal(posts.length,0);
     await page.goto(root + 'personal.html#history');
     const afterHistory = el('#meTabs a[href="#history"] + ' + link);
@@ -153,9 +155,11 @@ async function check(browser, width, mode, moduleKey) {
     await el('#pollError').waitFor();
     assert(await el('#pollDone').isHidden());
     assert.equal(await page.evaluate(k => localStorage.getItem(k),hiddenKey),null);
+    assert.equal(await awarded(), false, 'Сбой отправки не должен приносить награду');
     await next();
   }
   await el('#pollDone').waitFor();
+  assert.equal(await awarded(), true, 'За принятый ответ полагается награда');
   await fits();
   assert.equal(posts.length, failFirst ? 4 : 2);
   const id = await el('#receipt').innerText();

@@ -48,6 +48,17 @@ def head(screen):
     if screen == 'home':
         scripts.append('book')
     deferred = ['pages', 'join'] if screen == 'home' else ['pages']
+    if screen not in ('404', 'license', 'badge'):
+        styles.append('awards')
+        (scripts if screen == 'personal' else deferred).append('badges')
+    if screen == 'personal':
+        styles.append('collection')
+    if screen == 'badge':
+        styles = ['font', 'shared', 'badge-page']
+        deferred = []
+    if screen in ('personal', 'lesson', 'badge'):
+        styles.append('share')
+        deferred.append('share')
     return ('<script>try{if(localStorage.getItem("a101-theme")==="dark")'
             'document.documentElement.dataset.theme="dark"}catch{}</script>\n'
             + ''.join(f'<link rel="stylesheet" href="design/{s}.css">\n' for s in styles)

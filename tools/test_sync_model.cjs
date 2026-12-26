@@ -11,7 +11,8 @@ const storage={
   setItem(k,v){if(denied===k)throw Error('quota');store.set(k,v)},
   removeItem:k=>store.delete(k)
 };
-const factory=vm.runInNewContext(fs.readFileSync('engine/sync/model.js','utf8')+'\ncourseModel',{localStorage:storage});
+const helpers=fs.readFileSync('supabase/functions/course-sync/awards.js','utf8').replaceAll('export function ', 'function ');
+const factory=vm.runInNewContext(helpers+'\n'+fs.readFileSync('engine/sync/model.js','utf8')+'\ncourseModel',{localStorage:storage});
 const {snapshot,project,materialize,merge,commit}=factory({
   files:{'da-3-2':'join','da-12-1':'audit'},labs:{ltv:['forecast'],sql:['march'],cases:{payments:4}},paths:{analyst:7,bi:4}
 });
@@ -59,4 +60,29 @@ commit(materialize(raw,m.data),{});
 assert.equal(storage.getItem('a101-marks'),null);
 assert.equal(storage.getItem('da-3-2-answers'),raw['da-3-2-answers']);
 assert.ok(storage.getItem('quackbook.sqlHistory'));
+const badgeKey='a101-badges-v1',day=Math.floor(Date.now()/86400000);
+const guest={won:['map','consent','survey','map','unknown','user text'],last:day-2,chain:5,best:5};
+const rawGuest={[badgeKey]:JSON.stringify(guest),'a101-stats-choice-v1':'on'};
+const guestData=project(rawGuest);
+assert.deepEqual(clean(guestData),{'badge/map':1,'badge/consent':1,'badge/survey':1,'streak-best':5,['streak/'+(day-2)]:5});
+const deviceA=project({[badgeKey]:JSON.stringify({...guest,last:day,chain:1,previous:[[day-2,5]]})});
+const deviceB={'badge/replay':1,'streak-best':2,['streak/'+(day-1)]:2};
+const joined=merge(guestData,deviceA,deviceB);
+assert.deepEqual(clean(joined.conflicts),[]);
+const expected={'badge/map':1,'badge/consent':1,'badge/survey':1,'badge/replay':1,
+  'badge/streak-3':1,'badge/streak-7':1,'streak-best':7,['streak/'+day]:7};
+assert.deepEqual(clean(joined.data),expected);
+assert.deepEqual(clean(merge(guestData,deviceB,deviceA).data),expected);
+assert.deepEqual(clean(merge(joined.data,joined.data,joined.data).data),expected);
+const newProfile=materialize({},joined.data);
+assert.equal(newProfile['a101-stats-choice-v1'],undefined);
+assert.equal(newProfile['a101-survey-hidden'],undefined);
+assert.deepEqual(clean(project(newProfile)),expected);
+const afterGap=merge({},joined.data,{['streak/'+(day-36)]:15,'streak-best':15}).data;
+assert.equal(afterGap['streak-best'],15);
+assert.equal(afterGap['streak/'+day],7);
+assert.equal(afterGap['streak/'+(day-36)],undefined);
+assert.equal(afterGap['badge/streak-14'],1);
+assert.deepEqual(clean(project({[badgeKey]:'corrupt'})),{});
+console.log('Two offline devices, alternating days, sticky badges, private settings and series retention OK');
 console.log('Projection, privacy, two-way deletion, offline merge, conflict resolution and quota rollback OK');

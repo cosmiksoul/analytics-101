@@ -1,4 +1,5 @@
 import { validData } from "./state.ts";
+import { awardKey, mergeAwards } from "./awards.js";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const admin = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -145,7 +146,16 @@ async function processRequest(req: Request, b: Body) {
   if (op === "write") {
     if (typeof b.version !== "number" || !Number.isSafeInteger(b.version) || b.version < 0 ||
         !validData(b.data)) throw new Fault("invalid");
-    const result = await rpc("write", { ...proof, version: b.version, data: b.data });
+    const data = b.data as Body;
+    if (b.awards !== 1) {
+      // Old tabs replace the entire snapshot. Preserve the awards they cannot see.
+      // Keep the submitted version for the atomic CAS, including after this read.
+      const current = await rpc("read", proof);
+      if (!current) throw new Fault("expired", 401);
+      for (const k of Object.keys(data)) if (awardKey(k)) delete data[k];
+      Object.assign(data, mergeAwards(current.data));
+    }
+    const result = await rpc("write", { ...proof, version: b.version, data });
     if (!result) throw new Fault("expired", 401);
     return result;
   }
@@ -209,7 +219,12 @@ Deno.serve(async (req: Request) => {
     if (raw.length > 48000) throw new Fault("invalid");
     const b = JSON.parse(raw);
     if (!b || typeof b.op !== "string") throw new Fault("invalid");
-    return Response.json(await processRequest(req, b), { headers });
+    const result = await processRequest(req, b);
+    // Legacy clients would see every unknown field as a pending deletion.
+    if (b.awards !== 1 && result?.data) {
+      for (const key of Object.keys(result.data)) if (awardKey(key)) delete result.data[key];
+    }
+    return Response.json(result, { headers });
   } catch (e) {
     const error = e instanceof Fault ? e : new Fault("unavailable", 503);
     return Response.json({ error: error.code }, { status: error.status, headers });

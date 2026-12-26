@@ -32,6 +32,7 @@ from tools.module_guides import collect, guide_body  # noqa: E402
 from tools.learning import (shortcuts, study_pages, stage_counts, compact_paths,
                             catalog, practice, task_prompts)  # noqa: E402
 from tools.cloud import prepare as prepare_cloud  # noqa: E402
+from tools.badges import install as install_badges, public_pages  # noqa: E402
 
 SITE = ROOT / 'site'
 DIST = ROOT / 'dist'
@@ -171,7 +172,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         css += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                                      for f in ('journal.css', 'personal.css'))
         js = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
-                       for f in ('route.js', 'journal.js', 'personal.js', 'local-data.js'))
+                       for f in ('route.js', 'journal.js', 'badge-shelf.js', 'personal.js', 'local-data.js'))
     if cls in ('home', 'study practice'):
         js = (ROOT / 'engine/search.js').read_text(encoding='utf-8') + '\n' + js
     if cls in ('home', 'personal', 'study paths', 'study practice'):
@@ -574,14 +575,19 @@ def main():
         (SITE / name).write_text(decorate(name, text), encoding='utf-8')
         (DIST / 'standalone' / name).write_text(text, encoding='utf-8')
     (SITE / '.nojekyll').write_text('', encoding='utf-8')
+    badge_paths = compact_paths(COURSE)
     for folder in (SITE, DIST / 'standalone'):
         design.install(folder)
+        install_badges(folder, COURSE, badge_paths, lab_catalog())
         (folder / 'outcomes.csv').write_bytes(evidence)
         shutil.copytree(ROOT / 'engine/labs/files', folder / 'case-files', dirs_exist_ok=True)
         shutil.copyfile(ROOT / 'LICENSE', folder / 'LICENSE.txt')
         shutil.copytree(ROOT / 'LICENSES', folder / 'LICENSES', dirs_exist_ok=True)
         for name, text in labs.items():
             (folder / name).write_text(decorate(name, text) if folder == SITE else text, encoding='utf-8')
+    for name, text in public_pages(SITE, design, share_meta, FAVICON_TAG):
+        (SITE / name).write_text(text, encoding='utf8')
+        (DIST / 'standalone' / name).write_text(text, encoding='utf8')
     print('Практикум и карта знаний: ' + ', '.join(labs))
     shutil.copyfile(FAVICON, SITE / FAVICON.name)
     shutil.copyfile(SHARE_IMAGE, SITE / SHARE_FILENAME)
