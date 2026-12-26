@@ -181,6 +181,8 @@
     if (section) query.set('at', P.id + '.' + section);
     return 'practice.html' + (query.size ? '?' + query : '') + '#' + P.id;
   };
+  const ltvLink = document.querySelector('a[data-ltv-task]');
+  if (ltvLink && studyPath) ltvLink.href += '&path=' + encodeURIComponent(studyKey);
   // Из самостоятельной работы возвращаемся к её условию и сохраняем маршрут.
   for (const link of document.querySelectorAll('a[data-assignment]')) link.href = practiceLink('work');
   function trackReading() {
@@ -369,6 +371,7 @@
       box.innerHTML = `${all}<ul class="files">${(P.materials || []).map(([f, d]) => `<li><span><code>${esc(f)}</code><small>${esc(d)}</small></span>${link(f)}</li>`).join('')}</ul>
 <div class="acts"><button type="button" class="btn small" id="mdCopy">Скопировать страницу в Markdown</button><span class="hint">Текст, код, вопросы и глоссарий одним куском — для заметок или своего чата с ИИ.</span></div>`;
       box.insertAdjacentHTML('afterbegin', '<div class="lesson-task"><a href="' + practiceLink() + '">Открыть задание к уроку</a></div>');
+      if (ltvLink) box.querySelector('.lesson-task').append(ltvLink.cloneNode(true));
       $('mdCopy').addEventListener('click', () => copy(pageMd(true), 'Страница в Markdown скопирована'));
     }
     const pr = $('prompts');

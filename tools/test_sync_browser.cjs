@@ -71,7 +71,7 @@ async function test(){
     set('a101-done',[id]);set('a101-marks',['da-3-2']);set('a101-practice',[id]);
     set('a101-path','analyst');set('a101-path-starts',{analyst:6});
     set('a101-last',{id,section:'idea',path:'analyst',file:'da-12-1-audit-orders',title:'not for upload'});
-    set('a101-sql-ok-march',1);set('a101-case-payments',2);
+    set('a101-sql-ok-march',1);set('a101-case-payments',2);set('a101-ltv-ok-forecast',1);
     set('a101-notes',[{key:'test-note-111',id,at:Date.now(),quote:'private quote',text:'private note',section:'idea'}]);
     set('a101-recent',[{id,at:Date.now()}]);set(id+'-answers',{q0:1});
   },id);
@@ -87,6 +87,7 @@ async function test(){
   assert.deepEqual((await get(b,'a101-marks')).sort(),['bi-1-1','da-3-2']);
   for(const k of ['a101-notes','a101-recent',id+'-answers'])assert.equal(await get(b,k),null);
   assert.equal(await get(b,'a101-case-payments'),2);assert.equal(await get(b,'a101-sql-ok-march'),1);
+  assert.equal(await get(b,'a101-ltv-ok-forecast'),1);
   assert.equal((await get(b,'a101-last')).file,'da-12-1-audit-orders');
   await fresh(a);
   await a.goto(base+'index.html#progress');

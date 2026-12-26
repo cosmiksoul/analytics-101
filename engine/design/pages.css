@@ -119,6 +119,14 @@ body #toggleFilters{height:50px;gap:9px}
 .lab-code .lab-text{color:#b3cbff}
 .lab-page .lab-code>.lab-row{color:#c8dafb}
 .lab-page .lab-lesson{border-radius:11px}
+.lab-ltv #task-list a{display:flex;align-items:center;gap:14px;padding:13px 12px;min-height:54px;border-radius:12px;color:var(--ink);font:510 16px/1.35 var(--ui);text-decoration:none}
+.lab-ltv #task-list a:hover{background:var(--ice)}
+.lab-ltv #task-list a[aria-current]{background:var(--selected);color:var(--brand)}
+.lab-ltv #task-list span{font:500 14px var(--mono);color:var(--sub)}
+.lab-ltv #task-list [data-done] span{color:var(--teal)}
+.lab-ltv #task .lab-lesson{border-top:1px solid var(--rule);border-radius:0;padding-top:20px;margin-top:24px}
+.lab-ltv #task{background:var(--sky)}
+.lab-ltv .lab-success{color:var(--teal)}
 .lab-page .tasks{top:calc(var(--bar) + 12px)}
 .lab-page .map-tools,#reviewHome{margin-top:31px}
 .lab-page #investigation{padding-top:26px}

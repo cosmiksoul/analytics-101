@@ -119,6 +119,7 @@
 }
 @media(max-width:371px){
  .labSwitch a{font-size:13.5px}
+ .labSwitch{gap:4px;flex-wrap:wrap}
  .introBand-in h1{font-size:clamp(24px,7.3vw,27px)}
  #pathOverview>.study-actions .btn{font-size:13px;padding:9px 10px}
  body[data-screen] .top-in .btn{padding-inline:9px}

@@ -1,10 +1,14 @@
 /* Local profile keys are separate from the deliberately small cloud schema. */
 function courseModel(catalog) {
   const {files, paths, labs} = catalog;
+  // В облаке каждое задание LTV — самостоятельный одношаговый кейс.
+  // Генератор каталога проверяет, что имена этих кейсов зарезервированы.
+  const ltv = labs.ltv || [];
   const sets = {'a101-done':'done','a101-marks':'mark','a101-practice':'task'};
   const extras = ['a101-notes','a101-recent','a101-repeats','a101-path-positions'];
   const keys = new Set([...Object.keys(sets), ...extras, 'a101-last','a101-path',
     'a101-path-starts','a101-route', ...labs.sql.map(id=>'a101-sql-ok-'+id),
+    ...ltv.map(id=>'a101-ltv-ok-'+id),
     ...Object.keys(labs.cases).map(id=>'a101-case-'+id)]);
   const own = (obj,k) => Object.hasOwn(obj,k);
   function snapshot() {
@@ -32,6 +36,7 @@ function courseModel(catalog) {
     if(['core','all'].includes(raw['a101-route'])) data.route=raw['a101-route'];
     const starts=get('a101-path-starts')||{};
     for(const [key,n] of Object.entries(starts)) if(own(paths,key)&&Number.isInteger(n)&&n>=0&&n<paths[key]) data['start/'+key]=n;
+    for(const id of ltv) if(raw['a101-ltv-ok-'+id]==='1') data['case/ltv-'+id]=1;
     for(const key of labs.sql) if(raw['a101-sql-ok-'+key]==='1') data['sql/'+key]=1;
     for(const [key,max] of Object.entries(labs.cases)) {
       const n=get('a101-case-'+key);
@@ -59,6 +64,7 @@ function courseModel(catalog) {
     const starts={};
     for(const key of Object.keys(paths)) if(data['start/'+key]!==undefined) starts[key]=data['start/'+key];
     save('a101-path-starts',Object.keys(starts).length?starts:undefined);
+    for(const id of ltv) save('a101-ltv-ok-'+id,data['case/ltv-'+id]===1?1:undefined);
     for(const key of labs.sql) save('a101-sql-ok-'+key,data['sql/'+key]);
     for(const key of Object.keys(labs.cases)) save('a101-case-'+key,data['case/'+key]);
     return next;

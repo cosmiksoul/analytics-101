@@ -10,7 +10,7 @@ const icons={
   route:'M7 18.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM22 5.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM7 18.5h10a3.25 3.25 0 0 0 0-6.5H7a3.25 3.25 0 0 1 0-6.5h10',
   book:'M12 6C8.5 4 5 4 2 4v14c3 0 6.5 0 10 2 3.5-2 7-2 10-2V4c-3 0-6.5 0-10 2Zm0 0v14',
   map:'M2.5 5 9 3l6 2 6.5-2v16L15 21l-6-2-6.5 2ZM9 3v16m6-14v16',
-  sql:'m4 5 7 7-7 7m9-1h7',refresh:'M3 11a9 9 0 1 1 1 5M3 5v6h6m.3 1.8 2.2 2.2 4-5',
+  ltv:'M3 4v16h18M6 15l5-6 4 3 6-8m-6 0h6v6',sql:'m4 5 7 7-7 7m9-1h7',refresh:'M3 11a9 9 0 1 1 1 5M3 5v6h6m.3 1.8 2.2 2.2 4-5',
   list:'M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3',
   cases:'M3 5h6l2 3h10v12H3Z M3 11h18',saved:'M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5Z',
   move:'M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4',check:'m4 12 5 5L20 6',
@@ -51,12 +51,12 @@ customElements.define('course-nav',class extends HTMLElement{
    if(this.shadowRoot)return;
    const shadow=this.attachShadow({mode:'open'}), page=document.body.dataset.screen, personal=page==='personal', home=page==='home';
    const lesson=page==='lesson',program=lesson||page==='guide'||page==='course';
-   const practice=['cases','sql','practice'].includes(page);
+   const practice=['cases','sql','ltv','practice'].includes(page);
    const i=window.CourseUI.icon;
    const navLink=(to,label,active)=>`<a href="${to}" ${active?'aria-current="page"':''}>${label}</a>`;
    const links=items=>items.map(([a,b,c])=>navLink(a,i(c)+b,page+'.html'===a)).join('');
    const learner=[['personal.html#overview','Обзор обучения','user'],['personal.html#marks','Закладки','saved'],['personal.html#notes','Мои заметки','book'],['review.html','Повторение','refresh'],['notebooks.html','Как учиться с ИИ','about'],['survey.html','Опрос об учебнике','list'],['index.html#progress','Перенос прогресса','move']];
-   const practiceList=[['practice.html','Каталог заданий','list'],['sql.html','SQL в Warpbook','sql'],['cases.html','Сквозные кейсы','cases']];
+   const practiceList=[['practice.html','Каталог заданий','list'],['sql.html','SQL в Warpbook','sql'],['ltv.html','Калькулятор LTV','ltv'],['cases.html','Сквозные кейсы','cases']];
    const prog=(home?'':'index.html')+'#program',about=(home?'':'index.html')+'#faq';
    shadow.innerHTML=`<style>
    :host{display:block;color:var(--ink);font:500 15px/1.35 "Onest Variable",system-ui,sans-serif;letter-spacing:-.015em;position:relative;z-index:48}

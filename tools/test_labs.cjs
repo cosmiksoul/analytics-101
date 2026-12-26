@@ -6,6 +6,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const cases = require('../engine/labs/cases.json');
 const {tasks} = require('../site/warpbook.json');
+const ltv = require('../site/ltv.json');
 const course = require('../engine/course.json');
 const chapters = course.blocks.flatMap(b => b.topics).filter(t => t.pages.some(p => p.file));
 const dir = pathToFileURL(path.resolve(__dirname, '../site') + path.sep).href;
@@ -23,7 +24,7 @@ async function run(browser, width) {
     assert.ok(scroll <= width+1, name+' '+width+' overflow '+scroll);
   }
   await go('index.html');
-  assert.equal(await el('.program .lab-nav a').count(), 3);
+  assert.equal(await el('.program .lab-nav a').count(), 4);
   await el('.lab-nav a[href="sql.html"]').click();
   await page.waitForURL('**/sql.html');
   await el('#launch').waitFor();
@@ -38,6 +39,16 @@ async function run(browser, width) {
     assert.equal(await el('#launch').getAttribute('href'),'https://cosmiksoul.github.io/warpbook/?course=analytics-101&task='+task.id);
     await el('.task-note summary').last().click();
     await fit('query '+task.id);
+  }
+  await el('.labSwitch a[href="ltv.html"]').click();
+  await page.waitForURL('**/ltv.html');
+  assert.deepEqual(JSON.parse(await el('#lab-data').textContent()), ltv);
+  for (const task of ltv.tasks) {
+    await el('#task-list [data-task="' + task.id + '"]').click();
+    assert.equal(await el('#task h2').innerText(), task.title);
+    assert.equal(await el('#launch').getAttribute('href'), 'https://cosmiksoul.github.io/retention-calculator/?course=analytics-101&task=' + task.id);
+    assert.equal(await el('#task .lab-lesson').getAttribute('href'), ltv.lessons[task.lesson].url);
+    await fit('LTV ' + task.id);
   }
   await go('da-3-2-join.html');
   await el('.lab-related a[href^="map.html"]').evaluate(a => a.click());

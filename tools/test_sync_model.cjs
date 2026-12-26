@@ -13,7 +13,7 @@ const storage={
 };
 const factory=vm.runInNewContext(fs.readFileSync('engine/sync/model.js','utf8')+'\ncourseModel',{localStorage:storage});
 const {snapshot,project,materialize,merge,commit}=factory({
-  files:{'da-3-2':'join','da-12-1':'audit'},labs:{sql:['march'],cases:{payments:4}},paths:{analyst:7,bi:4}
+  files:{'da-3-2':'join','da-12-1':'audit'},labs:{ltv:['forecast'],sql:['march'],cases:{payments:4}},paths:{analyst:7,bi:4}
 });
 const clean=o=>JSON.parse(JSON.stringify(o));
 const put=(key,v)=>store.set(key,JSON.stringify(v));
@@ -24,6 +24,8 @@ put('a101-path-positions',{analyst:{id:'da-3-2',section:'code'}});
 put('a101-path-starts',{analyst:6});
 put('a101-case-payments',3);
 put('a101-sql-ok-march',1);
+put('a101-ltv-ok-forecast',1);
+put('a101-ltv-ok-unknown',1);
 put('a101-last',{id:'da-3-2',section:'method',title:'private',path:'analyst'});
 put('a101-notes',[{text:'private'}]);put('da-3-2-answers',{question:2});
 put('a101-repeats',{local:'private'});put('a101-recent',[{local:'private'}]);
@@ -33,7 +35,10 @@ assert.ok(!raw['quackbook.sqlHistory']&&!raw['a101-cloud-v1']);
 assert.ok(raw['da-3-2-answers']);
 assert.ok(raw['a101-path-positions']);
 assert.deepEqual(clean(state),{'mark/da-3-2':1,'task/da-12-1':1,path:'analyst','start/analyst':6,
-  last:'da-3-2#method#analyst','case/payments':3,'sql/march':1});
+  last:'da-3-2#method#analyst','case/payments':3,'sql/march':1,'case/ltv-forecast':1});
+assert.ok(!raw['a101-ltv-ok-unknown']);
+assert.equal(materialize(raw,{})['a101-ltv-ok-forecast'],undefined);
+assert.equal(materialize({},state)['a101-ltv-ok-forecast'],'1');
 assert.deepEqual(clean(project(materialize({},state))),clean(state));
 assert.deepEqual(clean(merge(state,state,{}).data),{});
 assert.deepEqual(clean(merge(state,{},state).data),{});

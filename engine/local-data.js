@@ -10,6 +10,7 @@
     'a101-path', 'a101-path-starts', 'a101-path-positions', 'a101-practice', 'a101-notes',
     'a101-recent', 'a101-repeats', 'a101-guest-v1', 'a101-stats-choice-v1', 'a101-stats-month-v1',
     ...Object.keys(lessons).map(id => id + '-answers'),
+    ...labs.ltv.map(id => 'a101-ltv-ok-' + id),
     ...labs.sql.map(id => 'a101-sql-ok-' + id),
     ...Object.keys(labs.cases).map(id => 'a101-case-' + id)
   ]);

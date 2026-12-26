@@ -137,7 +137,7 @@ async function check(browser, width) {
   }
 
   for (const file of ['course.html#bi', 'da-glossary.html', 'da-links.html', 'paths.html',
-                       'map.html', 'practice.html', 'cases.html?case=payments', 'sql.html',
+                       'map.html', 'practice.html', 'cases.html?case=payments', 'sql.html', 'ltv.html',
                        'review.html', 'personal.html', 'license.html', 'privacy.html']) {
     await open(file);
     await show('h1:visible');

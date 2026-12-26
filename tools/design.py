@@ -43,7 +43,7 @@ def head(screen):
         styles.extend(['home', 'join'])
     styles += [screen] if screen in ('curators', 'outcomes', 'notebooks', 'survey') else ['pages', 'reading', 'responsive']
     scripts = ['nav']
-    if screen in ('home', 'practice', 'paths', 'review', 'personal', 'sql', 'cases', 'map'):
+    if screen in ('home', 'practice', 'paths', 'review', 'personal', 'sql', 'ltv', 'cases', 'map'):
         scripts.append('drawings')
     if screen == 'home':
         scripts.append('book')
@@ -62,7 +62,7 @@ def intro(screen, header):
 
 def practice_nav(screen, count, labs):
     tabs = [('practice', 'Задания', count), ('sql', 'SQL в Warpbook', len(labs['sql'])),
-            ('cases', 'Кейсы', len(labs['cases']))]
+            ('ltv', 'LTV', len(labs['ltv'])), ('cases', 'Кейсы', len(labs['cases']))]
     links = []
     for key, title, size in tabs:
         current = ' aria-current="page"' if key == screen else ''

@@ -23,6 +23,11 @@ window.CourseUI.plate=(kind,uid)=>{
    }
    s+=iso(46,70,19,21,10)+iso(112,42,19,22,10,'b')+iso(177,76,19,23,11)+iso(138,76,27,24,12,'b')+iso(91,111,19,21,10)+iso(177,118,19,22,11,'b');
    s+=dot(138,44,17,g('o'),white,2.6)+path('M130 44l6 6 11-13','none',white,3);
+ }else if(kind==='ltv'){
+   s+=times(5,i=>iso(56+32*i,119-i*3,[14,35,51,62,70][i],13,7,i>1?'c':'b'));
+   s+=path('M28 66L210 49','none',white,5)+path('M28 66L210 49','none',signal,2.4,'stroke-dasharray="5 6"');
+   s+=path('M48 98 Q96 30 190 22','none',white,7)+path('M48 98 Q96 30 190 22','none',ink,3.5);
+   s+=dot(85,62,7,g('o'),white,2)+dot(190,22,6,ink,white,2);
  }else if(kind==='sql'){
    const oval=(x,y,w,h,fill,stroke=ink)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1"/>';
    for(let j=2;j>=0;j--){

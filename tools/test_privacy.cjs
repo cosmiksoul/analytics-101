@@ -44,6 +44,7 @@ async function seed(page, signedIn) {
       'a101-device-00000000-0000-4000-8000-000000000001':{raw:{},base:{}},
     };
     for(const id of Object.keys(lessons))raw[id+'-answers']={};
+    for(const id of labs.ltv)raw['a101-ltv-ok-'+id]=1;
     for(const id of labs.sql)raw['a101-sql-ok-'+id]=1;
     for(const id of Object.keys(labs.cases))raw['a101-case-'+id]=1;
     if(signedIn)raw[KEY]={id:'test',login:'test',token:'fake',base:{},version:1,paused:true,at:Date.now()};

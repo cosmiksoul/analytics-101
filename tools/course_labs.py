@@ -1,14 +1,16 @@
-"""Связанные разделы курса. Сборка не обращается к Warpbook и не требует Node."""
+"""Связанные разделы курса. Сборка не обращается к внешним тренажёрам и не требует Node."""
 import html
 import json
+import re
 from functools import lru_cache
 
 from tools import design
 from tools.lab_data import LAB, workbook
 from tools.lab_sql import TASKS
 
-TITLES = {'sql': 'SQL в Warpbook', 'cases': 'Сквозные кейсы', 'map': 'Карта знаний'}
+TITLES = {'sql': 'SQL в Warpbook', 'ltv': 'Калькулятор LTV', 'cases': 'Сквозные кейсы', 'map': 'Карта знаний'}
 ICONS = {
+    'ltv': 'M2 3v14h16M5 13l4-5 3 2 6-7m-5 0h5v5',
     'sql': 'M3 5l6 5-6 5M10 16h7',
     'cases': 'M2 5h6l2 2h8v10H2zM5 5V3h9v4',
     'map': 'M7 5L2 7v11l5-2 6 2 5-2V5l-5 2zM7 5v11m6 2V7',
@@ -24,9 +26,15 @@ def cases():
     return json.loads(contents('cases.json'))
 
 
+@lru_cache(maxsize=1)
+def ltv():
+    return json.loads(contents('ltv.json'))
+
+
 def lab_catalog():
     """Проверяем файл прогресса по тем же заданиям, которые видит ученик."""
     return {'sql': [t['id'] for t in TASKS],
+            'ltv': [t['id'] for t in ltv()['tasks']],
             'cases': {c['key']: len(c['steps']) for c in cases()}}
 
 
@@ -37,7 +45,7 @@ def icon(kind):
 def lab_nav(current=''):
     links = []
     for key, title in TITLES.items():
-        name = title if current else {'sql': 'SQL в Warpbook', 'cases': 'Кейсы', 'map': 'Карта знаний'}[key]
+        name = title if current else {'sql': 'SQL в Warpbook', 'ltv': 'Калькулятор LTV', 'cases': 'Кейсы', 'map': 'Карта знаний'}[key]
         active = ' aria-current="page"' if key == current else ''
         links.append(f'<a href="{key}.html"{active}>{icon(key)}{name}</a>')
     return '<nav aria-label="Практика и связи" class="lab-nav">' + ''.join(links) + '</nav>'
@@ -48,6 +56,9 @@ def lesson_labs(pid):
     task = next((t for t in TASKS if t['lesson'] == pid), None)
     if task:
         links.insert(0, f'<a href="sql.html?task={task["id"]}">SQL в Warpbook</a>')
+    lab = next((t for t in ltv()['tasks'] if t['lesson'] == pid), None)
+    if lab:
+        links.insert(0, f'<a data-ltv-task href="ltv.html?task={lab["id"]}">Практика в калькуляторе LTV</a>')
     for case in cases():
         if any(s['lesson'] == pid for s in case['steps']):
             links.append(f'<a href="cases.html?case={case["key"]}">Кейс «{html.escape(case["title"])}»</a>')
@@ -78,6 +89,13 @@ def build_labs(course, head, social, license_footer):
     tasks = {t['id']: t for t in TASKS}
     if len(tasks) != len(TASKS) or any(t['lesson'] not in lessons for t in TASKS):
         raise ValueError('Проверьте уроки и коды заданий SQL')
+    catalog = lab_catalog()
+    if (ltv()['version'] != 1 or not catalog['ltv'] or len(set(catalog['ltv'])) != len(catalog['ltv'])
+            or any(not re.fullmatch('[a-z][a-z0-9-]{0,23}', key) or 'ltv-' + key in catalog['cases']
+                   for key in catalog['ltv'])
+            or any(t['lesson'] not in lessons or not all(t.get(f) for f in ('title', 'prompt', 'hint', 'success', 'experiment'))
+                   for t in ltv()['tasks'])):
+        raise ValueError('Проверьте версию, коды и уроки заданий LTV')
     for case in cases():
         for filename, label in case.get('files', []):
             if not label or not (LAB / 'files' / filename).is_file():
@@ -104,15 +122,18 @@ def build_labs(course, head, social, license_footer):
         'map': dict(chapters=chapters, edges=edges, modules=modules, storage=course['storageKey'], extra=extra),
         'cases': dict(cases=cases()),
         'sql': dict(tasks=TASKS),
+        'ltv': ltv(),
     }
     out = {'warpbook.json': json.dumps(workbook([dict(t) for t in TASKS]), ensure_ascii=False, separators=(',', ':'))}
-    include = {'map': set(lessons), 'sql': {t['lesson'] for t in TASKS},
+    include = {'map': set(lessons), 'ltv': {t['lesson'] for t in ltv()['tasks']}, 'sql': {t['lesson'] for t in TASKS},
                'cases': {s['lesson'] for c in cases() for s in c['steps']}}
     for key, title in TITLES.items():
         filename = key + '.html'
         name = title + ' · ' + course['title']
         ids = {k: v for k, v in lessons.items() if k in include[key]}
         payload = json.dumps(dict(lessons=ids, **data[key]), ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+        if key == 'ltv':
+            out['ltv.json'] = payload
         intro, rest = contents(key + '.html').split('</header>', 1)
         hero = design.intro(key, intro + '</header>')
         if key != 'map':
