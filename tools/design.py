@@ -5,7 +5,8 @@ import shutil
 
 ASSETS = Path(__file__).resolve().parents[1] / 'engine' / 'design'
 NAMES = {'da': 'Анализ данных', 'bi': 'Визуализация данных и BI',
-         'de': 'Инженерия данных', 'ml': 'Машинное обучение', 'ai': 'AI-инженерия'}
+         'de': 'Инженерия данных', 'ml': 'Машинное обучение', 'ai': 'AI-инженерия',
+         'team': 'Аналитик в команде'}
 NAV = ('<course-nav><a href="index.html">Аналитика 101</a> · '
        '<a href="course.html">Оглавление</a> · <a href="personal.html">Моё обучение</a></course-nav>\n')
 FOOT = ('<nav class="endNav" aria-label="Навигация по курсу"><div><a href="index.html">Аналитика 101</a>'
@@ -110,7 +111,8 @@ def lesson(text, block, topic, page, fonts):
     """Точки вставки определены в engine/shell.html. Автономным урокам общие файлы не нужны."""
     key = block['key']
     name = escape(NAMES.get(key, block['name']))
-    header = (f'<div class="lesson-overline"><a href="course.html#{key}">{name}</a>'
+    module_url = 'team.html#ch1' if key == 'team' else f'course.html#{key}'
+    header = (f'<div class="lesson-overline"><a href="{module_url}">{name}</a>'
               f'<span> / </span><span>{escape(topic["name"])}</span><b>Урок {page["num"]}</b>'
               f'<button type="button" class="quickMark" data-mark="{page["id"]}" '
               'aria-label="В закладки" aria-pressed="false"><i data-icon="saved"></i></button></div>')

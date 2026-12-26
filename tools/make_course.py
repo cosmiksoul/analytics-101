@@ -19,7 +19,8 @@ BLOCKS = [("da", "Дата аналитика", "дата аналитики", "
           ("bi", "BI", "BI", "06 Программа — BI.md"),
           ("de", "Дата инженерия", "дата инженерии", "07 Программа — Дата инженерия.md"),
           ("ml", "ML", "ML", "05 Программа — ML.md"),
-          ("ai", "AI-инженерия", "AI-инженерии", "08 Программа — AI-инженерия.md")]
+          ("ai", "AI-инженерия", "AI-инженерии", "08 Программа — AI-инженерия.md"),
+          ("team", "Аналитик в команде", "аналитика в команде", "09 Программа — Аналитик в команде.md")]
 
 
 # Репозиторий сайта: сюда ведёт «Предложить исправление» (issue с заполненными полями).
@@ -116,8 +117,8 @@ def main():
             block["lead"] = intro or BLOCK_LEADS[key]
         block["topics"] = topics
         if args.only:
-            idx = next(i for i, old in enumerate(course["blocks"]) if old["key"] == key)
-            course["blocks"][idx] = block
+            idx = next((i for i, old in enumerate(course["blocks"]) if old["key"] == key), len(course["blocks"]))
+            course["blocks"][idx:idx + 1] = [block]
         else:
             course["blocks"].append(block)
     target.write_text(json.dumps(course, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -54,7 +54,7 @@
   const includes = (text, words) => words.every(w => /^[a-z]{2,3}$/.test(w)
     ? (' ' + text + ' ').includes(' ' + w + ' ') : text.includes(w));
   function parse(raw) {
-    const code = raw.match(/(?:^|\s)(da|bi|de|ml|ai)?[ -]*0?(\d{1,2})[.-]0?(\d{1,2})(?=\s|$)/);
+    const code = raw.match(/(?:^|\s)(da|bi|de|ml|ai|team)?[ -]*0?(\d{1,2})[.-]0?(\d{1,2})(?=\s|$)/);
     const text = fold(code ? raw.replace(code[0], ' ') : raw);
     const expanded = intent(text);
     const variants = expanded && expanded !== text ? [text, expanded] : [text];

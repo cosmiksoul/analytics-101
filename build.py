@@ -64,6 +64,8 @@ def module_links(key, active=None):
         current = ' aria-current="page"' if kind == active else ''
         links.append(f'<a href="{key}-{kind}.html"{current}>'
                      f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{icon}"/></svg>{name}</a>')
+    if key == 'team':
+        links.append('<a href="team.html#program">Планы уроков</a>')
     return '<div class="module-links">' + ''.join(links) + '</div>'
 
 
@@ -181,10 +183,15 @@ def build(pid):
         elif ready:
             toc.append(f'      <li data-unit="{tp["n"]}"><a href="{ready[0]["file"]}.html"><b class="n">{tp["n"]}</b>{esc(tp["name"])}</a></li>')
         else:
-            toc.append(f'      <li><span><b class="n">{tp["n"]}</b>{esc(tp["name"])}</span></li>')
+            if block['key'] == 'team':
+                toc.append(f'      <li><a href="team.html#ch{int(tp["n"])}"><b class="n">{tp["n"]}</b>{esc(tp["name"])} · план</a></li>')
+            else:
+                toc.append(f'      <li><span><b class="n">{tp["n"]}</b>{esc(tp["name"])}</span></li>')
     blocks = ''.join(f'<span class="on">{esc(design.short_name(b))}</span>' if b is block else f'<a href="course.html#{b["key"]}">{esc(design.short_name(b))}</a>'
                      for b in COURSE['blocks'])
     nlm_item, nlm_inline, nlm_state = nlm_parts(block, topic)
+    if block['key'] == 'team' and f'team-{topic["n"]}' not in NOTEBOOKS:
+        nlm_item = ''
     ai_guide = f'<a href="notebooks.html?lesson={pid}" target="_blank" rel="noopener">Как учиться с ИИ</a>'
     article = (d / 'article.html').read_text(encoding='utf-8')
     # соседние сноски без текста между ними разделяем запятой (CSS не видит текстовые узлы, поэтому делаем это при сборке)
@@ -215,6 +222,9 @@ def build(pid):
     css += '\n' + (ROOT / 'engine' / 'lesson-context.css').read_text(encoding='utf-8')
     if (d / 'page.css').exists():
         css += '\n/* ===== Стили страницы ===== */\n' + (d / 'page.css').read_text(encoding='utf-8')
+    if block['key'] == 'team':
+        css += '\n' + (ROOT / 'engine/team/memo.css').read_text(encoding='utf-8')
+        page_js += '\n;\n' + (ROOT / 'engine/team/memo.js').read_text(encoding='utf-8')
     if block['key'] == 'da' and 'DAFinal.' in page_js:
         css += '\n' + (ROOT / 'engine' / 'da-final.css').read_text(encoding='utf-8')
         page_js = (ROOT / 'engine' / 'da-final.js').read_text(encoding='utf-8') + '\n' + page_js

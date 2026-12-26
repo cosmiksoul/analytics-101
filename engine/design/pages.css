@@ -111,6 +111,7 @@ body #toggleFilters{height:50px;gap:9px}
 .lab-page [data-mod=de]{--line-color:var(--warm)}
 .lab-page [data-mod=ml]{--line-color:var(--violet)}
 .lab-page [data-mod=ai]{--line-color:var(--azure)}
+.lab-page [data-mod=team]{--line-color:#ce477d}
 .lab-page .case-entry{border:1px solid var(--rule);padding:24px;border-radius:18px;background:var(--bg)}
 .lab-page .case-entry:hover{border-color:var(--case);box-shadow:var(--dp)}
 .lab-page .case-entry h2{font-size:24px}

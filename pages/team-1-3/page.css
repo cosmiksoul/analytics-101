@@ -1,0 +1,53 @@
+.scene .sc-html.team-access-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 9px;
+  padding: 18px 22px 58px;
+  color: #e6edf9;
+  font: 500 15px/1.35 var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+.scene:has(.team-access-scene) .sc-top {display:none}
+.scene.fs .sc-html.team-access-scene {padding-top:60px}
+.team-access-scene::before {
+  content: "";
+  height: 3px;
+  flex: 0 0 3px;
+  background: linear-gradient(90deg, #58dfc5 var(--team-access-progress, 0%), #283953 var(--team-access-progress, 0%));
+  border-radius: 3px;
+}
+.scene .team-access-head {display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#a8bad4;font-size:13px}
+.scene .team-access-head b {color:#ebf1fa;font-size:17px}
+.scene .team-access-message {padding:10px 12px;border:1px solid #39536d;border-radius:10px;background:#18263c;color:#d9e7fa;font-size:14px}
+.scene .team-access-slots {display:grid;gap:4px}
+.scene .team-access-slots > div {display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;align-items:baseline;padding:5px 9px;border:1px solid #293c56;border-radius:7px;background:#101b2d}
+.scene .team-access-slots span {color:#a7b9d1;font-size:13px}
+.scene .team-access-slots b {color:#90a2bd;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.scene .team-access-slots [data-filled="true"] {border-color:#397e79;background:#112c34}
+.scene .team-access-slots [data-filled="true"] b {color:#b4f0e2}
+.scene .team-access-foot {font-size:13px;color:#79e2ce}
+@container (max-width: 860px) {
+  .scene .sc-html.team-access-scene {padding:12px 12px 54px}
+}
+@container (max-width: 470px) {
+  .scene .sc-html.team-access-scene {padding:7px 7px 52px;gap:6px}
+  .scene .team-access-slots > div {grid-template-columns:60px minmax(0,1fr);padding:4px 6px;gap:5px}
+  .scene .team-access-head b {font-size:15px}
+  .scene .team-access-message {padding:7px 9px}
+}
+.team-access-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.team-access-fields label {display:grid;gap:5px;min-width:0;color:var(--ink-2);font:550 15px/1.4 var(--ui)}
+.team-access-fields select {width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:400 16px/1.4 var(--ui)}
+.team-access-draft {border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:12px 0;background:var(--surface)}
+.team-access-draft p {margin:4px 0;font:400 15px/1.45 var(--ui);overflow-wrap:anywhere}
+.team-access-draft p b {margin-right:5px}
+.team-access-tabs,.team-access-options {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.team-access-tabs button,.team-access-options button {padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:500 15px/1.4 var(--ui);text-align:left;cursor:pointer}
+.team-access-tabs button[aria-pressed="true"],.team-access-options button[aria-pressed="true"] {border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.team-access-options {display:grid}
+.team-access-fields :focus-visible,.team-access-tabs button:focus-visible,.team-access-options button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width: 560px) {
+  .team-access-fields {grid-template-columns:minmax(0,1fr)}
+}

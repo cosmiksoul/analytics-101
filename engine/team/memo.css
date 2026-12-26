@@ -1,0 +1,23 @@
+.team-memo {
+  margin:22px 0 14px; padding:clamp(14px,3vw,26px);
+  background:var(--sunk);border-radius:16px;
+  color:var(--ink);font:500 16px/1.45 var(--ui);
+}
+.team-memo h4{font:620 21px/1.2 var(--ui);margin:0 0 8px}
+.team-memo p,.team-memo span{font:400 15px/1.42 var(--ui);color:var(--ink-2)}
+.team-memo span{display:inline-block;margin:8px 0 0 12px}
+.team-memo label{display:block;margin:16px 0}
+.team-memo textarea{display:block;margin-top:8px;background:var(--surface);color:var(--ink);font:400 16px/1.45 var(--ui);padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:100%;resize:vertical;min-height:84px}
+.team-memo textarea:focus-visible{outline:2px solid var(--accent)}
+.team-memo button:disabled{opacity:.6;cursor:default}
+#team-practice{scroll-margin-top:90px}
+#article #team-practice ~ details summary{color:var(--accent);cursor:pointer;padding:10px 0;font:520 16px/1.4 var(--ui)}
+@media(max-width:450px){.team-memo span{display:block;margin-left:0}}
+
+.team-memo button{margin:5px 8px 5px 0}
+.team-memo span[role=status]{display:block;margin-left:0}
+.team-shelf{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0;font:460 16px/1.5 var(--ui);overflow-wrap:anywhere}
+.team-shelf summary,.team-review summary{cursor:pointer;color:var(--accent);padding:10px 0}
+.team-shelf strong{font-size:15px}
+.team-shelf p{white-space:pre-wrap;margin:4px 0 14px}
+.team-shelf details+details{border-top:1px solid var(--line)}

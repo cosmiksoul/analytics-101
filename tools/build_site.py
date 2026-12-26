@@ -25,7 +25,7 @@ from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVIC
                    FONTS, SHARE_IMAGE, SHARE_FILENAME, SHARE_MODULES, SHARE_LESSONS,
                    CARD_DIR, lesson_card, esc, share_meta, module_links, NOTEBOOKS)
 
-from tools import design, outcomes  # noqa: E402
+from tools import design, outcomes, team_preview  # noqa: E402
 from tools import investigations  # noqa: E402
 from tools.learning_paths import compile_paths  # noqa: E402
 from tools.course_labs import build_labs, lab_catalog, cases, searchable_labs  # noqa: E402
@@ -123,6 +123,9 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         data = {'routes': {key: {'title': route['title'], 'stages': [s['title'] for s in route['stages']]}
                            for key, route in routes.items()}}
         js = ''
+    if cls == 'team':
+        css += '\n' + (team_preview.UI / 'preview.css').read_text('utf8')
+        js = (team_preview.UI / 'preview.js').read_text('utf8')
     if cls == 'curators':
         data['modules'] = [
             dict(key=b['key'], name=design.NAMES.get(b['key'], b['name']),
@@ -138,7 +141,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     if cls == 'notebooks':
         data = {'modules': [
             dict(key=b['key'], name=design.NAMES[b['key']], topics=[
-                dict(name=t['name'], url=NOTEBOOKS[f'{b["key"]}-{t["n"]}']['url'],
+                dict(name=t['name'], url=NOTEBOOKS.get(f'{b["key"]}-{t["n"]}', {}).get('url', ''),
                      lessons=[{k: p[k] for k in ('id', 'num', 'title', 'file')} for p in topic_pages(t)])
                 for t in b['topics'] if topic_pages(t)])
             for b in COURSE['blocks'] if ready_pages(b)
@@ -203,7 +206,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         if screen == 'practice':
             hub = (ROOT / 'engine/practice-hub.html').read_text('utf8')
             main = investigations.overview(hub, data['books']) + main
-    if cls in ('course', 'personal', 'outcomes', 'notebooks', 'survey', 'start') or study_data is not None:
+    if cls in ('course', 'personal', 'outcomes', 'notebooks', 'survey', 'start', 'team') or study_data is not None:
         main += '\n' + LICENSE_FOOTER
     if side is not None:
         body = (top + f'<div class="shell {cls}">\n<nav class="side" id="side" aria-label="Оглавление">\n{side}\n</nav>\n'
@@ -242,6 +245,7 @@ HINTS = {
     'de': 'Сбор, хранение и проверка данных',
     'ml': 'Прогнозы, обучение и оценка моделей',
     'ai': 'Языковые модели, поиск и ИИ-агенты',
+    'team': 'Заказчики, приоритеты, Git и работа с коллегами',
 }
 
 
@@ -448,9 +452,12 @@ def course_html():
                 tmin = sum(p.get('minutes') or 0 for p in tp)
                 if not tp:
                     toc.append(f'      <li><a href="#{k}-{t["n"]}"><b class="n">{t["n"]}</b><span>{esc(t["name"])}</span></a></li>')
-                    planned_rows = ''.join(
-                        f'<li>{esc(p["num"])} · {esc(p["plan"])}{" · на выбор" if p.get("optional") else ""}</li>'
-                        for p in t['pages'])
+                    planned_rows = ''
+                    for p in t['pages']:
+                        label = f'{esc(p["num"])} · {esc(p["plan"])}' + (' · на выбор' if p.get("optional") else '')
+                        if k == 'team':
+                            label = f'<a href="team.html#lesson-{p["num"].replace(".", "-")}">{label}</a>'
+                        planned_rows += f'<li>{label}</li>'
                     cards.append(
                         f'    <section class="topic" id="t-{k}-{t["n"]}">\n'
                         f'      <h2><span class="sn">{t["n"]}</span>{esc(t["name"])}</h2>\n'
@@ -486,7 +493,7 @@ def course_html():
                 f'<section class="mod" id="m-{k}" data-mod="{k}" data-name="{esc(name)}" hidden>\n'
                 f'  <p class="eyebrow">{esc(COURSE["title"])} · <b>Оглавление модуля</b></p>\n  <h1>{esc(name)}</h1>\n'
                 + (f'  <p class="lead">{esc(typo(b["lead"]))}</p>\n' if b.get('lead') else '')
-                + f'  <div class="meta-row">{route_counts(b["topics"], pages, "pill")}'
+                + f'  <div class="meta-row">{route_counts([t for t in b["topics"] if topic_pages(t)], pages, "pill")}'
                 f'{route_text(timing, core_time + " чтения", "pill")}'
                 f'<span class="pill prog" data-pages="{ids}" data-fmt="пройдено {{n}} из {{t}}">пройдено 0 из {len(pages)}</span></div>\n'
                 f'  {route_switch(pages, short=True)}<p class="route-alert" hidden></p><div class="toc-tools">{module_links(k)}{design.curator_invite(b)}<label><input type="checkbox" class="compact-toggle">Только названия</label></div>\n'
@@ -520,6 +527,11 @@ def lost_html():
 def main():
     with_materials = '--no-materials' not in sys.argv[1:]
     built = {'course.html': course_html(), '404.html': lost_html()}
+    team = next((b for b in COURSE['blocks'] if b['key'] == 'team'), None)
+    if team:
+        built['team.html'] = page('Аналитик в команде · Аналитика 101',
+                                  'Программа модуля, планы 18 занятий и три урока первой главы.',
+                                  team_preview.render(team), cls='team', share_path='team.html')
     tasks = practice(catalog(COURSE))
     vocabulary = {}
     for block in COURSE['blocks']:
@@ -598,6 +610,8 @@ def main():
     (SITE / '.nojekyll').write_text('', encoding='utf-8')
     for folder in (SITE, DIST / 'standalone'):
         design.install(folder)
+        if team:
+            shutil.copyfile(team_preview.PROGRAM, folder / 'team-program.md')
         install_badges(folder, COURSE, paths, lab_catalog())
         (folder / 'outcomes.csv').write_bytes(evidence)
         shutil.copytree(ROOT / 'engine/labs/files', folder / 'case-files', dirs_exist_ok=True)

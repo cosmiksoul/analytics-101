@@ -20,16 +20,17 @@ const icons={
 const icon=id=>`<svg aria-hidden="true" class="ico i-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[id]}"/></svg>`;
 let seq=0;
 function volume(key){
-  const k=['da','bi','de','ml','ai'].indexOf(key);
+  const k=['da','bi','de','ml','ai','team'].indexOf(key);
   if(k<0)return '';
   const gradient='course-book-'+(++seq);
-  const [base,a,b]=[['#1b329c','#5875fe','#294ae5'],['#006054','#15bfab','#008a7c'],['#93341c','#ff8458','#e75227'],['#5222af','#af84f9','#7447dd'],['#04588a','#56c5f7','#007ebf']][k];
+  const [base,a,b]=[['#1b329c','#5875fe','#294ae5'],['#006054','#15bfab','#008a7c'],['#93341c','#ff8458','#e75227'],['#5222af','#af84f9','#7447dd'],['#04588a','#56c5f7','#007ebf'],['#832353','#ec659b','#ba205e']][k];
   const art=[
     '<path d="M17 47V38m6 9V30m6 17V34m6 13V23m6 24V15" stroke-width="3.4"/><path d="m15 31 8-8 6 3 12-17" stroke-width="1.45" opacity=".8"/>',
     '<path d="M30 13a15 15 0 1 0 15 15H30Z" fill="#ffffff1f" stroke-width="2.3"/><path d="M34 10v14h14a15 15 0 0 0-14-14Z" fill="white" stroke-width=".8"/><path d="M30 28 20 39" stroke-width="2"/>',
     '<ellipse cx="30" cy="16" rx="14" ry="5"/><path d="M16 16v22c0 6.6 28 6.6 28 0V16m-28 7c0 6.6 28 6.6 28 0m-28 7c0 6.6 28 6.6 28 0"/>',
     '<path d="m14 43 32-32" stroke-width="2.5"/>'+[[17,31],[22,21],[28,22],[40,31],[34,41],[26,35],[35,14],[43,23]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff" stroke="none"/>`).join(''),
-    '<path d="M16 16 31 10l13 15-13 17-15-6ZM16 16l15 26V10L16 36l28-11Z" opacity=".9" stroke-width="1.5"/>'+[[16,16],[31,10],[44,25],[31,42],[16,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.9" fill="#fff" stroke="none"/>`).join('')
+    '<path d="M16 16 31 10l13 15-13 17-15-6ZM16 16l15 26V10L16 36l28-11Z" opacity=".9" stroke-width="1.5"/>'+[[16,16],[31,10],[44,25],[31,42],[16,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.9" fill="#fff" stroke="none"/>`).join(''),
+    '<circle cx="23" cy="21" r="6"/><circle cx="38" cy="19" r="5"/><path d="M12 43v-4a11 11 0 0 1 22 0v4zM36 29a9 9 0 0 1 11 9v3h-9" stroke-width="2.6"/>'
   ][k];
   return `<svg class="mini" viewBox="0 0 66 78" aria-hidden="true">
   <defs><linearGradient id="${gradient}" x2=".15" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>

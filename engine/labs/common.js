@@ -4,7 +4,7 @@ const { lessons } = data;
 const esc = value => String(value).replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[c]);
-const labels = {da: 'DA', bi: 'BI', de: 'DE', ml: 'ML', ai: 'AI'};
+const labels = {da: 'DA', bi: 'BI', de: 'DE', ml: 'ML', ai: 'AI', team:'TEAM'};
 const prose = value => esc(value).replace(/(\d) (?=\d{3}\b|[%₽])/g, '$1\u00a0').replace(/№ /g, '№\u00a0');
 const tag = id => `<span class="lab-tag" data-mod="${id}">${labels[id] || esc(id)}</span>`;
 const read = (key, fallback = null) => {

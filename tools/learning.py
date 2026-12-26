@@ -87,6 +87,7 @@ def quizzes(lessons, article):
 # Время на задание без установки программ. Каждая позиция соответствует уроку главы.
 # 1 — короткая проверка, 2 — самостоятельный расчёт, 3 — разбор случая, 4 — проект.
 WORKLOAD = {
+    'team': '111 112 122 122 222 224',
     'da': '2122 1223 12223 112 112 12222 123 1123 2223 223 22323',
     'bi': '111 1111 11121 1122 1122 1223 1222 1222 1223 1222 1222 344',
     'de': '12 1222 12223 1222 12223 1222 1223 12223 1223 1223 1223 1223 1223 1223 344',
@@ -117,6 +118,7 @@ def paragraphs(text):
 
 
 BROWSER_TASKS = {'da-1-2', 'bi-1-1', 'bi-1-2', 'bi-1-3', 'ai-1-1', 'ai-1-2', 'ai-1-3'}
+BROWSER_TASKS.update({'team-1-1', 'team-1-2', 'team-1-3'})
 # Данные, которые нужны только для расширенного примера из урока.
 EXTRA_DATA = {'da-3-3', 'da-3-4', 'da-4-2', 'da-6-5', 'da-7-1', 'da-8-4', 'da-9-4'}
 
@@ -207,6 +209,8 @@ def practice(lessons):
                                           ('Jupyter', {'.ipynb'}), ('CSV', {'.csv'}), ('JSON', {'.json'})]
                  if extensions & ext]
         browser = pid in BROWSER_TASKS
+        if p['module'] == 'team' and browser:
+            tools.insert(0, 'Браузер')
         downloads = [['Дополнительно · файлы урока' if browser else 'Скачать файлы урока', entry['zip']]]
         for data in entry.get('shared', []):
             label = 'Дополнительно' if pid in EXTRA_DATA else 'Нужно для задания'

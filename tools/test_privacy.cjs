@@ -56,6 +56,7 @@ async function seed(page, signedIn) {
     for(const [k,v] of Object.entries(unchanged))localStorage.setItem(k,v);
     sessionStorage.setItem('a101-program','{}');
     sessionStorage.setItem('a101-practice-filters','module=bi');
+    sessionStorage.setItem('a101-team-drafts','{}');
     sessionStorage.setItem('a101-context-link','{}');
     sessionStorage.setItem('other-tab','keep');
   },{signedIn, KEY, unchanged});
@@ -96,6 +97,7 @@ async function test(browser, width, signedIn) {
   await extra.evaluate(()=>{
     sessionStorage.setItem('a101-program','{}');
     sessionStorage.setItem('a101-practice-filters','module=ml');
+    sessionStorage.setItem('a101-team-drafts','{}');
   });
   await p.bringToFront();
   await p.locator('#clearLocal').click();
@@ -110,6 +112,7 @@ async function test(browser, width, signedIn) {
   assert.equal(await extra.evaluate(()=>sessionStorage.getItem('a101-program')),null);
   for (const tab of [p,extra]) assert.equal(await tab.evaluate(()=>sessionStorage.getItem('a101-practice-filters')),null);
   assert.deepEqual(await p.evaluate(()=>({...localStorage})),unchanged);
+  for (const tab of [p,extra]) assert.equal(await tab.evaluate(()=>sessionStorage.getItem('a101-team-drafts')),null);
   assert.deepEqual(await p.evaluate(()=>({...sessionStorage})),{'other-tab':'keep'});
   assert.equal((await entry.textContent()).trim(),'Войти');
   await p.reload();

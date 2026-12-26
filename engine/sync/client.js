@@ -194,6 +194,7 @@ function startCourseSync(config) {
         try {
           sessionStorage.removeItem('a101-program');
           sessionStorage.removeItem('a101-practice-filters');
+          sessionStorage.removeItem('a101-team-drafts');
           sessionStorage.removeItem('a101-context-link');
         } catch { /* Tab storage can be disabled. */ }
         if(document.querySelector('main.personal'))location.reload();

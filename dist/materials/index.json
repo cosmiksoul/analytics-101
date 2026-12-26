@@ -15497,6 +15497,138 @@
     }
    ],
    "shared": []
+  },
+  "team-1-1": {
+   "file": "team-1-1-decision-owner",
+   "zip": "materials/team-1-1-decision-owner.zip",
+   "zipBytes": 10823,
+   "files": [
+    {
+     "path": "materials/team-1-1-decision-owner/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": "Условия использования"
+    },
+    {
+     "path": "materials/team-1-1-decision-owner/practice.md",
+     "name": "practice.md",
+     "bytes": 2989,
+     "about": "Новая переписка и разбор"
+    },
+    {
+     "path": "materials/team-1-1-decision-owner/README.md",
+     "name": "README.md",
+     "bytes": 733,
+     "about": "Как работать с файлами"
+    },
+    {
+     "path": "materials/team-1-1-decision-owner/team-1-1-decision-owner.md",
+     "name": "team-1-1-decision-owner.md",
+     "bytes": 19823,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/team-1-1-decision-owner/team.md",
+     "name": "team.md",
+     "bytes": 1108,
+     "about": "Шаблон карты участников"
+    }
+   ],
+   "shared": []
+  },
+  "team-1-2": {
+   "file": "team-1-2-report-catalog",
+   "zip": "materials/team-1-2-report-catalog.zip",
+   "zipBytes": 11826,
+   "files": [
+    {
+     "path": "materials/team-1-2-report-catalog/catalog.md",
+     "name": "catalog.md",
+     "bytes": 1770,
+     "about": "Карточки отчётов и запись о передаче"
+    },
+    {
+     "path": "materials/team-1-2-report-catalog/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": "Условия использования"
+    },
+    {
+     "path": "materials/team-1-2-report-catalog/note.md",
+     "name": "note.md",
+     "bytes": 772,
+     "about": "Шаблон справки для Олега"
+    },
+    {
+     "path": "materials/team-1-2-report-catalog/practice.md",
+     "name": "practice.md",
+     "bytes": 2945,
+     "about": "Условие и разбор самостоятельной работы"
+    },
+    {
+     "path": "materials/team-1-2-report-catalog/README.md",
+     "name": "README.md",
+     "bytes": 1164,
+     "about": "Как выполнить сверку без установки программ"
+    },
+    {
+     "path": "materials/team-1-2-report-catalog/team-1-2-report-catalog.md",
+     "name": "team-1-2-report-catalog.md",
+     "bytes": 19679,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/team-1-2-report-catalog/visits.csv",
+     "name": "visits.csv",
+     "bytes": 110,
+     "about": "Четыре визита в пункт «Речной»"
+    }
+   ],
+   "shared": []
+  },
+  "team-1-3": {
+   "file": "team-1-3-data-access",
+   "zip": "materials/team-1-3-data-access.zip",
+   "zipBytes": 11163,
+   "files": [
+    {
+     "path": "materials/team-1-3-data-access/LICENSE.txt",
+     "name": "LICENSE.txt",
+     "bytes": 3842,
+     "about": "Условия использования"
+    },
+    {
+     "path": "materials/team-1-3-data-access/practice.md",
+     "name": "practice.md",
+     "bytes": 2337,
+     "about": "Новое условие и разбор заявки"
+    },
+    {
+     "path": "materials/team-1-3-data-access/README.md",
+     "name": "README.md",
+     "bytes": 704,
+     "about": "Как открыть учебные материалы"
+    },
+    {
+     "path": "materials/team-1-3-data-access/request-template.txt",
+     "name": "request-template.txt",
+     "bytes": 482,
+     "about": "Шаблон заявки"
+    },
+    {
+     "path": "materials/team-1-3-data-access/team-1-3-data-access.md",
+     "name": "team-1-3-data-access.md",
+     "bytes": 23191,
+     "about": "Урок в формате Markdown"
+    },
+    {
+     "path": "materials/team-1-3-data-access/visits-schema.csv",
+     "name": "visits-schema.csv",
+     "bytes": 271,
+     "about": "Поля журнала без персональных данных"
+    }
+   ],
+   "shared": []
   }
  },
  "data": {

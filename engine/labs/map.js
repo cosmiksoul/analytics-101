@@ -5,7 +5,7 @@ for (const [a,b,why] of edges) {
   adjacent.get(lessons[a].unit).push([a,b,why]);
   adjacent.get(lessons[b].unit).push([b,a,why]);
 }
-const modNames = {da: 'Аналитика', de: 'Инженерия', bi: 'Визуализация', ml: 'Прогнозы', ai: 'Помощники'};
+const modNames = {da: 'Аналитика', de: 'Инженерия', bi: 'Визуализация', ml: 'Прогнозы', ai: 'Помощники', team:'Команда'};
 const title = unit => labels[chapters[unit].mod] + ' ' + chapters[unit].n + ' · ' + chapters[unit].name;
 const node = unit => nodes.get(unit);
 const progress = () => {

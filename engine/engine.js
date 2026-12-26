@@ -289,7 +289,7 @@
 4. В конце ответа задай мне один вопрос, который проверит понимание.`;
   const txt = n => [...n.childNodes].map(c => c.nodeType === 3 ? c.textContent : c.nodeType !== 1 ? '' : c.classList.contains('ref') ? `[${c.textContent}]` : c.classList.contains('sn') ? '' : c.tagName === 'SUB' ? `_{${txt(c)}}` : c.tagName === 'SUP' ? `^{${txt(c)}}` : c.tagName === 'SMALL' ? `\n${txt(c)}` : c.tagName === 'BR' ? '\n' : txt(c)).join('');
   const clean = t => t.replace(/[ \t ]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
-  const secText = s => [...s.querySelectorAll('h2, h3.sub-h, .deeper > summary, .brief-reply > summary, p:not(.hint):not(.note):not(.scene-hint), li, .formula, .callout, .tbl tr')].filter(el => !el.closest('.block:not(.tbl), .check, .scene, .callout p, .gloss, .matlist, .prompts, .sec-end')).map(el => el.matches('tr') ? [...el.children].map(c => clean(txt(c))).join(' | ') : clean(txt(el))).filter(Boolean).join('\n');
+  const secText = s => [...s.querySelectorAll('h2, h3.sub-h, .deeper > summary, .brief-reply > summary, .team-review > summary, .team-memo label, p:not(.hint):not(.note):not(.scene-hint), li, .formula, .callout, .tbl tr')].filter(el => !el.closest('.block:not(.tbl), .check, .scene, .callout p, .gloss, .matlist, .prompts, .sec-end, .team-shelf, .team-memo p')).map(el => el.matches('tr') ? [...el.children].map(c => clean(txt(c))).join(' | ') : clean(txt(el))).filter(Boolean).join('\n');
   const widgets = {};
   function interState(only) {
     return Object.entries(widgets).filter(([k, w]) => w && w.describe && (!only || w.sec === only)).map(([k, w]) => { const s = secOf(w.box); const d = w.describe(); return d ? `${s ? secLabel(s) : 'Интерактив'}: ${d}` : ''; }).filter(Boolean).join('\n');

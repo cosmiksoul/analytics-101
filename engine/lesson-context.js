@@ -43,7 +43,7 @@
     .filter(p => series.includes(p.id) && (!route.core || !p.optional || p.id === page.id));
   const index = lessons.findIndex(p => p.id === page.id);
   const adjacent = lessons.find((p, i) => Math.abs(i - index) === 1 && p.file === previous);
-  const jumped = /^(da|bi|de|ml|ai)-\d+-\d+-/.test(previous) && previous !== page.file && !adjacent;
+  const jumped = /^(da|bi|de|ml|ai|team)-\d+-\d+-/.test(previous) && previous !== page.file && !adjacent;
   // Новая история, пропуск, смена модуля и ссылка на разбор важнее недавнего визита.
   // При чтении подряд условие можно в любой момент развернуть вручную.
   const contiguous = adjacent && (!history.some(v => v.id === adjacent.id) || recent(adjacent.id));

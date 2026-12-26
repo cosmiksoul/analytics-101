@@ -1,0 +1,5 @@
+field,type,description
+visit_id,text,Номер визита для проверки повторов
+point_id,text,Код пункта выдачи
+ticket_at,timestamp,Время выдачи талона
+closed_at,timestamp,Время завершения выдачи

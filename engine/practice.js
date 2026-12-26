@@ -43,7 +43,8 @@
     const install = t.requirements ? '<p class="task-setup">Время на установку в оценку не входит. '
       + 'Перед запуском кода откройте терминал в распакованной папке и выполните '
       + '<code>python -m pip install -r requirements.txt</code></p>' : '';
-    const open = t.browser ? '<a href="' + esc(href(p)) + '#practice-lab" target="_blank" rel="noopener" '
+    const anchor = p.module === 'team' ? '#team-practice' : '#practice-lab';
+    const open = t.browser ? '<a href="' + esc(href(p)) + anchor + '" target="_blank" rel="noopener" '
       + 'class="btn accent" data-browser>Решить в браузере ↗</a>' : '';
     const files = t.downloads.map(([name,path],i) =>
       '<a download href="' + esc(path) + '" class="btn ' + (i || open ? 'ghost' : 'accent') + '">'
