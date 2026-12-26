@@ -9,9 +9,11 @@
 .join-layout{display:grid;grid-template-columns:1fr auto;align-items:end;gap:22px 32px}
 .join-lead{max-width:760px}
 .join-lead p{color:var(--body);font-size:17px;line-height:1.55;margin-top:13px;text-wrap:pretty}
-.sampleLabel{color:var(--brand);font-weight:550;font-size:15px;display:inline-block;margin-bottom:12px}
-.sampleLabel span{padding:0 3px}
-.sampleLabel:hover{text-decoration:underline}
+.sampleLabel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:15px;font-weight:550;margin-bottom:12px}
+.sampleIntro{display:flex;align-items:center;gap:9px;color:var(--body);text-wrap:balance}
+.sampleIntro b{padding:4px 9px;border-radius:7px;background:var(--btn);color:var(--btn-txt);font:650 13px/1.3 var(--ui)}
+.sampleLabel a{color:var(--brand)}
+.sampleLabel a:hover{text-decoration:underline}
 .join-more{grid-area:1/2;white-space:nowrap;min-height:44px}
 .join-board{
   grid-column:1/-1;min-width:0;background:var(--bg);border:1px solid var(--border);
