@@ -13,7 +13,7 @@
     ...labs.ltv.map(id => 'a101-ltv-ok-' + id),
     ...labs.sql.map(id => 'a101-sql-ok-' + id),
     ...Object.keys(labs.cases).map(id => 'a101-case-' + id),
-    ...Object.keys(labs.cases).map(id => 'a101-wb-done-' + id)
+    ...labs.investigations.map(id => 'a101-wb-done-' + id)
   ]);
   const owned = key => keys.has(key) || /^a101-device-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(key);
   const tabKeys = ['a101-context-link', 'a101-program', 'a101-practice-filters'];

@@ -35,6 +35,7 @@ def lab_catalog():
     """Проверяем файл прогресса по тем же заданиям, которые видит ученик."""
     return {'sql': [t['id'] for t in TASKS],
             'ltv': [t['id'] for t in ltv()['tasks']],
+            'investigations': list(investigations.TOPICS),
             'cases': {c['key']: len(c['steps']) for c in cases()}}
 
 
