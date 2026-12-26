@@ -1,0 +1,47 @@
+/* Макет Open Graph. Стили схемы приходят с самой страницы урока. */
+#lesson-card {
+  position: fixed; inset: 0; z-index: 9999; box-sizing: border-box;
+  width: 1200px; height: 630px; overflow: hidden;
+  color: var(--ink); background: linear-gradient(110deg, #fff 23%, #edf3ff 100%);
+  display: grid; grid-template-columns: 516px 580px; gap: 30px;
+  padding: 46px 32px 46px 42px; font-family: var(--ui);
+}
+#lesson-card .copy { display: flex; flex-direction: column; min-width: 0; padding: 9px 0 11px 8px; }
+#lesson-card .identity {
+  display: flex; align-items: center; gap: 13px;
+  font: 645 34px/1.1 var(--ui); letter-spacing: -.045em;
+}
+#lesson-card .heading { margin: auto 0; padding: 26px 0; }
+#lesson-card .module { color: var(--brand); font: 610 30px/1.15 var(--ui); letter-spacing: -.032em; }
+#lesson-card .subject {
+  font: 675 65px/1.09 var(--ui); letter-spacing: -.045em;
+  text-wrap: balance; margin-top: 16px;
+}
+#lesson-card .number {
+  display: flex; gap: 14px; align-items: center;
+  font: 580 26px/1.17 var(--ui); letter-spacing: -.025em; color: var(--body);
+}
+#lesson-card .number b { white-space: nowrap; color: var(--ink); font-weight: 615; }
+#lesson-card .number i { flex: 0 0 8px; height: 8px; border-radius: 50%; background: #ff613d; }
+#lesson-card .number span { text-wrap: balance; }
+#lesson-card .art {
+  padding: 0; width: 580px; height: 538px; margin: 0; max-width: none; min-width: 0;
+}
+#lesson-card #scene {
+  display: block; width: 100%; height: 100%; margin:0; max-width: none;
+  border-radius: 30px; border: 1.5px solid #d5e0f6;
+  box-shadow: 0 12px 30px #2244aa0d;
+}
+#lesson-card #sc-stage {
+  width: 100%; height: 100%; min-height: 0;
+  background: radial-gradient(#dae5fc .9px, transparent 1.1px) 0 0 / 24px 24px, #f8faff;
+}
+#lesson-card .sc-grid { display: block; height: 100%; }
+#lesson-card :is(.sc-panel,.sc-bar), #lesson-card #sc-stage > :not(#sc-html) { display: none; }
+#lesson-card #sc-html { inset: 0; padding: 20px; }
+
+/* Два графика на белом листе сохраняют исходные цвета, в отличие от остальной сцены. */
+#lesson-card #sc-html:has(.d83-svg, .ca-sc-in) { filter: none; }
+#lesson-card #sc-html :is(.d83-call, .ca-call) { display: none; }
+#lesson-card .ca-sc-in svg { box-shadow: 0 4px 12px #2244aa18; }
+#lesson-card #sc-html .evs { height: auto; max-height: 100%; }

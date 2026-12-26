@@ -20,15 +20,35 @@ ATTR = re.compile(r'\b(?:href|src)="([^"]+)"')
 IDS = re.compile(r'\bid="([^"]+)"')
 
 
-def check_cover():
-    """Адрес меняется вместе с PNG. Прежняя ссылка должна отдавать ту же обложку."""
-    data = (SITE / 'share-preview.png').read_bytes()
+def cover_digest(path):
+    data = path.read_bytes()
     if data[:8] != b'\x89PNG\r\n\x1a\n' or unpack('>II', data[16:24]) != (1200, 630):
-        raise SystemExit('Ожидается обложка PNG размером 1200 × 630')
-    name = 'share-preview-' + hashlib.sha256(data).hexdigest()[:12] + '.png'
-    if (SITE / name).read_bytes() != data:
+        raise SystemExit(f'{path}: ожидается обложка PNG размером 1200 × 630')
+    return hashlib.sha256(data).hexdigest()[:12]
+
+
+def check_cover():
+    original = SITE / 'share-preview.png'
+    name = 'share-preview-' + cover_digest(original) + '.png'
+    if (SITE / name).read_bytes() != original.read_bytes():
         raise SystemExit(f'Файл {name} не совпадает с обложкой')
     return name
+
+
+def lesson_covers():
+    course = json.loads((ROOT / 'engine/course.json').read_text(encoding='utf8'))
+    files = {p['id']: p['file'] + '.html' for b in course['blocks'] for t in b['topics']
+             for p in t['pages'] if p.get('file')}
+    covers, seen = {}, set()
+    for path in (SITE / 'share').glob('*.png'):
+        pid, _, version = path.stem.rpartition('-')
+        if pid not in files or version != cover_digest(path):
+            raise SystemExit(f'{path}: неверный урок или версия обложки')
+        if version in seen or files[pid] in covers:
+            raise SystemExit(f'{path}: повтор обложки урока')
+        seen.add(version)
+        covers[files[pid]] = 'share/' + path.name
+    return covers
 
 
 def check_share(page, text, cover, bad):
@@ -47,6 +67,8 @@ def check_share(page, text, cover, bad):
     for key in ('title', 'description', 'image:alt'):
         if not meta.get('og:' + key) or not meta.get('twitter:' + key):
             bad.append(f'{page.name}: нет {key} для соцсетей')
+    if meta.get('twitter:image:alt') != meta.get('og:image:alt'):
+        bad.append(f'{page.name}: разные описания картинки для соцсетей')
     if meta.get('twitter:card') != 'summary_large_image' or (meta.get('og:image:width'), meta.get('og:image:height')) != ('1200', '630'):
         bad.append(f'{page.name}: неверный формат карточки')
 
@@ -62,10 +84,12 @@ def main():
         if data:
             ids[catalog].update(json.loads(data[1]).get('tasks', {}))
     cover = check_cover()
+    cards = lesson_covers()
+    print(f'Индивидуальных обложек уроков: {len(cards)}')
     bad, links, mats = [], 0, set()
     for page, own in sorted(ids.items()):
         text = page.read_text(encoding='utf-8')
-        check_share(page, text, cover, bad)
+        check_share(page, text, cards.get(page.name, cover), bad)
         markup = re.sub(r'<script\b.*?</script>', '', text, flags=re.S)   # шаблоны ссылок в JS не проверяем
         for url in ATTR.findall(markup):
             if re.match(r'(?:https?:|mailto:|data:)', url) or url.startswith('//'):
