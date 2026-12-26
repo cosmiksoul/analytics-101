@@ -207,6 +207,16 @@ function startCourseSync(config) {
     });
     ui=courseAccount({request,authenticate,cancel,connect,setting,sync,leave,pause,current,changed,
       conflict:()=>conflict});
+    profileSharing({
+      signedIn:()=>!!profile && profile===current()?.token,
+      manage:(op,participation)=>lock(async()=>{
+        if(!profile || changing)throw Error('expired');
+        checkIdentity(profile);
+        const result=await request(op,op==='publish-profile'?{participation}:{},profile);
+        checkIdentity(profile);
+        return result;
+      })
+    });
     onProfile();
   }
   if(!profile)return;

@@ -52,6 +52,24 @@ async function run(browser,width){
     await page.keyboard.press('Escape');
     await el('#shareDialog').waitFor({state:'detached'});
   };
+  await page.goto(base+'index.html?path=analyst&private=do-not-share#program');
+  const home=el('.share-home');
+  const image=await el('meta[property="og:image"]').getAttribute('content');
+  const version=image.match(/\/share-preview-([0-9a-f]{12})\.png$/)?.[1];
+  assert.ok(version);
+  const homeURL=canonical+'?v='+version;
+  assert.equal(await el('link[rel="canonical"]').getAttribute('href'),canonical);
+  assert.equal(await el('meta[property="og:url"]').getAttribute('content'),canonical);
+  await fit();
+  if(width<721){
+    await home.click();
+    const shared=await page.evaluate(()=>window.shared.at(-1));
+    assert.equal(shared.url,homeURL);
+    assert.equal(shared.title,await el('meta[property="og:title"]').getAttribute('content'));
+    await page.evaluate(()=>{window.mode='blocked';});
+  }
+  await home.click();
+  await checkDialog(homeURL);
   const lesson='da-1-1-jupyter-kernel.html';
   await page.goto(base+lesson+'?path=analyst&private=do-not-share#idea');
   const top=el('.lesson-overline .share-lesson');
@@ -90,13 +108,36 @@ async function run(browser,width){
   await checkDialog(canonical+publicBadge);
   assert.ok(await badge.evaluate(n=>document.activeElement===n));
   assert.equal(await el('#pinDialog[open]').count(),1);
+  await page.keyboard.press('Escape');
+  const profileURL=canonical+'profile.html#fake_example-link_0123456789012345';
+  await page.evaluate(url=>{
+    const button=document.createElement('button');
+    button.id='testProfileShare';
+    button.textContent='Поделиться коллекцией';
+    button.dataset.shareProfile=url;
+    document.body.append(button);
+    Object.defineProperty(navigator,'share',{configurable:true,value:async payload=>window.shared.push(payload)});
+  },profileURL);
+  const profile=el('#testProfileShare');
+  if(width<721){
+    await profile.click();
+    const shared=await page.evaluate(()=>window.shared.at(-1));
+    assert.equal(shared.url,profileURL);
+    assert.equal(shared.title,'Коллекция наград · Аналитика 101');
+    await page.evaluate(()=>{delete navigator.share;});
+  }
+  await profile.click();
+  await checkDialog(profileURL);
+  await profile.evaluate(b=>b.dataset.shareProfile='https://invalid.example/profile.html#must-not-be-shared');
+  await profile.click();
+  assert.equal(await el('#shareDialog').count(),0);
   await page.goto(base+publicBadge);
   await page.evaluate(()=>{delete navigator.share;});
   await el('button[data-share-badge="first"]').click();
   await checkDialog(canonical+publicBadge);
   assert.deepEqual(errors,[]);
   await page.context().close();
-  console.log(width,'px · ссылки на уроки и награды, отмена, соцсети, буфер обмена и фокус OK');
+  console.log(width,'px · ссылки на курс, коллекцию, уроки и награды, отмена, соцсети, буфер обмена и фокус OK');
 }
 (async()=>{
   const browser=await chromium.launch();

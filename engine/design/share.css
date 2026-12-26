@@ -1,4 +1,20 @@
 /* Sharing uses public URLs. Reuse the lesson bookmark's size and palette. */
+.opening-links {display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;grid-column:1/-1;margin:6px 0 -9px;container-type:inline-size}
+.opening-links .exampleLink {margin:0}
+.share-home {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  color:var(--brand);font-weight:525;font-size:15px}
+.share-home svg {width:18px;height:18px}
+.share-home:hover span {text-decoration:underline;text-underline-offset:4px}
+@container (max-width:412px){
+  .opening-links .exampleLink,.share-home {font-size:14px}
+  .share-home .share-suffix {display:none}
+}
+@container (max-width:350px){
+  .share-home {min-width:44px;margin-left:auto}
+  .share-home>span {display:none}
+  .return .share-home {margin-left:0}
+  .return .share-home span {display:inline}
+}
 .share-lesson {display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:40px;padding:0 10px;font:550 14px/1.35 var(--ui);border:none;border-radius:10px;
   cursor:pointer;color:var(--brand);background:transparent}
@@ -41,4 +57,4 @@
   .share-copy {flex-direction:column}
   #shareDialog input {font-size:16px;box-sizing:border-box}
 }
-@media print {.share-lesson,#shareDialog,.pin-share {display:none!important}}
+@media print {.share-lesson,.share-home,#shareDialog,.pin-share {display:none!important}}

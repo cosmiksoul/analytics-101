@@ -2,6 +2,33 @@
 #meTabs {column-gap:clamp(14px,1.9vw,28px)}
 #meContent:has(#badges) {scroll-margin-top:8px}
 #meTabs a[href="#badges"] {color:var(--brand)}
+#profileEntry {gap:7px;flex-shrink:0}
+#profileEntry[hidden] {display:none}
+#profileDialog {width:min(490px,calc(100% - 24px));max-height:92dvh;border:0;border-radius:20px;
+  background:var(--surface);color:var(--ink);font:450 16px/1.45 var(--ui);padding:0;box-shadow:var(--dp)}
+#profileDialog::backdrop {background:#0d1b3d92}
+.profile-panel {padding:26px;overflow-wrap:anywhere}
+.profile-panel .profile-close {position:absolute;top:12px;right:12px;border:0;background:var(--ice);
+  color:var(--ink);width:38px;height:38px;font:22px/1 var(--ui);border-radius:50%;cursor:pointer}
+#profileTitle {font:650 25px/1.18 var(--ui);letter-spacing:-.03em;margin:0 36px 14px 0;outline:none}
+.profile-panel p {font:inherit;margin:12px 0;color:var(--body)}
+.profile-panel p.profile-state {color:var(--sub);font-weight:550;font-size:15px}
+.profile-panel p.profile-state.open,.profile-copy-result {color:var(--teal)}
+.profile-panel p.profile-stop {font-size:14px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+.profile-opt {cursor:pointer;padding:14px;display:flex;align-items:flex-start;gap:12px;background:var(--ice);border-radius:13px;font-weight:550}
+.profile-opt small {display:block;margin-top:5px;font:430 14px/1.45 var(--ui);color:var(--body)}
+.profile-opt input {margin:2px 0 0;width:19px;height:19px;flex:none;accent-color:var(--brand)}
+.profile-panel a {color:var(--brand)}
+.profile-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.profile-copy-result:not(:empty) {display:block;margin-top:12px}
+.profile-copy-result input {display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:8px;font-size:16px}
+@media(max-width:680px){
+  #profileEntry {width:40px;height:40px;padding:6px;margin-left:auto}
+  #profileEntry span{display:none}
+  .profile-panel {padding:20px 16px}
+  #profileTitle {font-size:22px}
+  .profile-actions .btn {flex:1 1 auto}
+}
 .pin-da {--tone:#4266e7}
 .pin-bi {--tone:#e7653c}
 .pin-de {--tone:#119a88}

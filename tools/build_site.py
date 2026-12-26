@@ -32,8 +32,8 @@ from tools.module_guides import collect, guide_body  # noqa: E402
 
 from tools.learning import (shortcuts, study_pages, stage_counts, compact_paths,
                             catalog, practice, task_prompts)  # noqa: E402
-from tools.cloud import prepare as prepare_cloud  # noqa: E402
-from tools.badges import install as install_badges, public_pages  # noqa: E402
+from tools.cloud import prepare as prepare_cloud, endpoint  # noqa: E402
+from tools.badges import install as install_badges, public_pages, public_profile  # noqa: E402
 
 SITE = ROOT / 'site'
 DIST = ROOT / 'dist'
@@ -597,6 +597,8 @@ def main():
     for name, text in public_pages(SITE, design, share_meta, FAVICON_TAG):
         (SITE / name).write_text(text, encoding='utf8')
         (DIST / 'standalone' / name).write_text(text, encoding='utf8')
+    if endpoint():
+        (SITE / 'profile.html').write_text(public_profile(design, share_meta, FAVICON_TAG, endpoint()), encoding='utf8')
     print('Практикум и карта знаний: ' + ', '.join(labs))
     shutil.copyfile(FAVICON, SITE / FAVICON.name)
     shutil.copyfile(SHARE_IMAGE, SITE / SHARE_FILENAME)

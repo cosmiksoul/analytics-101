@@ -1,5 +1,5 @@
 import { validData } from "./state.ts";
-import { awardKey, mergeAwards } from "./awards.js";
+import { awardKey, mergeAwards, validAward } from "./awards.js";
 
 const url = Deno.env.get("SUPABASE_URL")!;
 const admin = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -43,6 +43,7 @@ async function call(path: string, payload: Body, token = admin, method = "POST")
   return result ? JSON.parse(result) : null;
 }
 const rpc = (op: string, args: Body) => call("/rest/v1/rpc/a101_service", { op, args });
+const profile = (op: string, args: Body) => call("/rest/v1/rpc/a101_profile", { op, args });
 const rescue = (uid: string, proof: string, issue: boolean) =>
   call("/rest/v1/rpc/a101_rescue", { uid, proof, issue });
 const release = (access: string) =>
@@ -99,6 +100,14 @@ async function reset(id: string, next: string) {
 async function processRequest(req: Request, b: Body) {
   const op = b.op;
   if (op === "features") return { mail };
+  if (op === "view-profile") {
+    if (typeof b.key !== "string" ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(b.key))
+      throw new Fault("closed", 404);
+    const data = await profile(op, { key: b.key });
+    if (!data) throw new Fault("closed", 404);
+    return { badges: data.badges.filter((v: unknown) => typeof v === "string" && validAward("badge/" + v, 1)) };
+  }
   if (op === "signup" || op === "signin" || op === "recover" || op === "reset" || op === "restore") {
     const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "shared";
     await checkLimit("ip", ip, 60);
@@ -142,6 +151,12 @@ async function processRequest(req: Request, b: Body) {
   const token = req.headers.get("x-course-session") || "";
   if (!/^[0-9a-f]{64}$/.test(token)) throw new Fault("expired", 401);
   const proof = { digest: await digest(token) };
+  if (op === "get-profile" || op === "publish-profile" || op === "hide-profile") {
+    if (op === "publish-profile" && typeof b.participation !== "boolean") throw new Fault("invalid");
+    const settings = await profile(op, { ...proof, participation: b.participation === true });
+    if (!settings) throw new Fault("expired", 401);
+    return settings;
+  }
   if (op === "logout") return { ok: await rpc("revoke", proof) };
   if (op === "write") {
     if (typeof b.version !== "number" || !Number.isSafeInteger(b.version) || b.version < 0 ||

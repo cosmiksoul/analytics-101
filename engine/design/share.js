@@ -6,6 +6,11 @@
     stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M12 15V3m-5 5 5-5 5 5M5 11H3.5v9h17v-9H19"/></svg>`;
   const lesson=document.body.dataset.screen==='lesson' && window.A101?.page;
+  const home=document.body.dataset.screen==='home' && document.querySelector('.share-home');
+  if(home){
+    home.insertAdjacentHTML('afterbegin',icon);
+    home.hidden=false;
+  }
   if(lesson && /^[a-z0-9-]+$/.test(lesson.file)){
     const make=compact=>{
       const btn=document.createElement('button');
@@ -28,7 +33,7 @@
   }
 
   let dlg;
-  function showOptions(opener,link,text,badge){
+  function showOptions(opener,link,text,subject){
     dlg?.remove();
     const box=document.createElement('dialog');
     dlg=box;
@@ -37,7 +42,7 @@
     box.setAttribute('aria-describedby','shareSummary');
     box.innerHTML=`<div class="share-panel">
       <button type="button" class="share-close" aria-label="Закрыть">×</button>
-      <h2 id="shareHeading">Поделиться ${badge?'наградой':'уроком'}</h2>
+      <h2 id="shareHeading">Поделиться ${subject}</h2>
       <p id="shareSummary"></p>
       <div class="share-copy">
         <input aria-label="Публичная ссылка" readonly type="text" dir="ltr">
@@ -85,9 +90,22 @@
     box.showModal();
   }
 
-  document.addEventListener('click',async e=>{
-    const button=e.target.closest?.('button.share-lesson,button[data-share-badge]');
-    if(!button)return;
+  function payload(button){
+    if(button===home){
+      // Link previews are cached by URL. Use only the current cover digest,
+      // never the reader's route, incoming query string or a timestamp.
+      const meta=key=>document.querySelector('meta[property="og:'+key+'"]')?.content;
+      const version=meta('image')?.match(/\/share-preview-([0-9a-f]{12})\.png$/)?.[1];
+      const title=meta('title')||'Аналитика 101';
+      return {url:base+(version?'?v='+version:'index.html'),title,text:title,subject:'курсом'};
+    }
+    if(button.hasAttribute('data-share-profile')){
+      const url=button.dataset.shareProfile;
+      const prefix=base+'profile.html#';
+      if(!url.startsWith(prefix)||!/^[a-zA-Z0-9_-]{16,128}$/.test(url.slice(prefix.length)))return;
+      const title='Коллекция наград · Аналитика 101';
+      return {url,title,text:title,subject:'коллекцией'};
+    }
     const badge=button.dataset.shareBadge;
     const slug=badge?'badge-'+badge:lesson?.file;
     if(!slug || !/^[a-z0-9-]+$/.test(slug))return;
@@ -96,7 +114,14 @@
     const title=name.trim().replace(/\s+/g,' ')+' · Аналитика 101';
     const text=badge && button.hasAttribute('data-share-earned')?
       'Моя награда в «Аналитике 101» — «'+name+'».':title;
-    const url=base+slug+'.html';
+    return {url:base+slug+'.html',title,text,subject:badge?'наградой':'уроком'};
+  }
+  document.addEventListener('click',async e=>{
+    const button=e.target.closest?.('button.share-lesson,button.share-home,button[data-share-badge],button[data-share-profile]');
+    if(!button)return;
+    const item=payload(button);
+    if(!item)return;
+    const {title,text,url,subject}=item;
     if(navigator.share && matchMedia('(pointer:coarse), (max-width:720px)').matches){
       try{
         await navigator.share({title,text,url});
@@ -105,6 +130,6 @@
         if(error.name==='AbortError')return;
       }
     }
-    showOptions(button,url,text,badge);
+    showOptions(button,url,text,subject);
   });
 })();

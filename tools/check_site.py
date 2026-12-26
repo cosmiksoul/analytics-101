@@ -128,6 +128,12 @@ def main():
     if len({cover_digest(p) for p in badges.values()}) != len(badges):
         raise SystemExit('Повтор обложки награды')
     cards.update({page: f'design/badge-cards/{f.name}' for page, f in badges.items()})
+    if (SITE / 'course-sync.js').is_file():
+        profile = (SITE / 'profile.html').read_text('utf8')
+        if 'course-sync.js' in profile or 'stats.js' in profile or 'noindex' not in profile:
+            raise SystemExit('Публичная коллекция должна открываться отдельно от кабинета и статистики')
+        cards['profile.html'] = 'design/collection-preview.png'
+        cover_digest(SITE / cards['profile.html'])
     print(f'Индивидуальных обложек наград: {len(badges)}')
     links, mats = 0, set()
     for page, own in sorted(ids.items()):

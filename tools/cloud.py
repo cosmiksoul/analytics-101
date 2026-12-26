@@ -10,16 +10,21 @@ ENGINE = ROOT / 'engine' / 'sync'
 DEFAULT = 'https://datxbpfntlimmscbtmzf.supabase.co/functions/v1/course-sync'
 
 
-def prepare(site, course, paths, labs):
+def endpoint():
     url = os.environ.get('A101_SYNC_URL', DEFAULT)
+    if url and not re.fullmatch(r'https://[a-z0-9]+\.supabase\.co/functions/v1/course-sync|http://127\.0\.0\.1:\d+/[\w/-]+', url):
+        raise ValueError('Некорректный адрес A101_SYNC_URL')
+    return url
+
+
+def prepare(site, course, paths, labs):
+    url = endpoint()
     if not url:
         return lambda name, text: text
-    if not re.fullmatch(r'https://[a-z0-9]+\.supabase\.co/functions/v1/course-sync|http://127\.0\.0\.1:\d+/[\w/-]+', url):
-        raise ValueError('Некорректный адрес A101_SYNC_URL')
     config = dict(url=url, paths=paths, labs=labs,
                   files={p['id']: p['file'] for b in course['blocks'] for t in b['topics']
                          for p in t['pages'] if p.get('file')})
-    bundle = award_helpers() + '\n' + '\n'.join((ENGINE / name).read_text('utf8') for name in ['model.js', 'account.js', 'client.js'])
+    bundle = award_helpers() + '\n' + '\n'.join((ENGINE / name).read_text('utf8') for name in ['model.js', 'account.js', 'profile.js', 'client.js'])
     end = 'startCourseSync(' + json.dumps(config, separators=(',', ':')) + ');\n})();\n'
     (site / 'course-sync.js').write_text("(()=>{\n'use strict';\n" + bundle + end, 'utf8')
     css = (ENGINE / 'account.css').read_text('utf8')

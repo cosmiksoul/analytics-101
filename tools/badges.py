@@ -35,7 +35,7 @@ def install(folder, course, paths, labs):
 def public_pages(site, design, share_meta, favicon):
     """Render the same medals without accessing any reader's profile."""
     catalog = subprocess.run(['node', str(ENGINE.parent / 'tools/public_badges.cjs'),
-                              str(site / 'design/badges.js')],
+                              str(site / 'design/badges.js'), str(site / 'design/profile-catalog.js')],
                              check=True, stdout=subprocess.PIPE, encoding='utf8')
     for b in json.loads(catalog.stdout):
         key = b['id']
@@ -72,6 +72,29 @@ def public_pages(site, design, share_meta, favicon):
     </div>
     <a class="my-awards" href="personal.html#badges">Моя коллекция наград →</a>
   </section>
+</main>
+<footer><a href="index.html">Аналитика 101</a><a rel="license" href="license.html">Лицензия</a><a rel="privacy-policy" href="privacy.html">Конфиденциальность</a></footer>
+</body></html>'''
+
+
+def public_profile(design, share_meta, favicon, endpoint):
+    title = 'Коллекция наград · Аналитика 101'
+    desc = 'Медали за модули, значки за главы, практику и серии занятий в бесплатном учебнике по аналитике.'
+    social = share_meta('profile.html', title, desc, cover=('design/collection-preview.png', title))
+    return f'''<!doctype html>
+<html lang="ru" prefix="og: https://ogp.me/ns#" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+{favicon}<title>{title}</title>
+<meta name="description" content="{desc}">
+{social}{design.head('profile')}</head>
+<body data-screen="profile">
+{design.NAV}
+<main id="publicCollection" data-endpoint="{escape(endpoint)}">
+  <noscript>Чтобы открыть коллекцию, включите JavaScript в браузере.</noscript>
 </main>
 <footer><a href="index.html">Аналитика 101</a><a rel="license" href="license.html">Лицензия</a><a rel="privacy-policy" href="privacy.html">Конфиденциальность</a></footer>
 </body></html>'''

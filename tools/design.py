@@ -58,7 +58,10 @@ def head(screen):
     if screen == 'badge':
         styles = ['font', 'shared', 'badge-page']
         deferred = []
-    if screen in ('personal', 'lesson', 'badge'):
+    if screen == 'profile':
+        styles = ['font', 'shared', 'collection', 'profile']
+        deferred = ['profile-catalog', 'profile']
+    if screen in ('home', 'personal', 'lesson', 'badge'):
         styles.append('share')
         deferred.append('share')
     return ('<script>try{if(localStorage.getItem("a101-theme")==="dark")'
