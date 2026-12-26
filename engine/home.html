@@ -15,8 +15,7 @@
         <a id="previousLesson" class="restart" hidden>Вернуться к прошлому уроку</a>
       </div>
       <div class="opening-links">
-        <a class="exampleLink" href="#sample">Попробовать на примере<i data-icon="down"></i></a>
-        <button type="button" class="share-home" title="Поделиться курсом" aria-label="Поделиться курсом" hidden><span>Поделиться<span class="share-suffix"> курсом</span></span></button>
+        <a class="exampleLink" href="#sample">Пример из урока SQL<i data-icon="down"></i></a>
       </div>
     </div>
     <div class="book" id="book" role="img" aria-label="Раскрытый учебник. Из координатной сетки на страницах поднимается график с двумя вершинами."></div>
@@ -59,10 +58,12 @@ $join_demo
 <section id="faq" class="wrap info">
   <div><h2>О курсе</h2>
     <a class="textLink outcomesLink" href="outcomes.html">Чему учит этот учебник<i data-icon="right"></i></a>
-    <a class="textLink outcomesLink" href="survey.html">Чего вам не хватает в курсе?<i data-icon="right"></i></a></div>
+    <a class="textLink outcomesLink" href="survey.html">Чего вам не хватает в курсе?<i data-icon="right"></i></a>
+        <button type="button" class="share-home" title="Поделиться курсом" aria-label="Поделиться курсом" hidden><span>Поделиться<span class="share-suffix"> курсом</span></span></button>
+  </div>
   <div>
     <details><summary>С чего лучше начать?<i data-icon="plus"></i></summary>
-      <p>Если впервые работаете с данными, начните с <a href="$first">урока про Jupyter</a>. Если уже знаете, чем хотите заниматься, <a href="paths.html">выберите маршрут</a>. Короткая проверка подскажет, какие темы можно пропустить.</p></details>
+      <p>За три минуты <a href="start.html">познакомьтесь с учебником</a> или сразу откройте <a href="$first">первый урок</a>. Если уже знаете, чем хотите заниматься, <a href="paths.html">выберите маршрут</a>. Короткая проверка подскажет, какие темы можно пропустить.</p></details>
     <details><summary>Сколько времени займёт обучение?<i data-icon="plus"></i></summary>
       <p>На чтение всех уроков уйдёт около $hours. Время на практику зависит от задачи. Можно пройти только основные темы или собрать свой набор глав с помощью <a href="map.html">карты знаний</a>.</p></details>
     <details><summary>Нужна ли регистрация?<i data-icon="plus"></i></summary>
@@ -76,7 +77,7 @@ $join_demo
 </section>
 
 <div class="wrap home-tools">
-  $study
+  <a href="review.html"><i data-icon="refresh"></i>Повторение</a>
   <button type="button" class="textLink" data-transfer><i data-icon="move"></i>Перенос прогресса</button>
   <a href="https://github.com/cosmiksoul/analytics-101">GitHub<i data-icon="out"></i></a>
   <a href="#top">Наверх<i data-icon="up"></i></a>

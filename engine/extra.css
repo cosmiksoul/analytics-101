@@ -142,24 +142,33 @@ html.sc-lock .top { padding-right: var(--sbw, 0px); }
 .prog-t summary small.full { color: var(--good); }
 .prog-t .prog-list { margin: 0 0 8px 30px; }
 .prog-tools { gap: 10px !important; }
-.page-end { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: center; margin: 56px auto 0; padding-top: 22px; border-top: 1px solid var(--line); }
-.page-end .pe { display: grid; gap: 3px; text-decoration: none; color: var(--ink); min-width: 0; }
+.page-end { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 28px auto; padding-block: 18px; border-block: 1px solid var(--line); }
+.page-end .pe { display: grid; align-content: center; gap: 3px; padding-block: 9px; text-decoration: none; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
 .page-end .pe small { font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .page-end .pe span { font: 600 15px/1.35 var(--ui); }
 .page-end .pe:hover span { color: var(--accent); }
-.page-end .next { text-align: right; }
-.end-actions { display: grid; align-items: center; gap: 6px; }
-.end-actions .done-btn { justify-content: center; }
-.end-practice { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line-2); border-radius: 11px; color: var(--accent); font: 560 15px/1.3 var(--ui); text-decoration: none; }
-.end-practice:hover { background: var(--accent-soft); border-color: var(--accent); }
+.page-end .next { text-align: right; padding-inline: 12px; border-radius: 10px; }
+.end-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.end-actions .done-btn { justify-content: center; min-height: 44px; min-width: 220px; }
+.end-actions .share-lesson { margin-left: auto; min-height: 44px; }
+/* После ручной отметки выделяем следующий шаг, включая итоги маршрута. */
+.end-actions .done-btn:not(.on), .page-end:has(.done-btn.on) .next { background: var(--accent); color: var(--accent-ink); }
+.page-end:has(.done-btn.on) .next :is(small,span) { color: inherit; }
+.end-actions .done-btn:not(.on):hover, .page-end:has(.done-btn.on) .next:hover { filter: brightness(.92); }
+.end-practice, .back-to-finish { display: flex; align-items: center; min-height: 44px; color: var(--accent); font: 550 14px/1.4 var(--ui); text-decoration: none; }
+.end-practice:hover, .back-to-finish:hover { text-decoration: underline; }
+.back-to-finish[hidden] { display: none; }
+.article > .back-to-finish { margin-top: 12px; }
+@media print { .back-to-finish { display: none !important; } }
 @media (max-width: 640px) {
   .prog-btn .lg { display: none; }
   .prog-btn { padding: 6px 8px; gap: 4px; }
   .top-in { gap: 6px; }
   .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .page-end { grid-template-columns: 1fr 1fr; }
-  .page-end .end-actions { grid-column: 1 / -1; order: -1; }
-  .end-practice { font-size: 14px; }
+  .page-end { gap: 6px 12px; padding-block: 14px; }
+  .end-actions .done-btn { flex-basis: 100%; }
+  .end-actions .share-lesson { gap: 0; width: 44px; font-size: 0; }
+  .page-end .pe span { font-size: 14px; }
 }
 
 /* ===== Выделение: «Спросить ИИ» и «Предложить исправление»; окно с формой правки ===== */

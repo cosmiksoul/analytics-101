@@ -102,6 +102,12 @@ async function project(page,width) {
   }
   console.log(width,'DA · 24 шага, 6 интерактивов и 18 ответов');
 }
+async function openSection(locate, target) {
+  if (!await locate(target).isVisible()) await locate('#meSwitch').click();
+  await locate(target).click();
+  await locate(target+'[aria-current="page"]').waitFor({state:'attached'});
+  await locate('#meContent').waitFor();
+}
 async function personal(browser,width) {
   const page=await open(browser,width);
   const el=s=>page.locator(s), id='da-3-2';
@@ -114,8 +120,9 @@ async function personal(browser,width) {
   assert.match(await el('#meQuickLabel').innerText(),/в браузере без установки/);
   assert.doesNotMatch(await el('#meQuickLabel').innerText(),/скачать файлы/);
   assert.match(await el('#meNoInstall').getAttribute('href'),/^cases\.html\?case=/);
-  assert.equal(await el('#meTabs a:last-child').textContent(),'Опрос об учебнике');
-  await el('#meTabs a[href="#marks"]').click();
+  assert.equal(await el('#meTabs a').count(),7);
+  assert.equal(await el('.me-tools a[href="survey.html"]').textContent(),'Опрос об учебнике');
+  await openSection(el, '#meTabs a[href="#marks"]');
   await el('#meRows a').filter({hasText:'К текущему уроку'}).waitFor();
   assert(await el('#meControls').isHidden());
   await fit(page);
@@ -161,7 +168,7 @@ async function personal(browser,width) {
   assert.equal(await el('.me-row').count(),1);
   await fit(page);
   for(const tab of ['history','marks','practice','review']){
-    await el('#meTabs a[href="#'+tab+'"]').click();
+    await openSection(el, '#meTabs a[href="#'+tab+'"]');
     await el('#meRows .me-row').first().waitFor();
     assert.ok((await el('.me-row > a').first().getAttribute('href')).startsWith(file(id)));
     await fit(page);
@@ -173,7 +180,7 @@ async function personal(browser,width) {
   });
   await page.reload();
   const summary=el('#mePractice');
-  await el('#meTabs a[href="#practice"]').click();
+  await openSection(el, '#meTabs a[href="#practice"]');
   await summary.waitFor();
   assert.match(await summary.innerText(),/SQL · решено 1 из/);
   assert.match(await summary.innerText(),/LTV · решено 0 из/);
@@ -209,7 +216,7 @@ async function personal(browser,width) {
   assert.deepEqual(restored,{sql:'1',steps:'3',practice:[id],marks:[id]});
   await dest.goto(url('personal.html')+'#marks');
   for(const [section,action,key] of [['marks','unmark','a101-marks'],['practice','undo','a101-practice']]){
-    await locator('#meTabs a[href="#'+section+'"]').click();
+    await openSection(locator, '#meTabs a[href="#'+section+'"]');
     const remove=locator('#meRows [data-action="'+action+'"]');
     await remove.press('Enter');
     assert.deepEqual(await dest.evaluate(k=>JSON.parse(localStorage.getItem(k)),key),[]);
@@ -236,7 +243,7 @@ async function personal(browser,width) {
     localStorage.setItem('a101-ltv-ok-'+A101.labs.ltv[0],'1');
   });
   await dest.reload();
-  await locator('#meTabs a[href="#review"]').click();
+  await openSection(locator, '#meTabs a[href="#review"]');
   const review=locator('#meRows .me-row').first();
   await review.waitFor();
   assert.match(await review.innerText(),/С первой попытки верно 0 из 2/);
@@ -244,7 +251,7 @@ async function personal(browser,width) {
   assert.match(await review.innerText(),/Отложено 1 · следующее повторение \d+ /);
   assert.match(await review.innerText(),/К повторению 1/);
   assert.equal(await review.locator('.me-actions a').getAttribute('href'),'review.html');
-  await locator('#meTabs a[href="#practice"]').click();
+  await openSection(locator, '#meTabs a[href="#practice"]');
   await locator('#mePractice').waitFor();
   assert.match(await locator('#mePractice').innerText(),/LTV · решено 1 из/);
   await locator('[data-action=undo]').click();
@@ -266,7 +273,7 @@ async function personal(browser,width) {
   assert.equal(await locator('#meResume').getAttribute('href'),file('da-12-1')+'?path=analyst');
   await fit(dest);
   for(const [sel,target] of [['#meChoose','paths.html#analyst'],['review','review.html'],['practice','practice.html?path=analyst']]){
-    if(sel!=='#meChoose') await locator('#meTabs a[href="#'+sel+'"]').click();
+    if(sel!=='#meChoose') await openSection(locator, '#meTabs a[href="#'+sel+'"]');
     const jump=locator(sel==='#meChoose'?sel:'#meMore');
     await jump.waitFor({state:'visible'});
     assert.equal(await jump.getAttribute('href'),target);

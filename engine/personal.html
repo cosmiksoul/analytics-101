@@ -1,39 +1,26 @@
 <div class="me-heading">
   <h1>Моё обучение</h1>
-  <a class="me-export" href="index.html#progress"><i data-icon="move"></i>Перенос прогресса</a>
 </div>
-<p class="loginNote" id="loginNote" hidden>Прогресс остаётся <a href="#local-data">в этом браузере</a>. Чтобы продолжить на другом устройстве, <button type="button" id="syncSignup">создайте аккаунт без почты</button>.</p>
+<p class="loginNote" id="loginNote" hidden>Прогресс хранится <a href="#local-data">в этом браузере</a>. <button type="button" id="syncSignup">Создать аккаунт без почты</button></p>
 <p class="me-warning" id="meWarning" role="status" hidden></p>
-<section class="me-summary" aria-label="Маршрут и прогресс">
+<div class="me-workspace">
+  <div class="me-menu">
+    <button id="meSwitch" type="button" aria-controls="meTabs" aria-expanded="false">
+      <span id="meCurrent"></span><span>Разделы <i data-icon="down"></i></span>
+    </button>
+    <nav id="meTabs" class="me-tabs" aria-label="Разделы кабинета"></nav>
+  </div>
+  <div class="me-area">
+<section id="meSummary" class="me-summary" aria-label="Маршрут и прогресс">
   <div class="me-continue">
     <div class="me-kicker" id="meLead"></div>
-    <h2 id="meTitle"></h2>
+    <h2 id="meTitle" tabindex="-1"></h2>
     <p id="meDetail"></p>
     <div class="acts">
       <a class="btn accent" id="meResume"></a>
       <a class="sample-link" id="previousLesson" hidden>Вернуться к прошлому уроку</a>
     </div>
   </div>
-  <section class="me-quick" id="meQuick" hidden aria-labelledby="meQuickTitle">
-      <div>
-        <h2 id="meQuickTitle" tabindex="-1">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.5"/><path d="M12 5v7h7" stroke-linecap="round"/>
-            <path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5H12Z" stroke="none" fill="currentColor" opacity=".22"/>
-          </svg>
-          Есть 15 минут?
-        </h2>
-        <p id="meQuickHint"></p>
-      </div>
-      <div id="meQuickTask">
-        <a id="meQuickOpen" aria-describedby="meQuickLabel"></a>
-        <span id="meQuickLabel"></span>
-      </div>
-      <div class="me-quick-links">
-        <a id="meNoInstall"></a>
-        <a id="meQuickMore"></a>
-      </div>
-  </section>
   <div class="me-total">
     <div class="me-meter">
       <svg viewBox="0 0 124 124" aria-hidden="true">
@@ -49,9 +36,28 @@
       <a id="meChoose" href="index.html#program">Выбрать маршрут</a>
     </div>
   </div>
-  <div class="chapterArt" data-figure="personal"></div>
 </section>
-<nav id="meTabs" class="me-tabs" aria-label="Разделы кабинета"></nav>
+  <section class="me-quick" id="meQuick" hidden aria-labelledby="meQuickTitle">
+      <div>
+        <h2 id="meQuickTitle" tabindex="-1">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><path d="M12 5v7h7" stroke-linecap="round"/>
+            <path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5H12Z" stroke="none" fill="currentColor" opacity=".22"/>
+          </svg>
+          Есть 15 минут?
+        </h2>
+        <p id="meQuickHint"></p>
+      </div>
+      <div id="meQuickTask">
+        <a id="meQuickOpen" aria-describedby="meQuickLabel"></a>
+        <span id="meQuickLabel"></span>
+      </div>
+      <details class="me-quick-links">
+        <summary>Другие задания <i data-icon="down"></i></summary>
+        <a id="meNoInstall"></a>
+        <a id="meQuickMore"></a>
+      </details>
+  </section>
 <section id="meContent" aria-labelledby="meHeading">
   <div class="me-head">
     <h2 id="meHeading" tabindex="-1"></h2>
@@ -66,6 +72,12 @@
   <div id="meFeedback" role="status"></div>
   <div id="meRows"></div>
 </section>
+  </div>
+</div>
+<div class="me-tools">
+  <a class="me-export" href="index.html#progress"><i data-icon="move"></i>Перенос прогресса</a>
+  <a class="me-survey" href="survey.html">Опрос об учебнике</a>
+</div>
 <section id="local-data" aria-labelledby="meDataTitle">
   <details>
     <summary id="meDataTitle">Данные в браузере</summary>

@@ -35,12 +35,28 @@
   const task = document.querySelector('#mat .lesson-task');
   if (task) task.insertAdjacentHTML('beforeend', `<label class="jn-practice"><input type="checkbox" id="jn-task">Практическое задание выполнено</label>
     <span class="jn-error" id="jn-error" role="status"></span>`);
+  const practice = document.querySelector('.end-practice');
+  const assignment = document.querySelector('a[data-assignment]')?.closest('section');
+  const backLinks = [];
+  for (const source of [task, assignment]) {
+    if (!source || !practice) continue;
+    const back = document.createElement('a');
+    back.href = '#lesson-end';
+    back.className = 'back-to-finish';
+    back.textContent = 'К завершению урока ' + (source === task ? '↑' : '↓');
+    if (source === task) task.append(back);
+    else assignment.after(back);
+    backLinks.push(back);
+  }
   function sync() {
     const n = journal.list('a101-notes').filter(x => journal.noteOK(x) && x.id === page.id).length;
     $('jn-count').hidden = !n;
     $('jn-count').textContent = 'Заметки к уроку · '+n;
     $('jn-count').href = 'personal.html#notes/' + page.id;
-    if ($('jn-task')) $('jn-task').checked = journal.list('a101-practice').includes(page.id);
+    const complete = journal.list('a101-practice').includes(page.id);
+    if ($('jn-task')) $('jn-task').checked = complete;
+    if (practice) practice.textContent = complete ? '✓ Задание выполнено' : 'Задание к уроку';
+    for (const back of backLinks) back.hidden = !complete;
   }
   $('jn-task')?.addEventListener('change', e => {
     const ok = journal.update('a101-practice', list => e.target.checked ?

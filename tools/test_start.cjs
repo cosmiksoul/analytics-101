@@ -13,7 +13,7 @@ module.exports = async function checkWelcome(page, width) {
   const fits = async () => assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     'Горизонтальная прокрутка при ширине ' + width);
   const mobile = width <= 760;
-  const menu = width < 915 ? 'phone' : 'study';
+  const menu = width < 915 ? 'phone' : 'help';
   await click('course-nav [aria-controls="' + menu + '"]');
   await find('course-nav #' + menu + ' a[href="start.html"]').waitFor({state:'visible'});
   await page.keyboard.press('Escape');

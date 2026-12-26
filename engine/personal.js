@@ -8,7 +8,8 @@
   const known = id => typeof id === 'string' && Object.hasOwn(lessons,id);
   const count = (n,forms=['урок','урока','уроков']) => n+' '+forms[n%100>=11 && n%100<=14?2:n%10===1?0:n%10>=2 && n%10<=4?1:2];
   const duration = minutes => { const m = 5*Math.round(minutes/5); return [m>=60 ? Math.floor(m/60)+' ч':'', m%60 ? m%60+' мин':''].filter(Boolean).join(' ') || '0 мин'; };
-  const sections = {overview:'Обзор',badges:'Награды',review:'Самопроверка',marks:'Закладки',notes:'Заметки',practice:'Практика',history:'История'};
+  const sections = {overview:'Обзор',practice:'Моя практика',review:'Самопроверка',badges:'Награды',marks:'Закладки',notes:'Заметки',history:'История'};
+  const symbols = {overview:'list',practice:'cases',review:'check',badges:'medal',marks:'saved',notes:'book',history:'refresh'};
   const date = t => new Date(t).toLocaleDateString('ru-RU',{day:'numeric', month:'long',year:'numeric'});
   const label = p => modules[p.mod]+' · '+p.num;
   const fold = t => t.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
@@ -77,6 +78,7 @@
     window.A101.showPrevious(state);
     $('meRoute').textContent=path ? path.title : route.core?'Основной маршрут':'Весь курс';
     $('meArc').setAttribute('stroke-dasharray',pct+' 100');
+    $('meArc').style.visibility=n?'visible':'hidden';
     $('mePercent').textContent= (pct>0 && pct<1?'<1':Math.floor(pct))+'%';
     $('meDone').textContent='Прочитано уроков '+n+' из '+active.length;
     $('meLeft').textContent=left.length?'Осталось читать ≈ '+duration(left.reduce((a,p)=>a+p.minutes,0)):'Все уроки прочитаны';
@@ -85,8 +87,12 @@
     const {active:view}=tab();
     const stats={badges:state.awards?.won.length,review:state.due,notes:state.notes.length,
       marks:all.filter(p=>state.marks.has(p.id)).length};
-    $('meTabs').innerHTML=Object.entries(sections).map(([k,name])=>`<a href="#${k}" ${view===k?'aria-current="page"':''}>${name}${stats[k]?'<small>'+stats[k]+'</small>':''}</a>`).join('')
-      + '<a class="me-survey" href="survey.html">Опрос об учебнике</a>';
+    const icon = key => window.CourseUI.icon(symbols[key]);
+    $('meCurrent').innerHTML=icon(view)+sections[view];
+    $('meTabs').innerHTML=Object.entries(sections).map(([k,name])=>
+      `<a href="#${k}" ${view===k?'aria-current="page"':''}>${icon(k)}${name}${stats[k]?'<small>'+stats[k]+'</small>':''}</a>`
+    ).join('');
+    $('meSummary').hidden=view!=='overview';
   }
   function head(title,description,link='',text='') {
     $('meHeading').textContent=title;
@@ -153,12 +159,16 @@
       return '<a href="'+url+'">'+name+' · решено '+solved.length+' из '+ids.length+' →</a>';
     };
     const completed=cases.filter(c=>c.passed===c.steps).length;
+    const studies=labs.investigations;
+    const solved=studies.filter(id=>read('a101-wb-done-'+id,0)===1);
+    const catalog='practice.html'+(key?'?path='+key:'');
     const started=cases.filter(c=>c.passed && c.passed<c.steps);
     $('mePractice').innerHTML=started.map(c=>'<a class="me-case" href="'+c.url+'">Продолжить кейс «'+esc(c.title)
       +'» · шаг '+(c.passed+1)+' из '+c.steps+' →</a>').join('')
+      + '<a href="'+catalog+'#catalog">Задания к урокам · '+(items.length?'отмечено '+items.length+' из '+all.length:'пока нет отметок')+' →</a>'
       + labRow('sql','SQL') + labRow('ltv','LTV')
       + '<a href="cases.html">Кейсы · пройдено '+completed+' из '+cases.length+' →</a>'
-      + '<a href="'+$('meMore').href+'">Задания к урокам · '+(items.length?'отмечено '+items.length:'пока нет отметок')+' →</a>';
+      + '<a href="'+catalog+'#investigations">Исследования · завершено '+solved.length+' из '+studies.length+' →</a>';
   }
   function reviewInfo({n,ok,misses,fixed,later,nearest}){
     const lines=['С первой попытки верно '+ok+' из '+n];
@@ -177,12 +187,13 @@
       const group=active.filter(p=>p.mod===k);
       if(!group.length)return '';
       const rest=group.filter(p=>!done.has(p.id)), n=group.length-rest.length;
-      const link=rest.length?href(rest[0]):'course.html#'+k;
+      const resume=state.next?.mod===k;
+      const link=resume?state.url:rest.length?href(rest[0]):'course.html#'+k;
       return `<div class="me-module"><span class="me-symbol" aria-hidden="true">${CourseUI.volume(k) || k.toUpperCase()}</span>
         <div><a href="course.html#${k}">${esc(name)}</a>
         <div class="me-progress"><i style="width:${100*n/group.length}%"></i></div></div>
         <div class="me-fraction">${n} из ${group.length}<small>${rest.length?duration(rest.reduce((a,p)=>a+p.minutes,0)):'Готово'}</small></div>
-        <a class="me-go" href="${link}" aria-label="${esc(name)} · ${rest.length?'первый непройденный урок':'к оглавлению'}">→</a></div>`;
+        <a class="me-go" href="${link}" aria-label="${esc(name)} · ${resume?'продолжить обучение':rest.length?'первый непройденный урок':'к оглавлению'}">→</a></div>`;
     }).join('');
     const topics = new Map();
     for(const {p,misses} of state.answers) if(misses){
@@ -202,7 +213,7 @@
     $('meControls').hidden = true;
     if(active==='overview'){
       overview();
-      if(state.awards)rows.insertAdjacentHTML('afterbegin',window.A101.badgeShelf.preview(state.awards));
+      if(state.awards)rows.insertAdjacentHTML('beforeend',window.A101.badgeShelf.preview(state.awards));
       return;
     }
     if(active==='badges'){
@@ -229,7 +240,7 @@
         actions:button('edit',n.key,'Изменить')+button('delete',n.key,'Удалить')}));
       empty='Здесь будут ваши записи и ссылки на разделы уроков.';
     }else if(active==='practice'){
-      head('Практика','Результаты по всему курсу. Чтение уроков учитывается отдельно.',
+      head('Моя практика','Здесь собраны результаты по всем модулям.',
         tools?'practice.html'+(state.key?'?path='+state.key:''):'index.html#program',tools?'К каталогу →':'Выбрать урок →');
       items=all.filter(p=>practice.has(p.id)).map(p=>({p,anchor:'materials',actions:button('undo',p.id,'Снять отметку')}));
       practiceSummary(items);
@@ -313,15 +324,33 @@
     }
   };
   const showData = () => $('local-data').scrollIntoView({block:'start'});
-  const sectionStart = () => tab().active==='badges' && matchMedia('(max-width:680px)').matches ?
-    $('meContent') : $('meQuick').hidden ? $('meTabs') : $('meQuick');
+  const toggle = $('meSwitch'), menu = toggle.parentElement;
+  const closeMenu = () => toggle.setAttribute('aria-expanded','false');
+  toggle.onclick = () => toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+  document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu();});
+  menu.addEventListener('focusout',e=>{if(!menu.contains(e.relatedTarget))closeMenu();});
+  menu.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  const showSection = focus => {
+    closeMenu();
+    if(focus) $(tab().active==='overview'?'meTitle':'meHeading').focus({preventScroll:true});
+    window.scrollTo({top:0});
+  };
+  $('meTabs').onclick = e=>{
+    const a=e.target.closest('a');
+    if(!a)return;
+    closeMenu();
+    if(a.hash===location.hash) showSection(true);
+  };
   window.addEventListener('hashchange',()=>{
     feedback.replaceChildren();
     if(location.hash==='#local-data'){showData();return;}
     find.value='';filter.value='';limit=20;refresh();
-    const heading = $('meQuick').hidden ? $('meHeading') : $('meQuickTitle');
-    heading.focus({preventScroll:true});
-    sectionStart().scrollIntoView({block:'start'});
+    showSection(true);
   });
   let timer;
   window.addEventListener('storage',()=>{clearTimeout(timer);timer=setTimeout(refresh,100);});
@@ -336,5 +365,5 @@
   catch { warning('Браузер ограничил хранение данных. Для сохранения прогресса откройте курс в обычном режиме.'); }
   refresh();
   if (location.hash==='#local-data') showData();
-  else if (location.hash && $('meQuick').hidden) sectionStart().scrollIntoView({block:'start'});
+  else if (location.hash && tab().active!=='overview') showSection(false);
 })();

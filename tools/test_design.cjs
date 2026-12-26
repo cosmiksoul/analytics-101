@@ -48,14 +48,17 @@ async function check(browser, width) {
   await page.keyboard.press('Escape');
   assert.equal(await find(trigger).getAttribute('aria-expanded'), 'false');
   // Обзор возможностей остаётся на #about, а «О курсе» ведёт к вопросам.
-  if (width < 915) await click(trigger);
+  if (width < 915) {
+    await click(trigger);
+    await click('course-nav [aria-controls="phone-help"]');
+  } else await click('course-nav [aria-controls="help"]');
   await click('course-nav a[href="#faq"]:visible');
   assert.equal(new URL(page.url()).hash, '#faq');
   assert.equal(await find('#faq h2').innerText(), 'О курсе');
   await click('course-nav #theme');
   assert.equal(await find('html').getAttribute('data-theme'), 'dark');
   const sample = '.cover a[href="#sample"]';
-  assert.equal(await find(sample).innerText(), 'Попробовать на примере');
+  assert.equal(await find(sample).innerText(), 'Пример из урока SQL');
   assert(await find(sample).evaluate(a => a.getBoundingClientRect().bottom + scrollY <= innerHeight));
   await click(sample);
   assert.equal(new URL(page.url()).hash, '#sample');

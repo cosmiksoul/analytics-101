@@ -100,7 +100,9 @@ async function browserTest(browser,width){
   const read=k=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
   const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),page.url());
   await go('index.html');
-  assert.equal(await el('.study-nav a').count(),3);
+  assert.equal(await el('.home-tools a[href="review.html"]').count(),1);
+  assert.equal(await el('.home-tools a[href="paths.html"],.home-tools a[href="practice.html"]').count(),0);
+  assert.equal(await el('#about a[href="paths.html"],#about a[href="practice.html"]').count(),2);
   await fit();
   // До редакции в DA 3.1 верные варианты всех семи вопросов имели индекс 1.
   const key = 'da-3-1-answers', sql = quizzes['da-3-1'];
@@ -121,7 +123,7 @@ async function browserTest(browser,width){
   assert.equal(await el('.study-option.incorrect').count(),0);
   await page.evaluate(k=>{localStorage.removeItem(k);localStorage.removeItem('a101-repeats');},key);
   await go('index.html');
-  await el('.study-nav a[href="review.html"]').click();
+  await el('.home-tools a[href="review.html"]').click();
   await el('#tryLesson').waitFor();
   await fit();
   const id='bi-1-1', bid=byId[id], q=quizzes[id].q1, wrong=(q.correct+1)%q.options.length;

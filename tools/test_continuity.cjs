@@ -58,23 +58,49 @@ async function lessonActions(browser, width) {
   await go(page,lesson+'#materials');
   const material = '#mat a[href^="practice.html"]';
   const footer = '.page-end a[href^="practice.html"]';
+  const atFinish = async () => {
+    await page.waitForFunction(() => {
+      const end = document.querySelector('#lesson-end:target');
+      if (!end) return false;
+      const rect = end.getBoundingClientRect();
+      return rect.top >= document.querySelector('.top').getBoundingClientRect().bottom && rect.bottom <= innerHeight;
+    });
+    await fit(page);
+  };
+  assert.equal(await el(page,'section[data-sec="check"] + #lesson-end.page-end').count(),1);
+  assert.equal(await el(page,'.page-end [data-done]').count(),1);
+  assert.equal(await el(page,'.page-end ~ section #glossary').count(),1);
+  assert.ok(await el(page,'.page-end ~ section #mat a[download]').count());
+  assert.equal(await el(page,'.page-end ~ section #sources').count(),1);
   assert(await el(page,material).evaluate(link =>
     !!(link.compareDocumentPosition(document.getElementById('jn-task')) & Node.DOCUMENT_POSITION_FOLLOWING)));
   await el(page,footer).scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => document.querySelector('.page-end a[href^="practice.html"]').href.includes('at=da-11-5.sources'));
-  const link = await href(page,footer);
-  assert.equal(link,'practice.html?path=product&at=da-11-5.sources#da-11-5');
-  assert.equal(await href(page,material),link);
+  assert.equal(await href(page,footer),'practice.html?path=product&at=da-11-5.lesson-end#da-11-5');
   await el(page,footer).click();
   const task = '[data-task="da-11-5"][open]';
   await el(page,task+' [data-practice]').check();
   await el(page,task+' .task-bottom a').click();
-  await page.waitForURL(new URL(lesson+'#sources',base).href);
+  await page.waitForURL(new URL(lesson+'#lesson-end',base).href);
+  await atFinish();
   assert(await el(page,'#jn-task').isChecked());
+  assert.equal(await el(page,'.page-end [data-done]').getAttribute('aria-pressed'),'false');
+  await el(page,'#mat a[href="#lesson-end"]').click();
+  await atFinish();
   await el(page,'#jn-task').uncheck();
+  assert(await el(page,'#mat a[href="#lesson-end"]').isHidden());
+  await go(page,lesson+'#materials');
+  await page.waitForFunction(() => document.querySelector('#mat a[href^="practice.html"]').href.includes('at=da-11-5.materials'));
   await el(page,material).click();
   await el(page,task).waitFor();
   assert(!await el(page,task+' [data-practice]').isChecked());
+  assert.equal(await href(page,task+' .task-bottom a'),lesson+'#materials');
+  await go(page,lesson+'#sources');
+  await page.waitForFunction(() => document.querySelector('#prog a[href^="practice.html"]').href.includes('at=da-11-5.sources'));
+  await el(page,'#article > .back-to-finish').click();
+  await atFinish();
+  await page.emulateMedia({media:'print'});
+  assert(await el(page,'.page-end').isHidden());
+  assert.equal(await el(page,'.back-to-finish:visible').count(),0);
   await page.close();
   console.log(width,'px · пример куратора, продолжение, задание в конце урока и отметка OK');
 }
@@ -106,11 +132,11 @@ async function journey(browser, width) {
   await finish.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => {
     const last = JSON.parse(localStorage['a101-last'] || '{}');
-    return last.id === 'da-11-5' && last.section === 'sources';
+    return last.id === 'da-11-5' && last.section === 'check';
   });
   await finish.click();
   await page.waitForFunction(() => JSON.parse(localStorage['a101-done']||'[]').includes('da-11-5'));
-  await destinations(page,b,a+'#sources');
+  await destinations(page,b,a+'#check');
   await go(page,'index.html');
   assert.match(await el(page,'#resume').innerText(),/Продуктовый аналитик · 1 из 37/);
   assert.match(await el(page,'#courseProgress').innerText(),new RegExp('Весь курс · 1 из '+pages.length));

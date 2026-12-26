@@ -53,7 +53,7 @@
   }
   function task({p,t,minutes,level,step}) {
     const section = at.startsWith(p.id + '.') ? at.slice(p.id.length + 1) : '';
-    const url = href(p, section);
+    const url = section === 'lesson-end' ? href(p) + '#lesson-end' : href(p, section);
     const done = saved.has(p.id);
     return '<details class="task' + (done ? ' done' : '') + '" data-task="' + p.id + '"><summary>'
       + CourseUI.volume(p.module) + '<span class="task-info"><small>' + (done ? '✓ Выполнено · ' : '') + esc(label(p)) + '</small>'

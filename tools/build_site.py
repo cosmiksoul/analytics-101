@@ -28,10 +28,10 @@ from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVIC
 from tools import design, outcomes  # noqa: E402
 from tools import investigations  # noqa: E402
 from tools.learning_paths import compile_paths  # noqa: E402
-from tools.course_labs import build_labs, lab_catalog, lab_nav, cases, searchable_labs  # noqa: E402
+from tools.course_labs import build_labs, lab_catalog, cases, searchable_labs  # noqa: E402
 from tools.module_guides import collect, guide_body  # noqa: E402
 
-from tools.learning import (shortcuts, study_pages, stage_counts, compact_paths,
+from tools.learning import (study_pages, stage_counts, compact_paths,
                             catalog, practice, task_prompts)  # noqa: E402
 from tools.cloud import prepare as prepare_cloud, endpoint  # noqa: E402
 from tools.badges import install as install_badges, public_pages, public_profile  # noqa: E402
@@ -374,8 +374,7 @@ def program(vocabulary):
   {modules}
   <div class="program-tail">
     <a class="textLink" href="course.html"><i data-icon="list"></i>Полное оглавление</a>
-    <a class="textLink" href="outcomes.html">Чему учит этот учебник<i data-icon="right"></i></a>
-    {lab_nav()}
+    <a class="textLink" href="map.html"><i data-icon="map"></i>Карта знаний</a>
   </div>
 </section>'''
 
@@ -420,7 +419,7 @@ def index_html(vocabulary, tasks, examples):
     main = template.substitute(
         first=pages[0]['file'] + '.html', hours=f'{round(total / 60)} ч',
         join_demo=demo.substitute(sample=sp['file'] + '.html', sample_num=sp['num'], portraits=portraits()),
-        program=program(vocabulary), study=shortcuts(), credit=CREDIT, legal_links=LEGAL_LINKS,
+        program=program(vocabulary), credit=CREDIT, legal_links=LEGAL_LINKS,
         transfer=(ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8'))
     return page(f'{COURSE["title"]} — бесплатный интерактивный курс о работе с данными', intro, main, cls='home', share_path='',
                 search_data=dict(tasks=task_prompts(tasks), cases=examples, labs=searchable_labs()))

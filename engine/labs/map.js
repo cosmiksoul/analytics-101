@@ -38,9 +38,19 @@ function related() {
   const also = Object.entries(data.extra[selected] || {}).map(([target, kind]) => [
     selected, target, kind === 'before' ? 'Понадобится перед чтением выбранного урока.' : 'Здесь пригодится материал выбранного урока.'
   ]);
-  return [...edges, ...also].sort(([a],[b]) => Number(b === selected)-Number(a === selected));
+  return [...edges, ...also];
 }
 const linked = () => [...new Set(related().map(([,b]) => lessons[b].unit))];
+function relation([from, to, why]) {
+  const source = lessons[from], target = lessons[to];
+  return `<article data-mod="${target.mod}">
+    ${link(to)}
+    <p>${esc(why)}</p>
+    <button type="button" class="lab-text" data-go="${to}"
+      aria-label="Показать на карте ${labels[target.mod]} ${target.num}">Показать на карте</button>
+    ${from === selected ? '' : `<a class="map-from" href="${source.url}">Из урока ${labels[source.mod]} ${source.num} · ${esc(source.title)}</a>`}
+  </article>`;
+}
 function draw() {
   const svg = $('connections'), bounds = svg.getBoundingClientRect();
   const point = unit => {
@@ -95,17 +105,23 @@ function update() {
   }
   $('map-name').textContent = title(current);
   const links = related();
+  const direct = links.filter(([from]) => from === selected);
+  const rest = links.filter(([from]) => from !== selected);
+  const heading = direct.length ? 'Связи урока ' + labels[t.mod] + ' ' + lessons[selected].num
+    : 'Связи главы ' + labels[t.mod] + ' ' + t.n;
+  const more = $('map-detail').querySelector('.map-more[open]')?.dataset.lesson === selected;
   $('map-detail').innerHTML = `<div class="map-selection" data-mod="${t.mod}">
     <div class="lab-row">${tag(t.mod)}<span class="lab-muted">Пройдено ${finished(t)} из ${t.lessons.length}</span></div>
     <h2>${esc(t.name)}</h2>
     ${t.lessons.map(id => `<a href="${lessons[id].url}" class="map-lesson ${id === selected ? 'marked' : ''}">
        <span>${lessons[id].num}</span><span>${esc(lessons[id].title)}${lessons[id].optional ? ' · на выбор' : ''}</span>${done.has(id) ? '✓' : '↗'}</a>`).join('')}
     <a class="lab-text" href="course.html#${t.mod}-${t.n}">К оглавлению главы →</a>
-    </div><section class="map-relations"><div class="lab-row"><h2>Связи с другими модулями</h2>
+    </div><section class="map-relations"><div class="lab-row"><h2>${esc(heading)}</h2>
     <a href="#map-board" id="return-map" class="lab-text">К карте ↑</a></div>
-    ${links.map(([a,b,why]) => `<article data-mod="${lessons[b].mod}">
-      <div class="lab-row">${link(b)}<button type="button" class="lab-text" data-go="${b}">На карте →</button></div>
-      <p>${esc(why)}</p><a class="map-from" href="${lessons[a].url}">Из урока ${lessons[a].num} · ${esc(lessons[a].title)}</a></article>`).join('') || '<p>Для этой главы пока нет связей.</p>'}
+    ${(direct.length ? direct : rest).map(relation).join('') || '<p>Для этой главы пока нет связей.</p>'}
+    ${direct.length && rest.length ? `<details class="map-more" data-lesson="${selected}"${more ? ' open' : ''}>
+      <summary>Другие связи главы (${rest.length})</summary>${rest.map(relation).join('')}
+    </details>` : ''}
     </section>`;
   draw();
 }

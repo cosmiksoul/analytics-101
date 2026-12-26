@@ -1,0 +1,108 @@
+/* One view of the cabinet at a time. The lesson and the total refer to the same route. */
+.personal .me-heading h1{width:auto;flex-basis:auto;font-size:clamp(30px,3vw,42px)}
+.personal .me-heading{margin-bottom:12px}
+.personal #loginNote{font-size:15px;margin-bottom:26px}
+.personal #loginNote button{margin-left:4px;font-size:inherit}
+.me-workspace{display:grid;grid-template-columns:clamp(192px,18vw,220px) minmax(0,1fr);gap:clamp(30px,4vw,60px);align-items:start;scroll-margin-top:16px}
+.me-menu{position:sticky;top:calc(var(--bar) + 22px);max-height:calc(100dvh - var(--bar) - 42px);overflow:auto;padding:3px;margin:-3px}
+#meSwitch{display:none}
+#meTabs{display:grid;grid-template-columns:1fr;gap:3px!important;padding:0;border:0;margin:0}
+#meTabs a{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:46px;padding:10px 14px;border:none;border-radius:12px;background:transparent;font-size:16px;color:var(--body);font-weight:500;line-height:1.35}
+#meTabs a[href]:not([aria-current]){color:var(--body)}
+#meTabs a:hover{background:var(--ice);text-decoration:none;color:var(--ink)}
+#meTabs a[aria-current]{background:var(--selected);color:var(--brand);font-weight:600}
+#meTabs small{background:transparent;color:inherit;padding:0;margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums}
+#meTabs a[href="#marks"]{margin-top:17px;position:relative}
+#meTabs a[href="#marks"]:before{content:"";position:absolute;top:-11px;left:14px;right:14px;height:1px;background:var(--rule)}
+.me-menu .ico,.me-tools .ico,.me-quick-links .ico{width:20px;height:20px;flex-shrink:0}
+.me-area{min-width:0}
+.personal #meContent{margin-top:0;min-width:0}
+.personal #meSummary:not([hidden])~#meContent{margin-top:35px}
+#meSummary{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);padding:30px 32px;gap:26px;align-items:center}
+#meSummary .me-continue h2{font-size:clamp(24px,2.1vw,30px);line-height:1.18}
+#meSummary .me-total{gap:16px;border:0;border-left:1px solid var(--border);padding:15px 0 15px 24px}
+#meSummary .me-meter{min-width:74px;width:86px}
+#meSummary .me-meter b{font-size:20px}
+#meSummary .me-meter circle{stroke-width:6px;stroke:var(--border)}
+#meSummary .me-meter #meArc{stroke:var(--brand);stroke-linecap:round}
+#meSummary .me-time{gap:4px}
+#meSummary .me-time a{margin-top:4px;line-height:1.4;padding-block:4px}
+#meSummary p{font-size:15px}
+#meSummary .acts{display:flex;gap:6px 16px;flex-wrap:wrap}
+#meSummary #previousLesson{font-size:14px;align-self:center;line-height:2}
+#meQuick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:12px 24px;padding:22px 4px;border:0;border-bottom:1px solid var(--rule)}
+#meQuick h2{font-size:16px;margin:0;gap:8px;white-space:nowrap;line-height:1.45}
+#meQuick h2 svg{width:19px;height:19px}
+#meQuickOpen{font-size:16px;color:var(--ink);font-weight:550}
+#meQuickOpen:hover{color:var(--brand)}
+#meQuickLabel,#meQuickHint{font-size:14px;color:var(--sub)}
+#meQuickHint:not(:empty){margin-top:5px}
+.me-quick-links{display:block;margin:0}
+.me-quick-links summary{color:var(--brand);list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;line-height:1.5;font-weight:525;min-height:36px}
+.me-quick-links summary::-webkit-details-marker{display:none}
+.me-quick-links[open] .ico{transform:rotate(180deg)}
+.me-quick-links .ico{width:16px;height:16px}
+.me-quick-links a{display:block;font-size:14px;font-weight:510;padding:6px 0;max-width:210px}
+.personal #meHeading{font-size:clamp(24px,2.2vw,30px)}
+.personal #meHint{margin:8px 0 16px;line-height:1.55}
+.personal #badgePreview{margin-top:28px}
+#mePractice a{display:flex;align-items:center;min-height:48px;color:var(--ink);font-weight:500;line-height:1.45}
+#mePractice a:hover,#mePractice .me-case{color:var(--brand)}
+#mePractice .me-case{background:var(--sky);border-radius:12px;padding:14px 18px;margin:6px 0;border:none}
+.me-tools{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;margin-top:42px;padding-top:20px;border-top:1px solid var(--rule)}
+.me-tools a{font-size:15px;color:var(--body);display:flex;align-items:center;min-height:42px;gap:8px;text-decoration:none}
+.me-tools .me-survey:after{content:none}
+.personal #local-data{border-top:0;padding:0;margin-top:14px}
+@media(min-width:915px) and (max-width:1130px){
+  .me-workspace{grid-template-columns:182px minmax(0,1fr);gap:24px}
+  #meTabs a{padding:9px 10px;font-size:15px;gap:8px}
+  #meSummary{padding:24px;gap:18px;grid-template-columns:minmax(0,1fr) minmax(232px,.78fr)}
+  #meSummary .me-total{padding-left:16px;gap:9px}
+  #meSummary .me-meter{min-width:66px}
+  #meSummary .me-meter b{font-size:17px}
+  #meSummary .me-time{font-size:13px}
+}
+@media(max-width:914px){
+  .me-workspace{display:block;scroll-margin-top:6px}
+  .me-menu{position:relative;top:auto;margin:0 0 18px;max-height:none;overflow:visible;padding:0}
+  #meSwitch{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;color:var(--ink);border:1px solid var(--border);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+  #meSwitch span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+  #meSwitch span#meCurrent{font-size:16px;font-weight:580;color:var(--ink)}
+  #meCurrent .ico{color:var(--brand)}
+  #meSwitch .i-down{width:16px}
+  #meSwitch[aria-expanded=true] .i-down{transform:rotate(180deg)}
+  #meSwitch[aria-expanded=false]+#meTabs{display:none}
+  #meTabs{position:absolute;inset:calc(100% + 6px) 0 auto;z-index:18;border-radius:16px;border:1px solid var(--rule);background:var(--bg);box-shadow:var(--dp);padding:7px;max-height:calc(100dvh - var(--bar) - 90px);overflow:auto;overscroll-behavior:contain}
+  #meSummary{padding:24px;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(263px,1fr)}
+  #meSummary .me-total{padding-left:15px;gap:12px}
+}
+@media(max-width:720px){
+  .personal .me-heading{gap:6px 12px}
+  .personal .me-heading h1{font-size:clamp(23px,6.65vw,32px)}
+  .personal #syncEntry{padding:8px 11px}
+  .personal #loginNote{font-size:14px;margin-bottom:15px}
+  .personal #loginNote button{margin-left:0}
+  .me-menu{margin-bottom:14px}
+  #meSummary{grid-template-columns:1fr;padding:20px;gap:18px;border-radius:16px}
+  #meSummary .me-total{gap:12px;padding:16px 0 0;border:none;border-top:1px solid var(--border)}
+  #meSummary .me-meter{width:76px}
+  #meSummary .me-time{gap:1px}
+  #meSummary .me-time a{margin-top:0}
+  #meSummary .me-continue h2{font-size:23px}
+  #meSummary p{margin-bottom:14px}
+  #meQuick{grid-template-columns:1fr;gap:7px;padding:22px 0 15px}
+  .me-quick-links a{max-width:none;min-height:42px}
+  #meQuick:has(#meQuickTask[hidden])>div:first-child{grid-column:auto}
+  .personal #meSummary:not([hidden])~#meContent{margin-top:25px}
+  .me-tools{gap:0 20px;margin-top:26px}
+  .me-tools a{font-size:14px}
+}
+@media(max-width:371px){
+  #meSummary{padding:17px}
+  #meSummary .me-meter{min-width:65px;width:68px}
+  #meSummary .me-meter b{font-size:17px}
+  #meSwitch{padding-inline:10px;gap:6px}
+  #meSwitch span#meCurrent{font-size:15px}
+  #meSwitch span{gap:6px;font-size:13px}
+  .personal #syncEntry{gap:6px;padding:7px 10px}
+}

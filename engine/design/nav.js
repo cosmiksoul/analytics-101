@@ -56,9 +56,30 @@ customElements.define('course-nav',class extends HTMLElement{
    const i=window.CourseUI.icon;
    const navLink=(to,label,active)=>`<a href="${to}" ${active?'aria-current="page"':''}>${label}</a>`;
    const links=items=>items.map(([a,b,c])=>navLink(a,i(c)+b,page+'.html'===a)).join('');
-   const learner=[['personal.html#overview','Обзор обучения','user'],['personal.html#badges','Награды','medal'],['personal.html#marks','Закладки','saved'],['personal.html#notes','Мои заметки','book'],['review.html','Повторение','refresh'],['start.html','Как устроен учебник','book'],['notebooks.html','Как учиться с ИИ','about'],['survey.html','Опрос об учебнике','list'],['index.html#progress','Перенос прогресса','move']];
-   const practiceList=[['practice.html','Вся практика','list'],['practice.html#catalog','Задания к урокам','book'],['sql.html','SQL в Warpbook','sql'],['ltv.html','Калькулятор LTV','ltv'],['cases.html','Сквозные кейсы','cases'],['practice.html#investigations','Исследования','search']];
    const prog=(home?'':'index.html')+'#program',about=(home?'':'index.html')+'#faq';
+   const guide=['start.html','Как устроен учебник','book'];
+   const map=['map.html','Карта знаний','map'];
+   const learner=[
+     ['personal.html#overview','Обзор обучения','user'],['personal.html#marks','Закладки','saved'],
+     ['personal.html#notes','Заметки','book'],['personal.html#badges','Награды','medal'],
+     ['review.html','Повторение','refresh'],['index.html#progress','Перенос прогресса','move']
+   ];
+   const practiceList=[
+     ['practice.html','Вся практика','list'],['practice.html#catalog','Задания к урокам','book'],
+     ['sql.html','SQL в Warpbook','sql'],['ltv.html','Калькулятор LTV','ltv'],
+     ['cases.html','Сквозные кейсы','cases'],['practice.html#investigations','Исследования','search']
+   ];
+   const help=[
+     ['notebooks.html','Как учиться с ИИ','book'],['outcomes.html','Чему учит курс','check'],
+     [about,'О курсе','about'],['survey.html','Опрос об учебнике','list']
+   ];
+   const reference=['start','notebooks','outcomes','survey'].includes(page);
+   // On a phone the title is a shortcut. Its neighbouring button shows the other destinations.
+   const group=(id,url,label,icon,items,active)=>`<div class="group">
+     <div class="group-head">${navLink(url,i(icon)+label,active)}
+       <button aria-controls="${id}" aria-label="Разделы «${label}»" aria-expanded="false">${i('down')}</button>
+     </div>
+     <div class="group-items" id="${id}" hidden>${links(items)}</div></div>`;
    shadow.innerHTML=`<style>
    :host{display:block;color:var(--ink);font:500 15px/1.35 "Onest Variable",system-ui,sans-serif;letter-spacing:-.015em;position:relative;z-index:48}
    *{box-sizing:border-box}[hidden]{display:none!important}
@@ -85,11 +106,25 @@ customElements.define('course-nav',class extends HTMLElement{
    .pop a,.pop button,.phone a{padding:8px 12px;gap:12px;border-radius:8px}
    .pop a:hover,.pop button:hover,.phone a:hover{background:var(--sky)}
    .pop .ico,.phone .ico{color:var(--sub)}
-   #labs{right:auto;left:-18px}
+   #labs,#help{right:auto;left:-18px}
+   #help a:last-child,#study a:last-child{border-top:1px solid var(--rule);margin-top:5px;border-radius:0 0 8px 8px}
    .hamb,.phone{display:none}
    @media(max-width:1030px){.line{gap:3.4vw;font-size:14px}.brand{font-size:19px;gap:8px}.brand img{width:30px}nav{gap:19px}.right{gap:7px}.profile>a{padding-left:10px;gap:7px}}
-   @media(max-width:914px){nav{display:none}.hamb{display:flex}.phone{display:block;padding:12px var(--gutter) 18px;font-size:15px;position:absolute;inset:auto 0 auto;background:var(--bg);border-top:1px solid var(--rule);box-shadow:var(--dp);max-height:calc(100dvh - var(--bar));overflow-y:auto;overscroll-behavior:contain}.phone b{display:block;font-weight:460;color:var(--sub);padding:14px 0 4px;margin-top:8px;border-top:1px solid var(--rule)}.phone a{padding:7px 1px}.right{gap:4px}}
    @media(max-width:914px){
+     nav{display:none}.hamb{display:flex}.right{gap:4px}
+     .phone{display:block;padding:10px var(--gutter) calc(16px + env(safe-area-inset-bottom));font-size:16px;position:absolute;inset:auto 0 auto;background:var(--bg);border-top:1px solid var(--rule);box-shadow:var(--dp);max-height:calc(100dvh - var(--bar));overflow-y:auto;overscroll-behavior:contain}
+     .phone a,.phone button{padding:10px 4px;gap:13px;min-height:48px}
+     .phone .ico{flex-shrink:0}
+     .group-head{display:flex;align-items:center}
+     .group-head a{flex:1}
+     .group-head button{width:48px;justify-content:center;border-radius:10px}
+     .group-head button:hover,.group-head [aria-expanded=true]{background:var(--sky)}
+     .phone-help{border-top:1px solid var(--rule);padding-top:6px;margin-top:6px}
+     .phone-help button{width:100%;text-align:left}
+     .phone .i-down{width:18px;height:18px}
+     .phone-help .i-down{margin-left:auto;margin-right:11px}
+     .group-items{background:var(--sky);border-radius:12px;padding:4px 12px;margin:2px 0 6px}
+     .group-items a{min-height:44px;font-size:15px}
      .profile{display:flex;border:none}
      .profile>a{justify-content:center;padding:0;width:40px;min-height:44px}
      .profile>a .ico{width:21px;height:21px}
@@ -102,14 +137,22 @@ customElements.define('course-nav',class extends HTMLElement{
    </style><header class="top"><div class="line"><a class="brand" href="index.html"><img alt="" src="design/logo.svg">Аналитика 101</a>
    <nav aria-label="Основные разделы">${navLink(prog,'Программа',program)}${navLink('paths.html','Маршруты',page==='paths')}
     <div class="more"><button aria-controls="labs" aria-expanded="false" ${practice?'aria-current="page"':''}>Практика ${i('down')}</button><div class="pop" id="labs" hidden>${links(practiceList)}</div></div>
-    ${navLink(about,'О курсе',false)}
+    <div class="more"><button aria-controls="help" aria-expanded="false" ${reference?'aria-current="page"':''}>Справка ${i('down')}</button>
+      <div class="pop" id="help" hidden>${links([guide,...help])}</div></div>
    </nav>
    <div class="right"><button class="icon" id="theme"></button>
-    <div class="more profile"><a href="personal.html" class="to-personal" aria-label="Моё обучение" ${personal?'aria-current="page"':''}>${i('user')}<span>Моё обучение</span></a><button aria-controls="study" aria-expanded="false" aria-label="Меню обучения">${i('down')}</button><div class="pop" id="study" hidden>${links([learner[0],['map.html','Карта знаний','map'],...learner.slice(1)])}</div></div>
+    <div class="more profile"><a href="personal.html" class="to-personal" aria-label="Моё обучение" ${personal?'aria-current="page"':''}>${i('user')}<span>Моё обучение</span></a><button aria-controls="study" aria-expanded="false" aria-label="Меню обучения">${i('down')}</button><div class="pop" id="study" hidden>${links([learner[0],map,...learner.slice(1)])}</div></div>
     <button class="icon hamb" aria-controls="phone" aria-expanded="false" aria-label="Меню">${i('menu')}</button>
    </div></div>
-   <div id="phone" hidden class="phone">${links([[prog,'Программа','book'],['paths.html','Маршруты','route'],['map.html','Карта знаний','map'],[about,'О курсе','about']])}
-    <b>Практика</b>${links(practiceList)}<b>Моё обучение</b>${links(learner)}</div></header>`;
+   <div id="phone" hidden class="phone" role="navigation" aria-label="Разделы учебника">
+     ${links([[prog,'Программа и поиск','search'],['paths.html','Маршруты','route'],map])}
+     ${group('phone-labs','practice.html','Практика','cases',practiceList.slice(1),practice)}
+     ${group('phone-study','personal.html','Моё обучение','user',learner.slice(1),personal)}
+     <div class="phone-help">${links([guide])}
+       <button aria-controls="phone-help" aria-expanded="false">${i('about')}Справка и обратная связь${i('down')}</button>
+       <div id="phone-help" class="group-items" hidden>${links(help)}</div>
+     </div>
+   </div></header>`;
    const $=id=>shadow.getElementById(id);
    const setTheme=dark=>{
      document.documentElement.dataset.theme=dark?'dark':'light';
@@ -125,17 +168,32 @@ customElements.define('course-nav',class extends HTMLElement{
      }
    });
    $('theme').onclick=()=>{setTheme(document.documentElement.dataset.theme!=='dark');try{localStorage.setItem('a101-theme',document.documentElement.dataset.theme)}catch{}};
-   let btn;
+   let btn,branch;
    const panel=b=>$(b.getAttribute('aria-controls'));
    const show=(b,visible)=>{
      b.setAttribute('aria-expanded',String(visible));panel(b).hidden=!visible;
      if(b.classList.contains('hamb'))b.innerHTML=i(visible?'close':'menu');
    };
-   const close=()=>{if(btn)show(btn,false);btn=null};
-   for(const b of shadow.querySelectorAll('[aria-controls]'))b.onclick=()=>{const was=b===btn;close();if(!was){btn=b;show(b,true)}};
-   document.addEventListener('click',e=>{if(btn&&!e.composedPath().includes(btn))close()});
+   const fold=()=>{if(branch)show(branch,false);branch=null};
+   const close=()=>{fold();if(btn)show(btn,false);btn=null};
+   for(const b of shadow.querySelectorAll('.line [aria-controls]'))b.onclick=()=>{
+     const was=b===btn;close();
+     if(!was){btn=b;show(b,true);panel(b).scrollTop=0}
+   };
+   for(const b of $('phone').querySelectorAll('[aria-controls]'))b.onclick=()=>{
+     const was=b===branch;fold();
+     if(!was){branch=b;show(b,true);b.scrollIntoView({block:'nearest'})}
+   };
+   document.addEventListener('click',e=>{
+     if(!btn)return;
+     const path=e.composedPath();
+     if(!path.includes(btn)&&(!path.includes(panel(btn))||path.some(el=>el.tagName==='A')))close();
+   });
    document.addEventListener('focusin',e=>{if(btn&&!e.composedPath().includes(btn)&&!e.composedPath().includes(panel(btn)))close()});
-   document.addEventListener('keydown',e=>{if(btn&&e.key==='Escape'){btn.focus();close()}});
+   document.addEventListener('keydown',e=>{
+     if(!btn||e.key!=='Escape')return;
+     if(branch){branch.focus();fold()}else{btn.focus();close()}
+   });
    matchMedia('(max-width:914px)').addEventListener('change',close);
 
  }

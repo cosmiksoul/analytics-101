@@ -56,7 +56,7 @@ def head(screen):
         styles.append('awards')
         (scripts if screen == 'personal' else deferred).append('badges')
     if screen == 'personal':
-        styles.append('collection')
+        styles.extend(['collection', 'workspace'])
         deferred.append('avatars')
     if screen == 'badge':
         styles = ['font', 'shared', 'badge-page']

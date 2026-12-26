@@ -187,7 +187,7 @@
   for (const link of document.querySelectorAll('a[data-assignment]')) link.href = practiceLink('work');
   function trackReading() {
     const headings = secs.map(s => s.querySelector('h2'));
-    const tasks = document.querySelectorAll('#mat a[href^="practice.html"], #prog a[href^="practice.html"], .end-practice');
+    const tasks = document.querySelectorAll('#mat a[href^="practice.html"], #prog a[href^="practice.html"]');
     let lastSection, pending = false;
     function remember() {
       pending = false;
@@ -509,12 +509,20 @@ ${CR.topics.map(t => `<details class="prog-t"${t.pages.some(p => p.id === PG.id)
 <p class="hint"><a href="course.html#${CR.key}">Оглавление курса →</a></p></section>
 <section class="prog-tools"><div class="acts"><button type="button" class="btn ghost small" id="printBtn">Версия для печати</button><button type="button" class="btn ghost small" id="fixBtn">Сообщить об ошибке</button></div><span class="hint">Печать: текст, код и вопросы без сцены и интерактивов. Нашли опечатку в тексте? Выделите её и нажмите «Предложить исправление».</span></section>
 </div>`;
-    const nav = document.createElement('nav'); nav.className = 'page-end'; nav.setAttribute('aria-label', 'Соседние страницы');
-    // Ссылка сохраняется при перестройке соседних уроков, в том числе её точка возврата.
+    const nav = document.createElement('nav');
+    nav.id = 'lesson-end';
+    nav.className = 'page-end';
+    nav.tabIndex = -1;
+    nav.setAttribute('aria-label', 'Завершение урока');
+    // У панели свой якорь. Возврат из задания не требует прокручивать все вопросы заново.
+    const actions = document.createElement('div');
+    actions.className = 'end-actions';
+    actions.innerHTML = `<button type="button" class="btn done-btn" data-done="${PG.id}"></button>`;
     const practice = document.createElement('a');
     practice.className = 'end-practice';
-    practice.href = practiceLink();
+    practice.href = practiceLink(nav.id);
     practice.textContent = 'Задание к уроку';
+    actions.append(practice);
     if (curatorPreview) {
       const read = document.createElement('a');
       read.className = 'lesson-path read-example';
@@ -534,9 +542,7 @@ ${CR.topics.map(t => `<details class="prog-t"${t.pages.some(p => p.id === PG.id)
       const prev = PAGES.slice(0, pos).reverse().find(onRoute);
       const next = PAGES.slice(pos + 1).find(onRoute);
       nav.innerHTML = `${prev ? `<a class="pe prev" href="${prev.file}.html"><small>← Предыдущая</small><span>${esc(prev.num)} ${esc(prev.title)}</span></a>` : '<span></span>'}
-<div class="end-actions"><button type="button" class="btn done-btn" data-done="${PG.id}"></button></div>
 ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая →</small><span>${esc(next.num)} ${esc(next.title)}</span></a>` : `<a class="pe next" href="course.html#${CR.key}"><small>Дальше →</small><span>Оглавление курса</span></a>`}`;
-      nav.querySelector('.end-actions').prepend(practice);
       if (studyPath) {
         const { prev, next, stage } = studyPath;
         const start = store.get('a101-path-starts', {})?.[studyKey] || 0;
@@ -547,6 +553,8 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
         nav.firstElementChild.outerHTML = pathLink(back, 'prev', back ? '← Назад по маршруту' : '← К маршруту');
         nav.lastElementChild.outerHTML = pathLink(next, 'next', next ? 'Дальше по маршруту →' : 'Итоги маршрута →');
       }
+      // Сохраняем кнопку, за которой следит счётчик достижения конца урока.
+      nav.prepend(actions);
       for (const li of document.querySelectorAll('.toc [data-unit]')) {
         const unit = CR.topics.find(t => String(t.n) === li.dataset.unit);
         const first = unit.pages.find(onRoute);
@@ -570,7 +578,12 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
       renderProgress();
     }
     window.addEventListener('a101-route-change', updateRoute);
-    $('article').appendChild(nav);
+    // Служебные ссылки остаются вне разделов, чтобы не попадать в Markdown и подсказки ИИ.
+    const last = secs.filter(s => !['glossary', 'materials', 'sources'].includes(s.dataset.sec)).at(-1);
+    if (last) last.after(nav);
+    else $('article').append(nav);
+    if (nav.nextElementSibling) $('article').insertAdjacentHTML('beforeend',
+      '<a class="back-to-finish" href="#lesson-end">К завершению урока ↑</a>');
     closeProg = A.progressDrawer();
     $('printBtn').addEventListener('click', () => { closeProg(); window.print(); });
     $('fixBtn').addEventListener('click', () => openFix('', curSec ? curSec.dataset.title : ''));

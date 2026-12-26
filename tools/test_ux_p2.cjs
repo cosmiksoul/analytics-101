@@ -134,6 +134,12 @@ async function resize(page) {
   await wrap.waitFor();
 }
 
+async function openSection(locate, target) {
+  if (!await locate(target).isVisible()) await locate('#meSwitch').click();
+  await locate(target).click();
+  await locate(target+'[aria-current="page"]').waitFor({state:'attached'});
+  await locate('#meContent').waitFor();
+}
 async function quick(page) {
   const el = s => page.locator(s);
   const setup = async data => {
@@ -155,6 +161,7 @@ async function quick(page) {
   const {shortTasks,paths} = await page.evaluate(() => ({shortTasks:Object.keys(A101.shortTasks),paths:A101.paths}));
   assert.equal(await id(), shortTasks[0]);
   await fit(page);
+  if(!await el('#meQuickMore').isVisible()) await el('.me-quick-links summary').click();
   await el('#meQuickMore').click();
   await el('#taskList').waitFor();
   assert.equal(await el('#taskTime').inputValue(), '15');
@@ -173,10 +180,10 @@ async function quick(page) {
   await page.goBack();
   await page.waitForFunction(prev => document.getElementById('meQuickOpen')?.hash !== '#' + prev, first);
   assert.notEqual(await id(), first);
-  await el('#meTabs a[href="#practice"]').click();
+  await openSection(el, '#meTabs a[href="#practice"]');
   await el('#meQuick').waitFor({state:'hidden'});
   await el('[data-action="undo"]').click();
-  await el('#meTabs a[href="#overview"]').click();
+  await openSection(el, '#meTabs a[href="#overview"]');
   await el('#meQuick').waitFor();
   assert.equal(await id(), first);
 
@@ -213,6 +220,7 @@ async function quick(page) {
   await setup({path:coursePath, practice:paths.product.stages.flat()});
   assert(await el('#meQuickTask').isHidden());
   assert.match(await el('#meQuickHint').innerText(), /выполнили.*маршруте/);
+  if(!await el('#meQuickMore').isVisible()) await el('.me-quick-links summary').click();
   await el('#meQuickMore').click();
   await el('[data-task]').first().waitFor();
   await setup({path:'analyst', 'path-starts':{analyst:paths.analyst.stages.length-1}});
@@ -226,6 +234,7 @@ async function quick(page) {
   await setup({practice:shortTasks});
   assert(await el('#meQuickTask').isHidden());
   assert.match(await el('#meQuickHint').innerText(), /задания курса/);
+  if(!await el('#meQuickMore').isVisible()) await el('.me-quick-links summary').click();
   await el('#meQuickMore').click();
   await el('[data-task].done').first().waitFor();
   assert.equal(await el('#taskStatus').inputValue(), 'done');

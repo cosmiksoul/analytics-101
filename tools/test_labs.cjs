@@ -24,8 +24,14 @@ async function run(browser, width) {
     assert.ok(scroll <= width+1, name+' '+width+' overflow '+scroll);
   }
   await go('index.html');
-  assert.equal(await el('.program .lab-nav a').count(), 4);
-  await el('.lab-nav a[href="sql.html"]').click();
+  assert.equal(await el('.program-tail a[href="map.html"]').count(), 1);
+  const drawer = width < 915 ? 'phone' : 'labs';
+  await el('course-nav [aria-controls="'+drawer+'"]').click();
+  if (drawer==='phone') await el('course-nav [aria-controls="phone-labs"]').click();
+  for (const link of ['sql.html','ltv.html','cases.html','practice.html#investigations']) {
+    assert(await el('course-nav #' + drawer + ' a[href="' + link + '"]').isVisible(),link);
+  }
+  await el('course-nav #' + drawer + ' a[href="sql.html"]').click();
   await page.waitForURL('**/sql.html');
   await el('#launch').waitFor();
   await fit('SQL');

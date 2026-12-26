@@ -48,9 +48,11 @@ async function check(browser, width) {
   assert.ok(await warning.isVisible());
   assert.match(await warning.innerText(), /Блокнот может ошибаться[\s\S]*NotebookLM[\s\S]*источника/);
   assert.ok((await warning.boundingBox()).y < (await el('a[href="#request"]').boundingBox()).y);
-  const nav = width < 915 ? 'phone' : 'study';
+  const nav = width < 915 ? 'phone' : 'help';
   await el('course-nav [aria-controls="' + nav + '"]').click();
+  if (nav === 'phone') await el('course-nav [aria-controls="phone-help"]').click();
   assert.ok(await el('course-nav #' + nav + ' a[href="notebooks.html"]').isVisible());
+  if (nav === 'phone') await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
   await el('course-nav #theme').click();
   await el('a[href="#request"]').click();

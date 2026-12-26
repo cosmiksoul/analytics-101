@@ -69,7 +69,8 @@ async function check(browser, width, mode, moduleKey) {
     assert.equal(await awarded(), false, 'Скрытие приглашения не считается ответом');
     assert.equal(posts.length,0);
     await page.goto(root + 'personal.html#history');
-    const afterHistory = el('#meTabs a[href="#history"] + ' + link);
+    assert.equal(await el('#meTabs ' + link).count(),0);
+    const afterHistory = el('.me-tools ' + link);
     assert.equal(await afterHistory.innerText(),'Опрос об учебнике');
     await fits();
     await afterHistory.click();

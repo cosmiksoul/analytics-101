@@ -38,7 +38,7 @@
     $('pathTrack').innerHTML = route.stages.map((s,i) => {
       const n = s.ids.filter(id => done.has(id)).length;
       return '<button type="button" data-stage="' + i + '" class="' + (i < start ? 'skipped' : '')
-        + '" aria-label="' + esc(s.title + '. Пройдено ' + n + ' из ' + s.ids.length)
+        + '" aria-controls="stage-' + i + '" aria-label="Этап ' + (i+1) + '. ' + esc(s.title + '. Пройдено ' + n + ' из ' + s.ids.length)
         + '" title="' + esc(s.title) + '"><span><i style="width:' + 100*n/s.ids.length + '%"></i></span>' + (i+1) + '</button>';
     }).join('');
     $('pathProgress').hidden = all.length === left.length;
@@ -46,6 +46,11 @@
       + (left.length ? '. Осталось ' + duration(minutes(left)) + ' чтения.' : '. Маршрут завершён.');
     const next = $('followPath');
     next.href = url;
+    const lesson = reading.next;
+    const action = continuing ? 'Текущий урок' : all.length === left.length ? 'Первый урок' : 'Следующий урок';
+    $('pathNext').innerHTML = lesson
+      ? action + ' · ' + esc(label(lesson)) + '<strong>' + esc(lesson.title) + '</strong>'
+      : 'Выберите задание по пройденной теме.';
     $('leavePath').hidden = selected !== key;
     $('pathStatus').textContent = '';
     window.A101.showPrevious(reading, selected === key || all.includes(previous));
@@ -63,7 +68,8 @@
         + '<small>' + (i < start ? 'Пропущен' : n + ' / ' + s.ids.length) + '</small></summary>'
         + s.ids.map(id => {
           const p = lessons[id];
-          return '<a href="' + reading.href(p) + '"' + (done.has(id) ? ' class="done"' : '') + '>'
+          return '<a href="' + reading.href(p) + '"' + (p === lesson ? ' aria-current="step"' : '')
+            + (done.has(id) ? ' class="done"' : '') + '>'
             + '<small>' + (done.has(id) ? '✓ ' : '') + esc(label(p)) + '</small>' + esc(p.title)
             + '<span>' + duration(p.minutes) + '</span></a>';
         }).join('') + (i === start ? '' : '<button type="button" class="study-link" data-begin="' + i

@@ -11,10 +11,11 @@
     <p id="pathLead"></p>
     <div id="pathOverview">
       <div id="pathTotals"></div>
-      <div class="path-track" id="pathTrack"></div>
+      <div class="path-track" id="pathTrack" role="group" aria-label="Перейти к этапу"></div>
       <p id="pathProgress"></p>
+      <p id="pathNext"></p>
       <div class="study-actions">
-        <a id="followPath" class="btn accent">Начать маршрут</a>
+        <a id="followPath" class="btn accent" aria-describedby="pathNext">Начать маршрут</a>
         <button id="diagnose" class="btn ghost" type="button">Проверить знания</button>
         <button id="leavePath" class="study-link" type="button" hidden>Учиться без маршрута</button>
       </div>
