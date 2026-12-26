@@ -194,6 +194,10 @@ async function labs(browser, width) {
   await first.evaluate(() => {
     for (const id of ['march', 'receipts', 'unknown']) localStorage.setItem('a101-sql-ok-' + id, '1');
     for (const id of ['returns','payback','invalid']) localStorage.setItem('a101-ltv-ok-' + id, '1');
+    for (const id of ['support','payments','funnel','club','unknown']) localStorage.setItem('a101-wb-done-' + id,'1');
+    localStorage.setItem('a101-wb-done-discount', '0');
+    localStorage.setItem('a101.warpbook.book.support.work.quackbook.report', 'PRIVATE_WORK');
+    localStorage.setItem('a101.warpbook.book.support.review.quackbook.report', 'PRIVATE_REVIEW');
     localStorage.setItem('a101-case-payments', '3');
     localStorage.setItem('a101-case-funnel', '2');
     localStorage.setItem('a101-case-discount', '4');
@@ -202,9 +206,9 @@ async function labs(browser, width) {
   });
   await first.locator('[data-transfer]').click();
   const saved = await download(first);
-  assert.deepEqual(saved.labs, {sql:['march','receipts'], ltv:['returns','payback'], cases:{payments:3, funnel:2, discount:4}});
-  assert.ok(!JSON.stringify(saved).includes('SELECT 42'));
-  assert.match(await first.locator('#localStats').innerText(), /Задач SQL — 2 · Задач LTV — 2 · Шагов в кейсах — 9/);
+  assert.deepEqual(saved.labs, {sql:['march','receipts'], ltv:['returns','payback'], investigations:['support','funnel','payments'], cases:{payments:3, funnel:2, discount:4}});
+  assert.doesNotMatch(JSON.stringify(saved), /SELECT 42|PRIVATE_WORK|PRIVATE_REVIEW/);
+  assert.match(await first.locator('#localStats').innerText(), /Задач SQL — 2 · Задач LTV — 2 · Шагов в кейсах — 9 · Исследований — 3/);
   await first.close();
 
   const page = await fresh(browser, width);
@@ -218,25 +222,31 @@ async function labs(browser, width) {
     localStorage.setItem('a101-sql-ok-lights', '1');
     localStorage.setItem('a101-ltv-ok-returns', '1');
     localStorage.setItem('a101-ltv-ok-cohort', '1');
+    localStorage.setItem('a101-wb-done-funnel', '1');
+    localStorage.setItem('a101-wb-done-forecast', '1');
+    localStorage.setItem('a101.warpbook.book.support.work.quackbook.report', 'MY_DRAFT');
     localStorage.setItem('a101-case-payments', '1');
     localStorage.setItem('a101-case-funnel', '4');
   });
   await el('[data-transfer]').click();
   for (const labs of [null, {}, {sql:'march',cases:{}}, {sql:['unknown'],cases:{}},
          {sql:[],ltv:['invalid'],cases:{}}, {sql:[],ltv:'payback',cases:{}},
+         ...[null, 'support', {}, [false], ['constructor'], ['unknown'], ['support','club']]
+           .map(investigations => ({...saved.labs, investigations})),
          ...[{unknown:1},{constructor:1},{payments:-1},{payments:5},{payments:1.5},{payments:'2'}]
            .map(cases => ({sql:[],cases}))]) {
     await put({...saved, labs});
     await el('#importMessage.error').waitFor();
     assert.ok(await el('#importPreview').isHidden());
   }
-  await put(saved);
+  await put({...saved,labs:{...saved.labs,investigations:[...saved.labs.investigations,'support']}});
   await el('#importPreview').waitFor();
-  assert.match(await el('#importStats').innerText(), /Задач SQL — 1 · Задач LTV — 1 · Шагов в кейсах — 6/);
+  assert.match(await el('#importStats').innerText(), /Задач SQL — 1 · Задач LTV — 1 · Шагов в кейсах — 6 · Исследований — 2/);
   await fit(page);
   await el('#cancelImport').click();
   assert.equal(await read(page, 'a101-case-payments'), 1);
   assert.equal(await read(page, 'a101-sql-ok-receipts'), null);
+  assert.equal(await read(page, 'a101-wb-done-support'), null);
   await put(saved);
   await el('#importPreview').waitFor();
   // Сбой в середине записи должен отменить и предыдущие изменения.
@@ -255,13 +265,18 @@ async function labs(browser, width) {
   assert.equal(await read(page, 'a101-sql-ok-receipts'), null);
   assert.equal(await read(page, 'a101-case-payments'), 1);
   assert.equal(await read(page, 'a101-ltv-ok-payback'), null);
+  assert.equal(await read(page, 'a101-wb-done-support'), null);
+  assert.equal(await read(page, 'a101-wb-done-payments'), null);
+  assert.equal(await read(page, 'a101-wb-done-funnel'), 1);
   await el('#mergeProgress').click();
-  const expected = {sql:['march','lights','receipts'], ltv:['returns','cohort','payback'], cases:{payments:3, funnel:4, discount:4}};
+  assert.equal(await page.evaluate(() => localStorage.getItem('a101.warpbook.book.support.work.quackbook.report')), 'MY_DRAFT');
+  const expected = {sql:['march','lights','receipts'], ltv:['returns','cohort','payback'],
+    investigations:['support','funnel','payments','forecast'], cases:{payments:3, funnel:4, discount:4}};
   assert.deepEqual((await download(page)).labs, expected);
-  for (const data of [saved, {...saved,labs:{...saved.labs,ltv:undefined}}, {...saved,labs:undefined,study:undefined}]) {
+  for (const data of [saved, {...saved,labs:{...saved.labs,investigations:undefined}}, {...saved,labs:{...saved.labs,ltv:undefined}}, {...saved,labs:undefined,study:undefined}]) {
     await put(data);
     await el('#importPreview').waitFor();
-    assert.doesNotMatch(await el('#importStats').innerText(), /Задач SQL|Задач LTV|Шагов в кейсах/);
+    assert.doesNotMatch(await el('#importStats').innerText(), /Задач SQL|Задач LTV|Шагов в кейсах|Исследований/);
     await el('#mergeProgress').click();
     assert.deepEqual((await download(page)).labs, expected);
   }
@@ -271,6 +286,10 @@ async function labs(browser, width) {
   await page.evaluate(() => localStorage.setItem('a101-case-forecast', '3'));
   await el('#mergeProgress').click();
   assert.equal(await read(page, 'a101-case-forecast'), 3);
+  await page.goto(url('practice.html#investigations'));
+  assert.equal(await el('[data-format="books"] .hub-status').innerText(), '4 из 5');
+  assert.match(await el('[data-investigate="support"]').innerText(), /Пройдено/);
+  assert.doesNotMatch(await el('[data-investigate="discount"]').innerText(), /Пройдено/);
   await page.goto(url('ltv.html?task=payback'));
   assert.match(await el('#task-status').innerText(), /Решено/);
   assert.match(await el('#task-count').innerText(), /Решено 3 из /);
@@ -282,7 +301,7 @@ async function labs(browser, width) {
   await page.goto(url('cases.html?case=discount'));
   assert.ok(await el('.case-report').isVisible());
   await page.close();
-  console.log(width, 'OK — SQL, кейсы, старые файлы, откат и повторный импорт');
+  console.log(width, 'OK — SQL, LTV, исследования, кейсы, старые файлы, откат и повторный импорт');
 }
 
 // Сверяем границы допустимых вариантов в импорте с реальными интерактивами.

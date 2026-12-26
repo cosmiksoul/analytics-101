@@ -23,12 +23,15 @@
   const sqlKey = id => 'a101-sql-ok-' + id;
   const ltvKey = id => 'a101-ltv-ok-' + id;
   const caseKey = id => 'a101-case-' + id;
+  const investigationKey = id => 'a101-wb-done-' + id;
   const validSteps = (id, n) => Object.hasOwn(labCatalog.cases, id)
     && Number.isInteger(n) && n >= 0 && n <= labCatalog.cases[id];
   function validLabs(data) {
     if (data === undefined) return true;
     return record(data) && Array.isArray(data.sql) && data.sql.every(id => labCatalog.sql.includes(id))
       && (data.ltv === undefined || (Array.isArray(data.ltv) && data.ltv.every(id => labCatalog.ltv.includes(id))))
+      && (data.investigations === undefined || (Array.isArray(data.investigations)
+        && data.investigations.every(id => labCatalog.investigations.includes(id))))
       && record(data.cases) && Object.entries(data.cases).every(([id, n]) => validSteps(id, n));
   }
   const stages = window.A101.studyStages;
@@ -84,6 +87,9 @@
     const labs = { sql: labCatalog.sql.filter(id => localStorage.getItem(sqlKey(id)) === '1'), cases: {} };
     const solved = labCatalog.ltv.filter(id => localStorage.getItem(ltvKey(id)) === '1');
     if (solved.length) labs.ltv = solved;
+    // Отчёты и история запросов остаются в Warpbook. Переносим только явные отметки.
+    const done = labCatalog.investigations.filter(id => localStorage.getItem(investigationKey(id)) === '1');
+    if (done.length) labs.investigations = done;
     for (const id of Object.keys(labCatalog.cases)) {
       const n = Number(localStorage.getItem(caseKey(id)));
       if (n > 0 && validSteps(id, n)) labs.cases[id] = n;
@@ -123,17 +129,19 @@
     }
     const labs = { sql: extra(incoming.labs?.sql ?? [], local.labs.sql), cases: {} };
     labs.ltv = extra(incoming.labs?.ltv ?? [], local.labs.ltv ?? []);
+    labs.investigations = extra(incoming.labs?.investigations ?? [], local.labs.investigations ?? []);
     for (const [id, n] of Object.entries(incoming.labs?.cases ?? {})) {
       if (n > (local.labs.cases[id] ?? 0)) labs.cases[id] = n;
     }
     return { completed, bookmarks, answers, conflicts, study, labs };
   }
-  function labStats({sql, ltv = [], cases}, previous = {}) {
+  function labStats({sql, ltv = [], cases, investigations = []}, previous = {}) {
     // В предпросмотре считаем только новые шаги. В файл пишем полный результат.
     const steps = Object.entries(cases).reduce((sum, [id, n]) => sum + n - (previous[id] ?? 0), 0);
     return (sql.length ? ' · Задач SQL — ' + sql.length : '')
       + (ltv.length ? ' · Задач LTV — ' + ltv.length : '')
-      + (steps ? ' · Шагов в кейсах — ' + steps : '');
+      + (steps ? ' · Шагов в кейсах — ' + steps : '')
+      + (investigations.length ? ' · Исследований — ' + investigations.length : '');
   }
   const count = data => Object.values(data.answers).reduce((n, row) => n + Object.keys(row).length, 0);
   const stats = (data, local) => 'Уроков\u00a0—\u00a0' + data.completed.length + ' · Закладок\u00a0—\u00a0'
@@ -244,6 +252,7 @@
       const local = snapshot(), delta = additions(local, incoming);
       for (const id of delta.labs.ltv) write(ltvKey(id), 1);
       for (const id of delta.labs.sql) write(sqlKey(id), 1);
+      for (const id of delta.labs.investigations) write(investigationKey(id), 1);
       for (const [id, n] of Object.entries(delta.labs.cases)) write(caseKey(id), n);
       if (delta.completed.length) write(storageKey, [...get(storageKey, []), ...delta.completed]);
       if (delta.bookmarks.length) write('a101-marks', [...get('a101-marks', []), ...delta.bookmarks]);

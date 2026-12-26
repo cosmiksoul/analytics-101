@@ -57,7 +57,7 @@ customElements.define('course-nav',class extends HTMLElement{
    const navLink=(to,label,active)=>`<a href="${to}" ${active?'aria-current="page"':''}>${label}</a>`;
    const links=items=>items.map(([a,b,c])=>navLink(a,i(c)+b,page+'.html'===a)).join('');
    const learner=[['personal.html#overview','Обзор обучения','user'],['personal.html#badges','Награды','medal'],['personal.html#marks','Закладки','saved'],['personal.html#notes','Мои заметки','book'],['review.html','Повторение','refresh'],['notebooks.html','Как учиться с ИИ','about'],['survey.html','Опрос об учебнике','list'],['index.html#progress','Перенос прогресса','move']];
-   const practiceList=[['practice.html','Каталог заданий','list'],['sql.html','SQL в Warpbook','sql'],['ltv.html','Калькулятор LTV','ltv'],['cases.html','Сквозные кейсы','cases']];
+   const practiceList=[['practice.html','Вся практика','list'],['practice.html#catalog','Задания к урокам','book'],['sql.html','SQL в Warpbook','sql'],['ltv.html','Калькулятор LTV','ltv'],['cases.html','Сквозные кейсы','cases'],['practice.html#investigations','Исследования','search']];
    const prog=(home?'':'index.html')+'#program',about=(home?'':'index.html')+'#faq';
    shadow.innerHTML=`<style>
    :host{display:block;color:var(--ink);font:500 15px/1.35 "Onest Variable",system-ui,sans-serif;letter-spacing:-.015em;position:relative;z-index:48}

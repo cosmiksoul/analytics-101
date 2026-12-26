@@ -55,6 +55,14 @@ window.CourseUI.plate=(kind,uid)=>{
    const route='M39 87C60 66 66 139 102 103S91 68 116 66 135 118 174 93L194 78';
    s+=path(route,'none',white,7)+path(route,'none',c,3.8)+dot(39,87,6,c,white,2)+dot(102,103,5,c,white,2)+dot(194,78,6,ink,white,2)
      +path('M116 66C116 66 96 44 96 31A20 20 0 1 1 136 31C136 44 116 66 116 66Z',g('o'),'#e1471e',.9)+dot(116,31,7,white);
+ }else if(kind==='notebook'){
+   s+=path('M42 40 127 17 194 74V106L111 142 42 100Z',g('c'),ink,2);
+   s+=path('M42 35 128 12 194 73V95L111 133 42 89Z',g('a'),ink,1.5);
+   s+=path('M42 35 128 12 194 73 111 111Z',g('a'),ink,2);
+   s+=path('M111 111V131M47 58l64 63 77-37M47 72l64 54 77-35','none','#85adf1',1.5);
+   s+=times(5,i=>path(`M${51+i*15} ${46-i*4}q-11-18 0-22q5-2 8 4`,'none',ink,4));
+   s+=iso(105,71,16,10,5,'c')+iso(130,61,24,10,5,'c')+iso(155,51,39,10,5,'o');
+   s+=path('M68 113 158 89 173 98 85 127 58 124Z',g('o'),ink)+path('M58 124 73 112 85 127Z',white,ink,1);
  }else if(kind==='practice'){
    s+=path('M27 89 136 57 220 92V99L122 139 27 99Z',g('c'),ink)+path('M27 89 136 56 220 92 122 131Z',g('a'),ink,1);
    s+=path('M38 81V23Q38 16 45 18L146 44Q154 46 154 52V120L45 90Q38 88 38 81Z','#1733a6',ink,2);
