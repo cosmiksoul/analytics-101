@@ -190,6 +190,7 @@
       id ||= crypto.randomUUID();
       const {ticket, until} = await post({id});
       if (!ticket || !until || (await post({id, ticket, until, answers:data})).ok !== true) throw new Error();
+      window.dispatchEvent(new Event('a101-survey-sent'));
       form.hidden = true;
       byId('receipt').textContent = id;
       byId('pollDone').hidden = false;

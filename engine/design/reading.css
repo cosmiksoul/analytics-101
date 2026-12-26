@@ -143,33 +143,45 @@ body[data-screen] a.curator-link{
 @media print{body[data-screen] a.curator-link{display:none}}
 
 /* Одно приглашение под справочниками, вне списка глав и счётчиков прогресса. */
-.survey-invite{
-  display:flex;align-items:center;gap:12px;padding:12px 16px;
+.survey-invite:not([hidden]){
+  display:flex;align-items:center;
   background:color-mix(in srgb,#ffb553 13%,var(--surface));
   border:1px solid color-mix(in srgb,#ffb553 42%,var(--surface));border-radius:13px;
+}
+.survey-invite>a{
+  display:flex;align-items:center;flex:1;min-width:0;gap:12px;padding:12px 10px 12px 16px;
   color:var(--brand);text-decoration:none;font:550 15px/1.35 var(--ui);letter-spacing:-.012em;
 }
-.survey-invite:is(:hover,:focus-visible){border-color:var(--brand)}
-.survey-invite:is(:hover,:focus-visible) .survey-prompt>span{text-decoration:underline;text-underline-offset:3px}
+.survey-invite:has(>a:is(:hover,:focus-visible)){border-color:var(--brand)}
+.survey-invite>a:is(:hover,:focus-visible) .survey-prompt>span{text-decoration:underline;text-underline-offset:3px}
+.survey-dismiss{
+  display:grid;place-items:center;flex:none;width:44px;height:44px;margin-right:4px;
+  cursor:pointer;color:var(--body);background:transparent;border:none;border-radius:10px;padding:0;
+}
+.survey-dismiss:is(:hover,:focus-visible){background:var(--bg);color:var(--ink)}
+.survey-dismiss .ico{width:19px;height:19px}
 .survey-invite .survey-paper{flex:none;width:39px;height:38px}
 .survey-invite .i-right{flex:none;width:19px;height:19px}
 .survey-prompt{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 16px}
-.survey-prompt strong{color:var(--ink);font-size:17px;font-weight:625;letter-spacing:-.02em}
+.survey-prompt strong{color:var(--ink);font-size:17px;font-weight:625;letter-spacing:-.02em;text-wrap:balance}
 .course .survey-invite{margin-bottom:20px}
-.course .survey-invite~.topic:first-of-type h2{margin-top:34px}
-body[data-screen=lesson] .side .module-links{border-bottom:0}
-.side .survey-invite{font-size:13px;padding:11px 9px;gap:8px}
-.side .survey-prompt{display:grid;gap:3px}
+.course .survey-invite:not([hidden])~.topic:first-of-type h2{margin-top:34px}
+.side .module-links:has(+ .survey-invite:not([hidden])){border-bottom:0}
+.side .survey-invite{container-type:inline-size}
+.side .survey-invite>a{font-size:13px;line-height:1.3;padding:7px 0 7px 10px;gap:8px}
+.side .survey-prompt{display:grid;gap:2px}
 .side .survey-prompt strong{font-size:14px}
 .side .survey-invite .survey-paper{width:32px;height:32px}
-.side .survey-invite .i-right{width:16px;height:16px}
-@media(min-width:981px) and (max-width:1260px){
-  .side .survey-invite .i-right{display:none}
+.side .survey-invite .i-right{display:none}
+.side .survey-dismiss{margin-right:0}
+@container(max-width:256px){
+  .side .survey-invite .survey-paper{display:none}
 }
 @media(max-width:580px){
-  .course .survey-invite{padding:12px;gap:10px;font-size:14px}
+  .course .survey-invite>a{padding:12px 0 12px 12px;gap:10px;font-size:14px}
+  .course .survey-invite .i-right{display:none}
   .course .survey-prompt{display:grid}
   .course .survey-prompt strong{font-size:16px}
   .course .survey-invite .survey-paper{width:34px;height:34px}
 }
-@media print{.survey-invite{display:none}}
+@media print{.survey-invite:not([hidden]){display:none}}

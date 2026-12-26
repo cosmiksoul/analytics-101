@@ -70,7 +70,8 @@
     const {active:view}=tab();
     const stats={review:state.due,notes:state.notes.length,practice:all.filter(p=>state.practice.has(p.id)).length,
       marks:all.filter(p=>state.marks.has(p.id)).length};
-    $('meTabs').innerHTML=Object.entries(sections).map(([k,name])=>`<a href="#${k}" ${view===k?'aria-current="page"':''}>${name}${stats[k]?'<small>'+stats[k]+'</small>':''}</a>`).join('');
+    $('meTabs').innerHTML=Object.entries(sections).map(([k,name])=>`<a href="#${k}" ${view===k?'aria-current="page"':''}>${name}${stats[k]?'<small>'+stats[k]+'</small>':''}</a>`).join('')
+      + '<a class="me-survey" href="survey.html">Опрос об учебнике</a>';
   }
   function head(title,description,link='',text='') {
     $('meHeading').textContent=title;

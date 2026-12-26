@@ -7,13 +7,14 @@ const endpoint = 'https://datxbpfntlimmscbtmzf.supabase.co/functions/v1/course-s
 const site = path.resolve(__dirname, '../site');
 
 async function check(browser, width, mode, moduleKey) {
-  const page = await browser.newPage({ viewport: {width, height: 820}, reducedMotion:'reduce', serviceWorkers:'block' });
+  const context = await browser.newContext({ viewport: {width, height: 820}, reducedMotion:'reduce', serviceWorkers:'block' });
+  const page = await context.newPage();
   const posts = [], errors = [];
   const live = process.env.A101_TEST_URL;
   const failFirst = mode === 'month';
   page.setDefaultTimeout(live ? 20000 : 6000);
   page.on('pageerror', e => errors.push(e.message));
-  await page.route('**/*', async route => {
+  await context.route('**/*', async route => {
     const req = route.request(), url = req.url();
     if (url === endpoint && req.method() === 'POST') {
       if (req.headers().authorization || req.headers().cookie || req.headers().referer) errors.push('Личные данные запроса');
@@ -40,9 +41,42 @@ async function check(browser, width, mode, moduleKey) {
   await page.goto(root + 'course.html#' + moduleKey);
   const mod = el('#m-' + moduleKey);
   const lesson = await mod.locator('.lesson .lt').first().getAttribute('href');
-  const invite = '.survey-invite[href="survey.html"]';
+  const invite = '.survey-invite';
+  const link = 'a[href="survey.html"]';
+  const hiddenKey = 'a101-survey-hidden';
+  await mod.locator(invite).waitFor();
   assert.equal(await el(invite + ':visible').count(), 1);
-  await mod.locator('.toc-tools + ' + invite).click();
+  assert.equal(await mod.locator(invite + ' strong').textContent(), 'Помогите улучшить учебник');
+  if (width === 320 || width === 1366) {
+    const other = await context.newPage();
+    await other.goto(root + lesson);
+    if (width <= 980) await other.locator('#menuBtn').click();
+    const sidebar = other.locator('.side .survey-invite');
+    await sidebar.waitFor();
+    const close = width === 320 ? sidebar.locator('button') : mod.locator('.survey-dismiss');
+    assert.equal(await close.getAttribute('aria-label'), 'Скрыть приглашение к опросу');
+    if (width === 320) await close.click();
+    else await close.press('Enter');
+    await sidebar.waitFor({state:'hidden'});
+    await mod.locator(invite).waitFor({state:'hidden'});
+    assert.equal(await el(invite + ':not([hidden])').count(), 0);
+    assert.equal(page.url(), root + 'course.html#' + moduleKey);
+    assert.equal(other.url(), root + lesson);
+    await other.close();
+    await page.reload();
+    assert.equal(await el(invite + ':visible').count(), 0);
+    assert.equal(await page.evaluate(k => localStorage.getItem(k),hiddenKey), '1');
+    assert.equal(posts.length,0);
+    await page.goto(root + 'personal.html#history');
+    const afterHistory = el('#meTabs a[href="#history"] + ' + link);
+    assert.equal(await afterHistory.innerText(),'Опрос об учебнике');
+    await fits();
+    await afterHistory.click();
+    await el('#surveyForm').waitFor();
+    await page.evaluate(k => localStorage.removeItem(k),hiddenKey);
+    await page.goto(root + 'course.html#' + moduleKey);
+  }
+  await mod.locator('.toc-tools + ' + invite + ' > ' + link).click();
   await el('#surveyForm').waitFor();
   await page.goto(root + lesson);
   if (width <= 980) await el('#menuBtn').click();
@@ -50,10 +84,11 @@ async function check(browser, width, mode, moduleKey) {
   await sideInvite.waitFor();
   await page.evaluate(() => document.fonts.ready);
   assert((await sideInvite.boundingBox()).height <= 72, 'Перенос текста опроса в меню ' + width);
-  await sideInvite.click();
+  await sideInvite.locator(link).click();
   await el('#surveyForm').waitFor();
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await el('course-nav a[href="survey.html"][aria-current="page"]').count(), 2);
+  assert.deepEqual(await el('course-nav ' + link).allTextContents(), ['Опрос об учебнике','Опрос об учебнике']);
   if (width === 390) await el('course-nav #theme').click();
   await fits();
   await next();
@@ -108,6 +143,7 @@ async function check(browser, width, mode, moduleKey) {
   if (failFirst) {
     await el('#pollError').waitFor();
     assert(await el('#pollDone').isHidden());
+    assert.equal(await page.evaluate(k => localStorage.getItem(k),hiddenKey),null);
     await next();
   }
   await el('#pollDone').waitFor();
@@ -126,8 +162,14 @@ async function check(browser, width, mode, moduleKey) {
     }});
   }
   assert(!await page.evaluate(() => JSON.stringify([localStorage,sessionStorage]).includes('Нужен пример')));
+  assert.equal(await page.evaluate(k => localStorage.getItem(k),hiddenKey),'1');
+  await page.goBack();
+  if (width <= 980 && !await el('#side').isVisible()) await el('#menuBtn').click();
+  assert(await sideInvite.isHidden());
+  await page.goto(root + 'course.html#bi');
+  assert.equal(await el(invite + ':visible').count(), 0);
   assert.deepEqual(errors,[]);
-  await page.context().close();
+  await context.close();
   console.log('Опрос, ' + width + ' px, ' + mode + ' — OK');
 }
 

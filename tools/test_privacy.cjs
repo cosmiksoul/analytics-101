@@ -49,6 +49,7 @@ async function seed(page, signedIn) {
     if(signedIn)raw[KEY]={id:'test',login:'test',token:'fake',base:{},version:1,paused:true,at:Date.now()};
     for(const [k,v] of Object.entries(raw))localStorage.setItem(k,JSON.stringify(v));
     localStorage.setItem('a101-theme','dark');
+    localStorage.setItem('a101-survey-hidden','1');
     localStorage.setItem('a101-stats-choice-v1','off');
     localStorage.setItem('a101-stats-month-v1','{}');
     for(const [k,v] of Object.entries(unchanged))localStorage.setItem(k,v);

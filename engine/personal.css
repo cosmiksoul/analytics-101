@@ -94,6 +94,7 @@ body:has(.personal) .top-in { max-width: 1080px; margin: auto; padding: 0 28px; 
   .me-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px 8px; padding: 5px 0 12px; }
   .me-tabs a { justify-content: center; font-size: 13px; padding: 11px 1px; gap: 4px; background: var(--surface); border-radius: 8px; border: 1px solid var(--line); }
   .me-tabs a[aria-current] { background: var(--accent-soft); }
+  .me-tabs .me-survey { grid-column: 1 / -1; }
   .me-tabs small { font-size: 11px; padding: 0 3px; }
 }
 @media(max-width:440px) {

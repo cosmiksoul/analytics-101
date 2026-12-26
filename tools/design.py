@@ -12,15 +12,17 @@ FOOT = ('<nav class="endNav" aria-label="Навигация по курсу"><di
         '<a href="index.html#program">Программа</a><a href="index.html#faq">О курсе</a>'
         '<a href="course.html">Оглавление</a></div></nav>')
 SURVEY_INVITE = (
-    '<a class="survey-invite" href="survey.html">'
+    '<div class="survey-invite" hidden><a href="survey.html">'
     '<svg class="survey-paper" viewBox="0 0 42 40" aria-hidden="true" fill="none" stroke="currentColor" '
     'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
     '<g transform="rotate(-8 17 20)"><rect x="4" y="5" width="27" height="31" rx="4" fill="var(--bg)"/>'
     '<path d="M10 12h13m-13 7 2 2 4-5m3 4h6m-15 7 2 2 4-5m3 4h4"/></g>'
     '<path d="M36 8l5 4-14 17-6 2 1-6z" fill="#ffb553" stroke="#432f23" stroke-width="1.5"/>'
     '<path d="m22 25 5 4m5-16 5 4" stroke="#432f23" stroke-width="1.5"/></svg>'
-    '<span class="survey-prompt"><strong>Что улучшить в курсе?</strong>'
+    '<span class="survey-prompt"><strong>Помогите улучшить учебник</strong>'
     '<span>Пройти опрос · 2 минуты</span></span><i data-icon="right"></i></a>'
+    '<button type="button" class="survey-dismiss" aria-label="Скрыть приглашение к опросу" '
+    'title="Больше не показывать приглашение в этом браузере"><i data-icon="close"></i></button></div>'
 )
 
 
