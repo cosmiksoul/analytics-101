@@ -22,6 +22,50 @@
 .profile-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .profile-copy-result:not(:empty) {display:block;margin-top:12px}
 .profile-copy-result input {display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:8px;font-size:16px}
+.profile-panel p.profile-fine {font-size:14px}
+#profileIdentity {margin-top:18px}
+#profileIdentity>label[for],.profile-avatars legend {font-weight:600;line-height:24px;padding:0}
+#profileNickname {box-sizing:border-box;display:block;margin:6px 0;width:100%;border:1px solid var(--border);
+  border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;padding:10px 12px}
+#profileNickname:focus-visible {outline:2px solid var(--brand);outline-offset:1px}
+#profileIdentity>small {display:block;color:var(--sub);font:440 14px/1.4 var(--ui)}
+#profileIdentity #profileNickError {color:var(--ink);font-weight:580}
+#profileNickname[aria-invalid] {border-color:#d45840}
+.profile-avatars {position:relative;min-width:0;margin:16px 0 18px;padding:0;border:0}
+.profile-blank {position:absolute;right:0;top:-30px;display:flex;align-items:center;gap:7px;min-height:36px;
+  font:500 14px/1.35 var(--ui);color:var(--body);cursor:pointer}
+.profile-blank input {width:17px;height:17px;margin:0;accent-color:var(--brand)}
+.profile-picks {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding-top:8px}
+.profile-picks label {display:block;position:relative;cursor:pointer;min-width:0}
+.profile-picks input {position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.profile-picks span {display:block;border-radius:50%;border:2px solid transparent;padding:2px;pointer-events:none}
+.profile-picks svg {display:block;width:100%;aspect-ratio:1}
+.profile-picks label:hover span {border-color:var(--border)}
+.profile-picks input:checked+span {border-color:var(--brand)}
+.profile-picks input:checked+span::after {content:"✓";position:absolute;right:-1px;bottom:0;background:var(--btn);
+  color:var(--btn-txt);border-radius:50%;text-align:center;font:bold 12px/16px var(--ui);width:16px;border:2px solid var(--surface)}
+.profile-picks input:focus-visible+span {outline:2px solid var(--ink);outline-offset:1px}
+.profile-signature {display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:15px;
+  background:var(--ice);padding:12px;flex-wrap:wrap}
+.profile-signature svg {width:54px;height:54px}
+.profile-signature bdi {flex:1;min-width:80px;font-weight:625;font-size:18px;line-height:1.28}
+.profile-signature button {margin-left:auto}
+@media(max-width:480px){
+  #profileDialog {max-width:calc(100% - 20px)}
+  #profileDialog .profile-panel {padding:16px}
+  #profileDialog #profileTitle {margin-bottom:10px}
+  #profileDialog .profile-panel p {margin:9px 0;line-height:1.35}
+  #profileIdentity {margin-top:12px}
+  .profile-avatars {margin:12px 0}
+  .profile-opt {gap:9px;padding:11px;font-size:15px;line-height:1.35}
+  .profile-opt small {line-height:1.35}
+  #profileIdentity .profile-actions {gap:6px;margin-top:12px}
+  #profileIdentity .profile-actions .btn {padding:10px}
+  .profile-picks {grid-template-columns:repeat(4,minmax(0,58px));justify-content:space-between;gap:6px}
+  .profile-signature {gap:8px;padding:9px}
+  .profile-signature svg {width:42px;height:42px}
+  .profile-signature bdi {font-size:16px}
+}
 @media(max-width:680px){
   #profileEntry {width:40px;height:40px;padding:6px;margin-left:auto}
   #profileEntry span{display:none}

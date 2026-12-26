@@ -8,10 +8,10 @@
   const keyPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   let request=null;
 
-  function message(state,title,detail=''){
+  function message(state,title,detail='',owner=''){
     main.dataset.state=state;
     main.innerHTML=`<section class="profile-message" role="status">
-      <h1>${title}</h1>${detail?'<p>'+detail+'</p>':''}
+      ${owner}<h1>${title}</h1>${detail?'<p>'+detail+'</p>':''}
       ${state==='error'?'<button type="button" class="btn accent" data-profile-retry>Повторить</button>':''}
       ${state==='loading'?'':own}</section>`;
   }
@@ -35,13 +35,26 @@
     </div>`;
   }
 
-  function render(ids){
-    // Only the trusted build-time catalog supplies labels, SVG markup and URLs.
+  // Only an explicitly public nickname and a bundled illustration can identify this collection.
+  function identity(nickname,avatar){
+    const art=window.CourseAvatars;
+    const name=typeof nickname==='string'?nickname.trim():'';
+    const picture=typeof avatar==='string' && art && Object.hasOwn(art.names,avatar);
+    if(!name && !picture)return '';
+    return `<div class="profile-owner">
+      ${picture?`<span class="profile-avatar" role="img" aria-label="${api.esc(art.names[avatar])}">${art.icon(avatar)}</span>`:''}
+      ${name?`<bdi class="profile-nickname">${api.esc(name)}</bdi>`:''}
+    </div>`;
+  }
+
+  function render({badges:ids,nickname,avatar}){
+    const owner=identity(nickname,avatar);
+    // Only the trusted build-time catalog supplies badge labels, SVG markup and URLs.
     const all=api.publicItems();
     const awarded=new Set(ids);
     const badges=all.filter(b=>awarded.has(b.id));
     if(!badges.length){
-      message('empty','Пока нет наград','Здесь появятся первые награды, когда владелец коллекции их получит.');
+      message('empty','Пока нет наград','Здесь появятся первые награды, когда владелец коллекции их получит.',owner);
       return;
     }
     const {esc,names,groups,medal}=api;
@@ -69,7 +82,7 @@
     </select>`;
     main.dataset.state='ready';
     main.innerHTML=`<header class="profile-intro">
-      <div><h1>Коллекция наград</h1>
+      <div>${owner}<h1>Коллекция наград</h1>
       <p id="profileCount">Собрано <strong>${badges.length}</strong> из ${all.length}</p></div>
       ${illustration(badges,all.length)}
     </header>
@@ -111,7 +124,7 @@
       if(!response.ok)throw Error('profile');
       const data=await response.json();
       if(!Array.isArray(data.badges))throw Error('profile');
-      if(active())render(data.badges);
+      if(active())render(data);
     }catch{
       if(active())message('error','Не удалось открыть коллекцию','Проверьте соединение и попробуйте ещё раз.');
     }finally{

@@ -97,16 +97,27 @@ async function reset(id: string, next: string) {
   return { ok: true };
 }
 
+const profileKey = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const avatars = new Set(["fox", "owl", "cat", "panda", "rabbit", "bear", "penguin", "raccoon"]);
+function displayChoices(b: Body) {
+  if (b.nickname != null && typeof b.nickname !== "string") throw new Fault("invalid");
+  const name = typeof b.nickname === "string" ? b.nickname.normalize("NFC").trim().replace(/ +/g, " ") : "";
+  if (name && (!/^[\p{L}\p{N} _-]{1,24}$/u.test(name) || !/[\p{L}\p{N}]/u.test(name))) throw new Fault("invalid");
+  if (b.avatar != null && (typeof b.avatar !== "string" || !avatars.has(b.avatar))) throw new Fault("invalid");
+  return { nickname: name || null, avatar: b.avatar ?? null };
+}
+
 async function processRequest(req: Request, b: Body) {
   const op = b.op;
   if (op === "features") return { mail };
   if (op === "view-profile") {
-    if (typeof b.key !== "string" ||
-        !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(b.key))
-      throw new Fault("closed", 404);
+    if (typeof b.key !== "string" || !profileKey.test(b.key)) throw new Fault("closed", 404);
     const data = await profile(op, { key: b.key });
     if (!data) throw new Fault("closed", 404);
-    return { badges: data.badges.filter((v: unknown) => typeof v === "string" && validAward("badge/" + v, 1)) };
+    return {
+      badges: data.badges.filter((v: unknown) => typeof v === "string" && validAward("badge/" + v, 1)),
+      nickname: data.nickname, avatar: data.avatar
+    };
   }
   if (op === "signup" || op === "signin" || op === "recover" || op === "reset" || op === "restore") {
     const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "shared";
@@ -151,10 +162,19 @@ async function processRequest(req: Request, b: Body) {
   const token = req.headers.get("x-course-session") || "";
   if (!/^[0-9a-f]{64}$/.test(token)) throw new Fault("expired", 401);
   const proof = { digest: await digest(token) };
-  if (op === "get-profile" || op === "publish-profile" || op === "hide-profile") {
-    if (op === "publish-profile" && typeof b.participation !== "boolean") throw new Fault("invalid");
-    const settings = await profile(op, { ...proof, participation: b.participation === true });
+  if (op === "get-profile" || op === "publish-profile" || op === "update-profile" || op === "hide-profile") {
+    const args: Body = { ...proof };
+    if (op === "publish-profile") {
+      if (typeof b.participation !== "boolean") throw new Fault("invalid");
+      Object.assign(args, displayChoices(b), { participation: b.participation });
+    } else if (op === "update-profile") {
+      if (typeof b.key !== "string" || !profileKey.test(b.key) || !("avatar" in b) || !("nickname" in b))
+        throw new Fault("invalid");
+      Object.assign(args, displayChoices(b), { key: b.key });
+    }
+    const settings = await profile(op, args);
     if (!settings) throw new Fault("expired", 401);
+    if (op === "update-profile" && !settings.key) throw new Fault("closed", 409);
     return settings;
   }
   if (op === "logout") return { ok: await rpc("revoke", proof) };

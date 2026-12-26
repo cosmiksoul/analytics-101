@@ -209,10 +209,10 @@ function startCourseSync(config) {
       conflict:()=>conflict});
     profileSharing({
       signedIn:()=>!!profile && profile===current()?.token,
-      manage:(op,participation)=>lock(async()=>{
+      manage:(op,fields)=>lock(async()=>{
         if(!profile || changing)throw Error('expired');
         checkIdentity(profile);
-        const result=await request(op,op==='publish-profile'?{participation}:{},profile);
+        const result=await request(op,fields,profile);
         checkIdentity(profile);
         return result;
       })

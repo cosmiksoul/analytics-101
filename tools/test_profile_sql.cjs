@@ -24,14 +24,35 @@ const sql=name=>fs.readFileSync(path.join(dir,fs.readdirSync(dir).find(f=>f.ends
     assert.equal(await call('publish-profile',{digest:'unknown'}),null);
     const first=await call('publish-profile',{digest:a,participation:false});
     assert.deepEqual(await view(first.key),{badges:['map']});
+    // Upgrade an existing anonymous link in place.
+    await db.exec('reset role;');
+    await db.exec(sql('public_profile_identity'));
+    await db.exec('set role service_role;');
+    assert.deepEqual(await view(first.key),{badges:['map']});
+    const change=(digest,key,nickname,avatar)=>call('update-profile',{digest,key,nickname,avatar,participation:true});
+    assert.equal(await change('expired',first.key,'Чужой','bear'),null);
+    assert.deepEqual(await change(b,first.key,'Чужой','bear'),{key:null});
+    const identity={nickname:'Лиса 101',avatar:'fox'};
+    assert.deepEqual(await change(a,first.key,identity.nickname,identity.avatar),{...first,...identity});
+    assert.deepEqual(await view(first.key),{badges:['map'],...identity});
+    await assert.rejects(change(a,first.key,'Тест','https://invalid.test'),/check constraint/);
+    await assert.rejects(change(a,first.key,'я'.repeat(25),null),/check constraint/);
+    assert.deepEqual(await change(a,first.key,null,null),first);
+    assert.deepEqual(await view(first.key),{badges:['map']});
     assert.deepEqual(await call('get-profile',{digest:b}),{key:null});
     await call('hide-profile',{digest:b,key:first.key});
     assert.deepEqual(await call('publish-profile',{digest:a,participation:true}),first);
     await call('hide-profile',{digest:a});
     assert.equal(await view(first.key),null);
-    const second=await call('publish-profile',{digest:a,participation:true});
+    assert.deepEqual(await change(a,first.key,'Старый','owl'),{key:null});
+    const second=await call('publish-profile',{digest:a,participation:true,...identity});
     assert.notEqual(first.key,second.key);
-    assert.deepEqual(await view(second.key),{badges:['consent','map','survey']});
+    assert.deepEqual(await change(a,first.key,'Старый','owl'),{key:null});
+    assert.deepEqual(await view(second.key),{badges:['consent','map','survey'],...identity});
+    const other=await call('publish-profile',{digest:b});
+    assert.deepEqual(await change(b,second.key,'Чужой','owl'),{key:null});
+    assert.deepEqual(await view(other.key),{badges:[]});
+    assert.deepEqual(await call('get-profile',{digest:a}),second);
     for(const role of ['anon','authenticated']){
       await db.exec('set role '+role);
       await assert.rejects(view(second.key),/permission denied/);
@@ -39,6 +60,6 @@ const sql=name=>fs.readFileSync(path.join(dir,fs.readdirSync(dir).find(f=>f.ends
     }
     await db.exec("reset role; delete from auth.users where email='test@example.test';set role service_role;");
     assert.equal(await view(second.key),null);
-    console.log('Postgres OK: private by default, filtering, ownership, permissions, revocation, new key and cascade');
+    console.log('Postgres OK: legacy link, nickname, avatar, owner-only edits, privacy, permissions, revocation and cascade');
   } finally {await db.close()}
 })().catch(err=>{console.error(err.message);process.exitCode=1;});

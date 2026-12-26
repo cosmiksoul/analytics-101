@@ -62,6 +62,11 @@ async function run(){
   await entry.click();
   const participation=owner.locator('#profileParticipation');
   await participation.waitFor();assert.equal(await participation.isChecked(),false);
+  const nick=owner.locator('#profileNickname');
+  const avatar=id=>owner.locator('input[name="avatar"][value="'+id+'"]');
+  assert.equal(await nick.inputValue(),'');
+  assert.equal(await avatar('').isChecked(),true);
+  assert.equal(await owner.locator('.profile-picks svg').count(),8);
   await shot(owner,'profile-private');
   await btn('publish').click();
   const preview=owner.locator('#profilePreview');
@@ -84,10 +89,49 @@ async function run(){
   };
   await published(key);
   const links=guest.locator('[data-public-badge]');
+  assert.equal(await guest.locator('.profile-owner').count(),0);
   assert.equal(await links.count(),first.badges.length);
+  const update=(fields,status,auth=token)=>post('update-profile',{key,nickname:null,avatar:null,...fields},auth,status);
+  await update({},401,'');
+  for(const payload of [{nickname:'<img onerror=alert()>'},{nickname:'a'.repeat(25)},{avatar:'https://invalid.test'},{avatar:'constructor'}]){
+    await update(payload,400);
+  }
+  assert.deepEqual(await read(key),first);
+  await btn('edit').click();
+  await nick.fill('a@invalid.test');
+  await btn('update').click();
+  assert.equal(await nick.getAttribute('aria-invalid'),'true');
+  await nick.fill('  Сова   101  ');
+  await avatar('owl').check();
+  await shot(owner,'profile-identity-editor');
+  await btn('update').click();
+  await preview.waitFor();
+  assert.equal(await preview.getAttribute('href'),'profile.html#'+key);
+  const who={nickname:'Сова 101',avatar:'owl'};
+  assert.deepEqual(await read(key),{...first,...who});
+  await shot(owner,'profile-identity-settings');
+  await guest.reload();
+  const publicName=guest.locator('.profile-nickname');
+  assert.equal(await publicName.innerText(),who.nickname);
+  assert.equal(await guest.locator('.profile-avatar').getAttribute('aria-label'),'Сова');
   await shot(guest,'profile-mobile');
   await guest.setViewportSize({width:1366,height:900});
   await shot(guest,'profile-desktop');
+  await btn('edit').click();
+  assert.equal(await nick.inputValue(),who.nickname);
+  assert.equal(await avatar('owl').isChecked(),true);
+  await nick.fill('Ш'.repeat(24));await avatar('panda').check();
+  await btn('update').click();await preview.waitFor();
+  await guest.setViewportSize({width:320,height:780});
+  await guest.reload();
+  await guest.evaluate(()=>document.documentElement.dataset.theme='dark');
+  assert.equal(await publicName.innerText(),'Ш'.repeat(24));
+  await shot(guest,'profile-long');
+  await guest.setViewportSize({width:1366,height:900});
+  await btn('edit').click();
+  await nick.fill('');await avatar('').check();
+  await btn('update').click();await preview.waitFor();
+  assert.deepEqual(await read(key),first);
   await guest.locator('#profileFilter').selectOption('chapter');
   assert.equal(await guest.locator('[data-public-badge]:visible').count(),2);
   await owner.evaluate(()=>window.CourseBadges.collect('replay'));
@@ -100,12 +144,17 @@ async function run(){
   assert.equal(await links.count(),0);
   await owner.setViewportSize({width:320,height:796});
   await entry.click();await participation.check();
+  await nick.fill('Енот-7');await avatar('raccoon').check();
   await shot(owner,'profile-small');
   await btn('publish').click();await preview.waitFor();
   const second=(await preview.getAttribute('href')).split('#')[1];
   assert.ok(second!==key);await post('view-profile',{key},'',404);
+  await update({nickname:'Старый'},409);
+  assert.equal((await read(second)).nickname,'Енот-7');
   await owner.setViewportSize({width:1110,height:890});
   await published(second);
+  assert.equal(await publicName.innerText(),'Енот-7');
+  assert.equal(await guest.locator('.profile-avatar').getAttribute('aria-label'),'Енот');
   const visible=(await read(second)).badges;
   assert.ok(['survey','consent','replay'].every(id=>visible.includes(id)));
   assert.equal(await links.count(),visible.length);
@@ -113,7 +162,7 @@ async function run(){
   await post('delete',{password},token);
   token=null;
   await post('view-profile',{key:second},'',404);
-  console.log('Private default, publish, sensitive badge choices, responsive views, live updates, revoke, rotate, account deletion OK');
+  console.log('Private default, nickname, avatars, edit, clear, validation, same link, responsive views, sensitive badges, live updates, revoke, rotate and delete OK');
  } finally{
    try{if(token)await post('delete',{password},token);}
    finally{await browser.close();}

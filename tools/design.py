@@ -55,12 +55,13 @@ def head(screen):
         (scripts if screen == 'personal' else deferred).append('badges')
     if screen == 'personal':
         styles.append('collection')
+        deferred.append('avatars')
     if screen == 'badge':
         styles = ['font', 'shared', 'badge-page']
         deferred = []
     if screen == 'profile':
         styles = ['font', 'shared', 'collection', 'profile']
-        deferred = ['profile-catalog', 'profile']
+        deferred = ['profile-catalog', 'avatars', 'profile']
     if screen in ('home', 'personal', 'lesson', 'badge'):
         styles.append('share')
         deferred.append('share')
