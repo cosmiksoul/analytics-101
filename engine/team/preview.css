@@ -111,3 +111,8 @@
   .tp-ch+.tp-ch{margin-top:32px}.tp-plan strong{font-size:17px}
 }
 @media print{.tp-chat,.tp-grid nav,.tp-links,.tp-footlinks,.tp-topline a{display:none}.tp-intro,.tp-grid{display:block} .tp-plan{break-inside:avoid}}
+
+.team .tp-plan strong a{font:inherit;color:var(--ink);display:inline;text-decoration-thickness:1px}
+.team .tp-plan strong a:hover{color:var(--brand)}
+.team .tp-plan small{color:var(--brand)}
+.team .tp-plan[open] strong a{color:var(--brand)}

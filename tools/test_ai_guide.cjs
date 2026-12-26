@@ -8,16 +8,19 @@ const { blocks } = require('../engine/course.json');
 const notebooks = require('../engine/notebooks.json');
 const site = path.resolve(__dirname, '../site');
 const guide = pathToFileURL(path.join(site, 'notebooks.html')).href;
+// Для локального просмотра TEAM без облачных блокнотов. В обычной проверке нужны все URL.
+const preview = process.argv.includes('--team-preview');
 const lessons = blocks.flatMap(b => b.topics.flatMap(t => t.pages.filter(p => p.file).map(p => ({
   module: b.key, id: p.id, file: p.file + '.html', num: p.num, title: p.title,
-  url: notebooks[b.key + '-' + t.n].url
+  url: notebooks[b.key + '-' + t.n]?.url || null
 }))));
 
 function checkLinks() {
   const home = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
   assert.match(home, /id="faq"[\s\S]*?href="notebooks\.html"/);
-  for (const { id, file, url } of lessons) {
-    assert.ok(url, id);
+  for (const { id, file, url, module } of lessons) {
+    if (preview && module === 'team') assert.equal(url, null, id);
+    else assert.ok(url, id);
     const html = fs.readFileSync(path.join(site, file), 'utf8');
     const href = 'href="notebooks.html?lesson=' + id + '"';
     assert.ok(html.slice(html.indexOf('id="aiMenu"'), html.indexOf('</header>')).includes(href), id + ' · меню');
@@ -107,7 +110,8 @@ async function check(browser, width) {
       select(lesson, p.id);
       const prompt = document.querySelector('#guidePrompt').value;
       return lesson.value !== p.id || !prompt.includes(p.num) || !prompt.includes(p.title) ||
-        document.querySelector('#guideNotebook').href !== p.url ||
+        document.querySelector('#guideNotebook').getAttribute('href') !== p.url ||
+        document.querySelector('#guideNotebook').hidden !== !p.url ||
         document.querySelector('#guideReturn').pathname.split('/').pop() !== p.file;
     }).map(p => p.id);
   }, lessons);
@@ -115,7 +119,7 @@ async function check(browser, width) {
   await layout();
   assert.deepEqual(errors, []);
   await page.context().close();
-  console.log('Гайд по ИИ, %d px — %d уроков, %d блокнотов', width, lessons.length, new Set(lessons.map(p => p.url)).size);
+  console.log('Гайд по ИИ, %d px — %d уроков, %d блокнотов', width, lessons.length, new Set(lessons.map(p => p.url).filter(Boolean)).size);
 }
 
 (async () => {

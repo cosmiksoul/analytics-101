@@ -118,7 +118,7 @@ def paragraphs(text):
 
 
 BROWSER_TASKS = {'da-1-2', 'bi-1-1', 'bi-1-2', 'bi-1-3', 'ai-1-1', 'ai-1-2', 'ai-1-3'}
-BROWSER_TASKS.update({'team-1-1', 'team-1-2', 'team-1-3'})
+BROWSER_TASKS.update(f'team-{chapter}-{unit}' for chapter in range(1, 7) for unit in range(1, 4))
 # Данные, которые нужны только для расширенного примера из урока.
 EXTRA_DATA = {'da-3-3', 'da-3-4', 'da-4-2', 'da-6-5', 'da-7-1', 'da-8-4', 'da-9-4'}
 

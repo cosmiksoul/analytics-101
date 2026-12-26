@@ -289,7 +289,16 @@
 4. В конце ответа задай мне один вопрос, который проверит понимание.`;
   const txt = n => [...n.childNodes].map(c => c.nodeType === 3 ? c.textContent : c.nodeType !== 1 ? '' : c.classList.contains('ref') ? `[${c.textContent}]` : c.classList.contains('sn') ? '' : c.tagName === 'SUB' ? `_{${txt(c)}}` : c.tagName === 'SUP' ? `^{${txt(c)}}` : c.tagName === 'SMALL' ? `\n${txt(c)}` : c.tagName === 'BR' ? '\n' : txt(c)).join('');
   const clean = t => t.replace(/[ \t ]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
-  const secText = s => [...s.querySelectorAll('h2, h3.sub-h, .deeper > summary, .brief-reply > summary, .team-review > summary, .team-memo label, p:not(.hint):not(.note):not(.scene-hint), li, .formula, .callout, .tbl tr')].filter(el => !el.closest('.block:not(.tbl), .check, .scene, .callout p, .gloss, .matlist, .prompts, .sec-end, .team-shelf, .team-memo p')).map(el => el.matches('tr') ? [...el.children].map(c => clean(txt(c))).join(' | ') : clean(txt(el))).filter(Boolean).join('\n');
+  // Сохраняем переносы внутри примера в Markdown и в контексте для ИИ.
+  const secLines = s => [...s.querySelectorAll('h2, h3.sub-h, .deeper > summary, .brief-reply > summary, .team-review > summary, .team-memo label, p:not(.hint):not(.note):not(.scene-hint), li, .formula, .callout, .tbl tr, pre[data-snippet]')]
+    .filter(el => el.matches('pre[data-snippet]') || !el.closest('.block:not(.tbl), .check, .scene, .callout p, .gloss, .matlist, .prompts, .sec-end, .team-shelf, .team-memo p'))
+    .flatMap(el => {
+      if (el.matches('pre[data-snippet]')) return [el.textContent.replace(/^/gm, '    ')];
+      if (el.matches('tr')) return [[...el.children].map(c => clean(txt(c))).join(' | ')];
+      const line = clean(txt(el));
+      return line ? line.split('\n') : [];
+    });
+  const secText = s => secLines(s).join('\n');
   const widgets = {};
   function interState(only) {
     return Object.entries(widgets).filter(([k, w]) => w && w.describe && (!only || w.sec === only)).map(([k, w]) => { const s = secOf(w.box); const d = w.describe(); return d ? `${s ? secLabel(s) : 'Интерактив'}: ${d}` : ''; }).filter(Boolean).join('\n');
@@ -307,7 +316,7 @@
     const L = [`# ${H1}`, '', `Аналитика 101 · ${P.where}.`, '', clean(txt(document.querySelector('.lead')))];
     // Задание до анимации оставляем первым и в тексте для самостоятельного чтения.
     const brief = secs.find(s => s.dataset.sec === 'brief');
-    if (brief) L.push('', '## Вводное занятие', '', secText(brief).split('\n').join('\n\n'));
+    if (brief) L.push('', '## Вводное занятие', '', secLines(brief).join('\n\n'));
     const context = document.getElementById('context');
     if (context) {
       L.push('', '## Контекст задачи');
@@ -315,7 +324,7 @@
     }
     if (scene) { L.push('', '## Анимация по шагам'); scene.steps.forEach((s, i) => L.push('', `${i + 1}. **${s.title}.** ${s.text.replace(/\n/g, ' ')}`)); }
     secs.filter(s => s !== brief && s.querySelector('h2 .sn') && !['check', 'glossary', 'materials'].includes(s.dataset.sec)).forEach(s => {
-      L.push('', `## ${clean(txt(s.querySelector('h2')))}`, '', secText(s).split('\n').slice(1).join('\n\n'));
+      L.push('', `## ${clean(txt(s.querySelector('h2')))}`, '', secLines(s).slice(1).join('\n\n'));
       if (withCode) s.querySelectorAll('[data-code]').forEach(b => { const C = P.code[b.dataset.code]; if (C) L.push('', `**${C.title}**`, '', '```' + (C.lang || 'python'), C.code, '```', ...(C.out != null ? ['', 'Вывод:', '', '```', C.out, '```'] : [])); });
     });
     L.push('', '## Вопросы для самопроверки');

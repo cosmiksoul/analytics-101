@@ -38,7 +38,9 @@
   });
   plans.forEach(x => x.addEventListener('toggle', label));
   function mark() {
-    const index = Math.max(0, chapters.filter(x => x.getBoundingClientRect().top <= 148).length - 1);
+    const offset = parseFloat(getComputedStyle(chapters[0]).scrollMarginTop) || 0;
+    const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const index = Math.max(0, chapters.filter(x => x.getBoundingClientRect().top <= offset+inset+12).length - 1);
     links.forEach((link, i) => {
       if (i === index) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');

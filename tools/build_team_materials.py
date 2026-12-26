@@ -20,6 +20,11 @@ def main():
     course = json.loads((ROOT / "engine/course.json").read_text("utf8"))
     module = next(b for b in course["blocks"] if b["key"] == "team")
     lessons = {p["id"]: p["file"] for t in module["topics"] for p in t["pages"] if p.get("file")}
+    if sys.argv[1:]:
+        unknown = set(sys.argv[1:]).difference(lessons)
+        if unknown:
+            raise SystemExit("Неизвестные уроки TEAM: " + ", ".join(sorted(unknown)))
+        lessons = {pid: lessons[pid] for pid in dict.fromkeys(sys.argv[1:])}
     index_file = OUT / "index.json"
     index = json.loads(index_file.read_text("utf8"))
     run(sys.executable, "build.py", *lessons)

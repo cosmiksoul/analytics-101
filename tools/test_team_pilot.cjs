@@ -117,6 +117,50 @@ async function checkWidget(box, lesson, name) {
   assert.equal(await box.locator('select').evaluateAll(nodes => nodes.filter(n => n.value).length), 0);
 }
 
+async function checkDesk(page, id) {
+  const lab=page.locator('[data-w=lab]'), test=page.locator('[data-w=test]');
+  const initial=await Promise.all([lab.innerText(),test.innerText()]);
+  const says=async (block,re)=>assert.match(await block.locator('[role=status]').innerText(),re);
+  const set=async (block,values)=>{for(const [i,n] of values.entries())await block.locator('select').nth(i).selectOption(String(n));};
+  const move=async (block,value,i=0)=>block.locator('input[type=range]').nth(i).evaluate((x,v)=>{
+    x.value=v; x.dispatchEvent(new Event('input',{bubbles:true}));
+  },String(value));
+  if (id==='3-1'){
+    await set(lab,[0,1,1,2,2,3,3,6]);
+    await says(lab,/выполним/);
+    await set(lab,[1,1,2,2,0,3,3,6]);
+    await says(lab,/не останется часа/);
+    await set(test,[0,1]); await says(test,/120 минут/);
+    await set(test,[1,1]); await says(test,/12:30/);
+    await set(test,[1,0]); await says(test,/останется час/);
+  } else if(id==='3-2'){
+    await set(lab,[0]);
+    await lab.locator('[data-lab="2"]').click(); await says(lab,/не хватит/);
+    await lab.locator('[data-lab="0"]').click(); await says(lab,/Предупредите/);
+    await lab.locator('[data-lab="1"]').click();assert.match(await lab.innerText(),/0 мин/);
+    await test.locator('input').nth(0).check(); await says(test,/по нему самому/);
+    await test.locator('input').nth(1).check(); await says(test,/48 закрытых/);
+    assert.match(await test.innerText(),/89,6%/);
+    await test.locator('input').nth(2).check(); await says(test,/ещё не закрыты/);
+  } else if(id==='3-3'){
+    await move(lab,1000);await says(lab,/Ничья/);
+    await move(lab,900);await says(lab,/отдельное окно/); assert.match(await lab.innerText(),/720/);
+    await move(lab,90,1);await says(lab,/Впереди уведомления/);assert.match(await lab.innerText(),/810/);
+    await set(test,[1,0]);await says(test,/недоступно/);
+    await set(test,[0,1]);await says(test,/кассир/);
+  } else if(id==='6-2'){
+    for(const i of [0,1,2,3,4])await lab.locator('input').nth(i).check();
+    await says(lab,/другой набор/);
+    await lab.locator('input').nth(2).uncheck(); await says(lab,/Учтены/);
+    await says(test,/10,4/);await move(test,70);await says(test,/равны/);
+    await move(test,90);await says(test,/11,4/);
+  }
+  for(const [i,w] of [lab,test].entries()){
+    await w.locator('[data-reset]').click();
+    assert.equal(await w.innerText(),initial[i]);
+  }
+}
+
 async function checkQuestions(page) {
   const questions = page.locator('.check[data-q]');
   assert.equal(await questions.count(), 5);
@@ -146,7 +190,7 @@ async function checkDraft(page, lesson) {
   for (let i=0; i<4; i++) await fields.nth(i).fill('Пункт '+(i+1)+'\nВторая строка');
   assert.match(await panel.locator('[role=status]').innerText(),/4 из 4/);
   const [file] = await Promise.all([page.waitForEvent('download'), save.click()]);
-  assert.equal(file.suggestedFilename(), 'team-1-'+lesson+'-draft.txt');
+  assert.equal(file.suggestedFilename(), 'team-'+lesson+'-draft.txt');
   const draft = require('node:fs').readFileSync(await file.path(), 'utf8');
   assert.ok(draft.includes(await panel.getAttribute('data-sheet')));
   for (let i=0; i<4; i++) {
@@ -165,7 +209,11 @@ async function checkDraft(page, lesson) {
   });
   assert.ok(md.includes(await fields.first().evaluate(f=>f.labels[0].firstChild.textContent)));
   assert.ok(!md.includes('Вторая строка') && !md.includes('Сохранить во вкладке'));
-  if (lesson===3) assert.ok(md.includes('Небольшой магазин. У Нины и журнал, и отчёт'));
+  if (lesson==='1-3') assert.ok(md.includes('Небольшой магазин. У Нины и журнал, и отчёт'));
+  if (lesson==='4-3' || lesson==='6-3') {
+    const snippet = await page.locator('pre[data-snippet]').textContent();
+    assert.ok(md.includes(snippet.replace(/^/gm, '    ')), 'В Markdown потерян пример из урока '+lesson);
+  }
 }
 
 async function checkPreview(browser, width) {
@@ -213,9 +261,13 @@ async function checkPreview(browser, width) {
       assert.ok(await shelf.isHidden());
       await page.goto(base+'course.html#team');
       await page.locator('#m-team a[href="team.html#program"]').first().waitFor();
-      assert.equal(await page.locator('#m-team a[href^="team.html#lesson-"]').count(),15);
-      await page.locator('#m-team a[href="team.html#lesson-2-2"]').click();
+      assert.equal(await page.locator('#m-team ol.lessons a[href^="team-"]').count(),18);
+      await page.locator('#m-team a[href="team.html#program"]').first().click();
+      await page.locator('#lesson-2-2 summary').click({position:{x:12,y:12}});
       await page.locator('#lesson-2-2[open]').waitFor();
+      await page.locator('#lesson-2-2 summary a').click();
+      await page.waitForFunction(()=>window.PAGE?.id === 'team-2-2');
+      assert.equal(await page.evaluate(()=>PAGE.id),'team-2-2');
       await page.goto(base+'practice.html#team-1-2');
       await page.locator('a[href="'+lessons[1]+'.html#team-practice"]').first().waitFor();
       await page.goto(base+'notebooks.html?lesson=team-1-2');
@@ -243,11 +295,12 @@ async function check(browser, file, lesson, width) {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base + file + '.html');
     await page.evaluate(() => document.fonts.ready);
-    assert.equal(await page.evaluate(() => PAGE.id), 'team-1-' + lesson);
+    assert.equal(await page.evaluate(() => PAGE.id), 'team-' + lesson);
     assert.equal(await page.locator('#practice-lab[data-w=lab]').count(), 1);
-    await checkScene(page, lesson);
-    for (const name of ['lab', 'test']) {
-      await checkWidget(page.locator('[data-w="' + name + '"]'), lesson, name);
+    await checkScene(page, lesson==='1-3'?3:lesson);
+    if(['3-1','3-2','3-3','6-2'].includes(lesson))await checkDesk(page,lesson);
+    if(lesson.startsWith('1-'))for (const name of ['lab', 'test']) {
+      await checkWidget(page.locator('[data-w="' + name + '"]'), Number(lesson.slice(-1)), name);
     }
     await checkDraft(page, lesson);
     await checkQuestions(page);
@@ -264,10 +317,20 @@ async function check(browser, file, lesson, width) {
 (async () => {
   const browser = await chromium.launch();
   try {
-    for (const width of [320, 390, 768, 1366]) {
-      if (path.basename(root) === 'site') await checkPreview(browser, width);
-      for (const [i, file] of lessons.entries()) await check(browser, file, i + 1, width);
+    const topics = require('../engine/course.json').blocks.find(b=>b.key==='team').topics;
+    const all = topics.flatMap(t=>t.pages);
+    assert.equal(all.length,18);
+    const failed=[];
+    for (const width of (process.env.TEAM_WIDTHS||'320,390,768,1366').split(',').map(Number)) {
+      if (path.basename(root) === 'site') {
+        try {await checkPreview(browser, width);} catch(e){console.error('preview',width,e.message);failed.push('preview-'+width);}
+      }
+      for (const p of all) {
+        try {await check(browser, p.file, p.id.slice(5), width);}
+        catch(e){console.error(e.message);failed.push(p.id+'-'+width);}
+      }
     }
+    assert.deepEqual(failed,[]);
   } finally {
     await browser.close();
   }

@@ -530,7 +530,7 @@ def main():
     team = next((b for b in COURSE['blocks'] if b['key'] == 'team'), None)
     if team:
         built['team.html'] = page('Аналитик в команде · Аналитика 101',
-                                  'Программа модуля, планы 18 занятий и три урока первой главы.',
+                                  'Все 18 занятий с практикой, материалами и подробными планами уроков.',
                                   team_preview.render(team), cls='team', share_path='team.html')
     tasks = practice(catalog(COURSE))
     vocabulary = {}

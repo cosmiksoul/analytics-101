@@ -199,6 +199,9 @@ def build(pid):
     article = (article.replace('<span class="nlm-open"></span>', f'<span class="nlm-open">{nlm_inline}</span>')
                       .replace('<span class="nlm-state"></span>', nlm_state)
                       .replace('<ol class="nlm-steps">', f'<p>{ai_guide} · Подсказки и примеры запросов</p>\n<ol class="nlm-steps">'))
+    if block['key'] == 'team' and ai_guide not in article:
+        marker = '<div class="prompts wide" id="prompts">'
+        article = article.replace(marker, f'<p>{ai_guide} · Подсказки и примеры запросов</p>\n{marker}', 1)
     article = lesson_context.render(anchor_terms(article), pid, LESSON_PAGES, CONTEXTS)
     article = RELATED.place(pid, article)
     for section, kind, label in (('glossary', 'glossary', 'Все термины модуля'),
@@ -223,6 +226,9 @@ def build(pid):
     if (d / 'page.css').exists():
         css += '\n/* ===== Стили страницы ===== */\n' + (d / 'page.css').read_text(encoding='utf-8')
     if block['key'] == 'team':
+        if 'window.TeamDesk.' in page_js:
+            css += '\n' + (ROOT / 'engine/team/desk.css').read_text(encoding='utf-8')
+            page_js = (ROOT / 'engine/team/desk.js').read_text(encoding='utf-8') + '\n' + page_js
         css += '\n' + (ROOT / 'engine/team/memo.css').read_text(encoding='utf-8')
         page_js += '\n;\n' + (ROOT / 'engine/team/memo.js').read_text(encoding='utf-8')
     if block['key'] == 'da' and 'DAFinal.' in page_js:
@@ -278,7 +284,8 @@ def build(pid):
 
 def all_pages():
     key = lambda p: [int(x) if x.isdigit() else x for x in p.name.split('-')]
-    return [p.name for p in sorted((ROOT / 'pages').iterdir(), key=key) if (p / 'meta.json').exists()]
+    lessons = (p for p in (ROOT / 'pages').iterdir() if (p / 'meta.json').is_file())
+    return [p.name for p in sorted(lessons, key=key)]
 
 
 if __name__ == '__main__':

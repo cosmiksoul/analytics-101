@@ -1,0 +1,11 @@
+visit_id,channel,event
+А1,Поиск,visit
+А2,Поиск,visit
+А3,Поиск,visit
+Б1,Письма,visit
+Б2,Письма,visit
+Б3,Письма,visit
+А1,Поиск,paid
+А1,Поиск,paid
+А2,Поиск,paid
+Б1,Письма,paid

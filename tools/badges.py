@@ -15,8 +15,8 @@ def award_helpers():
 def install(folder, course, paths, labs):
     chapters, files, modules = {}, {}, {}
     for block in course['blocks']:
-        # A local pilot has no public awards until the full module is available.
-        if not block['ready'] or any(not p.get('file') for t in block['topics'] for p in t['pages']):
+        # TEAM stays out of the public award catalog during local review.
+        if not block['ready'] or block['key'] == 'team':
             continue
         key = block['key']
         modules[key] = block['name']

@@ -1,0 +1,25 @@
+.scene .tm5-stage.sc-html {padding:62px 14px 60px}
+.scene .tm5-stage svg {width:100%;height:100%;max-width:550px;font-weight:550;font-variant-numeric:tabular-nums}
+.scene .sc-stage {background-image:linear-gradient(145deg,#13254688,transparent 58%),radial-gradient(#253246 1px,transparent 1.1px);background-size:auto,21px 21px}
+.scene .sc-hud:empty {display:none}
+@container (max-width:860px) {
+ .scene .tm5-stage.sc-html {padding:12px 9px 58px}
+ .scene .sc-stage {height:clamp(338px,calc(92cqw + 68px),500px)}
+}
+.tm5-lab {font:15px/1.5 var(--ui)}
+.tm5-work {display:grid;gap:14px;padding:18px}
+.tm5-work p {margin:0;color:var(--ink-2);font:inherit}
+.tm5-choices {display:flex;flex-wrap:wrap;gap:8px}
+.tm5-choices button {min-height:42px;padding:8px 12px;background:var(--paper);border:1px solid var(--line-2);border-radius:9px;color:var(--ink);cursor:pointer;font:550 14px/1.3 var(--ui)}
+.tm5-choices button[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.tm5-choices button:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.tm5-result {background:var(--sunk);padding:13px;border-radius:9px;color:var(--ink)}
+.tm-answer {margin:16px auto;padding:14px 18px;max-width:var(--measure);background:var(--surface);border:1px solid var(--line-2);border-radius:12px}
+.tm-answer summary {cursor:pointer;color:var(--accent);font-weight:600}
+.tm-answer p {font:15px/1.55 var(--ui);margin:12px 0 0}
+.tm5-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tm5-fields label {display:grid;gap:5px;color:var(--ink-2);font:550 14px/1.4 var(--ui)}
+.tm5-fields select {width:100%;min-width:0;padding:9px;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:8px;font:400 16px/1.4 var(--ui)}
+.tm5-preview {background:var(--paper);padding:12px;border-radius:8px;overflow-wrap:anywhere;color:var(--ink)}
+@media(max-width:560px){.tm5-fields{grid-template-columns:minmax(0,1fr)}}
+.scene.fs .tm5-stage.sc-html {padding-top:60px}

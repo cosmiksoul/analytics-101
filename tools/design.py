@@ -111,7 +111,7 @@ def lesson(text, block, topic, page, fonts):
     """Точки вставки определены в engine/shell.html. Автономным урокам общие файлы не нужны."""
     key = block['key']
     name = escape(NAMES.get(key, block['name']))
-    module_url = 'team.html#ch1' if key == 'team' else f'course.html#{key}'
+    module_url = f'team.html#ch{int(topic["n"])}' if key == 'team' else f'course.html#{key}'
     header = (f'<div class="lesson-overline"><a href="{module_url}">{name}</a>'
               f'<span> / </span><span>{escape(topic["name"])}</span><b>Урок {page["num"]}</b>'
               f'<button type="button" class="quickMark" data-mark="{page["id"]}" '

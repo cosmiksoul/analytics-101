@@ -26,12 +26,14 @@ def lesson(plan, row):
         raise ValueError(f'Проверьте время в уроке {num}')
     text = ''.join(f'<dt>{escape(k)}</dt><dd>{escape(v)}</dd>' for k, v in fields.items())
     links = ''
+    caption = escape(title)
     if slug := plan.get('file'):
+        caption = f'<a href="{slug}.html">{caption}</a>'
         links = (f'<div class="tp-links"><a class="btn accent small" href="{slug}.html">Открыть урок →</a>'
                  f'<a href="materials/{slug}.zip" download>Материалы урока ↓ ZIP</a></div>')
     return time, (f'<details class="tp-plan" id="lesson-{num.replace(".", "-")}">'
-                  f'<summary><span class="tp-idx">{num}</span><strong>{escape(title)}</strong>'
-                  f'<small>{time} мин</small><i aria-hidden="true"></i></summary>'
+                  f'<summary><span class="tp-idx">{num}</span><strong>{caption}</strong>'
+                  f'<small>{time} мин · План</small><i aria-hidden="true"></i></summary>'
                   f'<dl>{text}</dl>{links}</details>')
 
 
