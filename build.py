@@ -190,18 +190,27 @@ def build(pid):
     blocks = ''.join(f'<span class="on">{esc(design.short_name(b))}</span>' if b is block else f'<a href="course.html#{b["key"]}">{esc(design.short_name(b))}</a>'
                      for b in COURSE['blocks'])
     nlm_item, nlm_inline, nlm_state = nlm_parts(block, topic)
-    if block['key'] == 'team' and f'team-{topic["n"]}' not in NOTEBOOKS:
-        nlm_item = ''
     ai_guide = f'<a href="notebooks.html?lesson={pid}" target="_blank" rel="noopener">Как учиться с ИИ</a>'
     article = (d / 'article.html').read_text(encoding='utf-8')
     # соседние сноски без текста между ними разделяем запятой (CSS не видит текстовые узлы, поэтому делаем это при сборке)
     article = re.sub(r'(<a class="ref"[^>]*>[^<]*</a>)\s*(?=<a class="ref")', r'\1<span class="ref-sep">,</span>', article)
+    if block['key'] == 'team':
+        marker = '<div class="prompts wide" id="prompts">'
+        if article.count(marker) != 1:
+            raise ValueError(f'{pid}: проверьте раздел материалов')
+        notebook = (
+            '<h3 class="sub-h" id="nlm">Блокнот главы в NotebookLM</h3>\n'
+            '<p>В блокноте собраны три урока главы, учебные файлы и разборы самостоятельных работ.</p>\n'
+            '<ol class="nlm-steps">'
+            '<li>Откройте блокнот <span class="nlm-open"></span>.</li>'
+            f'<li>Укажите номер урока {esc(num)} и опишите, на каком шаге возник вопрос. '
+            'Если хотите решить задачу сами, попросите одну подсказку.</li>'
+            '<li>Блокнот может ошибаться. Нажмите на номер источника в ответе и сверьте условия и расчёты с текстом урока.</li>'
+            '</ol>\n')
+        article = article.replace(marker, notebook + marker)
     article = (article.replace('<span class="nlm-open"></span>', f'<span class="nlm-open">{nlm_inline}</span>')
                       .replace('<span class="nlm-state"></span>', nlm_state)
                       .replace('<ol class="nlm-steps">', f'<p>{ai_guide} · Подсказки и примеры запросов</p>\n<ol class="nlm-steps">'))
-    if block['key'] == 'team' and ai_guide not in article:
-        marker = '<div class="prompts wide" id="prompts">'
-        article = article.replace(marker, f'<p>{ai_guide} · Подсказки и примеры запросов</p>\n{marker}', 1)
     article = lesson_context.render(anchor_terms(article), pid, LESSON_PAGES, CONTEXTS)
     article = RELATED.place(pid, article)
     for section, kind, label in (('glossary', 'glossary', 'Все термины модуля'),

@@ -134,9 +134,12 @@
 @container learning (min-width:751px){
   #badges .pin-path .pin-grid,#badges .pin-explore .pin-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
+@container learning (min-width:751px) and (max-width:820px){
+  #badges .pin-module .pin-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @container learning (min-width:551px) and (max-width:750px){
   #badges .pin-group .pin-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  #badges .pin-module .pin-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #badges .pin-module .pin-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   #badges .pin-module .medal-art{width:min(112px,100%)}
   #badges .pin-module .pin-label{font-size:15px}
   #badges .pin-module .pin-status{gap:5px;font-size:13px}

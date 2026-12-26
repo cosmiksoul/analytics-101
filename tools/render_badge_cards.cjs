@@ -71,7 +71,7 @@ async function prepare() {
 function compose(b) {
   const palette = {
     da:['#234bd0','#e3edff'], bi:['#bf441e','#ffebde'], de:['#00766d','#d5f7ef'],
-    ml:['#6d36bb','#f0e5ff'], ai:['#006da5','#ddf3ff']
+    ml:['#6d36bb','#f0e5ff'], ai:['#006da5','#ddf3ff'], team:['#b11959','#ffe4f0']
   };
   const card = document.getElementById('award-card');
   const [ink,paper] = palette[b.tone];

@@ -36,8 +36,9 @@ async function compose(lesson) {
   </div><div class="article art"></div>`;
   card.querySelector('.module').textContent = $('.lesson-overline a').textContent;
   const title = card.querySelector('.subject');
-  // Однобуквенные предлоги и союзы остаются со следующим словом.
-  const bind = text => text.replace(/(^|\s)([аивксоуя])\s+/giu, '$1$2\u00a0');
+  // Однобуквенные предлоги и союзы остаются со следующим словом, частица «ли» с предыдущим.
+  const bind = text => text.replace(/(^|\s)([аивксоуя])\s+/giu, '$1$2\u00a0')
+    .replace(/\s+ли(?=\s|[.,?!]|$)/giu, '\u00a0ли');
   title.textContent = bind(lesson.title);
   card.querySelector('.number b').textContent = 'Урок ' + lesson.num;
   card.querySelector('.number span').textContent = bind(lesson.chapter);

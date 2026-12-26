@@ -4,16 +4,22 @@ const chapterArt = {
   bi:'clock eye chart scale book grid target funnel screen check signal cup'.split(' '),
   de:'route tool sql search arrow stack grid gear shield folder wave chip lock cloud flag'.split(' '),
   ml:'compass scale line clock tree target dots wave heart network chat camera sound gear case'.split(' '),
-  ai:'chat arrow case scale pencil search book folder tool route shield chip clock cloud eye flag'.split(' ')
+  ai:'chat arrow case scale pencil search book folder tool route shield chip clock cloud eye flag'.split(' '),
+  team:'people brief priority branch chat flag'.split(' ')
 };
 const ink = {
   da:['#2344b3','#638cff','#b1e9ff','#183578'],
   bi:['#bf441e','#ff8460','#ffe894','#8f3317'],
   de:['#00685d','#23c5ae','#cdffab','#075650'],
   ml:['#5934ab','#ac83ff','#ffc8eb','#452479'],
-  ai:['#0068a3','#48c1f1','#c4f6fb','#133f78']
+  ai:['#0068a3','#48c1f1','#c4f6fb','#133f78'],
+  team:['#af205b','#f377a5','#ffd7cc','#762047']
 };
 const icons = {
+  people:'M-16 18C-16-2 16-2 16 18ZM8-12A8 8 0 1 1-8-12A8 8 0 1 1 8-12ZM-24 11Q-24 1-15 0M-16-8A5 5 0 1 1-16-18M24 11Q24 1 15 0M16-8A5 5 0 1 0 16-18',
+  brief:'M-9-17H-18V21H18V-17H9M-8-21H8V-12H-8ZM-8-2H8M-8 9H1M6 8L10 12 16 5',
+  priority:'M-20 19V-18M-26-10L-20-18-14-10M-5-14H23M-5 0H15M-5 14H6',
+  branch:'M-13-9V9M-13 9C-13-1 14 7 14-9M-7-15A6 6 0 1 1-19-15A6 6 0 1 1-7-15M-7 15A6 6 0 1 1-19 15A6 6 0 1 1-7 15M20-15A6 6 0 1 1 8-15A6 6 0 1 1 20-15',
   code:'M-10-14l-14 14 14 14M10-14L24 0 10 14M5-21-5 21',
   grid:'M-22-17H22V18H-22ZM-21-5H22M-21 7H22M-8-16V17M7-5V18',
   math:'M-22-11H-4M-13-20V-2M6-11H22M-20 3L-6 17M-6 3L-20 17M6 6H21M6 14H21',
@@ -73,18 +79,20 @@ function medal(b, show=false) {
     b.group==='path'?'M0-49 42-24V24L0 49-42 24V-24Z':
     ch?'M-41-21 Q-41-34-27-38L0-45 27-38Q41-34 41-21V20Q41 35 26 39L0 45-26 39Q-41 35-41 20Z':
     'M46 0A46 46 0 1 1-46 0 46 46 0 1 1 46 0';
-  // Large shields are five different illustrations, even before the first unlock.
+  // Every module has its own illustration, even before the first unlock.
   const scene={
     da:`<path d="M-25 15h50" stroke="#fff"/><path fill="${hi}" d="M-20 13V0h9v13ZM-5 13V-9H4v22ZM10 13V-19h9v32Z"/><path d="M-23-8l13-10 7 2 14-11" fill="none" stroke="#fff"/><circle cx="11" cy="-27" r="3" fill="#ffe17a"/>`,
     bi:`<path fill="white" d="M-26-1Q0-35 26-1Q0 33-26-1Z"/><circle r="14" cy="-1" fill="${deep}"/><path d="M0-1V-15A14 14 0 0 1 14-1Z" fill="#ffcc57"/><path d="M0-1H14A14 14 0 0 1-8 10Z" fill="${light}"/><circle cx="-5" cy="-6" r="3" fill="white"/>`,
     de:`<path d="M-24 9 0-3 24 9 0 22Z" fill="${hi}"/><path d="M-24-2 0-14 24-2 0 11Z" fill="${light}"/><path d="M-24-13 0-25 24-13 0 0Z" fill="#fff"/><path d="M-9-13 0-18 9-13 0-8Z" fill="#ffcc5a"/>`,
     ml:`<path stroke="white" fill="none" d="M0-21-17-3 0 17 17-3ZM-17-3H17M0-21V17"/>${[[0,-21],[-17,-3],[17,-3],[0,17],[0,-3]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" fill="${i===4?'#ffcf51':i%2?'#fff':hi}"/>`).join('')}`,
     ai:`<rect x="-21" y="-17" width="42" height="32" rx="11" fill="white"/><rect x="-16" y="-10" width="32" height="18" rx="7" fill="${deep}"/><path d="M-7-4V1M7-4V1" stroke="${hi}" stroke-width="4"/><path d="M0-17V-24" stroke="white"/><circle cy="-25" r="4" fill="#ffe285"/>`,
+    team:`<g fill="${hi}"><circle cx="-16" cy="-7" r="7"/><circle cx="16" cy="-7" r="7"/><path d="M-26 13V9Q-25-3-15 0H15Q25-3 26 9V13Z"/></g><circle cy="-13" r="9" fill="white"/><path d="M-14 17V11C-14-4 14-4 14 11V17Z" fill="white"/><path d="M-5 8L-1 12 6 5" fill="none" stroke="${base}" stroke-width="3.5"/>`,
     flame:`<path d="M-2-27C7-10-11-7-9-1L-17-8C-28 15-6 27 3 24 20 21 27 2 11-13L9-3Q9-22-2-27Z" fill="#ff9541"/><path d="M0 0Q-16 20 0 24 16 21 0 0" fill="#fff1a1"/>`
   };
   const path=icons[b.icon]||icons.book;
   const emblem=scene[b.icon]||`<path d="${path}" fill="none" stroke="#fff" stroke-width="4.3"/>`;
   const number=mega?b.mod.toUpperCase():b.number;
+  const longLabel = mega && number.length>2;
   return `<svg class="medal-art${full?'':' unearned'}" viewBox="0 0 136 144" aria-hidden="true" focusable="false">
     <defs>${grad('g','#fffbe1',gold,rim)}${grad('b',light,base,deep)}</defs>
     <g transform="translate(68 66)" stroke-linejoin="round" stroke-linecap="round">
@@ -99,8 +107,8 @@ function medal(b, show=false) {
       <path d="${shell}" transform="scale(.805)" fill="none" stroke="${hi}" stroke-width="1.7" opacity=".8"/>
       <g transform="translate(0 ${number?-4:0})" stroke="${deep}" stroke-width="2.5">${emblem}</g>
       ${mega?[-1,0,1].map(i=>`<path d="${star}" transform="translate(${i*16} ${-57+Math.abs(i)*5}) scale(${i?0.79:1.04})" stroke="${rim}" stroke-width="1.2" fill="${gold}"/>`).join(''):''}
-      ${number?`<rect x="-18" y="23" width="36" height="20" rx="8" fill="${full?'#ffdf81':'#e3ebf5'}" stroke="${rim}" stroke-width="1.8"/>
-        <text x="0" y="38" text-anchor="middle" fill="${full?'#63330c':'#374966'}" font-family="system-ui,sans-serif" font-weight="850" font-size="14">${number}</text>`:''}
+      ${number?`<rect x="${longLabel?-23:-18}" y="23" width="${longLabel?46:36}" height="20" rx="8" fill="${full?'#ffdf81':'#e3ebf5'}" stroke="${rim}" stroke-width="1.8"/>
+        <text x="0" y="38" text-anchor="middle" fill="${full?'#63330c':'#374966'}" font-family="system-ui,sans-serif" font-weight="850" font-size="${longLabel?12:14}">${number}</text>`:''}
       ${full?`<path d="M-35-29l2.5-9 2.5 9 8 3-8 2-2.5 9-2.5-9-8-2Z" fill="#fff9cd"/>`:''}
     </g></svg>`;
 }

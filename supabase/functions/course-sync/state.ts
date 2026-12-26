@@ -1,6 +1,6 @@
 // The cloud carries course identifiers and counters only. No text, titles or URLs.
 import { awardKey, validAward } from "./awards.js";
-const id = "(?:da|bi|de|ml|ai)-[1-9][0-9]?-[1-9][0-9]?";
+const id = "(?:(?:da|bi|de|ml|ai)-[1-9][0-9]?-[1-9][0-9]?|team-[1-6]-[1-3])";
 const route = "(?:analyst|product|bi|engineer|science|ai|manager)";
 const flag = new RegExp("^(?:done|mark|task)/" + id + "$");
 const locationCode = id + "#[a-z0-9-]{0,40}";

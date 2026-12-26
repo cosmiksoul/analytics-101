@@ -2,7 +2,7 @@
 const key = 'a101-badges-v1';
 const {files, chapters, paths, labs} = catalog;
 const ids = Object.keys(files);
-const names = {da:'Анализ данных', bi:'Визуализация и BI', de:'Инженерия данных', ml:'Машинное обучение', ai:'AI-инженерия'};
+const names = {da:'Анализ данных', bi:'Визуализация и BI', de:'Инженерия данных', ml:'Машинное обучение', ai:'AI-инженерия', team:'Аналитик в команде'};
 const groups = {module:'Модули', path:'Маршруты', practice:'Практика', explore:'Исследования', streak:'Серии', chapter:'Главы'};
 const own = (obj, k) => Object.hasOwn(obj,k);
 const read = (k,fallback) => {
@@ -53,7 +53,8 @@ function describe(s, trigger) {
   for(const mod of Object.keys(catalog.modules)){
     const list=ids.filter(pid=>pid.startsWith(mod+'-'));
     courseItem('module-'+mod,'module',names[mod],list,
-      'Пройдите весь модуль, включая уроки на выбор.',{tone:mod,icon:mod,mod});
+      mod==='team' ? 'Пройдите все 18 уроков модуля «Аналитик в команде».' : 'Пройдите весь модуль, включая уроки на выбор.',
+      {tone:mod,icon:mod,mod});
   }
   const routeSymbols={analyst:['compass','da'],product:['target','bi'],bi:['chart','bi'],engineer:['gear','de'],
     science:['flask','ml'],ai:['chip','ai'],manager:['flag','da']};

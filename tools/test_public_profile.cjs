@@ -55,7 +55,7 @@ async function run(){
   await post('publish-profile',{participation:true},'',401);
   const a=await post('signup',{login,password});token=a.token;
   assert.deepEqual(await post('get-profile',{},token),{key:null});
-  const badges=['module-da','chapter-da-01','map','path-analyst','survey','consent','first','streak-7','task-1','chapter-ai-03','term'];
+  const badges=['module-da','chapter-da-01','map','path-analyst','survey','consent','first','streak-7','task-1','chapter-ai-03','module-team','chapter-team-06','term'];
   const data={...Object.fromEntries(badges.map(k=>['badge/'+k,1])),'streak-best':9,'mark/da-1-2':1};
   const version=(await post('write',{data,version:0},token)).version;
   await owner.evaluate(({session,badges,version})=>{
@@ -83,7 +83,7 @@ async function run(){
   const read=async k=>post('view-profile',{key:k});
   const first=await read(key);
   assert.deepEqual(Object.keys(first),['badges']);
-  assert.ok(first.badges.includes('module-da')&&!first.badges.includes('consent')&&!first.badges.includes('survey'));
+  assert.ok(first.badges.includes('module-team')&&first.badges.includes('chapter-team-06')&&first.badges.includes('module-da')&&!first.badges.includes('consent')&&!first.badges.includes('survey'));
   const published=async k=>{
     await owner.locator('.profile-card img').waitFor();
     const ref=await owner.locator('[data-share-profile]').getAttribute('data-share-profile');
@@ -131,7 +131,7 @@ async function run(){
   await owner.locator('.profile-card img').waitFor();
   assert.ok((await owner.locator('.profile-card img').getAttribute('alt')).includes(who.nickname));
   assert.ok(await owner.locator('.profile-download').isVisible());
-  assert.ok((await owner.locator('.profile-card img').getAttribute('alt')).includes(first.badges.length+' из 103'));
+  assert.ok((await owner.locator('.profile-card img').getAttribute('alt')).includes(first.badges.length+' из 110'));
   await shot(owner,'profile-identity-settings');
   await guest.reload();
   const publicName=guest.locator('.profile-nickname');
@@ -156,7 +156,7 @@ async function run(){
   await btn('update').click();await preview.waitFor();
   assert.deepEqual(await read(key),first);
   await guest.locator('#profileFilter').selectOption('chapter');
-  assert.equal(await guest.locator('[data-public-badge]:visible').count(),2);
+  assert.equal(await guest.locator('[data-public-badge]:visible').count(),3);
   await owner.evaluate(()=>window.CourseBadges.collect('replay'));
   await owner.waitForFunction(()=>JSON.parse(localStorage.getItem('a101-cloud-v1')).awards?.['badge/replay']===1);
   assert.ok((await read(key)).badges.includes('replay'));

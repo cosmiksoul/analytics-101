@@ -11,7 +11,7 @@
   compare(buttons[0]);
   selector.hidden = false;
 
-  // Без JS ссылки ведут к пяти обычным разделам, обе диаграммы видны.
+  // Без JS ссылки ведут к разделам модулей, обе диаграммы видны.
   const menu = document.querySelector('.volumes');
   const links = [...menu.querySelectorAll('a')];
   const panels = [...document.querySelectorAll('.profile')];

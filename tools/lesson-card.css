@@ -45,3 +45,11 @@
 #lesson-card #sc-html :is(.d83-call, .ca-call) { display: none; }
 #lesson-card .ca-sc-in svg { box-shadow: 0 4px 12px #2244aa18; }
 #lesson-card #sc-html .evs { height: auto; max-height: 100%; }
+
+/* Поля заявки на доступ в уроке 1.3 должны читаться в уменьшенной карточке. */
+#lesson-card .team-access-head,
+#lesson-card .team-access-message,
+#lesson-card .team-access-slots :is(span, b),
+#lesson-card .team-access-foot { font-size: 19px; }
+#lesson-card .team-access-head b { font-size: 24px; }
+#lesson-card .team-access-slots > div { grid-template-columns: 102px 1fr; padding: 8px 10px; }

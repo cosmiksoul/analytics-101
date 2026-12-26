@@ -122,10 +122,15 @@ async function check(browser, width) {
   assert(await find('#programQuery:focus').count());
   await find('#programQuery').fill('JOIN');
   await show('[data-lesson="da-3-2"]');
+  await find('#programQuery').fill('TEAM 3.3');
+  await show('[data-lesson="team-3-3"]');
   await find('#programQuery').fill('');
   await click('#module-da > summary');
   await click('#allChapters');
   assert.equal(await find('.subject[open]').count(), await find('.subject').count());
+  await show('#module-team a[href="team.html#program"]');
+  assert.equal(await find('#module-team .chapter').count(), 6);
+  assert.equal(await find('#module-team .chapter a[data-lesson]').count(), 18);
   await click('.scope');
   await click('#showFull');
   assert(!await find('#program [data-route-toggle]').isChecked());

@@ -21,6 +21,7 @@ const sizes = {
   de: "245454454444443",
   ml: "345554444554363",
   ai: "3445454444444443",
+  team: "333333",
 };
 const lessons = new Set<string>();
 for (const [module, chapters] of Object.entries(sizes)) {

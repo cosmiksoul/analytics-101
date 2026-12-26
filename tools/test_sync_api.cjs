@@ -28,7 +28,7 @@ async function test(){
     await call('read',{},'',401);
     const a=await create(),b=await create();
     const device=await call('signin',{login:a.login.toUpperCase(),password:a.password});
-    const first={version:0,data:{'done/da-1-1':1,'mark/da-3-2':1}};
+    const first={version:0,data:{'done/da-1-1':1,'mark/da-3-2':1,'done/team-1-1':1,'task/team-6-3':1,'mark/team-3-2':1}};
     assert.equal((await call('write',first,a.token)).version,1);
     assert.deepEqual((await call('read',{},device.token)).data,first.data);
     assert.equal((await call('write',first,device.token)).version,1);
@@ -50,10 +50,10 @@ async function test(){
     const day=Math.floor(Date.now()/86400000);
     const ids=JSON.parse(require('node:child_process').execFileSync(process.execPath,
       ['tools/public_badges.cjs','site/design/badges.js'],{encoding:'utf8'})).map(b=>b.id);
-    assert.equal(ids.length,103);
+    assert.equal(ids.length,110);
     const awards={...Object.fromEntries(ids.map(k=>['badge/'+k,1])),['streak/'+day]:30,'streak-best':30};
     const modern={awards:1};
-    for(const bad of [{'badge/unknown':1},{'badge/map':2},{'streak/invalid':1},{'streak-best':-2},
+    for(const bad of [{'badge/unknown':1},{'badge/chapter-team-07':1},{'done/team-6-4':1},{'badge/map':2},{'streak/invalid':1},{'streak-best':-2},
       {'streak-best':'private'},{'a101-stats-choice-v1':'on'},{'survey':'answer'}]){
       await call('write',{...modern,version:1,data:bad},a.token,400);
     }
@@ -71,7 +71,7 @@ async function test(){
     assert.deepEqual((await call('read',modern,a.token)).data,{...legacy,...awards});
     assert.deepEqual((await call('read',modern,b.token)).data,{});
     await call('logout',{},oldTab.token);
-    console.log('Supabase: all 103 badges, series, validation, legacy write, profile isolation OK');
+    console.log('Supabase: all 110 badges, series, validation, legacy write, profile isolation OK');
   } finally{
     for(const u of users){
       await call('delete',{password:u.password},u.token);

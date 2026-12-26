@@ -35,5 +35,5 @@ select lesson as "Код", opens as "Открыли", endings as "Увидели
        round(100 * endings / nullif(opens,0),1) as "До конца, %",
        round(100 * marks / nullif(opens,0),1) as "С отметкой, %"
   from results
- order by array_position(array['da','bi','de','ml','ai'],split_part(lesson,'-',1)),
+ order by array_position(array['da','bi','de','ml','ai','team'],split_part(lesson,'-',1)),
           split_part(lesson,'-',2)::int, split_part(lesson,'-',3)::int;

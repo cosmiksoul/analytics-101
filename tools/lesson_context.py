@@ -40,8 +40,8 @@ def read_contexts(course):
 _SPACE = r'(?:\s|&nbsp;)+'
 _REFERENCES = re.compile(
     r'<(?P<tag>a|code|pre|script|style|textarea)\b[^>]*>.*?</(?P=tag)>|<!--.*?-->|<[^>]+>|'
-    rf'\b(?:урок(?:а|е|и|ах|ов|ом)?|страниц(?:а|е|ы|ей|у)){_SPACE}'
-    rf'(?:(?P<module>DA|BI|DE|ML|AI){_SPACE})?(?P<num>\d+\.\d+)\b'
+    rf'\b(?:урок(?:а|е|и|у|ам|ах|ов|ом)?|страниц(?:а|е|ы|ей|у)){_SPACE}'
+    rf'(?:(?P<module>DA|BI|DE|ML|AI|TEAM){_SPACE})?(?P<num>\d+\.\d+)\b'
     rf'(?:(?:[–—]|{_SPACE}и{_SPACE})(?P<other>\d+\.\d+)\b)?',
     re.I | re.S,
 )

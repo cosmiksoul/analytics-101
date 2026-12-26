@@ -78,6 +78,9 @@ def order_mix():
 
 def comparison(course, site_url):
     modules = json.loads((SOURCE / 'modules.json').read_text(encoding='utf-8'))
+    ready = {b['key'] for b in course['blocks'] if b['ready']}
+    if ready != set(modules):
+        raise ValueError(f'Проверьте модули в сверке навыков: {sorted(ready ^ set(modules))}')
     with (SOURCE / 'skills.psv').open(encoding='utf-8', newline='') as src:
         rows = list(csv.DictReader(src, delimiter='|'))
     lessons = {p['id']: p for b in course['blocks'] if b['ready'] for t in b['topics']

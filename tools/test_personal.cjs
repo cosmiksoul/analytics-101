@@ -115,7 +115,7 @@ async function personal(browser,width) {
   await el('.to-personal').click();
   await page.waitForLoadState('load');
   assert.ok((await el('#meDone').textContent()).startsWith('Прочитано уроков 0 из '));
-  assert.equal(await el('.me-module').count(),5);
+  assert.equal(await el('.me-module').count(),course.blocks.filter(b=>b.ready).length);
   assert.match(await el('#meQuickOpen').getAttribute('href'),/#da-1-2$/);
   assert.match(await el('#meQuickLabel').innerText(),/в браузере без установки/);
   assert.doesNotMatch(await el('#meQuickLabel').innerText(),/скачать файлы/);

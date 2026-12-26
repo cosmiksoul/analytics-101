@@ -49,6 +49,10 @@ def lesson_covers():
             raise SystemExit(f'{path}: повтор обложки урока')
         seen.add(version)
         covers[files[pid]] = 'share/' + path.name
+    missing = [pid for pid, filename in files.items() if filename not in covers]
+    if missing:
+        raise SystemExit('Нет индивидуальных обложек. Обновите их и пересоберите сайт: '
+                         'node tools/render_lesson_cards.cjs ' + ' '.join(missing))
     return covers
 
 

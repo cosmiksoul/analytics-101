@@ -272,7 +272,8 @@ async function checkPreview(browser, width) {
       await page.locator('a[href="'+lessons[1]+'.html#team-practice"]').first().waitFor();
       await page.goto(base+'notebooks.html?lesson=team-1-2');
       assert.equal(await page.locator('#guideLesson').inputValue(), 'team-1-2');
-      assert.ok(await page.locator('#guideNotebook').isHidden());
+      assert.ok(await page.locator('#guideNotebook').isVisible());
+      assert.equal(await page.locator('#guideNotebook').getAttribute('href'),require('../engine/notebooks.json')['team-01'].url);
     }
     assert.deepEqual(errors,[]);
     console.log('Программа и переходы',width,'OK');
@@ -296,6 +297,12 @@ async function check(browser, file, lesson, width) {
     await page.goto(base + file + '.html');
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.evaluate(() => PAGE.id), 'team-' + lesson);
+    const url = require('../engine/notebooks.json')['team-' + lesson.split('-')[0].padStart(2, '0')].url;
+    for (const selector of ['.mi-notebook', '.nlm-open a']) {
+      const link = page.locator(selector);
+      assert.equal(await link.getAttribute('href'), url);
+      assert.equal(await link.getAttribute('target'), '_blank');
+    }
     assert.equal(await page.locator('#practice-lab[data-w=lab]').count(), 1);
     await checkScene(page, lesson==='1-3'?3:lesson);
     if(['3-1','3-2','3-3','6-2'].includes(lesson))await checkDesk(page,lesson);

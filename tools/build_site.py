@@ -579,7 +579,7 @@ def main():
     built['curators.html'] = curators_html()
     comparison, evidence = outcomes.comparison(COURSE, SITE_URL)
     built['outcomes.html'] = page('Чему учит этот учебник · Аналитика 101',
-                                   'Какие задачи вы решите в пяти модулях, как устроена практика и где понадобится опыт работы в команде.',
+                                   'Какие задачи вы решите в шести модулях, как устроена практика и где понадобится опыт работы в команде.',
                                    comparison, cls='outcomes', share_path='outcomes.html')
     built['privacy.html'] = page('Конфиденциальность · Аналитика 101',
                                  'Какие данные остаются в браузере, что хранится в облаке и как удалить свои данные.',

@@ -91,9 +91,9 @@ function medallion(avatar) {
   </g>`;
 }
 
-export function collectionCard({nickname='', avatarSvg='', count=0, total=103}) {
+export function collectionCard({nickname='', avatarSvg='', count=0, total=110}) {
   const name=[...String(nickname||'').trim().replace(/\s+/g,' ')].slice(0,24).join('');
-  const n=Number.isSafeInteger(total) && total>0 ? total : 103;
+  const n=Number.isSafeInteger(total) && total>0 ? total : 110;
   const won=Number.isSafeInteger(count) ? Math.min(n,Math.max(0,count)) : 0;
   const rows=heading(name);
   const size=Math.min(rows.length>1 ? 76 : 88,Math.floor(539 / Math.max(...rows.map(width))));

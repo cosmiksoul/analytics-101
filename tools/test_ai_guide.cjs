@@ -8,8 +8,6 @@ const { blocks } = require('../engine/course.json');
 const notebooks = require('../engine/notebooks.json');
 const site = path.resolve(__dirname, '../site');
 const guide = pathToFileURL(path.join(site, 'notebooks.html')).href;
-// Для локального просмотра TEAM без облачных блокнотов. В обычной проверке нужны все URL.
-const preview = process.argv.includes('--team-preview');
 const lessons = blocks.flatMap(b => b.topics.flatMap(t => t.pages.filter(p => p.file).map(p => ({
   module: b.key, id: p.id, file: p.file + '.html', num: p.num, title: p.title,
   url: notebooks[b.key + '-' + t.n]?.url || null
@@ -18,9 +16,8 @@ const lessons = blocks.flatMap(b => b.topics.flatMap(t => t.pages.filter(p => p.
 function checkLinks() {
   const home = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
   assert.match(home, /id="faq"[\s\S]*?href="notebooks\.html"/);
-  for (const { id, file, url, module } of lessons) {
-    if (preview && module === 'team') assert.equal(url, null, id);
-    else assert.ok(url, id);
+  for (const { id, file, url } of lessons) {
+    assert.ok(url, id);
     const html = fs.readFileSync(path.join(site, file), 'utf8');
     const href = 'href="notebooks.html?lesson=' + id + '"';
     assert.ok(html.slice(html.indexOf('id="aiMenu"'), html.indexOf('</header>')).includes(href), id + ' · меню');

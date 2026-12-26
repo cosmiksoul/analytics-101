@@ -42,7 +42,7 @@ function coverage() {
     assert.doesNotMatch(text, /(?:прошл|предыдущ)[а-яё]*\s+(?:урок|глав|стать)[а-яё]*(?=\s|[.,])/iu, id);
     for (const [, target, label] of html.matchAll(/<a class="lesson-ref" href="(.+?)\.html\?from=context"[^>]*>([^<]+)<\/a>/g)) {
       assert.ok(destinations.has(target) && target !== file, id + ' → ' + target);
-      const [,mod,chapter,num] = label.replaceAll('&nbsp;', ' ').match(/(?:([A-Z]{2})\s+)?(\d+)\.(\d+)$/);
+      const [,mod,chapter,num] = label.replaceAll('&nbsp;', ' ').match(/(?:([A-Z]{2}|TEAM)\s+)?(\d+)\.(\d+)$/);
       assert.equal(target, files.get([mod?.toLowerCase() || id.split('-')[0],chapter,num].join('-')), id);
       total++;
     }

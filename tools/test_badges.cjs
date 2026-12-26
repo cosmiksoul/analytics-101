@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const {chromium}=require('playwright');
-const root=path.resolve(__dirname,'../site');
+const root=path.resolve(process.env.A101_SITE || path.join(__dirname,'../site'));
 const base='https://cosmiksoul.github.io/analytics-101/';
 const key='a101-badges-v1';
 const course=require('../engine/course.json');
@@ -37,8 +37,8 @@ async function run(browser,width) {
   assert.equal(await state(),null);
   const items=(await read()).items;
   assert.equal(new Set(items.map(i=>i.id)).size,items.length);
-  assert.equal(items.filter(b=>b.group==='chapter').length,70);
-  assert.equal(items.filter(b=>b.group==='module').length,5);
+  assert.equal(items.filter(b=>b.group==='chapter').length,76);
+  assert.equal(items.filter(b=>b.group==='module').length,6);
   assert.equal(items.filter(b=>b.group==='path').length,7);
   for(const item of items) {
     const file=path.basename(new URL(item.link,base).pathname);
@@ -53,7 +53,7 @@ async function run(browser,width) {
   assert.equal(await el('#pinDialog[open]').count(),0);
   await el('#pinCategory').selectOption('chapter');
   await fit();
-  assert.equal(await el('.pin-tile:visible').count(),70);
+  assert.equal(await el('.pin-tile:visible').count(),76);
   await el('[data-pin=chapter-da-01]').press('Enter');
   await el('#pinDialog a').click();
   assert.ok(page.url().endsWith(url('da-1-1')));
@@ -102,6 +102,41 @@ async function run(browser,width) {
   assert.equal(await el('#pinDialog [data-pin-next]').count(),0);
   await page.keyboard.press('Escape');
   assert.equal(await el('.pin-module .earned').count(),1);
+  // Mark the first 17 lessons. The chapter and medal should both point to the last lesson.
+  const team=lessons.filter(p=>p.id.startsWith('team-')).map(p=>p.id);
+  assert.equal(team.length,18);
+  await page.evaluate(a=>localStorage.setItem('a101-done',JSON.stringify(a)),[...da,...team.slice(0,-1)]);
+  await page.reload();
+  const partial=(await read()).items.filter(b=>b.mod==='team');
+  assert.equal(partial.length,7);
+  assert.equal(new Set(partial.map(b=>b.icon)).size,7);
+  assert.equal(partial.filter(b=>b.earned).length,5);
+  for(const [id,n] of [['chapter-team-06',2],['module-team',17]]) {
+    const b=partial.find(b=>b.id===id);
+    assert.ok(!b.earned);
+    assert.equal(b.now,n);
+    assert.equal(b.goal,n+1);
+    assert.equal(b.link,url('team-6-3'));
+  }
+  await el('[data-pin=module-team]').click();
+  assert.equal(await el('#pinTitle').innerText(),'Аналитик в команде');
+  await el('#pinDialog a').click();
+  assert.ok(page.url().endsWith(url('team-6-3')));
+  await el('.end-actions [data-done]').click();
+  const complete=await state();
+  for(const b of partial)assert.ok(complete.won.includes(b.id),b.id);
+  await go(gallery);
+  assert.equal(await el('.pin-module .earned').count(),2);
+  await fit();
+  for(const b of partial){
+    await go('badge-'+b.id+'.html');
+    assert.equal(await el('main h1').innerText(),b.title);
+    assert.ok(await el('.emblem.team svg').isVisible());
+    const href=await el('.public-actions a').getAttribute('href');
+    assert.equal(href,url('team-'+(b.group==='chapter'?Number(b.number):1)+'-1'));
+    await fit();
+  }
+  await go(gallery);
   await page.evaluate(k=>{
     const s=JSON.parse(localStorage.getItem(k));
     s.last-=2;

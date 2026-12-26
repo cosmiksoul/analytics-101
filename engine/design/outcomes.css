@@ -89,10 +89,11 @@
 .process li a{margin-top:auto}
 .split h2+p{margin-top:18px}
 .decision summary{min-height:76px;font-size:20px;letter-spacing:-.025em}
-.decision .code{flex:0 0 36px;font-size:16px;font-weight:660;letter-spacing:0}
-.decision>div{padding-left:52px}
+.decision .code{flex:0 0 50px;font-size:16px;font-weight:660;letter-spacing:0}
+.decision>div{padding-left:66px}
 .decision strong{color:var(--ink);font-weight:610}
-.da{color:var(--brand)}.bi{color:var(--teal)}.de{color:var(--warm)}.ml{color:var(--violet)}.ai{color:var(--azure)}
+.da{color:var(--brand)}.bi{color:var(--teal)}.de{color:var(--warm)}.ml{color:var(--violet)}.ai{color:var(--azure)}.code.team{color:#b42763}
+[data-theme=dark] .code.team{color:#ff93b9}
 .ruled{border-top:1px solid var(--rule)}
 .outcomes .rights{width:min(calc(100% - var(--gutter)*2),var(--container));margin:0 auto 30px;border-top:1px solid var(--rule);padding-top:22px}
 @media(max-width:1060px){
@@ -108,7 +109,7 @@
   .front p{max-width:62ch}
   .front .back{margin:0 0 6px}
   .outcomes .jumps{margin-top:14px}
-  .volumes{grid-template-columns:repeat(5,1fr)}
+  .volumes{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   .volumes a{flex-direction:column;justify-content:center;gap:4px;padding:8px 0}
   .volumes b{display:block;font-weight:580;font-size:14px}
   .volumes span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -142,7 +143,7 @@
   .skill summary .ico{grid-area:1/2/3/3}
   .outcomes small{font-size:13px}
   .decision summary{font-size:17px}
-  .decision .code{font-size:14px;flex-basis:26px}
+  .decision .code{font-size:14px;flex-basis:42px}
   .refs{display:grid;gap:0}
 }
 @media print{

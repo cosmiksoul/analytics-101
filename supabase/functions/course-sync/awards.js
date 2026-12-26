@@ -3,7 +3,7 @@ const badgeCodes = new Set([
   'first','task-1','task-5','task-25','sql-1','sql-17','ltv-1','ltv-6','cases-1','cases-9',
   'pin','note','map','term','replay','survey','consent','streak-3','streak-7','streak-14','streak-30'
 ]);
-for (const [mod, count] of Object.entries({da:12,bi:12,de:15,ml:15,ai:16})) {
+for (const [mod, count] of Object.entries({da:12,bi:12,de:15,ml:15,ai:16,team:6})) {
   badgeCodes.add('module-'+mod);
   for (let i=1;i<=count;i++) badgeCodes.add('chapter-'+mod+'-'+String(i).padStart(2,'0'));
 }
