@@ -140,6 +140,8 @@ async function duringSync(browser) {
   });
   await p.reload();
   await p.waitForFunction(()=>document.querySelector('#syncNow')?.disabled);
+  assert.ok(await p.locator('#clearLocal').isHidden());
+  await p.locator('#meDataTitle').click();
   await p.locator('#clearLocal').click();
   await p.locator('#clearCheck').check();
   await p.locator('#clearConfirm').click();
@@ -158,6 +160,7 @@ async function refused(browser) {
   const {ctx,page:p,calls}=await profile(browser,390);
   await p.goto(origin+'personal.html');
   await p.evaluate(()=>{localStorage.setItem('a101-notes','[]');Storage.prototype.removeItem=()=>{throw new Error('denied')};});
+  await p.locator('#meDataTitle').press('Enter');
   await p.locator('#clearLocal').click();
   await p.locator('#clearCheck').check();
   await p.locator('#clearConfirm').click();

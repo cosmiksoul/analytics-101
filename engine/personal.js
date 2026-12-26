@@ -10,7 +10,17 @@
   const duration = minutes => { const m = 5*Math.round(minutes/5); return [m>=60 ? Math.floor(m/60)+' ч':'', m%60 ? m%60+' мин':''].filter(Boolean).join(' ') || '0 мин'; };
   const sections = {overview:'Обзор',practice:'Моя практика',review:'Самопроверка',badges:'Награды',marks:'Закладки',notes:'Заметки',history:'История'};
   const symbols = {overview:'list',practice:'cases',review:'check',badges:'medal',marks:'saved',notes:'book',history:'refresh'};
-  const date = t => new Date(t).toLocaleDateString('ru-RU',{day:'numeric', month:'long',year:'numeric'});
+  const questions = n => count(n,['вопрос','вопроса','вопросов']);
+  const icon = key => window.CourseUI.icon(key);
+  const book = key => `<span class="me-symbol" aria-hidden="true">${CourseUI.volume(key) || esc(key.toUpperCase())}</span>`;
+  const bar = (n,total) => `<span class="me-progress" aria-hidden="true"><i style="width:${total?100*n/total:0}%"></i></span>`;
+  function date(t) {
+    const now=new Date(), d=new Date(t);
+    if(d.toDateString()===now.toDateString())return 'Сегодня';
+    now.setDate(now.getDate()-1);
+    if(d.toDateString()===now.toDateString())return 'Вчера';
+    return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+  }
   const label = p => modules[p.mod]+' · '+p.num;
   const fold = t => t.toLocaleLowerCase('ru').replace(/ё/g,'е').trim();
   const validSection = (p,s) => typeof s === 'string' && Object.hasOwn(p.sections,s);
@@ -18,8 +28,19 @@
     const [active,lesson] = location.hash.slice(1).split('/');
     return {active:Object.hasOwn(sections,active)?active:'overview', lesson:known(lesson)?lesson:''};
   };
-  const button = (action,id,text) => `<button class="btn small ghost" type="button" data-action="${action}" data-id="${id}">${text}</button>`;
+  const actions={
+    unmark:['Убрать из закладок','M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5Z M9 9h6'],
+    undo:['Снять отметку о выполнении','M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6'],
+    edit:['Изменить заметку','m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1Z M14 6l4 4'],
+    delete:['Удалить заметку','M3 6h18M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7']
+  };
+  function action(key,id,p) {
+    const [text,path]=actions[key];
+    return `<button type="button" data-action="${key}" data-id="${esc(id)}" title="${text}" aria-label="${text} · ${esc(p.title)}">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg></button>`;
+  }
   const rows = $('meRows'), find = $('meFind'), filter = $('meModule'), feedback = $('meFeedback');
+  const dueOnly = $('meDue');
   let state, limit = 20;
   const warning = msg => { $('meWarning').textContent=msg; $('meWarning').hidden=false; };
   function measure() {
@@ -87,10 +108,9 @@
     const {active:view}=tab();
     const stats={badges:state.awards?.won.length,review:state.due,notes:state.notes.length,
       marks:all.filter(p=>state.marks.has(p.id)).length};
-    const icon = key => window.CourseUI.icon(symbols[key]);
-    $('meCurrent').innerHTML=icon(view)+sections[view];
+    $('meCurrent').innerHTML=icon(symbols[view])+sections[view];
     $('meTabs').innerHTML=Object.entries(sections).map(([k,name])=>
-      `<a href="#${k}" ${view===k?'aria-current="page"':''}>${icon(k)}${name}${stats[k]?'<small>'+stats[k]+'</small>':''}</a>`
+      `<a href="#${k}" ${view===k?'aria-current="page"':''}>${icon(symbols[k])}${name}${stats[k]?'<small>'+stats[k]+'</small>':''}</a>`
     ).join('');
     $('meSummary').hidden=view!=='overview';
   }
@@ -152,125 +172,162 @@
   }
   function practiceSummary(items){
     const {cases,key}=state;
-    const labRow = (type,name)=>{
+    const link = (name,symbol,url,done,total) =>
+      `<a href="${esc(url)}" class="me-kind"><span class="me-kind-name">${icon(symbol)}${name}</span>${bar(done,total)}
+        <span class="me-score">${done} из ${total}</span>${icon('right')}</a>`;
+    const lab = type=>{
       const ids=labs[type], solved=state[type];
       const next=ids.find(id=>!solved.includes(id)) || solved[0];
-      const url=type+'.html?task='+next+(key?'&path='+key:'');
-      return '<a href="'+url+'">'+name+' · решено '+solved.length+' из '+ids.length+' →</a>';
+      return link(type.toUpperCase(),type,type+'.html?task='+next+(key?'&path='+key:''),solved.length,ids.length);
     };
     const completed=cases.filter(c=>c.passed===c.steps).length;
     const studies=labs.investigations;
     const solved=studies.filter(id=>read('a101-wb-done-'+id,0)===1);
     const catalog='practice.html'+(key?'?path='+key:'');
     const started=cases.filter(c=>c.passed && c.passed<c.steps);
-    $('mePractice').innerHTML=started.map(c=>'<a class="me-case" href="'+c.url+'">Продолжить кейс «'+esc(c.title)
-      +'» · шаг '+(c.passed+1)+' из '+c.steps+' →</a>').join('')
-      + '<a href="'+catalog+'#catalog">Задания к урокам · '+(items.length?'отмечено '+items.length+' из '+all.length:'пока нет отметок')+' →</a>'
-      + labRow('sql','SQL') + labRow('ltv','LTV')
-      + '<a href="cases.html">Кейсы · пройдено '+completed+' из '+cases.length+' →</a>'
-      + '<a href="'+catalog+'#investigations">Исследования · завершено '+solved.length+' из '+studies.length+' →</a>';
+    $('mePractice').innerHTML=started.map(c=>`<a class="me-case" href="${esc(c.url)}">
+      <span>Продолжить кейс · шаг ${c.passed+1} из ${c.steps}</span><strong>${esc(c.title)}</strong>${icon('right')}</a>`).join('')
+      + link('Задания к урокам','book',catalog+'#catalog',items.length,all.length)
+      + lab('sql') + lab('ltv')
+      + link('Кейсы','cases','cases.html',completed,cases.length)
+      + link('Исследования','search',catalog+'#investigations',solved.length,studies.length);
   }
   function reviewInfo({n,ok,misses,fixed,later,nearest}){
     const lines=['С первой попытки верно '+ok+' из '+n];
     if(fixed) lines.push(fixed===1?'Ошибка исправлена':'Исправлено ошибок '+fixed);
     if(later){
       const next=new Date(nearest*86400000).toLocaleDateString('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'});
-      lines.push((later>1 || misses?'Отложено '+later+' · ':'')+'следующее повторение '+next);
+      lines.push((later>1 || misses?'Отложено '+later+' · следующее повторение ':'Следующее повторение ')+next);
     }
-    if(misses) lines.push('К повторению '+misses);
     return lines.join('\n');
   }
-  function overview() {
+  function overview(){
     const {active,done,href}=state;
-    head('Прогресс по модулям','Время рассчитано по непрочитанным урокам. Практика в него не входит.');
+    head('Прогресс по модулям','Время на чтение оставшихся уроков указано без практики.');
     rows.innerHTML=Object.entries(modules).map(([k,name])=>{
       const group=active.filter(p=>p.mod===k);
       if(!group.length)return '';
       const rest=group.filter(p=>!done.has(p.id)), n=group.length-rest.length;
       const resume=state.next?.mod===k;
       const link=resume?state.url:rest.length?href(rest[0]):'course.html#'+k;
-      return `<div class="me-module"><span class="me-symbol" aria-hidden="true">${CourseUI.volume(k) || k.toUpperCase()}</span>
-        <div><a href="course.html#${k}">${esc(name)}</a>
-        <div class="me-progress"><i style="width:${100*n/group.length}%"></i></div></div>
-        <div class="me-fraction">${n} из ${group.length}<small>${rest.length?duration(rest.reduce((a,p)=>a+p.minutes,0)):'Готово'}</small></div>
-        <a class="me-go" href="${link}" aria-label="${esc(name)} · ${resume?'продолжить обучение':rest.length?'первый непройденный урок':'к оглавлению'}">→</a></div>`;
+      const verb=!rest.length?'Оглавление':(n || (resume && state.continuing))?'Продолжить':'Начать';
+      return `<div class="me-module" data-module="${k}">${book(k)}
+        <div>${rest.length?'<a href="course.html#'+k+'">'+esc(name)+'</a>':'<strong>'+esc(name)+'</strong>'}${bar(n,group.length)}</div>
+        <div class="me-fraction">${n} из ${group.length}<small>${rest.length?'≈ '+duration(rest.reduce((a,p)=>a+p.minutes,0)):'Готово'}</small></div>
+        <a class="me-go" href="${link}" aria-label="${verb} · ${esc(name)}">${verb}${icon('right')}</a></div>`;
     }).join('');
-    const topics = new Map();
-    for(const {p,misses} of state.answers) if(misses){
-      const label=modules[p.mod]+' · '+p.topic;
-      topics.set(label,(topics.get(label)||0)+misses);
+    if(state.total)rows.insertAdjacentHTML('beforeend',`<a href="#review" class="me-recap">
+      ${icon('check')}<span><b>${state.due?'К повторению · '+questions(state.due):'Самопроверка'}</b>
+      <small>С первого раза верно ${state.right} из ${state.total}${state.due?'':'. Сейчас повторять нечего.'}</small></span>${icon('right')}</a>`);
+  }
+  function emptyState(active,lesson,filtered){
+    const target=lessons[lesson] || state.next || state.previous || state.active[0];
+    const url=target && state.href(target,target===state.next?state.section:target===state.previous?state.last.section:'');
+    const hints={
+      marks:['Пока нет закладок','Нажмите «В закладки» в панели прогресса урока, чтобы вернуться к нему позже.'],
+      notes:[lesson?'В этом уроке нет заметок':'Пока нет заметок','Выделите фрагмент урока и нажмите «В заметки». Можно записать и свою мысль.'],
+      history:['История пока пуста','Здесь появятся последние 20 уроков, которые вы откроете.'],
+      practice:['Пока нет отметок','Отметьте задание как выполненное в каталоге или в разделе «Материалы» урока.'],
+      review:['Пока нет ответов','Ответьте на вопросы в конце урока. Здесь вы увидите результат и узнаете, что пора повторить.']
+    };
+    const [title,text]=filtered?['Ничего не найдено','Попробуйте другой запрос или измените фильтры.']:hints[active];
+    return `<div class="me-empty">
+      <span class="me-empty-art" aria-hidden="true">${book(target?.mod || 'da')}${icon(filtered?'search':symbols[active])}</span>
+      <strong>${title}</strong><p>${text}</p>
+      ${!filtered && url && active!=='practice'?'<a href="'+url+'">'+(lesson?'К этому уроку':'К текущему уроку')+' →</a>':''}</div>`;
+  }
+  function renderList(active,lesson,items) {
+    $('meControls').hidden=!items.length;
+    const within=new Set(items.map(({p})=>p.mod));
+    // Если убрали последнюю закладку в модуле, сохраняем фильтр до сброса или отмены.
+    if(filter.value)within.add(filter.value);
+    const available=Object.keys(modules).filter(k=>within.has(k));
+    if(filter.dataset.keys!==available.join(',')){
+      const selected=filter.value;
+      filter.replaceChildren(new Option('Все модули',''),...available.map(k=>new Option(modules[k],k)));
+      filter.value=selected;
+      filter.dataset.keys=available.join(',');
     }
-    if (state.total) rows.innerHTML += `<div class="me-recap"><h3>Самопроверка по всему курсу</h3>
-      <p>С первого раза верно ${state.right} из ${state.total}. ${state.due?'К повторению — '+count(state.due,['вопрос','вопроса','вопросов'])+'.':'Сейчас повторять нечего.'}</p>
-      ${[...topics].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([t,n])=>`<a href="#review">${esc(t)} · ${n}</a>`).join('')}</div>`;
+    $('meScope').hidden=available.length<2 && !filter.value;
+    $('meRepeat').hidden=active!=='review' || !state.due;
+    if($('meRepeat').hidden)dueOnly.checked=false;
+    find.placeholder=active==='notes'?'Поиск в заметках':'Поиск по урокам';
+    find.setAttribute('aria-label',active==='notes'?'Поиск по заметкам, цитатам и урокам':find.placeholder);
+    const query=fold(find.value);
+    const visible=items.filter(({p,note,anchor,misses})=>(!filter.value||filter.value===p.mod)
+      && (!dueOnly.checked || misses)
+      && fold([p.title,p.topic,label(p),validSection(p,anchor)?p.sections[anchor]:'',note?.quote,note?.text].join(' ')).includes(query));
+    $('meResults').hidden=!items.length || !(query || filter.value || dueOnly.checked);
+    $('meCount').textContent=(filter.value?modules[filter.value]+' · ':'')+'Найдено '+visible.length+' из '+items.length;
+    if(!visible.length){
+      rows.innerHTML=emptyState(active,lesson,!!items.length);
+      return;
+    }
+    let previousDay='';
+    rows.innerHTML=visible.slice(0,limit).map(({p,anchor,note,info,buttons,at,misses})=>{
+      const section=validSection(p,anchor) && active!=='practice'?' · '+p.sections[anchor]:'';
+      let group='',time='';
+      if(at){
+        const day=date(at);
+        if(previousDay!==day)group=`<h3 class="me-day">${day}</h3>`;
+        previousDay=day;
+        const d=new Date(at);
+        time=`<time datetime="${d.toISOString()}">${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</time>`;
+      }
+      return `${group}<article class="me-row me-${active}">${note?'':book(p.mod)}
+        <a href="${state.href(p,anchor)}"><span class="me-kicker">${esc(label(p)+section)}</span>${esc(p.title)}</a>
+        ${info?'<small>'+esc(info)+'</small>':''}${time}
+        ${misses?'<span class="me-due">К повторению '+questions(misses)+'</span>':''}
+        ${note?.quote?'<blockquote>'+esc(note.quote)+'</blockquote>':''}
+        ${note?'<p>'+esc(note.text)+'</p>':''}${buttons?'<div class="me-actions">'+buttons+'</div>':''}</article>`;
+    }).join('');
+    if(visible.length>limit)rows.insertAdjacentHTML('beforeend',
+      `<button class="btn ghost me-more" type="button" data-action="more">Показать ещё ${Math.min(visible.length-limit,20)}</button>`);
   }
   function render() {
     const {active,lesson}=tab();
-    const {marks,practice,notes,recent,answers,href}=state;
+    $('meMore').classList.toggle('me-start-review',active==='review' && state.due>0);
+    const {marks,practice,notes,recent,answers}=state;
     $('meQuick').hidden = active!=='overview' || !shortIds.length;
     if (!$('meQuick').hidden) quickPractice();
-    $('mePractice').hidden = active!=='practice';
-    $('meControls').hidden = true;
+    $('mePractice').hidden = $('meCompleted').hidden = active!=='practice';
+    $('meControls').hidden = $('meResults').hidden = true;
     if(active==='overview'){
       overview();
       if(state.awards)rows.insertAdjacentHTML('beforeend',window.A101.badgeShelf.preview(state.awards));
       return;
     }
     if(active==='badges'){
-      head('Коллекция наград','Откройте значок, чтобы узнать условия и перейти к следующему заданию.');
+      head('Коллекция наград','Откройте значок, чтобы узнать, как его получить.');
       if(state.awards)window.A101.badgeShelf.show(state.awards);
       else rows.textContent='Не удалось загрузить коллекцию. Обновите страницу.';
       return;
     }
-    let items=[], empty='', tools=Object.keys(paths).length>0;
+    let items=[];
+    const tools=Object.keys(paths).length>0;
     if(active==='review'){
-      head('Самопроверка','Учитываются первые ответы во всех модулях. Сначала показаны уроки с вопросами для повторения.',
-        tools?'review.html':'', 'К повторению →');
-      items=answers.map(answer=>({p:answer.p,anchor:answer.anchor||'check',
-        info:reviewInfo(answer), actions:answer.misses && tools?'<a href="review.html">Повторить →</a>':''}));
-      empty='Ответьте на вопрос в любом уроке. Здесь появится результат.';
+      const {right,total,due}=state;
+      head('Результаты',total?'С первой попытки верно '+right+' из '+total+'. '+(due?'Пора повторить '+questions(due)+'.':'Сейчас повторять нечего.'):'',
+        tools && total?'review.html':'',due?'Повторить →':'К повторению →');
+      items=answers.map(answer=>({p:answer.p,anchor:answer.anchor||'check',misses:answer.misses,info:reviewInfo(answer)}));
     }else if(active==='marks'){
-      head('Закладки','Здесь остаются и уроки на выбор, даже когда включён основной маршрут.');
-      items=all.filter(p=>marks.has(p.id)).map(p=>({p,actions:button('unmark',p.id,'Убрать из закладок')}));
-      empty='Откройте панель прогресса в уроке и нажмите «В закладки».';
+      head('Сохранённые уроки','');
+      items=all.filter(p=>marks.has(p.id)).map(p=>({p,buttons:action('unmark',p.id,p)}));
     }else if(active==='notes'){
-      head(lesson?'Заметки к уроку '+lessons[lesson].num:'Мои заметки','Выделите фрагмент урока и нажмите «В заметки». Можно также записать мысль в панели прогресса.',
-        lesson?'#notes':'','Все заметки →');
+      head(lesson?'Заметки к уроку '+lessons[lesson].num:'Мои заметки','',lesson?'#notes':'','Все заметки →');
       items=notes.filter(n=>!lesson||n.id===lesson).map(n=>({p:lessons[n.id],anchor:n.section,note:n,info:date(n.at),
-        actions:button('edit',n.key,'Изменить')+button('delete',n.key,'Удалить')}));
-      empty='Здесь будут ваши записи и ссылки на разделы уроков.';
+        buttons:action('edit',n.key,lessons[n.id])+action('delete',n.key,lessons[n.id])}));
     }else if(active==='practice'){
-      head('Моя практика','Здесь собраны результаты по всем модулям.',
+      head('Виды заданий',state.key?'Здесь учтена практика по всему курсу. В каталоге откроются задания вашего маршрута.':'',
         tools?'practice.html'+(state.key?'?path='+state.key:''):'index.html#program',tools?'К каталогу →':'Выбрать урок →');
-      items=all.filter(p=>practice.has(p.id)).map(p=>({p,anchor:'materials',actions:button('undo',p.id,'Снять отметку')}));
+      items=all.filter(p=>practice.has(p.id)).map(p=>({p,anchor:'materials',buttons:action('undo',p.id,p)}));
       practiceSummary(items);
-      empty='Задание к уроку можно отметить в каталоге или в разделе «Материалы».';
     }else if(active==='history'){
-      head('Последние уроки','Здесь видны до 20 последних открытых уроков. Переходы к определениям и источникам пропускаются.');
-      items=recent.map(v=>({p:lessons[v.id],info:date(v.at)}));
+      head('Последние уроки',recent.length?'В истории до 20 уроков. Переходы к терминам и источникам не учитываются.':'');
+      items=recent.map(v=>({p:lessons[v.id],at:v.at,anchor:v.id===state.last.id?state.last.section:''}));
       if(!items.length && known(state.last.id))items=[{p:lessons[state.last.id],anchor:state.last.section}];
-      empty='После первого урока здесь появится история чтения.';
     }
-    $('meControls').hidden = !items.length;
-    find.placeholder=active==='notes'?'Поиск по тексту и цитатам':'Поиск по урокам';
-    const query=fold(find.value);
-    const visible=items.filter(({p,note})=>(!filter.value||filter.value===p.mod)
-      && fold([p.title,p.topic,label(p),note?.quote,note?.text].join(' ')).includes(query));
-    rows.innerHTML=visible.slice(0,limit).map(({p,anchor,note,info,actions})=>{
-      const section=validSection(p,anchor)?' · '+p.sections[anchor]:'';
-      return `<div class="me-row"><div class="me-kicker">${esc(label(p)+section)}</div>
-        <a href="${href(p,anchor)}">${esc(p.title)}</a>${info?'<small>'+esc(info)+'</small>':''}
-        ${note?.quote?'<blockquote>'+esc(note.quote)+'</blockquote>':''}
-        ${note?'<p>'+esc(note.text)+'</p>':''}${actions?'<div class="me-actions">'+actions+'</div>':''}</div>`;
-    }).join('');
-    if(!visible.length){
-      const current=state.next || state.previous || state.active[0];
-      const lessonLink=current ? '<a href="'+href(current,state.next===current?state.section:state.last.section)+'">К текущему уроку →</a>' : '';
-      rows.innerHTML=items.length
-        ? '<p class="me-empty">По вашему запросу ничего не найдено.</p>'+button('reset','','Сбросить фильтры')
-        : '<p class="me-empty">'+empty+'</p>'+lessonLink;
-    }
-    if (visible.length>limit)rows.innerHTML+=button('more','','Показать ещё');
+    renderList(active,lesson,items);
   }
   function refresh() {
     state=measure();
@@ -278,14 +335,17 @@
     if(state.awards?.failed)warning('Награды видны, но браузер не смог сохранить коллекцию.');
     summary();render();
   }
-  for(const [key,name] of [['','Все модули'],...Object.entries(modules)])filter.add(new Option(name,key));
-  filter.onchange=find.oninput=()=>{limit=20;feedback.replaceChildren();render();};
+  function reset(){
+    find.value='';filter.value='';dueOnly.checked=false;limit=20;
+    feedback.replaceChildren();
+  }
+  filter.onchange=find.oninput=dueOnly.onchange=()=>{limit=20;feedback.replaceChildren();render();};
+  $('meReset').onclick=()=>{reset();render();find.focus();};
   function remove(key,id) {
-    if(!update(key,items=>items.filter(n=>key==='a101-notes'?n.key!==id:n!==id))){
+    if(!update(key,items=>items.filter(n=>n!==id))){
       warning('Изменения не сохранились. Проверьте доступ к хранилищу браузера.');
       return;
     }
-    if(key==='a101-notes')return;
     const mark=key==='a101-marks';
     const restore=document.createElement('button');
     restore.type='button';
@@ -306,24 +366,62 @@
   rows.onclick=e=>{
     const b=e.target.closest('button[data-action]'); if(!b)return;
     const {action,id}=b.dataset;
-    if(action==='reset'){
-      find.value='';filter.value='';limit=20;
-      render();find.focus();return;
+    if(action==='more'){
+      const first=limit;
+      limit+=20;render();
+      rows.querySelectorAll('.me-row > a')[first]?.focus();
+      return;
     }
-    if(action==='more'){limit+=20;render();return;}
     if(action==='unmark')remove('a101-marks',id);
     if(action==='undo')remove('a101-practice',id);
     const note=state.notes.find(n=>n.key===id);
     if(!note)return;
-    if(action==='edit')journal.edit(note,label(lessons[note.id]));
+    if(action==='edit'){
+      journal.edit(note,label(lessons[note.id]));
+      document.querySelector('.jn-dialog[open]')?.addEventListener('close',()=>{
+        (rows.querySelector('[data-id="'+id+'"]') || $('meHeading')).focus();
+      },{once:true});
+    }
     if(action==='delete'){
       const dlg=$('meRemove');
+      $('meQuote').textContent=note.text;
+      const index=[...rows.querySelectorAll('[data-action=delete]')].indexOf(b);
       dlg.returnValue='cancel';
-      dlg.onclose=()=>{if(dlg.returnValue==='delete')remove('a101-notes',id);};
+      dlg.onclose=()=>{
+        $('meQuote').textContent='';
+        if(dlg.returnValue!=='delete')return;
+        // Пока открыто подтверждение, заметку могли отредактировать в соседней вкладке.
+        let changed=false;
+        const ok=update('a101-notes',items=>items.filter(n=>{
+          if(n?.key!==id)return true;
+          changed=n.at!==note.at || n.text!==note.text;
+          return changed;
+        }));
+        if(!ok)warning('Не удалось удалить заметку. Проверьте доступ к хранилищу браузера.');
+        else feedback.textContent=changed?'Заметка изменилась в другой вкладке. Мы сохранили новую версию.':'Заметка удалена.';
+        const links=rows.querySelectorAll('.me-row > a');
+        (links[Math.min(index,links.length-1)] || $('meHeading')).focus();
+      };
       dlg.showModal();
     }
   };
-  const showData = () => $('local-data').scrollIntoView({block:'start'});
+  const dataButton=$('meDataTitle');
+  function setData(open) {
+    $('meDataBody').hidden=!open;
+    dataButton.setAttribute('aria-expanded',String(open));
+  }
+  function showData(){
+    setData(true);
+    dataButton.focus({preventScroll:true});
+    $('local-data').scrollIntoView({block:'start'});
+  }
+  dataButton.onclick=()=>{
+    if($('meDataBody').hidden)showData();
+    else {
+      setData(false);
+      if(location.hash==='#local-data')history.replaceState(null,'','#overview');
+    }
+  };
   const toggle = $('meSwitch'), menu = toggle.parentElement;
   const closeMenu = () => toggle.setAttribute('aria-expanded','false');
   toggle.onclick = () => toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
@@ -347,17 +445,17 @@
     if(a.hash===location.hash) showSection(true);
   };
   window.addEventListener('hashchange',()=>{
-    feedback.replaceChildren();
+    reset();refresh();
     if(location.hash==='#local-data'){showData();return;}
-    find.value='';filter.value='';limit=20;refresh();
+    setData(false);
     showSection(true);
   });
   let timer;
   window.addEventListener('storage',()=>{clearTimeout(timer);timer=setTimeout(refresh,100);});
   window.addEventListener('a101-local-cleared',()=>{
-    feedback.replaceChildren();
-    find.value='';filter.value='';limit=20;
+    reset();
     history.replaceState(null,'','#local-data');
+    setData(true);
   });
   window.addEventListener('a101-journal',refresh);
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});

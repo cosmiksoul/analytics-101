@@ -162,8 +162,9 @@ async function personal(browser,width) {
   await el('.jn-dialog[open] [type=submit]').click();
   await el('#meFind').fill('несуществующая');
   assert.equal(await el('.me-row').count(),0);
-  await el('[data-action=reset]').click();
+  await el('#meReset').click();
   assert.equal(await el('#meFind').inputValue(),'');
+  assert.ok(await el('#meFind').evaluate(b=>b===document.activeElement));
   await el('#meFind').fill('СТРОКИ');
   assert.equal(await el('.me-row').count(),1);
   await fit(page);
@@ -183,10 +184,10 @@ async function personal(browser,width) {
   const summary=el('#mePractice');
   await openSection(el, '#meTabs a[href="#practice"]');
   await summary.waitFor();
-  assert.match(await summary.innerText(),/SQL · решено 1 из/);
-  assert.match(await summary.locator('a[href$="#investigations"]').innerText(),/Исследования · завершено 1 из 5/);
-  assert.match(await summary.innerText(),/LTV · решено 0 из/);
-  assert.match(await summary.innerText(),/Задания к урокам · отмечено 1/);
+  assert.equal(await summary.locator('[href$="#investigations"] .me-score').innerText(),'1 из 5');
+  assert.match(await summary.locator('[href^="sql.html"] .me-score').innerText(),/^1 из /);
+  assert.match(await summary.locator('[href^="ltv.html"] .me-score').innerText(),/^0 из /);
+  assert.equal(await summary.locator('[href$="#catalog"] .me-score').innerText(),'1 из '+lessons.length);
   assert.equal(await summary.locator('.me-case').getAttribute('href'),'cases.html?case=payments&step=4');
   await el('.me-export').click();
   const promise=page.waitForEvent('download');
@@ -232,6 +233,7 @@ async function personal(browser,width) {
   assert.equal(await locator('.me-row').count(),1);
   assert.match(await locator('.me-row').textContent(),/Сверить строки/);
   await locator('[data-action=delete]').click();
+  assert.equal(await locator('#meQuote').textContent(),'Сверить строки');
   await locator('#meRemove [value=delete]').click();
   await locator('.me-empty').waitFor();
   assert(await locator('#meControls').isHidden());
@@ -252,14 +254,17 @@ async function personal(browser,width) {
   assert.match(await review.innerText(),/С первой попытки верно 0 из 2/);
   assert.match(await review.innerText(),/Ошибка исправлена/);
   assert.match(await review.innerText(),/Отложено 1 · следующее повторение \d+ /);
-  assert.match(await review.innerText(),/К повторению 1/);
-  assert.equal(await review.locator('.me-actions a').getAttribute('href'),'review.html');
+  assert.match(await review.innerText(),/К повторению 1 вопрос/);
+  assert.equal(await locator('#meMore').getAttribute('href'),'review.html');
+  assert.equal(await locator('#meContent a[href="review.html"]').count(),1);
+  assert.ok((await review.locator('a').getAttribute('href')).startsWith(file('da-3-2')+'#'));
   await openSection(locator, '#meTabs a[href="#practice"]');
   await locator('#mePractice').waitFor();
-  assert.match(await locator('#mePractice').innerText(),/LTV · решено 1 из/);
+  assert.match(await locator('#mePractice [href^="ltv.html"] .me-score').innerText(),/^1 из /);
   await locator('[data-action=undo]').click();
-  assert.match(await locator('#mePractice').innerText(),/пока нет отметок/);
-  assert.match(await locator('#mePractice').innerText(),/SQL · решено 1 из/);
+  assert.match(await locator('#meRows').innerText(),/Пока нет отметок/);
+  assert.equal(await locator('#mePractice [href$="#catalog"] .me-score').innerText(),'0 из '+lessons.length);
+  assert.match(await locator('#mePractice [href^="sql.html"] .me-score').innerText(),/^1 из /);
   // Ученик начал маршрут с последнего этапа. В кабинете должны остаться три урока проекта.
   const pathInfo=await dest.evaluate(()=>{
     const route=window.A101.paths.analyst;
@@ -290,6 +295,87 @@ async function personal(browser,width) {
   console.log(width,'кабинет, заметки, закладки, практика, перенос и удаление OK');
 }
 
+async function lists(browser,width) {
+  const page=await open(browser,width);
+  const el=s=>page.locator(s), tab=id=>openSection(el,'#meTabs a[href="#'+id+'"]');
+  await page.goto(url('personal.html')+'#notes');
+  assert.ok(await el('#clearLocal').isHidden());
+  assert.ok(await el('#meControls').isHidden());
+  await page.evaluate(()=>{
+    const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+    const now=new Date(), yesterday=new Date(now);
+    yesterday.setDate(now.getDate()-1);
+    const ids=['da-3-2','da-1-2','bi-1-1'];
+    set('a101-last',{id:ids[0],section:'code'});
+    set('a101-recent',ids.map((id,i)=>({id,at:i===2?+yesterday:+now})));
+    set('a101-notes',ids.map((id,i)=>({id,section:'code',key:'my-note-000'+i,
+      quote:i===2?'Сравнить две серии':'',text:'Итоги '+i,at:+now-i})));
+    set('a101-marks',Object.keys(A101.lessons).slice(0,24));
+    ids.forEach((id,i)=>{
+      const [key,[answer,n]]=Object.entries(A101.lessons[id].questions)[0];
+      set(id+'-answers',{[key]:i?(answer+1)%n:answer});
+    });
+  });
+  await page.reload();
+  assert.equal(await el('#meModule option').count(),3);
+  await el('#meModule').selectOption('bi');
+  await el('#meFind').pressSequentially('серии');
+  assert.equal(await el('.me-row').count(),1);
+  assert.match(await el('#meCount').innerText(),/BI · Найдено 1 из 3/);
+  await el('#meReset').press('Enter');
+  assert.equal(await el('.me-row').count(),3);
+  await el('#meFind').fill('Код');
+  assert.equal(await el('.me-row').count(),3);
+  await el('[data-action=delete]').first().click();
+  await page.evaluate(()=>{
+    const notes=JSON.parse(localStorage.getItem('a101-notes'));
+    notes[0].text='Новая версия';
+    localStorage.setItem('a101-notes',JSON.stringify(notes));
+  });
+  await el('#meRemove [value=delete]').click();
+  await el('.me-row').filter({hasText:'Новая версия'}).waitFor();
+  await fit(page);
+  await tab('review');
+  await el('#meDue').check();
+  assert.equal(await el('.me-row').count(),2);
+  assert.equal(await el('#meContent a[href="review.html"]').count(),1);
+  await el('#meModule').selectOption('da');
+  assert.equal(await el('.me-row').count(),1);
+  await el('#meFind').fill('---');
+  assert.ok(await el('.me-empty').isVisible());
+  await el('#meReset').click();
+  assert.equal(await el('.me-row').count(),3);
+  assert.equal(await el('#meDue').isChecked(),false);
+  await tab('history');
+  assert.deepEqual(await el('.me-day').allTextContents(),['Сегодня','Вчера']);
+  assert.equal(await el('article.me-row time').count(),3);
+  assert.equal(await el('.me-row a').first().getAttribute('href'),file('da-3-2')+'#code');
+  await tab('marks');
+  await el('[data-action=more]').press('Enter');
+  assert.equal(await el('.me-row').count(),24);
+  assert.ok(await el('.me-row a').nth(20).evaluate(a=>document.activeElement===a));
+  await fit(page);
+  if(width<915){
+    const menu=el('#meSwitch');
+    assert.ok(await menu.evaluate(b=>document.elementFromPoint(innerWidth/2,b.getBoundingClientRect().top+16)?.closest('#meSwitch')===b));
+    await menu.press('Enter');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Escape');
+    assert.equal(await menu.getAttribute('aria-expanded'),'false');
+    assert.ok(await menu.evaluate(b=>document.activeElement===b));
+  }
+  await tab('overview');
+  assert.equal(await el('#meResume').getAttribute('href'),file('da-3-2')+'#code');
+  await el('.me-recap').click();
+  await el('#meControls').waitFor();
+  await el('#meDataTitle').press('Enter');
+  assert.ok(await el('#clearLocal').isVisible());
+  await tab('notes');
+  assert.ok(await el('#clearLocal').isHidden());
+  await page.close();
+  console.log(width,'поиск, фильтры, история, длинные списки, смена раздела и данные OK');
+}
+
 (async()=>{
   await graph();
   const browser=await chromium.launch();
@@ -299,6 +385,7 @@ async function personal(browser,width) {
       await project(page,w);
       await page.close();
       if(w===320 || w===1366)await personal(browser,w);
+      await lists(browser,w);
     }
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}
