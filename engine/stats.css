@@ -1,0 +1,19 @@
+#statsChoice[hidden], #statsChoice [hidden] {display:none}
+#statsChoice {font:465 14px/1.48 var(--ui);color:var(--body)}
+aside#statsChoice {background:var(--sky);border-block:1px solid var(--rule)}
+#statsChoice .stats-inner {max-width:var(--container);padding:11px 0;margin:auto;width:calc(100% - var(--gutter)*2);
+  display:flex;gap:12px 32px;align-items:center;justify-content:space-between}
+#statsChoice a {color:var(--brand);text-underline-offset:.18em;text-decoration:underline}
+#statsChoice .stats-buttons {display:flex;flex:none;gap:8px;flex-wrap:wrap}
+#statsChoice button {background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:10px;
+  min-height:40px;padding:8px 15px;font:550 14px/1.25 var(--ui);cursor:pointer}
+#statsChoice button:hover {border-color:var(--brand);color:var(--brand)}
+#statsChoice :focus-visible {outline:2px solid var(--brand);outline-offset:3px}
+#statistics {scroll-margin-top:calc(var(--bar) + 12px)}
+#statistics #statsChoice {margin-block:16px;padding:16px;background:var(--ice);border-radius:14px}
+#statsChoice [role=status] {font-size:16px;color:var(--ink);margin:0 0 12px}
+@media (max-width:800px){
+  #statsChoice .stats-inner {flex-direction:column;align-items:stretch}
+  #statsChoice button {min-height:44px;flex:1;padding-inline:9px}
+}
+@media print {#statsChoice {display:none}}

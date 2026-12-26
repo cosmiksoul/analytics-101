@@ -9,6 +9,11 @@ verify_jwt = false
 [functions.course-survey]
 verify_jwt = false
 
+# Public counters. The function checks the project's publishable API key itself.
+# It never needs a signed-in user's credentials.
+[functions.course-stats]
+verify_jwt = false
+
 # Local email previews. Production uses the corresponding Auth templates in the dashboard.
 [auth.email.template.email_change]
 subject = "Подтвердите почту для курса «Аналитика 101»"

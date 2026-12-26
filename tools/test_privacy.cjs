@@ -18,7 +18,7 @@ async function profile(browser, width) {
     if (url.startsWith(origin)) {
       if (process.env.A101_TEST_URL) return route.continue();
       const name = new URL(url).pathname.slice(1);
-      if (!/^(?:[\w.-]+\.(?:html|js|ico|png)|design\/[\w.-]+\.(?:js|css|svg|woff2))$/.test(name)) return route.abort();
+      if (!/^(?:[\w.-]+\.(?:html|js|ico|png|css)|design\/[\w.-]+\.(?:js|css|svg|woff2))$/.test(name)) return route.abort();
       return route.fulfill({ path:path.join(local,name) });
     }
     if (url.endsWith('/functions/v1/course-sync')) {
@@ -49,6 +49,8 @@ async function seed(page, signedIn) {
     if(signedIn)raw[KEY]={id:'test',login:'test',token:'fake',base:{},version:1,paused:true,at:Date.now()};
     for(const [k,v] of Object.entries(raw))localStorage.setItem(k,JSON.stringify(v));
     localStorage.setItem('a101-theme','dark');
+    localStorage.setItem('a101-stats-choice-v1','off');
+    localStorage.setItem('a101-stats-month-v1','{}');
     for(const [k,v] of Object.entries(unchanged))localStorage.setItem(k,v);
     sessionStorage.setItem('a101-program','{}');
     sessionStorage.setItem('a101-context-link','{}');

@@ -197,5 +197,6 @@ async function check(browser, width) {
   try {
     for (const width of [320, 1366]) await check(browser, width);
     await require('./test_survey.cjs')(browser);
+    await require('./test_stats.cjs')(browser);
   } finally { await browser.close(); }
 })().catch(err => { console.error(err); process.exitCode = 1; });

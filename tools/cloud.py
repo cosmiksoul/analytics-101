@@ -1,4 +1,4 @@
-"""Add first-party sync to the served site. Standalone/offline HTML stays self-contained."""
+"""Add independent hosted features. Standalone/offline HTML stays self-contained."""
 import json
 import os
 from pathlib import Path
@@ -22,13 +22,28 @@ def prepare(site, course, paths, labs):
     end = 'startCourseSync(' + json.dumps(config, separators=(',', ':')) + ');\n})();\n'
     (site / 'course-sync.js').write_text("(()=>{\n'use strict';\n" + bundle + end, 'utf8')
     css = (ENGINE / 'account.css').read_text('utf8')
+    lessons = {slug + '.html': pid for pid, slug in config['files'].items()}
+    for asset in ('stats.js', 'stats.css'):
+        (site / asset).write_bytes((ENGINE.parent / asset).read_bytes())
+
     def decorate(name, html):
-        if name in ('404.html', 'license.html', 'privacy.html', 'curators.html', 'notebooks.html', 'survey.html') or not name.endswith('.html'):
+        if name in ('404.html', 'license.html', 'survey.html') or not name.endswith('.html'):
             return html
+        scripts = ''
+        if name != 'personal.html':
+            lesson = lessons.get(name, '')
+            screen = 'settings' if name == 'privacy.html' else (
+                'ask' if lesson or name in ('index.html', 'course.html') else 'public')
+            if screen != 'public':
+                html = html.replace('</head>', '<link rel="stylesheet" href="stats.css">\n</head>', 1)
+            scripts = (f'<script src="stats.js" defer data-stats="{screen}" '
+                       f'data-stats-lesson="{lesson}"></script>\n')
+        if name not in ('privacy.html', 'curators.html', 'notebooks.html'):
+            scripts += '<script src="course-sync.js" defer></script>\n'
         if name == 'personal.html':
             html = html.replace('</head>', '<style>\n' + css + '\n</style>\n</head>', 1)
         start, sep, after = html.rpartition('</body>')
         if not sep:
             raise ValueError(name)
-        return start + '<script src="course-sync.js" defer></script>\n' + sep + after
+        return start + scripts + sep + after
     return decorate
