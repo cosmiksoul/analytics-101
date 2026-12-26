@@ -5,43 +5,72 @@ name: Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event.pull_request.number || 'release' }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Собрать страницы
         run: python build.py --all
       - name: Собрать сайт
         run: python tools/build_site.py
       - name: Проверить ссылки и материалы
         run: python tools/check_site.py
-      - uses: actions/configure-pages@v5
+      - name: Сверить ссылки на блокноты с реестром
+        run: python tools/audit_notebooks.py --site
+      - name: Подготовить Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.60.0
+          ./node_modules/.bin/playwright install --with-deps chromium --only-shell
+      - name: Проверить обучение, переходы и навигацию в Chromium
+        run: |
+          node tools/test_learning.cjs
+          node tools/test_review_transfer.cjs
+          node tools/test_continuity.cjs --smoke
+          node tools/test_practice_search.cjs
+          node tools/test_drawers.cjs
+          node tools/test_progress.cjs
+          node tools/test_ux_p2.cjs
+          node tools/test_design.cjs
+          node tools/test_outcomes.cjs
       - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           path: site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
       - name: Опубликовать
         id: deployment
         uses: actions/deploy-pages@v4
