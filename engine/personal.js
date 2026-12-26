@@ -318,7 +318,7 @@
       items=notes.filter(n=>!lesson||n.id===lesson).map(n=>({p:lessons[n.id],anchor:n.section,note:n,info:date(n.at),
         buttons:action('edit',n.key,lessons[n.id])+action('delete',n.key,lessons[n.id])}));
     }else if(active==='practice'){
-      head('Виды заданий',state.key?'Здесь учтена практика по всему курсу. В каталоге откроются задания вашего маршрута.':'',
+      head('Виды заданий',state.key?'Здесь учтены все задания курса, включая те, что не входят в ваш маршрут.':'',
         tools?'practice.html'+(state.key?'?path='+state.key:''):'index.html#program',tools?'К каталогу →':'Выбрать урок →');
       items=all.filter(p=>practice.has(p.id)).map(p=>({p,anchor:'materials',buttons:action('undo',p.id,p)}));
       practiceSummary(items);
@@ -415,6 +415,12 @@
     dataButton.focus({preventScroll:true});
     $('local-data').scrollIntoView({block:'start'});
   }
+  // В кабинете открываем настройки на месте. Ссылки извне по-прежнему ведут на #local-data.
+  document.querySelector('#loginNote a[href="#local-data"]')?.addEventListener('click',e=>{
+    if(e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+    e.preventDefault();
+    showData();
+  });
   dataButton.onclick=()=>{
     if($('meDataBody').hidden)showData();
     else {

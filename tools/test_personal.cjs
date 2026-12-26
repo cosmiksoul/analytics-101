@@ -284,6 +284,7 @@ async function personal(browser,width) {
     if(sel!=='#meChoose') await openSection(locator, '#meTabs a[href="#'+sel+'"]');
     const jump=locator(sel==='#meChoose'?sel:'#meMore');
     await jump.waitFor({state:'visible'});
+    if(sel==='practice')assert.match(await locator('#meHint').innerText(),/все задания курса/);
     assert.equal(await jump.getAttribute('href'),target);
     await jump.click();
     await dest.waitForURL(url(target));

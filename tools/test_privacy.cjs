@@ -156,6 +156,31 @@ async function duringSync(browser) {
   console.log('Concurrent sync OK');
 }
 
+async function keepSearch(browser) {
+  const {ctx,page:p,calls}=await profile(browser,390);
+  await p.goto(origin+'personal.html#notes');
+  await p.evaluate(()=>{
+    const notes=['da-3-2','bi-1-1'].map((id,i)=>({
+      key:'my-note-000'+i,id,section:'code',quote:'',text:'Итоги '+i,at:Date.now()
+    }));
+    localStorage.setItem('a101-notes',JSON.stringify(notes));
+  });
+  await p.reload();
+  await p.locator('#meModule').selectOption('bi');
+  await p.locator('#meFind').fill('Итоги');
+  await p.locator('#loginNote a[href="#local-data"]').press('Enter');
+  await p.locator('#meDataBody').waitFor();
+  assert.equal(new URL(p.url()).hash,'#notes');
+  await p.locator('#meDataTitle').press('Enter');
+  assert.ok(await p.locator('#clearLocal').isHidden());
+  assert.equal(await p.locator('#meFind').inputValue(),'Итоги');
+  assert.equal(await p.locator('#meModule').inputValue(),'bi');
+  assert.equal(await p.locator('.me-row').count(),1);
+  assert.deepEqual(calls,[]);
+  await ctx.close();
+  console.log('Guest search preserved OK');
+}
+
 async function refused(browser) {
   const {ctx,page:p,calls}=await profile(browser,390);
   await p.goto(origin+'personal.html');
@@ -181,6 +206,7 @@ async function refused(browser) {
     await test(browser,320,false);
     await test(browser,1280,true);
     await duringSync(browser);
+    await keepSearch(browser);
     await refused(browser);
     assert.deepEqual(errors,[]);
   } finally {await browser.close();}
