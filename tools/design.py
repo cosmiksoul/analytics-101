@@ -42,6 +42,8 @@ def head(screen):
     if screen == 'home':
         styles.extend(['home', 'join'])
     styles += [screen] if screen in ('curators', 'outcomes', 'notebooks', 'survey') else ['pages', 'reading', 'responsive']
+    if screen == 'practice':
+        styles.append('practice-hub')
     scripts = ['nav']
     if screen in ('home', 'practice', 'paths', 'review', 'personal', 'sql', 'ltv', 'cases', 'map'):
         scripts.append('drawings')
@@ -60,13 +62,14 @@ def intro(screen, header):
             f'<div class="chapterArt" data-figure="{screen}"></div></div></div>\n')
 
 
-def practice_nav(screen, count, labs):
-    tabs = [('practice', 'Задания', count), ('sql', 'SQL в Warpbook', len(labs['sql'])),
+def practice_nav(screen, labs):
+    tabs = [('practice', 'Вся практика', None), ('sql', 'SQL в Warpbook', len(labs['sql'])),
             ('ltv', 'LTV', len(labs['ltv'])), ('cases', 'Кейсы', len(labs['cases']))]
     links = []
     for key, title, size in tabs:
         current = ' aria-current="page"' if key == screen else ''
-        links.append(f'<a href="{key}.html"{current}>{title}<span>{size}</span></a>')
+        badge = f'<span>{size}</span>' if size else ''
+        links.append(f'<a href="{key}.html"{current}>{title}{badge}</a>')
     return '<nav class="labSwitch" aria-label="Практика">' + ''.join(links) + '</nav>'
 
 

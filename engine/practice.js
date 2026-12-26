@@ -88,7 +88,9 @@
       .map(({trainer,lab}) => '<a class="task-case" href="' + esc(trainer.href) + '">'
         + esc(trainer === lab ? trainer.title : lab.title + ' · ' + trainer.title) + '</a>');
     const group = (title, links) => links.length ? '<h3>' + title + '</h3>' + links.join('') : '';
-    const related = group('Тренажёры', relatedLabs) + group('Кейсы', relatedCases);
+    const books = cases.filter(c => window.A101.books[c.key] && c.steps.some(([id]) => relevant(lessons[id])))
+      .map(c => '<a class="task-case" href="#book-' + esc(c.key) + '">' + esc(c.title) + '</a>');
+    const related = group('Тренажёры', relatedLabs) + group('Кейсы', relatedCases) + group('Исследования в Warpbook', books);
     $('taskCount').textContent = [selected.length || !related ? tally : '',
       relatedLabs.length && 'Тренажёры — ' + relatedLabs.length,
       relatedCases.length && 'Кейсы — ' + relatedCases.length,

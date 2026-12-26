@@ -4,7 +4,7 @@ import json
 import re
 from functools import lru_cache
 
-from tools import design
+from tools import design, investigations
 from tools.lab_data import LAB, workbook
 from tools.lab_sql import TASKS
 
@@ -77,6 +77,8 @@ def lesson_labs(pid):
     for case in cases():
         if any(s['lesson'] == pid for s in case['steps']):
             links.append(f'<a href="cases.html?case={case["key"]}">Кейс «{html.escape(case["title"])}»</a>')
+            if case['key'] in investigations.TOPICS:
+                links.append(f'<a href="practice.html#book-{case["key"]}">Исследование «{html.escape(case["title"])}» в Warpbook</a>')
     return '<ul class="toc lab-related">' + ''.join('<li>' + a + '</li>' for a in links) + '</ul>'
 
 
@@ -135,7 +137,7 @@ def build_labs(course, head, social, license_footer):
             extra[pid] = related
     data = {
         'map': dict(chapters=chapters, edges=edges, modules=modules, storage=course['storageKey'], extra=extra),
-        'cases': dict(cases=cases()),
+        'cases': dict(cases=cases(), books={k: v[1] for k, v in investigations.TOPICS.items()}),
         'sql': dict(tasks=TASKS),
         'ltv': ltv(),
     }
@@ -152,7 +154,7 @@ def build_labs(course, head, social, license_footer):
         intro, rest = contents(key + '.html').split('</header>', 1)
         hero = design.intro(key, intro + '</header>')
         if key != 'map':
-            rest = rest.replace('<!--lab-tabs-->', design.practice_nav(key, len(lessons), lab_catalog()))
+            rest = rest.replace('<!--lab-tabs-->', design.practice_nav(key, catalog))
         out[filename] = f'''<!doctype html>
 <html lang="ru" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -167,6 +169,7 @@ def build_labs(course, head, social, license_footer):
 <script>(() => {{
 'use strict';
 {contents('common.js')}
+{contents('case-figures.js') if key == 'cases' else ''}
 {contents(key + '.js')}
 }})();</script></body></html>'''
     return out

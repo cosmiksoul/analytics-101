@@ -26,6 +26,7 @@ from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVIC
                    CARD_DIR, lesson_card, esc, share_meta, module_links, NOTEBOOKS)
 
 from tools import design, outcomes  # noqa: E402
+from tools import investigations  # noqa: E402
 from tools.course_labs import build_labs, lab_catalog, lab_nav, cases, searchable_labs  # noqa: E402
 from tools.module_guides import collect, guide_body  # noqa: E402
 
@@ -148,6 +149,12 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         css += '\n' + (ROOT / 'engine' / 'study.css').read_text(encoding='utf-8')
         js = '\n'.join((ROOT / 'engine' / name).read_text(encoding='utf-8')
                          for name in ('study.js', cls.split()[-1] + '.js'))
+    if cls == 'study practice':
+        data['formats'] = lab_catalog()
+        titles = {c['key']: investigations.book_title(c) for c in cases()}
+        data['books'] = {key: [titles[key], *meta] for key, meta in investigations.TOPICS.items()}
+        js += '\n(() => {\n' + (ROOT / 'engine/labs/case-figures.js').read_text('utf8')
+        js += (ROOT / 'engine/practice-hub.js').read_text('utf8') + '\n})();'
     if cls in ('home', 'course'):
         pages = [p for b in COURSE['blocks'] for p in ready_pages(b)]
         data['optional'] = [p['id'] for p in pages if p.get('optional')]
@@ -187,7 +194,8 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         heading, main = main.split('</header>', 1)
         top += design.intro(screen, heading + '</header>')
         if screen == 'practice':
-            main = design.practice_nav(screen, len(data['tasks']), lab_catalog()) + main
+            hub = (ROOT / 'engine/practice-hub.html').read_text('utf8')
+            main = investigations.overview(hub, data['books']) + main
     if cls in ('course', 'personal', 'outcomes', 'notebooks', 'survey') or study_data is not None:
         main += '\n' + LICENSE_FOOTER
     if side is not None:
@@ -580,6 +588,7 @@ def main():
         shutil.copytree(ROOT / 'engine/labs/files', folder / 'case-files', dirs_exist_ok=True)
         shutil.copyfile(ROOT / 'LICENSE', folder / 'LICENSE.txt')
         shutil.copytree(ROOT / 'LICENSES', folder / 'LICENSES', dirs_exist_ok=True)
+        investigations.install(folder, cases())
         for name, text in labs.items():
             (folder / name).write_text(decorate(name, text) if folder == SITE else text, encoding='utf-8')
     print('Практикум и карта знаний: ' + ', '.join(labs))

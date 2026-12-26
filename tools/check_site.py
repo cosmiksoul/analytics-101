@@ -12,6 +12,7 @@ import re
 import sys
 from pathlib import Path
 from struct import unpack
+from zipfile import BadZipFile, ZipFile
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,20 +74,55 @@ def check_share(page, text, cover, bad):
         bad.append(f'{page.name}: неверный формат карточки')
 
 
+def check_investigations(catalog, data):
+    """Check the downloadable copy against the exact content sent to Warpbook."""
+    errors = []
+    books = data.get('books', {})
+    if not books:
+        return ['practice.html: нет исследований']
+    for key in books:
+        path = catalog.parent / 'investigations' / (key + '.json')
+        try:
+            book = json.loads(path.read_text('utf8'))
+            if book['version'] != 1 or book['id'] != key:
+                errors.append(f'{key}: проверьте версию и код блокнота')
+            with ZipFile(path.with_suffix('.zip')) as archive:
+                names = {source['name'] for source in book['files']}
+                for source in book['files']:
+                    if archive.read(source['name'] + '.csv') != source['csv'].encode('utf8'):
+                        errors.append(f'{key}: таблица {source["name"]} в архиве отличается от исходной')
+                for mode in ('work', 'review'):
+                    doc = book[mode]
+                    blocks = {b['id']: b for b in doc['blocks']}
+                    if (doc != json.loads(archive.read(mode + '.json')) or doc['version'] != 1
+                            or len(blocks) != len(doc['blocks'])
+                            or any(step not in blocks for step, _ in book['steps'])
+                            or any(not names.issuperset(block.get('datasetNames', [])) for block in blocks.values())
+                            or any(' AS ' + v['param'] not in blocks[k]['sql'] for k, v in book['controls'].items())):
+                        errors.append(f'{key}: проверьте данные, шаги и параметры {mode}')
+        except (BadZipFile, OSError, KeyError, TypeError, ValueError) as error:
+            errors.append(f'{key}: ошибка в материалах исследования ({error})')
+    print(f'Исследований Warpbook: {len(books)}')
+    return errors
+
+
 def main():
     if not (SITE / 'index.html').exists():
         raise SystemExit(f'{SITE}: нет index.html — сначала python3 tools/build_site.py')
     ids = {p: set(IDS.findall(p.read_text(encoding='utf-8'))) for p in SITE.glob('*.html')}
     # practice.js открывает карточку по ключу задачи в уже собранном каталоге.
     catalog = SITE / 'practice.html'
+    bad = []
     if catalog in ids:
         data = re.search(r'window\.A101 = (\{.*?\});</script>', catalog.read_text('utf-8'))
         if data:
-            ids[catalog].update(json.loads(data[1]).get('tasks', {}))
+            payload = json.loads(data[1])
+            ids[catalog].update(payload.get('tasks', {}))
+            bad.extend(check_investigations(catalog, payload))
     cover = check_cover()
     cards = lesson_covers()
     print(f'Индивидуальных обложек уроков: {len(cards)}')
-    bad, links, mats = [], 0, set()
+    links, mats = 0, set()
     for page, own in sorted(ids.items()):
         text = page.read_text(encoding='utf-8')
         check_share(page, text, cards.get(page.name, cover), bad)
