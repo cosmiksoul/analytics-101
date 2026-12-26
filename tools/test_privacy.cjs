@@ -55,6 +55,7 @@ async function seed(page, signedIn) {
     localStorage.setItem('a101-stats-month-v1','{}');
     for(const [k,v] of Object.entries(unchanged))localStorage.setItem(k,v);
     sessionStorage.setItem('a101-program','{}');
+    sessionStorage.setItem('a101-practice-filters','module=bi');
     sessionStorage.setItem('a101-context-link','{}');
     sessionStorage.setItem('other-tab','keep');
   },{signedIn, KEY, unchanged});
@@ -92,7 +93,10 @@ async function test(browser, width, signedIn) {
   assert.equal((await entry.textContent()).trim(),signedIn?'test':'Войти');
   const extra=await ctx.newPage();
   await extra.goto(origin+'da-1-1-jupyter-kernel.html');
-  await extra.evaluate(()=>sessionStorage.setItem('a101-program','{}'));
+  await extra.evaluate(()=>{
+    sessionStorage.setItem('a101-program','{}');
+    sessionStorage.setItem('a101-practice-filters','module=ml');
+  });
   await p.bringToFront();
   await p.locator('#clearLocal').click();
   assert(await p.locator('#clearConfirm').isDisabled());
@@ -104,6 +108,7 @@ async function test(browser, width, signedIn) {
   await confirmClear(p);
   await extra.waitForURL('**/personal.html#local-data',{timeout:8000});
   assert.equal(await extra.evaluate(()=>sessionStorage.getItem('a101-program')),null);
+  for (const tab of [p,extra]) assert.equal(await tab.evaluate(()=>sessionStorage.getItem('a101-practice-filters')),null);
   assert.deepEqual(await p.evaluate(()=>({...localStorage})),unchanged);
   assert.deepEqual(await p.evaluate(()=>({...sessionStorage})),{'other-tab':'keep'});
   assert.equal((await entry.textContent()).trim(),'Войти');

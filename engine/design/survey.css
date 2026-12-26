@@ -31,6 +31,12 @@
 #formats input,.poll-stack label:has(small) input{margin-top:2px}
 .poll-choices small{display:block;color:var(--body);font-size:14px;line-height:1.38;font-weight:430;margin-top:4px}
 .poll-none{margin-top:9px;padding-left:13px;width:fit-content}
+.poll-notice{margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--selected)}
+.poll-replace{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}
+.poll-notice .btn{white-space:normal;text-align:left}
+#undoField{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#countEnd{margin-top:12px}
+#pollReturn{margin:8px 0 0}
 .poll-panel .poll-hint,.poll-question small{font-weight:450;font-size:14px;color:var(--sub);line-height:1.45}
 .poll-panel .poll-hint{margin-top:9px}
 .poll-panel .poll-question{display:block;margin:21px 0 8px;line-height:1.35;font-size:16px;font-weight:585}

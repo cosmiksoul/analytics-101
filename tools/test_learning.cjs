@@ -210,7 +210,7 @@ async function browserTest(browser,width){
   assert.equal(await el('.task[open]').getAttribute('data-task'),firstProduct.id);
   await fit();
   await go('practice.html');
-  if (width < 620) await el('#toggleFilters').click();
+  if (await el('#practiceFilters').isHidden()) await el('#toggleFilters').click();
   await el('#taskModule').selectOption('da');
   await el('#taskTopic').selectOption('da-03');
   await el('#taskTool').selectOption('SQL');
@@ -227,9 +227,13 @@ async function browserTest(browser,width){
   await page.reload();
   assert.ok(await el('[data-practice="da-3-2"]').isChecked());
   assert.equal(await el('.task').count(),1);
+  assert.equal(await el('#taskTopic').inputValue(), 'da-03');
+  assert.equal(await el('#toggleFilters').getAttribute('aria-expanded'), 'false');
   await el('#taskQuery').fill('неттакогозадания');
   assert.ok(await el('.study-empty').isVisible());
   await el('#resetTasks').click();
+  await el('#toggleFilters').click();
+  assert.equal(await el('#toggleFilters').getAttribute('aria-expanded'), 'true');
   await el('#taskStatus').selectOption('done');
   assert.equal(await el('.task').count(),1);
   await fit();

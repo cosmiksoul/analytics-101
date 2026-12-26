@@ -2,7 +2,7 @@
   <header class="poll-intro">
     <p class="poll-kicker">Опрос об учебнике · 2 минуты</p>
     <h1>Чего вам не&nbsp;хватает в&nbsp;курсе?</h1>
-    <p>Уроки, задания, личный кабинет и сохранение прогресса останутся бесплатными.</p>
+    <p>Уроки, задания, проверка SQL и кабинет с прогрессом останутся бесплатными.</p>
     <p>Помогите решить, что добавить в учебник и стоит ли делать версию Pro.</p>
     <svg class="poll-sketch" viewBox="0 0 310 160" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path d="M22 124Q50 148 161 141T287 113" stroke="var(--border)" stroke-width="2" stroke-dasharray="2 7"/>
@@ -56,16 +56,27 @@
         <h2 tabindex="-1" id="usefulTitle">Что пригодилось бы вам в учёбе?</h2>
         <p class="poll-hint" id="count" aria-live="polite"></p>
         <div class="poll-choices" id="formats" role="group" aria-labelledby="usefulTitle" aria-describedby="count"></div>
+        <p class="poll-hint" id="countEnd"></p>
+        <div id="replaceField" class="poll-notice" hidden>
+          <p>Какой из выбранных вариантов заменить?</p>
+          <div id="replaceOptions" class="poll-replace"></div>
+          <button type="button" class="btn ghost" id="replaceCancel">Отмена</button>
+        </div>
         <div id="ownField" hidden>
           <label class="poll-question" for="idea">Что вы предлагаете добавить?</label>
           <textarea id="idea" rows="2" maxlength="200" placeholder="Опишите идею без личных данных"></textarea>
         </div>
         <label class="poll-none"><input type="checkbox" id="none"> Мне ничего из этого не нужно</label>
+        <div id="undoField" class="poll-notice" hidden>
+          <span>Предыдущий выбор снят.</span>
+          <button type="button" class="btn ghost" id="undoNone">Вернуть выбор</button>
+        </div>
       </section>
 
       <section data-step="2" hidden>
         <h2 tabindex="-1" id="priorityTitle">За что вы готовы заплатить в первую очередь?</h2>
-        <p class="poll-hint" id="priceHint"></p>
+        <p class="poll-hint">Уроки, задания, проверка SQL и кабинет с прогрессом бесплатны. Здесь речь о возможных дополнениях Pro.</p>
+        <p class="poll-hint" id="priceHint">Выберите один вариант. Можно остаться на бесплатной версии.</p>
         <div class="poll-choices poll-stack" id="priorities" role="radiogroup" aria-labelledby="priorityTitle"></div>
         <div id="paymentField" hidden>
           <label class="poll-question" for="payment">Как вам было бы удобнее платить?</label>
@@ -76,7 +87,7 @@
             <option value="unknown_price">Подписка возможна, но цену пока не назову</option>
           </select>
           <div id="priceField" hidden>
-            <label class="poll-question" for="price">Сколько максимум вы готовы платить за это в месяц?</label>
+            <label class="poll-question" for="price">Сколько максимум вы готовы платить в месяц за выбранное дополнение?</label>
             <div class="poll-price"><input type="text" id="price" inputmode="decimal" maxlength="6" aria-describedby="currency"><span id="currency">долларов США</span></div>
           </div>
         </div>
@@ -90,6 +101,7 @@
         <select id="last_free" required></select>
         <label class="poll-question" for="last_paid">А платный?</label>
         <select id="last_paid" required></select>
+        <div id="motivatorField">
         <label class="poll-question" for="motivator">Что чаще всего возвращало вас к занятиям?</label>
         <select id="motivator" required>
           <option value="">Выберите главную причину</option>
@@ -103,6 +115,7 @@
           <option value="none">Пока ничего из этого</option>
           <option value="other">Другая причина</option>
         </select>
+        </div>
         <p class="poll-hint">Ответы и комментарии получит автор курса. <a href="privacy.html#survey" target="_blank" rel="noopener">Как хранятся ответы</a></p>
       </section>
       <p class="poll-error" role="alert" id="pollError" hidden></p>
@@ -119,6 +132,7 @@
       <p class="poll-hint">Номер анкеты на случай, если захотите <a href="privacy.html#survey">удалить ответ</a></p>
       <code id="receipt"></code>
       <a class="btn accent" href="course.html">К оглавлению</a>
+      <a class="btn ghost" id="pollReturn" hidden>Вернуться к разделу курса</a>
     </section>
   </div>
 </div>

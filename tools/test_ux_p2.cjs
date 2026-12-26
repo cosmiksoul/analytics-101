@@ -152,7 +152,7 @@ async function quick(page) {
     await fit(page);
   };
   await setup({});
-  const {shortTasks,paths} = await page.evaluate(() => ({shortTasks:A101.shortTasks,paths:A101.paths}));
+  const {shortTasks,paths} = await page.evaluate(() => ({shortTasks:Object.keys(A101.shortTasks),paths:A101.paths}));
   assert.equal(await id(), shortTasks[0]);
   await fit(page);
   await el('#meQuickMore').click();
@@ -161,7 +161,9 @@ async function quick(page) {
   assert.equal(await el('#taskStatus').inputValue(), 'new');
   const expected = await page.evaluate(() => Object.keys(A101.tasks).filter(id => A101.tasks[id].level === 1));
   assert.deepEqual(shortTasks, expected);
-  assert((await el('#taskCount').innerText()).startsWith(String(expected.length) + ' '));
+  assert.equal(await el('#taskCount').innerText(), 'Осталось ' + expected.length + ' из ' + expected.length);
+  assert(await page.evaluate(() => Object.values(A101.tasks).filter(t => t.level === 1)
+    .every(t => t.action?.trim() && t.downloads.length)), 'Для всех коротких заданий есть действие и файлы');
   const first = shortTasks[0];
   await setup({done:[first]});
   assert.equal(await id(), first, 'Урок прочитан, задание ещё открыто');

@@ -24,6 +24,20 @@ async function run(browser,width) {
   const tasks = () => el('.task').evaluateAll(nodes=>nodes.map(n=>n.dataset.task));
   const fit = () => page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1);
   await go('practice.html');
+  for (const [query, href] of [['Warpbook','sql.html'],['Калькулятор LTV','ltv.html'],
+    ['Крупные покупки марта','sql.html?task=march'],['SQL крупные покупки марта','sql.html?task=march']]) {
+    await find(query);
+    assert.ok(await el('#taskList a[href="'+href+'"]').isVisible(),query);
+  }
+  await go('index.html#program');
+  for (const [query, href] of [['Warpbook','sql.html'],['Калькулятор LTV','ltv.html'],
+    ['Крупные покупки марта','sql.html?task=march'],['SQL крупные покупки марта','sql.html?task=march']]) {
+    await el('#programQuery').fill(query);
+    assert.ok(await el('#searchResults a[href="'+href+'"]').isVisible(),query);
+    assert.match(await el('#foundLessons').innerText(),/Тренажёры/);
+    assert.equal(await el('#searchResults .trainer-hit').count(),1);
+  }
+  await go('practice.html');
   if (width > 980) {
     const bad = await page.evaluate(lessons => {
       const field = document.getElementById('taskQuery');
@@ -63,6 +77,10 @@ async function run(browser,width) {
   if (width < 620) await el('#toggleFilters').click();
   await el('#taskModule').selectOption('bi');
   assert.deepEqual(await tasks(),[]);
+  await find('лишние 2400');
+  assert.ok(await el('#taskList a[href="cases.html?case=payments"]').isVisible());
+  assert.equal((await tasks()).length,2);
+  await find('ML 2.2');
   await el('#dropTaskFilters').click();
   assert.equal(await el('#taskQuery').inputValue(),'ML 2.2');
   assert.deepEqual(await tasks(),['ml-2-2']);
@@ -82,6 +100,50 @@ async function run(browser,width) {
   await el('.task[open]').waitFor();
   assert.equal(await el('.task[open]').getAttribute('data-task'),lessons.at(-1)[1]);
   assert.ok(await fit());
+  await page.setViewportSize(width < 620 ? {width:390,height:844} : {width:1280,height:720});
+  await go('practice.html?time=15&status=new&path=analyst');
+  const first = await el('.task').first().boundingBox();
+  assert.ok(first.y + first.height <= page.viewportSize().height);
+  assert.equal(await el('#practiceFilters').isVisible(),false);
+  assert.equal(await el('#taskChips button').count(),2);
+  const before = await tasks();
+  const count = await el('#taskCount').innerText();
+  await el('.task summary').first().press('Enter');
+  await el('.task[open] [data-practice]').press('Space');
+  assert.equal(await el(':focus').evaluate(n=>n.closest('.task').dataset.task),before[1]);
+  assert.match(await el('#taskFeedback').innerText(),/выполнено/);
+  assert.equal(await el('#taskCount').innerText(), count.replace(/Осталось (\d+)/,(_,n)=>'Осталось '+(n-1)));
+  await el('#taskFeedback button').press('Enter');
+  assert.equal(await el('#taskCount').innerText(),count);
+  assert.deepEqual(await tasks(),before);
+  await el('.task summary').last().press('Enter');
+  await el('.task[open] [data-practice]').last().press('Space');
+  const undo = await el('#taskFeedback button').boundingBox();
+  assert.ok(undo.y >= 0 && undo.y + undo.height <= page.viewportSize().height);
+  await el('#taskFeedback button').press('Enter');
+  await el('#taskChips [data-filter="status"]').click();
+  await el('#toggleFilters').click();
+  await el('#taskModule').selectOption('ml');
+  await el('.labSwitch a[href="ltv.html"]').click();
+  await page.waitForURL('**/ltv.html');
+  await el('.labSwitch a[href^="practice.html"]').click();
+  await page.waitForURL(/practice\.html\?.*module=ml/);
+  assert.equal(new URL(page.url()).searchParams.get('path'),'analyst');
+  assert.equal(await el('#taskModule').inputValue(),'ml');
+  assert.equal(await el('#taskTime').inputValue(),'15');
+  await go('practice.html?q=DA+1.2&status=new');
+  await el('.task summary').press('Enter');
+  await el('.task[open] [data-practice]').press('Space');
+  assert.equal(await el('#taskCount').innerText(),'Осталось 0 из 1');
+  assert.match(await el('#taskList').innerText(),/Все задания в этой выборке выполнены/);
+  assert.ok(await el('#taskFeedback button').evaluate(n=>n === document.activeElement));
+  await page.keyboard.press('Enter');
+  assert.equal(await el('#taskCount').innerText(),'Осталось 1 из 1');
+  await go('practice.html?q=DA+1.2&status=done');
+  assert.equal(await el('#taskCount').innerText(),'Выполнено 0 из 1');
+  await el('#dropStatus').click();
+  assert.equal(await el('#taskQuery').inputValue(),'DA 1.2');
+  assert.equal(await el('.task').count(),1);
   await page.close();
   console.log(width,'px ·',queries.length,'запроса, файлы, фильтры, ссылки и пагинация OK');
 }

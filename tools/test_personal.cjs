@@ -108,8 +108,14 @@ async function personal(browser,width) {
   await page.goto(url('index.html'));
   await el('.to-personal').click();
   await page.waitForLoadState('load');
-  assert.ok((await el('#meDone').textContent()).startsWith('Пройдено 0 из '));
+  assert.ok((await el('#meDone').textContent()).startsWith('Прочитано уроков 0 из '));
   assert.equal(await el('.me-module').count(),5);
+  assert.match(await el('#meQuickLabel').innerText(),/скачать файлы/);
+  assert.match(await el('#meNoInstall').getAttribute('href'),/^cases\.html\?case=/);
+  assert.equal(await el('#meTabs a:last-child').textContent(),'Опрос об учебнике');
+  await el('#meTabs a[href="#marks"]').click();
+  await el('#meRows a').filter({hasText:'К текущему уроку'}).waitFor();
+  assert(await el('#meControls').isHidden());
   await fit(page);
   await page.goto(url(file(id)));
   const para=el('section[data-sec="idea"] > p').first();
@@ -147,6 +153,8 @@ async function personal(browser,width) {
   await el('.jn-dialog[open] [type=submit]').click();
   await el('#meFind').fill('несуществующая');
   assert.equal(await el('.me-row').count(),0);
+  await el('[data-action=reset]').click();
+  assert.equal(await el('#meFind').inputValue(),'');
   await el('#meFind').fill('СТРОКИ');
   assert.equal(await el('.me-row').count(),1);
   await fit(page);
@@ -161,6 +169,14 @@ async function personal(browser,width) {
     localStorage.setItem('a101-sql-ok-march','1');
     localStorage.setItem('a101-case-payments','3');
   });
+  await page.reload();
+  const summary=el('#mePractice');
+  await el('#meTabs a[href="#practice"]').click();
+  await summary.waitFor();
+  assert.match(await summary.innerText(),/SQL · решено 1 из/);
+  assert.match(await summary.innerText(),/LTV · решено 0 из/);
+  assert.match(await summary.innerText(),/Задания к урокам · отмечено 1/);
+  assert.equal(await summary.locator('.me-case').getAttribute('href'),'cases.html?case=payments&step=4');
   await el('.me-export').click();
   const promise=page.waitForEvent('download');
   await el('#downloadProgress').click();
@@ -189,12 +205,49 @@ async function personal(browser,width) {
     marks:JSON.parse(localStorage.getItem('a101-marks'))
   }));
   assert.deepEqual(restored,{sql:'1',steps:'3',practice:[id],marks:[id]});
+  await dest.goto(url('personal.html')+'#marks');
+  for(const [section,action,key] of [['marks','unmark','a101-marks'],['practice','undo','a101-practice']]){
+    await locator('#meTabs a[href="#'+section+'"]').click();
+    const remove=locator('#meRows [data-action="'+action+'"]');
+    await remove.press('Enter');
+    assert.deepEqual(await dest.evaluate(k=>JSON.parse(localStorage.getItem(k)),key),[]);
+    assert.ok(await locator('#meFeedback button').evaluate(b=>b===document.activeElement));
+    await dest.keyboard.press('Enter');
+    assert.deepEqual(await dest.evaluate(k=>JSON.parse(localStorage.getItem(k)),key),[id]);
+    assert.ok(await remove.evaluate(b=>b===document.activeElement));
+  }
   await dest.goto(url('personal.html')+'#notes');
   assert.equal(await locator('.me-row').count(),1);
   assert.match(await locator('.me-row').textContent(),/Сверить строки/);
   await locator('[data-action=delete]').click();
   await locator('#meRemove [value=delete]').click();
   await locator('.me-empty').waitFor();
+  assert(await locator('#meControls').isHidden());
+  assert.match(await locator('#meRows a').textContent(),/К текущему уроку/);
+  await dest.evaluate(()=>{
+    const p=A101.lessons['da-3-2'];
+    const questions=Object.entries(p.questions).slice(0,2);
+    const answers=Object.fromEntries(questions.map(([key,[correct,size]])=>[key,(correct+1)%size]));
+    const day=Math.floor(Date.now()/86400000)+2;
+    localStorage.setItem(p.id+'-answers',JSON.stringify(answers));
+    localStorage.setItem('a101-repeats',JSON.stringify({[p.id+':'+questions[0][0]]:{step:1,due:day}}));
+    localStorage.setItem('a101-ltv-ok-'+A101.labs.ltv[0],'1');
+  });
+  await dest.reload();
+  await locator('#meTabs a[href="#review"]').click();
+  const review=locator('#meRows .me-row').first();
+  await review.waitFor();
+  assert.match(await review.innerText(),/С первой попытки верно 0 из 2/);
+  assert.match(await review.innerText(),/Ошибка исправлена/);
+  assert.match(await review.innerText(),/Отложено 1 · следующее повторение \d+ /);
+  assert.match(await review.innerText(),/К повторению 1/);
+  assert.equal(await review.locator('.me-actions a').getAttribute('href'),'review.html');
+  await locator('#meTabs a[href="#practice"]').click();
+  await locator('#mePractice').waitFor();
+  assert.match(await locator('#mePractice').innerText(),/LTV · решено 1 из/);
+  await locator('[data-action=undo]').click();
+  assert.match(await locator('#mePractice').innerText(),/пока нет отметок/);
+  assert.match(await locator('#mePractice').innerText(),/SQL · решено 1 из/);
   // Ученик начал маршрут с последнего этапа. В кабинете должны остаться три урока проекта.
   const pathInfo=await dest.evaluate(()=>{
     const route=window.A101.paths.analyst;
@@ -207,7 +260,7 @@ async function personal(browser,width) {
   await dest.goto(url('personal.html'));
   await dest.reload();
   assert.equal(await locator('#meRoute').textContent(),pathInfo.title);
-  assert.equal(await locator('#meDone').textContent(),'Пройдено 0 из 3');
+  assert.equal(await locator('#meDone').textContent(),'Прочитано уроков 0 из 3');
   assert.equal(await locator('#meResume').getAttribute('href'),file('da-12-1')+'?path=analyst');
   await fit(dest);
   for(const [sel,target] of [['#meChoose','paths.html#analyst'],['review','review.html'],['practice','practice.html?path=analyst']]){

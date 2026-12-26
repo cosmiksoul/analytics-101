@@ -2,6 +2,14 @@
   'use strict';
   const endpoint = 'https://datxbpfntlimmscbtmzf.supabase.co/functions/v1/course-survey';
   const byId = id => document.getElementById(id);
+  try {
+    const ref = new URL(document.referrer);
+    if (new URL('.',ref).href === new URL('.',location.href).href &&
+        /\/[a-z0-9_-]+\.html$/i.test(ref.pathname) && !/\/(survey|course)\.html$/i.test(ref.pathname)) {
+      byId('pollReturn').href = new URL(ref.pathname,location.href).href;
+      byId('pollReturn').hidden = false;
+    }
+  } catch { /* No course referrer. */ }
   const form = byId('surveyForm');
   const sections = [...form.querySelectorAll('[data-step]')];
   const stages = ['Цель и трудности', 'Что пригодится', 'Версия Pro', 'Опыт учёбы'];
@@ -12,8 +20,8 @@
   };
   const formats = {
     video: ['Короткие видео к урокам', 'Посмотреть, как автор решает задачу шаг за шагом.'],
-    progress: ['План занятий в кабинете', 'Следить за прогрессом по каждому навыку и видеть, что пора повторить.'],
-    trainer: ['Тренажёр SQL и Python', 'Решать задачи по уровням и сразу видеть, на каких данных код даёт сбой.'],
+    progress: ['Расширенный план занятий', 'Дополнить бесплатный прогресс личным планом повторения навыков.'],
+    trainer: ['Дополнительный тренажёр SQL и Python', 'Новые задачи по уровням с разбором данных, на которых код даёт сбой.'],
     contest: ['Задачи с рейтингом', 'Решить общую задачу на одних и тех же данных и сравнить результаты.'],
     interview: ['Разборы собеседований', 'Попробовать решить кейс и узнать, что проверяет интервьюер.'],
     review: ['Проверка проекта', 'Получить от аналитика замечания к своей работе и доработать её для портфолио.'],
@@ -24,7 +32,7 @@
     finished: 'Прошёл до конца', active: 'Ещё занимаюсь', partial: 'Изучил только нужную часть',
     stopped: 'Начал и бросил', never: 'Такого курса у меня не было', skip: 'Не помню или не хочу отвечать'
   };
-  let step = 0, sending = false, id;
+  let step = 0, sending = false, id, pending, savedSelection, finished = false;
 
   function choice(parent, type, name, value, title, detail) {
     const label = document.createElement('label');
@@ -49,15 +57,68 @@
   }
   const list = [...form.querySelectorAll('[name=useful]')];
   const selected = () => list.filter(x => x.checked).map(x => x.value);
-  const priority = () => form.elements.priority.value;
+  const priority = () => form.elements.priority?.value || '';
+  const countText = () => 'Выбрано ' + selected().length + ' из 3. Снимите отметку или выберите замену.';
+  function closeReplacement() {
+    pending = null;
+    byId('replaceField').hidden = true;
+  }
+  function replaceWith(value) {
+    const target = list.find(x => x.value === value);
+    if (!pending || !target) return;
+    target.checked = false;
+    list.find(x => x.value === pending).checked = true;
+    closeReplacement();
+    updateList();
+  }
+  function offerReplacement(value) {
+    pending = value;
+    const options = byId('replaceOptions');
+    options.replaceChildren();
+    for (const old of selected()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn ghost';
+      button.textContent = formats[old][0];
+      button.onclick = () => replaceWith(old);
+      options.append(button);
+    }
+    byId('replaceField').hidden = false;
+    options.querySelector('button').focus();
+  }
+  function restoreSelection() {
+    if (!savedSelection) return;
+    byId('none').checked = false;
+    list.forEach(x => x.checked = savedSelection.includes(x.value));
+    savedSelection = null;
+    updateList();
+  }
   function updateList(changed) {
-    if (changed === byId('none') && changed.checked) list.forEach(x => x.checked = false);
-    if (changed?.name === 'useful') byId('none').checked = false;
+    closeReplacement();
+    if (changed === byId('none')) {
+      if (changed.checked) {
+        savedSelection = selected();
+        list.forEach(x => x.checked = false);
+      } else if (savedSelection) {
+        restoreSelection();
+        return;
+      }
+    }
+    if (changed?.name === 'useful') {
+      if (changed.checked && selected().length > 3) {
+        changed.checked = false;
+        offerReplacement(changed.value);
+        return;
+      }
+      byId('none').checked = false;
+      savedSelection = null;
+    }
     const values = selected();
-    for (const x of list) x.disabled = !x.checked && values.length >= 3;
-    byId('count').textContent = values.length === 3 ? 'Выбрано 3 из 3. Снимите отметку, чтобы заменить вариант.'
+    byId('count').textContent = values.length === 3 ? countText()
       : 'Выберите до трёх вариантов. Отмечено ' + values.length + ' из 3.';
+    byId('countEnd').textContent = byId('count').textContent;
     byId('ownField').hidden = !values.includes('own');
+    byId('undoField').hidden = !byId('none').checked || !savedSelection?.length;
   }
   function updatePayment() {
     byId('paymentField').hidden = !selected().includes(priority());
@@ -67,28 +128,36 @@
     const prev = form.elements.priority?.value;
     const values = selected();
     byId('priorities').replaceChildren();
-    byId('priorityTitle').textContent = values.length
-      ? 'За что вы готовы заплатить в первую очередь?' : 'Какой вариант вам сейчас подходит?';
-    byId('priceHint').textContent = values.length
-      ? 'Выберите один вариант. Можно остаться на бесплатной версии.'
-      : 'Если у вас есть своя идея, её можно добавить на предыдущем шаге.';
     for (const value of [...values, 'free', 'unsure']) {
       const title = value === 'free' ? 'Останусь на бесплатной версии'
         : value === 'unsure' ? 'Пока не знаю' : formats[value][0];
       const input = choice('priorities', 'radio', 'priority', value, title,
-        value === 'own' ? byId('idea').value.trim() : '');
+        value === 'own' ? byId('idea').value.trim() : formats[value]?.[1] || '');
       input.checked = value === prev;
     }
     updatePayment();
   }
   const error = byId('pollError'), next = byId('pollNext'), back = byId('pollBack');
+  function updateMotivator() {
+    const paid = byId('last_paid').value, free = byId('last_free').value;
+    const hidden = paid === 'never' && free === 'never';
+    const money = byId('motivator').querySelector('[value="money"]');
+    byId('motivatorField').hidden = hidden;
+    money.disabled = paid === 'never';
+    if (hidden || (money.disabled && byId('motivator').value === 'money')) byId('motivator').value = '';
+  }
   function show(n, focus = true) {
     error.hidden = true;
     step = n;
     if (step === 2) updatePriorities();
+    if (step === 3) updateMotivator();
     sections.forEach((s, i) => s.hidden = i !== step);
-    form.querySelectorAll('.poll-track i').forEach((el, i) => el.classList.toggle('filled', i <= step));
-    byId('pollStep').textContent = 'Шаг ' + (step + 1) + ' из ' + stages.length;
+    const skipPrice = step === 3 && byId('none').checked;
+    form.querySelectorAll('.poll-track i').forEach((el, i) => {
+      el.hidden = skipPrice && i === 2;
+      el.classList.toggle('filled', i <= step);
+    });
+    byId('pollStep').textContent = skipPrice ? 'Шаг 3 из 3' : 'Шаг ' + (step + 1) + ' из ' + stages.length;
     byId('pollStage').textContent = stages[step];
     back.hidden = step === 0;
     next.textContent = step === 3 ? 'Отправить ответы' : 'Дальше';
@@ -97,15 +166,38 @@
       form.closest('.poll-panel').scrollIntoView({ block: 'start' });
     }
   }
+  // Only the step is stored in browser history. Answers remain in the form.
+  history.replaceState({surveyStep: 0}, '');
+  function go(n) {
+    history.pushState({surveyStep: n}, '');
+    show(n);
+  }
+  window.addEventListener('popstate', event => {
+    if (finished) return;
+    if (sending) {
+      history.forward();
+      return;
+    }
+    let n = event.state?.surveyStep;
+    if (!Number.isInteger(n) || n < 0 || n > 3) return;
+    if (n > step && (!valid() || n !== (step === 1 && byId('none').checked ? 3 : step+1))) {
+      history.back();
+      return;
+    }
+    show(n);
+  });
   form.addEventListener('change', ({target}) => {
     if (step === 1) updateList(target);
     if (target.name === 'priority') {
       byId('price').value = byId('payment').value = '';
     }
     if (step === 2) updatePayment();
+    if (target.id === 'last_paid' || target.id === 'last_free') updateMotivator();
   });
+  byId('replaceCancel').onclick = closeReplacement;
+  byId('undoNone').onclick = restoreSelection;
   form.addEventListener('input', () => { error.hidden = true; });
-  back.onclick = () => { if (!sending && step > 0) show(step - 1); };
+  back.onclick = () => { if (!sending && step > 0) history.back(); };
 
   function warn(message, control) {
     error.textContent = message;
@@ -144,15 +236,17 @@
       }
     }
     if (step === 3) {
-      for (const field of ['last_free', 'last_paid', 'motivator']) {
+      for (const field of ['last_free', 'last_paid']) {
         if (!byId(field).value) return warn('Выберите ответ на каждый вопрос.', byId(field));
       }
+      if (!byId('motivatorField').hidden && !byId('motivator').value)
+        return warn('Выберите причину возвращения к занятиям.', byId('motivator'));
     }
     return true;
   }
   function answers() {
     const useful = selected(), paid = useful.includes(priority());
-    const payment = paid ? byId('payment').value : priority();
+    const payment = byId('none').checked ? 'no_interest' : paid ? byId('payment').value : priority();
     return {
       goal: form.elements.goal.value, obstacle: byId('obstacle').value,
       experience: byId('experience').value.trim(), useful,
@@ -160,7 +254,7 @@
       priority: paid ? priority() : null, payment,
       monthly_usd: payment === 'month' ? Number(amount()) : null,
       last_free: byId('last_free').value, last_paid: byId('last_paid').value,
-      motivator: byId('motivator').value
+      motivator: byId('motivatorField').hidden ? 'not_applicable' : byId('motivator').value
     };
   }
   async function post(data) {
@@ -175,7 +269,7 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (sending || !valid()) return;
-    if (step < 3) return show(step + 1);
+    if (step < 3) return go(step === 1 && byId('none').checked ? 3 : step + 1);
     if (location.origin !== new URL(byId('pollOnline').href).origin) {
       byId('pollOnline').hidden = false;
       return warn('Из этой копии учебника отправить ответы нельзя. Пройдите опрос на сайте курса.');
@@ -191,10 +285,13 @@
       const {ticket, until} = await post({id});
       if (!ticket || !until || (await post({id, ticket, until, answers:data})).ok !== true) throw new Error();
       window.dispatchEvent(new Event('a101-survey-sent'));
+      finished = true;
       form.hidden = true;
       byId('receipt').textContent = id;
       byId('pollDone').hidden = false;
       byId('pollDone').querySelector('h2').focus();
+      // После отправки «Назад» должно возвращать на страницу, с которой пришёл читатель.
+      history.go(data.payment === 'no_interest' ? -2 : -3);
     } catch (e) {
       sending = next.disabled = back.disabled = false;
       controls.forEach(el => el.disabled = false);

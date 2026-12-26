@@ -1,6 +1,7 @@
 const {tasks} = data;
 const done = t => read('a101-sql-ok-' + t.id) === 1;
-const task = () => tasks.find(t => t.id === query('task')) || tasks[0];
+let current;
+const task = () => current;
 const packs = {
   shop: ['Магазин', 'orders · order_items · customers · countries · products · order_status_log'],
   checks: ['Касса', 'orders · items · payments']
@@ -17,6 +18,7 @@ function list() {
   }).join('');
 }
 function renderTask(focus = false) {
+  current = tasks.find(t => t.id === query('task')) || tasks.find(t => !done(t)) || tasks[0];
   const t = task(), idx = tasks.indexOf(t);
   const next = tasks[idx + 1];
   const paired = location.protocol !== 'file:' && location.pathname.startsWith('/analytics-101/');
@@ -26,6 +28,7 @@ function renderTask(focus = false) {
   list();
   $('task').innerHTML = `<div class="lab-row"><span class="lab-index">Задание ${idx + 1} / ${tasks.length}</span>
     <span id="task-status" class="lab-success">${done(t) ? '✓ Решено' : ''}</span></div>
+    <p id="all-solved" class="lab-success" ${tasks.every(done) ? '' : 'hidden'}>Все задания решены. Повторите это задание или выберите другое в списке.</p>
     <h2>${esc(t.title)}</h2><p class="lab-prose">${prose(t.prompt)}</p>
     <div class="lab-code"><div class="lab-row"><span>Первый запрос · DuckDB</span><button class="lab-text" id="copy">Копировать</button></div>
     <pre tabindex="0"><code>${esc(t.starter)}</code></pre></div>
@@ -65,6 +68,7 @@ window.addEventListener('popstate', () => {
 });
 function sync() {
   list();
+  $('all-solved').hidden = !tasks.every(done);
   $('task-status').textContent = done(task()) ? '✓ Решено' : '';
 }
 window.addEventListener('storage', e => { if (!e.key || e.key.startsWith('a101-sql-ok-')) sync(); });

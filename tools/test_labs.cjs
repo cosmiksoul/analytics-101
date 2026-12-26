@@ -30,6 +30,14 @@ async function run(browser, width) {
   await el('#launch').waitFor();
   await fit('SQL');
   assert.equal(await el('.tasks a').count(), tasks.length);
+  await page.evaluate(id=>localStorage.setItem('a101-sql-ok-'+id,'1'),tasks[0].id);
+  await page.reload();
+  assert.equal(await el('#task h2').innerText(),tasks[1].title);
+  await go('sql.html?task='+tasks[0].id);
+  assert.equal(await el('#task h2').innerText(),tasks[0].title);
+  await page.evaluate(ids=>ids.forEach(id=>localStorage.setItem('a101-sql-ok-'+id,'1')),tasks.map(t=>t.id));
+  await go('sql.html');
+  assert.match(await el('#task').innerText(),/Все задания решены/);
   for (const task of tasks) {
     const target = el('.tasks [data-task="'+task.id+'"]');
     const summary = target.locator('..').locator('summary');

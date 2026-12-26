@@ -10,9 +10,8 @@ async function check(browser, width, mode, moduleKey) {
   const context = await browser.newContext({ viewport: {width, height: 820}, reducedMotion:'reduce', serviceWorkers:'block' });
   const page = await context.newPage();
   const posts = [], errors = [];
-  const live = process.env.A101_TEST_URL;
   const failFirst = mode === 'month';
-  page.setDefaultTimeout(live ? 20000 : 6000);
+  page.setDefaultTimeout(6000);
   page.on('pageerror', e => errors.push(e.message));
   await context.route('**/*', async route => {
     const req = route.request(), url = req.url();
@@ -27,7 +26,7 @@ async function check(browser, width, mode, moduleKey) {
       const name = url.slice(root.length).split(/[?#]/)[0];
       const file = path.resolve(site, name);
       if (file.startsWith(site + path.sep)) {
-        return live ? route.continue({url:new URL(name,live).href}) : route.fulfill({ path:file });
+        return route.fulfill({ path:file });
       }
     }
     errors.push(req.method() + ' ' + new URL(url).pathname);
@@ -103,7 +102,9 @@ async function check(browser, width, mode, moduleKey) {
   await choose('useful','video');
   await choose('useful','trainer');
   await choose('useful','own');
-  assert(await el('input[value=group]').isDisabled());
+  assert(await el('input[value=group]').isEnabled());
+  await el('input[name=useful][value=group]').click();
+  await el('#replaceCancel').click();
   await next();
   assert(await el('#pollError').isVisible());
   await el('#idea').fill('<b>задание</b>');
@@ -123,9 +124,17 @@ async function check(browser, width, mode, moduleKey) {
   if (none) {
     await el('#none').check();
     assert.equal(await el('#formats :checked').count(),0);
+    await el('#undoNone').click();
+    assert.equal(await el('#formats :checked').count(),3);
+    await el('#none').check();
   }
   await next();
-  if (none || mode === 'unsure') {
+  if (none) {
+    assert(await el('#last_free').isVisible());
+    await el('#pollBack').click();
+    assert(await el('#none').isVisible());
+    await next();
+  } else if (mode === 'unsure') {
     await choose('priority', mode);
     assert(await el('#paymentField').isHidden());
   } else {
@@ -133,7 +142,7 @@ async function check(browser, width, mode, moduleKey) {
     await el('#payment').selectOption(mode);
     assert.equal(await el('#priceField').isVisible(), mode === 'month');
   }
-  await next();
+  if (!none) await next();
   await el('#last_free').selectOption('stopped');
   await el('#last_paid').selectOption('finished');
   await el('#motivator').selectOption('goal');
@@ -157,13 +166,15 @@ async function check(browser, width, mode, moduleKey) {
       goal:'work',obstacle:'practice',experience:'Нужен пример',
       useful:none ? [] : ['video','trainer','own'],idea:none ? '' : '<b>задание</b>',
       priority:none || mode === 'unsure' ? null : 'trainer',
-      payment:mode,monthly_usd:mode === 'month' ? 7.5 : null,
+      payment:none ? 'no_interest' : mode,monthly_usd:mode === 'month' ? 7.5 : null,
       last_free:'stopped',last_paid:'finished',motivator:'goal'
     }});
   }
   assert(!await page.evaluate(() => JSON.stringify([localStorage,sessionStorage]).includes('Нужен пример')));
   assert.equal(await page.evaluate(k => localStorage.getItem(k),hiddenKey),'1');
+  await page.waitForFunction(()=>history.state?.surveyStep===0);
   await page.goBack();
+  await page.waitForURL(root+lesson);
   if (width <= 980 && !await el('#side').isVisible()) await el('#menuBtn').click();
   assert(await sideInvite.isHidden());
   await page.goto(root + 'course.html#bi');
@@ -180,7 +191,94 @@ async function survey(browser) {
   }
 }
 module.exports = survey;
+
+// Standalone UI checks use the source files and intercept every request.
+async function sourceSurvey(browser) {
+  const fs = require('node:fs/promises');
+  const source = await fs.readFile(path.join(__dirname, '../engine/survey.html'), 'utf8');
+  const script = await fs.readFile(path.join(__dirname, '../engine/survey.js'), 'utf8');
+  const css = await fs.readFile(path.join(__dirname, '../engine/design/survey.css'), 'utf8');
+  for (const width of [320, 390]) {
+    const context = await browser.newContext({viewport:{width,height:820}});
+    const page = await context.newPage();
+    const posts = [], errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await context.route('**/*', async route => {
+      const request = route.request(), url = request.url();
+      if (url === endpoint && request.method() === 'POST') {
+        const body = request.postDataJSON();
+        posts.push(body);
+        const headers = {'Access-Control-Allow-Origin':new URL(root).origin};
+        if (body.answers && posts.filter(p => p.answers).length === 1)
+          return route.fulfill({status:503,headers,json:{ok:false}});
+        return route.fulfill({headers,json:body.answers ? {ok:true} : {ticket:'mock',until:1}});
+      }
+      if (url === root + 'survey.html') return route.fulfill({contentType:'text/html; charset=utf-8',
+        body:'<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>' +
+          '[hidden]{display:none!important} body{margin:0;padding:12px} *{box-sizing:border-box}' + css +
+          '</style><body class="survey">' + source + '<script src="survey.js"></script></body>'});
+      if (url === root + 'survey.js') return route.fulfill({contentType:'text/javascript; charset=utf-8',body:script});
+      return route.abort();
+    });
+    const el = s => page.locator(s);
+    const choose = (name,value) => el('input[name=' + name + '][value=' + value + ']').check();
+    const next = () => el('#pollNext').click();
+    const fits = async () => {
+      const overflow = await page.evaluate(() => [...document.querySelectorAll('body *')]
+        .filter(el => el.getBoundingClientRect().right > innerWidth + 1)
+        .map(el => el.tagName + '.' + el.className).slice(0, 12));
+      assert.deepEqual(overflow, []);
+    };
+    await page.goto(root + 'survey.html');
+    await choose('goal','work');
+    await el('#obstacle').selectOption('practice');
+    await el('#experience').fill('Нужен пример');
+    await next();
+    await choose('useful','video');
+    await choose('useful','trainer');
+    await choose('useful','progress');
+    await el('input[name=useful][value=own]').click();
+    assert(await el('#replaceField').isVisible());
+    await el('#replaceOptions button').first().click();
+    await el('#idea').fill('Своя идея');
+    await el('#none').check();
+    await el('#undoNone').click();
+    assert.equal(await el('#formats :checked').count(),3);
+    await el('#none').check();
+    await fits();
+    await next();
+    assert(await el('#last_free').isVisible());
+    await page.goBack();
+    assert(await el('#none').isVisible());
+    await page.goForward();
+    await el('#last_free').selectOption('never');
+    await el('#last_paid').selectOption('finished');
+    await el('#motivator').selectOption('money');
+    await el('#last_paid').selectOption('never');
+    assert(await el('#motivatorField').isHidden());
+    await el('#last_free').selectOption('skip');
+    assert(await el('#motivatorField').isVisible());
+    assert(await el('#motivator option[value=money]').isDisabled());
+    await el('#last_free').selectOption('never');
+    assert(!page.url().includes('пример'));
+    await next();
+    await el('#pollError').waitFor();
+    await next();
+    await el('#pollDone').waitFor();
+    const data = posts.filter(p => p.answers);
+    assert.equal(data.length,2);
+    assert.deepEqual(data[0],data[1]);
+    assert.equal(data[0].answers.payment,'no_interest');
+    assert.equal(data[0].answers.priority,null);
+    assert.equal(data[0].answers.monthly_usd,null);
+    assert.deepEqual(data[0].answers.useful,[]);
+    assert.equal(data[0].answers.motivator,'not_applicable');
+    assert.deepEqual(errors,[]);
+    await context.close();
+    console.log('Исходная анкета, ' + width + ' px — OK');
+  }
+}
 if (require.main === module) (async () => {
   const browser = await chromium.launch();
-  try { await survey(browser); } finally { await browser.close(); }
+  try { await survey(browser); await sourceSurvey(browser); } finally { await browser.close(); }
 })().catch(err => { console.error(err); process.exitCode = 1; });

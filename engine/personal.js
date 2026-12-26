@@ -1,7 +1,7 @@
 /* Локальный кабинет. Последний открытый урок и отметка «пройдено» независимы. */
 (() => {
   'use strict';
-  const { lessons, modules, paths, storageKey, route, journal } = window.A101;
+  const { lessons, modules, paths, storageKey, route, journal, labs, caseCards, shortTasks } = window.A101;
   const {read,list,update} = journal, $ = id => document.getElementById(id);
   const esc = value => String(value).replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[s]);
   const all = Object.values(lessons);
@@ -18,7 +18,7 @@
     return {active:Object.hasOwn(sections,active)?active:'overview', lesson:known(lesson)?lesson:''};
   };
   const button = (action,id,text) => `<button class="btn small ghost" type="button" data-action="${action}" data-id="${id}">${text}</button>`;
-  const rows = $('meRows'), find = $('meFind'), filter = $('meModule');
+  const rows = $('meRows'), find = $('meFind'), filter = $('meModule'), feedback = $('meFeedback');
   let state, limit = 20;
   const warning = msg => { $('meWarning').textContent=msg; $('meWarning').hidden=false; };
   function measure() {
@@ -32,21 +32,36 @@
     for (const p of all) {
       const row = read(p.id+'-answers',{});
       let n=0, ok=0, misses=0, anchor='';
+      let fixed=0, later=0, nearest=Infinity;
       for (const [k,[correct,size,section]] of Object.entries(p.questions)) {
         const a=row[k];
         if(!Number.isInteger(a) || a<0 || a>=size) continue;
         n++;
         if(a===correct){ok++; continue;}
         const r = repeats[p.id+':'+k];
-        if (r?.step===5 || r?.due>day) continue;
+        if(Number.isInteger(r?.step) && r.step>0 && r.step<=5 && Number.isInteger(r.due)){
+          fixed++;
+          if(r.step===5) continue;
+          if(r.due>day){
+            later++;
+            nearest=Math.min(nearest,r.due);
+            continue;
+          }
+        }
         misses++;
         if (!anchor && validSection(p,section)) anchor=section;
       }
-      if(n) answers.push({p,n,ok,misses,anchor});
+      if(n) answers.push({p,n,ok,misses,anchor,fixed,later,nearest});
       total+=n;right+=ok;due+=misses;
     }
     answers.sort((x,y)=>y.misses-x.misses || (y.n-y.ok)-(x.n-x.ok));
-    return {done, marks, practice, recent, notes, answers, due, total, right,
+    const cases=caseCards.map(c=>{
+      const steps=labs.cases[c.key], saved=read('a101-case-'+c.key,0);
+      const passed=Number.isInteger(saved) && saved>=0 && saved<=steps ? saved : 0;
+      return {...c,steps,passed,url:'cases.html?case='+c.key+'&step='+(passed+1)};
+    });
+    const solved=type=>labs[type].filter(id=>read('a101-'+type+'-ok-'+id,0)===1);
+    return {done, marks, practice, recent, notes, answers, due, total, right, cases, sql:solved('sql'), ltv:solved('ltv'),
       ...window.A101.continuation(lessons, done)};
   }
   function summary() {
@@ -63,12 +78,12 @@
     $('meRoute').textContent=path ? path.title : route.core?'Основной маршрут':'Весь курс';
     $('meArc').setAttribute('stroke-dasharray',pct+' 100');
     $('mePercent').textContent= (pct>0 && pct<1?'<1':Math.floor(pct))+'%';
-    $('meDone').textContent='Пройдено '+n+' из '+active.length;
+    $('meDone').textContent='Прочитано уроков '+n+' из '+active.length;
     $('meLeft').textContent=left.length?'Осталось читать ≈ '+duration(left.reduce((a,p)=>a+p.minutes,0)):'Все уроки прочитаны';
     $('meChoose').href=Object.keys(paths).length ? 'paths.html'+(key?'#'+key:''):'index.html#program';
     $('meChoose').textContent=path?'К маршруту →':Object.keys(paths).length?'Выбрать маршрут →':'К программе →';
     const {active:view}=tab();
-    const stats={review:state.due,notes:state.notes.length,practice:all.filter(p=>state.practice.has(p.id)).length,
+    const stats={review:state.due,notes:state.notes.length,
       marks:all.filter(p=>state.marks.has(p.id)).length};
     $('meTabs').innerHTML=Object.entries(sections).map(([k,name])=>`<a href="#${k}" ${view===k?'aria-current="page"':''}>${name}${stats[k]?'<small>'+stats[k]+'</small>':''}</a>`).join('')
       + '<a class="me-survey" href="survey.html">Опрос об учебнике</a>';
@@ -79,7 +94,7 @@
     const a=$('meMore');
     a.hidden=!link; a.textContent=text; if (link) a.href=link;
   }
-  const shortTasks = new Set(window.A101.shortTasks);
+  const shortIds = Object.keys(shortTasks);
   function pickShortTask(pending) {
     const {active, next, continuing, previous, recent, done} = state;
     const candidates = active.filter(p => pending(p.id));
@@ -95,31 +110,64 @@
     return familiar || active.slice(start).find(p => pending(p.id)) || candidates[0];
   }
   function quickPractice() {
-    const {active, next, continuing, section, done, practice, key} = state;
-    const pending = id => shortTasks.has(id) && !practice.has(id);
+    const {active, practice, key} = state;
+    const pending = id => Object.hasOwn(shortTasks,id) && !practice.has(id);
     const task = pickShortTask(pending);
     const more = $('meQuickMore'), hint = $('meQuickHint');
-    const anyLeft = window.A101.shortTasks.some(pending);
+    const anyLeft = shortIds.some(pending);
     const browse = new URLSearchParams({time:'15', status:anyLeft ? 'new' : 'done'});
     if (key) browse.set('path', key);
     more.href = 'practice.html?' + browse;
     more.textContent = anyLeft ? 'Короткие задания по всему курсу' : 'Повторить задание';
     $('meQuickTask').hidden = !task;
+    const members = new Set(active.map(p=>p.id));
+    const onRoute = state.cases.filter(c=>c.passed<c.steps && members.has(c.lessons[c.passed]));
+    const online = onRoute.find(c=>c.passed) || onRoute[0]
+      || state.cases.find(c=>c.passed<c.steps) || state.cases[0];
+    const alternative = $('meNoInstall');
+    alternative.href = online?.url || 'cases.html';
+    alternative.textContent = 'Без установки · '+(!online ? 'Кейсы' : online.passed===online.steps ? 'Разбор кейса'
+      : online.passed ? 'Продолжить кейс' : 'Открыть кейс')+' →';
+    alternative.title = online?.title || '';
     if (!task) {
       hint.textContent = !anyLeft ? 'Вы выполнили все короткие задания курса.'
-        : active.some(p => shortTasks.has(p.id)) ? 'Вы выполнили все короткие задания на этом маршруте.'
+        : active.some(p => Object.hasOwn(shortTasks,p.id)) ? 'Вы выполнили все короткие задания на этом маршруте.'
         : 'В этой части маршрута нет коротких заданий.';
       return;
     }
-    hint.textContent = 'Время указано примерно, без установки программ.';
-    $('meQuickLabel').textContent = 'Задание · ' + label(task) + (done.has(task.id) ? ' · К пройденному уроку'
-      : task === next && continuing ? ' · К текущему уроку' : '');
+    hint.textContent = '';
+    const {action,tools} = shortTasks[task.id];
+    $('meQuickLabel').textContent = [label(task), ...tools, 'скачать файлы'].join(' · ');
     // На прямой ссылке фильтр «Осталось выполнить» скрыл бы решение сразу после отметки.
-    const link = $('meQuickOpen'), params = new URLSearchParams();
-    if (key) params.set('path', key);
-    if (task === next && section) params.set('at', task.id + '.' + section);
-    link.href = 'practice.html' + (params.size ? '?' + params : '') + '#' + task.id;
-    link.textContent = task.title + '\u00a0→';
+    const link = $('meQuickOpen');
+    link.href = state.practiceHref(task);
+    link.textContent = (action || task.title) + '\u00a0→';
+  }
+  function practiceSummary(items){
+    const {cases,key}=state;
+    const labRow = (type,name)=>{
+      const ids=labs[type], solved=state[type];
+      const next=ids.find(id=>!solved.includes(id)) || solved[0];
+      const url=type+'.html?task='+next+(key?'&path='+key:'');
+      return '<a href="'+url+'">'+name+' · решено '+solved.length+' из '+ids.length+' →</a>';
+    };
+    const completed=cases.filter(c=>c.passed===c.steps).length;
+    const started=cases.filter(c=>c.passed && c.passed<c.steps);
+    $('mePractice').innerHTML=started.map(c=>'<a class="me-case" href="'+c.url+'">Продолжить кейс «'+esc(c.title)
+      +'» · шаг '+(c.passed+1)+' из '+c.steps+' →</a>').join('')
+      + labRow('sql','SQL') + labRow('ltv','LTV')
+      + '<a href="cases.html">Кейсы · пройдено '+completed+' из '+cases.length+' →</a>'
+      + '<a href="'+$('meMore').href+'">Задания к урокам · '+(items.length?'отмечено '+items.length:'пока нет отметок')+' →</a>';
+  }
+  function reviewInfo({n,ok,misses,fixed,later,nearest}){
+    const lines=['С первой попытки верно '+ok+' из '+n];
+    if(fixed) lines.push(fixed===1?'Ошибка исправлена':'Исправлено ошибок '+fixed);
+    if(later){
+      const next=new Date(nearest*86400000).toLocaleDateString('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'});
+      lines.push((later>1 || misses?'Отложено '+later+' · ':'')+'следующее повторение '+next);
+    }
+    if(misses) lines.push('К повторению '+misses);
+    return lines.join('\n');
   }
   function overview() {
     const {active,done,href}=state;
@@ -147,16 +195,17 @@
   function render() {
     const {active,lesson}=tab();
     const {marks,practice,notes,recent,answers,href}=state;
-    $('meQuick').hidden = active!=='overview' || !shortTasks.size;
+    $('meQuick').hidden = active!=='overview' || !shortIds.length;
     if (!$('meQuick').hidden) quickPractice();
-    $('meControls').hidden = active==='overview';
+    $('mePractice').hidden = active!=='practice';
+    $('meControls').hidden = true;
     if(active==='overview'){ overview();return; }
     let items=[], empty='', tools=Object.keys(paths).length>0;
     if(active==='review'){
       head('Самопроверка','Учитываются первые ответы во всех модулях. Сначала показаны уроки с вопросами для повторения.',
         tools?'review.html':'', 'К повторению →');
-      items=answers.map(({p,n,ok,misses,anchor})=>({p,anchor:anchor||'check',
-        info:'Верно '+ok+' из '+n+(misses?' · К повторению '+misses:'')}));
+      items=answers.map(answer=>({p:answer.p,anchor:answer.anchor||'check',
+        info:reviewInfo(answer), actions:answer.misses && tools?'<a href="review.html">Повторить →</a>':''}));
       empty='Ответьте на вопрос в любом уроке. Здесь появится результат.';
     }else if(active==='marks'){
       head('Закладки','Здесь остаются и уроки на выбор, даже когда включён основной маршрут.');
@@ -169,16 +218,18 @@
         actions:button('edit',n.key,'Изменить')+button('delete',n.key,'Удалить')}));
       empty='Здесь будут ваши записи и ссылки на разделы уроков.';
     }else if(active==='practice'){
-      head('Выполненные задания','Задания отмечаются отдельно от чтения в разделе «Материалы» каждого урока.',
+      head('Практика','Результаты по всему курсу. Чтение уроков учитывается отдельно.',
         tools?'practice.html'+(state.key?'?path='+state.key:''):'index.html#program',tools?'К каталогу →':'Выбрать урок →');
       items=all.filter(p=>practice.has(p.id)).map(p=>({p,anchor:'materials',actions:button('undo',p.id,'Снять отметку')}));
-      empty='Когда выполните задание, отметьте его в материалах урока.';
+      practiceSummary(items);
+      empty='Задание к уроку можно отметить в каталоге или в разделе «Материалы».';
     }else if(active==='history'){
       head('Последние уроки','Здесь видны до 20 последних открытых уроков. Переходы к определениям и источникам пропускаются.');
       items=recent.map(v=>({p:lessons[v.id],info:date(v.at)}));
       if(!items.length && known(state.last.id))items=[{p:lessons[state.last.id],anchor:state.last.section}];
       empty='После первого урока здесь появится история чтения.';
     }
+    $('meControls').hidden = !items.length;
     find.placeholder=active==='notes'?'Поиск по тексту и цитатам':'Поиск по урокам';
     const query=fold(find.value);
     const visible=items.filter(({p,note})=>(!filter.value||filter.value===p.mod)
@@ -189,19 +240,49 @@
         <a href="${href(p,anchor)}">${esc(p.title)}</a>${info?'<small>'+esc(info)+'</small>':''}
         ${note?.quote?'<blockquote>'+esc(note.quote)+'</blockquote>':''}
         ${note?'<p>'+esc(note.text)+'</p>':''}${actions?'<div class="me-actions">'+actions+'</div>':''}</div>`;
-    }).join('') || '<p class="me-empty">'+(items.length?'По вашему запросу ничего не найдено.':empty)+'</p>';
+    }).join('');
+    if(!visible.length){
+      const current=state.next || state.previous || state.active[0];
+      const lessonLink=current ? '<a href="'+href(current,state.next===current?state.section:state.last.section)+'">К текущему уроку →</a>' : '';
+      rows.innerHTML=items.length
+        ? '<p class="me-empty">По вашему запросу ничего не найдено.</p>'+button('reset','','Сбросить фильтры')
+        : '<p class="me-empty">'+empty+'</p>'+lessonLink;
+    }
     if (visible.length>limit)rows.innerHTML+=button('more','','Показать ещё');
   }
   function refresh() { state=measure();summary();render(); }
   for(const [key,name] of [['','Все модули'],...Object.entries(modules)])filter.add(new Option(name,key));
-  filter.onchange=find.oninput=()=>{limit=20;render();};
+  filter.onchange=find.oninput=()=>{limit=20;feedback.replaceChildren();render();};
   function remove(key,id) {
-    if(!update(key,items=>items.filter(n=>key==='a101-notes'?n.key!==id:n!==id)))
+    if(!update(key,items=>items.filter(n=>key==='a101-notes'?n.key!==id:n!==id))){
       warning('Изменения не сохранились. Проверьте доступ к хранилищу браузера.');
+      return;
+    }
+    if(key==='a101-notes')return;
+    const mark=key==='a101-marks';
+    const restore=document.createElement('button');
+    restore.type='button';
+    restore.className='btn small ghost';
+    restore.textContent='Отменить';
+    feedback.replaceChildren(label(lessons[id])+(mark?' · Закладка удалена':' · Отметка о выполнении снята'),restore);
+    restore.onclick=()=>{
+      // В другой вкладке список мог измениться. Возвращаем только одну запись.
+      if(!update(key,items=>items.includes(id)?items:[...items,id])){
+        warning('Не удалось вернуть отметку. Проверьте доступ к хранилищу браузера.');
+        return;
+      }
+      feedback.textContent=mark?'Закладка восстановлена.':'Отметка восстановлена.';
+      (rows.querySelector('[data-id="'+id+'"]') || $('meHeading')).focus();
+    };
+    restore.focus();
   }
   rows.onclick=e=>{
     const b=e.target.closest('button[data-action]'); if(!b)return;
     const {action,id}=b.dataset;
+    if(action==='reset'){
+      find.value='';filter.value='';limit=20;
+      render();find.focus();return;
+    }
     if(action==='more'){limit+=20;render();return;}
     if(action==='unmark')remove('a101-marks',id);
     if(action==='undo')remove('a101-practice',id);
@@ -217,15 +298,17 @@
   };
   const showData = () => $('local-data').scrollIntoView({block:'start'});
   window.addEventListener('hashchange',()=>{
+    feedback.replaceChildren();
     if(location.hash==='#local-data'){showData();return;}
     find.value='';filter.value='';limit=20;refresh();
     const heading = $('meQuick').hidden ? $('meHeading') : $('meQuickTitle');
     heading.focus({preventScroll:true});
-    $('meTabs').scrollIntoView({block:'start'});
+    ($('meQuick').hidden ? $('meTabs') : $('meQuick')).scrollIntoView({block:'start'});
   });
   let timer;
   window.addEventListener('storage',()=>{clearTimeout(timer);timer=setTimeout(refresh,100);});
   window.addEventListener('a101-local-cleared',()=>{
+    feedback.replaceChildren();
     find.value='';filter.value='';limit=20;
     history.replaceState(null,'','#local-data');
   });
@@ -235,5 +318,5 @@
   catch { warning('Браузер ограничил хранение данных. Для сохранения прогресса откройте курс в обычном режиме.'); }
   refresh();
   if (location.hash==='#local-data') showData();
-  else if (location.hash) $('meTabs').scrollIntoView({block:'start'});
+  else if (location.hash && $('meQuick').hidden) $('meTabs').scrollIntoView({block:'start'});
 })();

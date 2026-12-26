@@ -118,6 +118,7 @@ def paragraphs(text):
 
 def practice(lessons):
     materials = json.loads(read(MATERIALS / 'index.json'))
+    actions = dict(line.split('\t', 1) for line in read(ENGINE / 'short-tasks.tsv').splitlines())
     da = {}
     for line in read(ENGINE / 'da-practice.tsv').splitlines():
         num, filename, task = line.split('\t')
@@ -153,6 +154,8 @@ def practice(lessons):
         for data in entry.get('shared', []):
             downloads.append(['Общие данные · ' + data, materials['data'][data]['zip']])
         tasks[pid] = dict(body=content, files=names, tools=tools, downloads=downloads, level=workload(p))
+        if pid in actions:
+            tasks[pid]['action'] = actions[pid]
     return tasks
 
 

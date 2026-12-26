@@ -6,7 +6,7 @@
 <div class="task-search">
   <i data-icon="search"></i>
   <label class="sr-study" for="taskQuery">Поиск по номеру урока, теме, заданию или имени файла</label>
-  <input type="search" id="taskQuery" placeholder="Номер урока, тема или файл" autocomplete="off">
+  <input type="search" id="taskQuery" placeholder="Урок, тема или файл" autocomplete="off">
   <button type="button" class="btn ghost" id="toggleFilters" aria-label="Фильтры" aria-controls="practiceFilters" aria-expanded="true"><i data-icon="options"></i>Фильтры</button>
 </div>
 <div class="study-filters" id="practiceFilters">
@@ -16,9 +16,10 @@
   <label>Время на задание<select id="taskTime"><option value="">Любое</option><option value="15">До 15 минут</option><option value="30">До 30 минут</option><option value="45">До 45 минут</option><option value="60">От часа</option></select></label>
   <label>Инструменты и файлы<select id="taskTool"><option value="">Все</option></select></label>
   <label>Статус<select id="taskStatus"><option value="">Все задания</option><option value="new">Осталось выполнить</option><option value="done">Выполнено</option></select></label>
-  <p class="study-note">Задания и прочитанные уроки отмечаются отдельно. Время указано примерно, без установки программ. Фильтр по инструментам учитывает файлы в архиве, в том числе примеры для самопроверки.</p>
+  <p class="study-note">Для кейсов и тренажёров действуют фильтры по модулю и главе. Время на задание указано без установки программ. Фильтр по инструментам учитывает и файлы для самопроверки.</p>
 </div>
+<div id="taskChips"></div>
 <div class="study-heading task-tally"><span id="taskCount" role="status"></span><button type="button" class="study-link" id="resetTasks">Сбросить фильтры</button></div>
-
+<div id="taskFeedback" role="status"></div>
 <div id="taskList"></div>
 <button type="button" class="btn ghost" id="moreTasks" hidden>Показать ещё</button>

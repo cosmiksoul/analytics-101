@@ -38,6 +38,21 @@ def lab_catalog():
             'cases': {c['key']: len(c['steps']) for c in cases()}}
 
 
+def searchable_labs():
+    """Названия и прямые ссылки для обоих поисков, без решений и данных тренажёров."""
+    groups = []
+    for key, tasks, aliases in (
+            ('sql', TASKS, 'SQL Warpbook Ворпбук тренажёр практикум запросы'),
+            ('ltv', ltv()['tasks'], 'LTV калькулятор тренажёр удержание подписчиков')):
+        filename = f'{key}.html'
+        groups.append(dict(
+            title=TITLES[key], href=filename, aliases=aliases,
+            modules=sorted({t['lesson'].split('-')[0] for t in tasks}),
+            tasks=[dict(id=t['id'], title=t['title'], lesson=t['lesson'],
+                        href=f"{filename}?task={t['id']}") for t in tasks]))
+    return groups
+
+
 def icon(kind):
     return f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{ICONS[kind]}"/></svg>'
 

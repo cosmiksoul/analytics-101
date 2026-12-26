@@ -16,6 +16,22 @@ const save = (key, value) => {
   catch { return false; }
 };
 const query = key => new URL(location.href).searchParams.get(key);
+// Вкладка «Задания» возвращает к последней выборке в этом окне.
+// Адрес каталога всегда локальный, даже при повреждённых настройках.
+function updateCatalogLink() {
+  const catalog = document.querySelector('.labSwitch a[href^="practice.html"]');
+  if (!catalog) return;
+  try {
+    const saved = new URLSearchParams(sessionStorage.getItem('a101-practice-filters') || '');
+    const filters = new URLSearchParams();
+    for (const key of ['q', 'module', 'topic', 'level', 'time', 'tool', 'status', 'path']) {
+      if (saved.get(key)) filters.set(key, saved.get(key));
+    }
+    catalog.href = 'practice.html' + (filters.size ? '?' + filters : '');
+  } catch { /* В приватном режиме доступ к хранилищу может быть ограничен. */ }
+}
+updateCatalogLink();
+window.addEventListener('pageshow', updateCatalogLink);
 const link = (id, name = '') => {
   const l = lessons[id];
   return `<a class="lab-lesson" href="${l.url}">${tag(l.mod)}<span>${l.num} · ${esc(name || l.title)}</span><span aria-hidden="true">↗</span></a>`;

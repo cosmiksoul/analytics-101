@@ -1,10 +1,13 @@
 -- Опрос об учебнике. Одна строка в таблице соответствует одной отправленной анкете.
 -- Сумма относится к одной выбранной функции. Это намерение, а не покупка.
 
--- Готовность платить
+-- В старой форме при отсутствии интереса всё равно просили выбрать
+-- free или unsure. Выносим такие ответы в отдельную группу.
+-- Пороги вложены. Ответ от $10 учитывается и в числе ответов от $5.
 select count(*) as "Анкет",
-       count(*) filter (where payment = 'free') as "Только бесплатно",
-       count(*) filter (where payment = 'unsure') as "Не решили",
+       count(*) filter (where cardinality(useful) = 0) as "Не нужны предложенные функции",
+       count(*) filter (where payment = 'free' and cardinality(useful) > 0) as "Только бесплатно",
+       count(*) filter (where payment = 'unsure' and cardinality(useful) > 0) as "Не решили",
        count(*) filter (where payment = 'once') as "Только разово",
        count(*) filter (where payment = 'unknown_price') as "Подписка без оценки цены",
        count(monthly_usd) as "Указали цену в месяц",
@@ -23,6 +26,7 @@ select f.label as "Функция", count(s.id) as "Пригодится",
        count(*) filter (where priority = f.code) as "Готовы платить",
        count(*) filter (where priority = f.code and payment = 'once') as "Разово",
        count(*) filter (where priority = f.code and payment = 'unknown_price') as "Без оценки цены",
+       count(monthly_usd) filter (where priority = f.code) as "Назвали цену в месяц",
        count(*) filter (where priority = f.code and monthly_usd >= 5) as "От $5/мес.",
        count(*) filter (where priority = f.code and monthly_usd >= 10) as "От $10/мес."
 from formats f left join public.a101_survey s on f.code = any(s.useful)
@@ -43,14 +47,19 @@ select case obstacle
        count(*) filter (where goal = 'explore') as "Присматриваются"
 from public.a101_survey group by obstacle order by 2 desc, 1;
 
--- Что возвращало к учёбе
-select case motivator
+-- Что возвращало к учёбе. Не засчитываем спорные старые ответы как мотив.
+select case
+         when motivator = 'not_applicable' then 'Не было курсов'
+         when last_paid = 'never' and (last_free = 'never' or motivator = 'money')
+           then 'Старые анкеты с неоднозначным ответом'
+         else case motivator
          when 'goal' then 'Конкретная задача' when 'routine' then 'Расписание'
          when 'feedback' then 'Прогресс или отзывы' when 'deadline' then 'Срок сдачи'
          when 'group' then 'Группа или наставник' when 'money' then 'Потраченные деньги'
          when 'interest' then 'Интерес' when 'none' then 'Ничего' else 'Другое'
+         end
        end as "Причина", count(*) as "Анкет"
-from public.a101_survey group by motivator order by 2 desc, 1;
+from public.a101_survey group by 1 order by 2 desc, 1;
 
 -- Последние два курса в одной анкете
 select count(*) as "Сопоставимых пар",

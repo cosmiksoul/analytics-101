@@ -71,7 +71,7 @@ async function check(browser, width) {
   const neutral = async () => {
     assert.equal(await el('#book').inputValue(), '');
     assert(await el('#chapter').isHidden());
-    assert.equal((await draft()).searchParams.get('body'), 'Здравствуйте, Константин! Хочу обсудить кураторство в «Аналитике 101».');
+    assert.equal((await draft()).searchParams.get('body'), 'Здравствуйте, Константин! Хочу предложить пример для «Аналитики 101».');
   };
   await neutral();
   assert.equal(await el('#book option').count(), modules.length+2);
@@ -105,6 +105,10 @@ async function check(browser, width) {
   await click('.actions .primary');
   assert.equal(new URL(page.url()).hash, '#contact');
   await el('#details').fill('Пример из практики. SQL & BI + 10%');
+  await el('[name=draftMode][value=curator]').check();
+  assert((await draft()).searchParams.get('body').includes('обсудить кураторство'));
+  assert.equal(await el('#details').inputValue(), 'Пример из практики. SQL & BI + 10%');
+  await el('[name=draftMode][value=example]').check();
   await el('#book').selectOption('all');
   assert(await el('#chapter').isHidden());
   assert((await draft()).searchParams.get('body').includes('всего учебника'));
@@ -117,6 +121,11 @@ async function check(browser, width) {
   await el('#book').selectOption(picked.key);
   await el('#chapter').selectOption(topic.n);
   await el('#details').fill(note);
+  const shared = new URL(page.url());
+  assert.equal(shared.searchParams.get('module'), picked.key);
+  assert.equal(shared.searchParams.get('chapter'), topic.n);
+  assert(!shared.href.includes('поддержке'));
+  assert.equal(shared.hash, '#contact');
   const expected = (await draft()).href;
   assert(new URL(expected).searchParams.get('subject').includes(topic.name));
   assert(!JSON.stringify(await page.evaluate(() => history.state)).includes('Работаю в поддержке'));
@@ -188,7 +197,86 @@ async function check(browser, width) {
   console.log('Кураторы, три входа, примеры и черновик, ' + width + ' px — OK');
 }
 
+async function checkSource(browser) {
+  const template = fs.readFileSync(path.resolve(__dirname, '../engine/curators/page.html'), 'utf8');
+  const script = fs.readFileSync(path.resolve(__dirname, '../engine/curators/page.js'), 'utf8');
+  const css = fs.readFileSync(path.resolve(__dirname, '../engine/design/curators.css'), 'utf8');
+  const data = modules.map(b => ({key:b.key,name:b.name,topics:b.topics.map(t => ({n:t.n,name:t.name}))}));
+  const html = '<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<style>' + css + '</style><body>' + template
+      .replaceAll('$portraits','').replaceAll('$notebook','').replaceAll('$credit','')
+      .replaceAll('$legal_links','')
+      .replaceAll('$tips','<article class="curator-tip" data-module="da"></article><article class="curator-tip" data-module="ml"></article>') +
+    '<script>window.A101=' + JSON.stringify({modules:data}).replaceAll('<','\\u003c') + '</script><script src="/page.js"></script>';
+  for (const width of [320,390]) {
+    const context = await browser.newContext({viewport:{width,height:840}});
+    const errors = [];
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin === 'https://curators.test' && url.pathname === '/curators.html')
+        return route.fulfill({contentType:'text/html; charset=utf-8',body:html});
+      if (url.origin === 'https://curators.test' && url.pathname === '/page.js')
+        return route.fulfill({contentType:'text/javascript; charset=utf-8',body:script});
+      errors.push(url.pathname);
+      return route.abort();
+    });
+    await context.addInitScript(() => Object.defineProperty(navigator,'clipboard', {
+      value:{writeText: async text => { window.copiedText = text; }}
+    }));
+    const page = await context.newPage();
+    page.on('pageerror', e => errors.push(e.message));
+    const el = s => page.locator(s);
+    const mail = async () => new URL(await el('#openMail').getAttribute('href'));
+    await page.goto('https://curators.test/curators.html?module=da&chapter=03#contact');
+    assert.equal(await el('#book').inputValue(),'da');
+    assert.equal(await el('#chapter').inputValue(),'03');
+    await el('#details').fill('Личный текст & 123');
+    const before = page.url();
+    await el('[name=draftMode][value=curator]').check();
+    assert((await mail()).searchParams.get('body').includes('обсудить кураторство'));
+    assert.equal(page.url(),before);
+    await el('[name=draftMode][value=example]').check();
+    assert.equal(await el('#details').inputValue(),'Личный текст & 123');
+    assert((await mail()).searchParams.get('body').includes('предложить пример'));
+    await el('#book').selectOption('ml');
+    await el('#chapter').selectOption('03');
+    const share = new URL(page.url());
+    assert.deepEqual([...share.searchParams],[['module','ml'],['chapter','03']]);
+    assert.equal(share.hash,'#contact');
+    assert(!JSON.stringify(await page.evaluate(() => history.state)).includes('Личный'));
+    await el('#copyText').click();
+    assert.equal(await page.evaluate(() => window.copiedText), (await mail()).searchParams.get('body').replace(/\r/g,''));
+    const fresh = await context.newPage();
+    await fresh.goto(share.href);
+    assert.equal(await fresh.locator('#book').inputValue(),'ml');
+    assert.equal(await fresh.locator('#chapter').inputValue(),'03');
+    assert.equal(await fresh.locator('#details').inputValue(),'');
+    await fresh.close();
+    await el('#chapter').selectOption('all');
+    assert.equal(new URL(page.url()).searchParams.get('chapter'),'all');
+    await el('#book').selectOption('all');
+    assert.equal(new URL(page.url()).searchParams.get('module'),'all');
+    assert(await el('#chapter').isHidden());
+    await el('#resetChoice').click();
+    assert.equal(new URL(page.url()).search,'');
+    assert.equal(await el('#details').inputValue(),'Личный текст & 123');
+    await el('.actions [data-draft-mode=curator]').click();
+    assert(await el('[name=draftMode][value=curator]').isChecked());
+    await el('.actions [data-draft-mode=example]').click();
+    assert(await el('[name=draftMode][value=example]').isChecked());
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    assert.deepEqual(errors,[]);
+    await context.close();
+    console.log('Исходная страница кураторов, ' + width + ' px — OK');
+  }
+}
+
 (async () => {
+  if (process.argv.includes('--source')) {
+    const browser = await chromium.launch();
+    try { await checkSource(browser); } finally { await browser.close(); }
+    return;
+  }
   if (!process.env.A101_TEST_URL) checkLinks();
   const browser = await chromium.launch();
   try { for (const w of [320,1366]) await check(browser,w); }

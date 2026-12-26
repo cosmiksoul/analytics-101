@@ -71,6 +71,14 @@ async function check(browser, width) {
     assert.equal(await find('#joinPlay').getAttribute('data-auto'), 'false');
   };
   await checkJoin('inner', false, false);
+  for (const [side, name] of [['left','Нина без заказа в отчёте'],['right','Заказ №704 без клиента в отчёте']]) {
+    const button = page.getByRole('button',{name, exact:true});
+    assert.equal(await button.getAttribute('data-side'),side);
+    await button.press('Enter');
+    assert.equal(await button.getAttribute('aria-pressed'),'true');
+    await button.press('Space');
+    await checkJoin('inner', false, false);
+  }
   assert.deepEqual(await find('#joinTable tbody tr:visible td:first-child').allTextContents(), ['Аня', 'Аня', 'Илья']);
   await click('[data-join=left]');
   await checkJoin('left', true, false);

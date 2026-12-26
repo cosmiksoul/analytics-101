@@ -20,7 +20,8 @@ a,button,select{touch-action:manipulation;-webkit-tap-highlight-color:transparen
 h1{font-size:clamp(42px,4.72vw,61px);line-height:1.04;font-weight:668;letter-spacing:-.052em;margin-left:-.043em}
 .curator-intro p{font-size:clamp(17px,1.52vw,20px);line-height:1.52;max-width:514px;margin-top:22px}
 .actions,.primary,.more,.direct,.contact-links,.send,.back{display:flex;align-items:center}
-.actions{gap:31px;margin-top:29px}
+.actions{gap:12px 25px;margin-top:24px;flex-wrap:wrap}
+.curator-intro .actions + .more{width:fit-content;margin-top:4px}
 .primary,.more{font-weight:555;line-height:1.28;justify-content:center;letter-spacing:-.012em}
 .primary{gap:11px;background:var(--btn);color:var(--btn-txt);border-radius:12px;padding:12px 23px;min-height:54px}
 .primary:hover{background:var(--hover)}
@@ -76,6 +77,12 @@ h3{font-size:21px;letter-spacing:-.026em}
 .contact-links{margin-top:16px;gap:8px 27px;flex-wrap:wrap;font-weight:560}
 .draft{min-width:0;position:relative}
 .draft h3{margin:5px 0 16px}
+.draft-modes{padding:0;margin:0 0 12px;border:0;display:flex;flex-wrap:wrap;gap:6px 15px}
+.draft-modes legend{font-size:14px;color:var(--body);margin-bottom:5px}
+.draft-modes label{display:flex;align-items:center;gap:6px;min-height:36px;font-size:15px;cursor:pointer}
+.draft-modes input{accent-color:var(--btn);margin:0}
+.draft-hint{font-size:15px;line-height:1.45;margin-bottom:14px}
+#resetChoice{font-size:14px;min-height:34px;margin-bottom:8px;text-align:left}
 .fields,.send{display:flex;gap:12px}
 .fields label{flex:1;min-width:0;font:500 14px/1.35 var(--ui);color:var(--body)}
 .fields #chapterLabel{flex:1.36}
@@ -213,7 +220,7 @@ textarea::placeholder{opacity:1;color:var(--sub)}
  .foot .back .icon{display:none}
 }
 @media print{
-  .actions,.controls,.draft,.back{display:none!important}
+  .actions,.controls,.draft,.back,.curator-intro .actions + .more{display:none!important}
   .curator-tip[aria-hidden=true]{display:none}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

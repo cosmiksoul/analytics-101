@@ -8,7 +8,8 @@
   const slides = [...byId('tip').querySelectorAll('.curator-tip')];
   const params = new URLSearchParams(location.search);
   const source = modules.find(m => m.key === params.get('module'));
-  let selected = 0, reset;
+  const modes = [...document.querySelectorAll('[name=draftMode]')];
+  let selected = 0, reset, mode = 'example';
 
   book.replaceChildren(new Option('Пока не выбран', ''),
     ...modules.map(m => new Option(m.name, m.key)), new Option('Весь учебник', 'all'));
@@ -24,17 +25,32 @@
     resetCopy();
     const mod = modules.find(m => m.key === book.value);
     const topic = mod?.topics.find(t => t.n === chapter.value);
-    const request = topic ? 'Хочу стать куратором главы «' + topic.name + '» в модуле «' + mod.name + '».'
+    const request = mode === 'example'
+      ? topic ? 'Хочу предложить пример для главы «' + topic.name + '» в модуле «' + mod.name + '».'
+        : mod ? 'Хочу предложить пример для модуля «' + mod.name + '».'
+        : book.value === 'all' ? 'Хочу предложить пример для всего учебника «Аналитика 101».'
+        : 'Хочу предложить пример для «Аналитики 101».'
+      : topic ? 'Хочу обсудить кураторство главы «' + topic.name + '» в модуле «' + mod.name + '».'
       : mod ? 'Хочу обсудить кураторство модуля «' + mod.name + '».'
       : book.value === 'all' ? 'Хочу помочь с кураторством всего учебника «Аналитика 101».'
       : 'Хочу обсудить кураторство в «Аналитике 101».';
     const greeting = 'Здравствуйте, Константин! ' + request;
     const text = greeting + (memo.value.trim() ? '\n\n' + memo.value.trim() : '');
     if (byId('greeting').textContent !== greeting) byId('greeting').textContent = greeting;
-    const subject = 'Кураторство · ' + (topic?.name || mod?.name || 'Аналитика 101');
+    const subject = (mode === 'example' ? 'Пример' : 'Кураторство') + ' · ' + (topic?.name || mod?.name || 'Аналитика 101');
     byId('openMail').href = byId('email').getAttribute('href') + '?subject=' + encodeURIComponent(subject)
       + '&body=' + encodeURIComponent(text.replaceAll('\n', '\r\n'));
     return text;
+  }
+
+  function setMode(value) {
+    mode = value === 'curator' ? 'curator' : 'example';
+    modes.forEach(input => input.checked = input.value === mode);
+    byId('draftHint').textContent = mode === 'example'
+      ? 'Опишите частую ошибку и покажите на вымышленных данных, как её исправить.'
+      : 'Выберите главу или модуль и напишите, чем готовы помочь. Объём работы согласуем в переписке.';
+    memo.placeholder = mode === 'example' ? 'Например, где новички ошибаются и как это объяснить…' : 'Расскажите о своём опыте и интересующей теме…';
+    draft();
   }
 
   function fillChapters(n) {
@@ -46,27 +62,38 @@
     draft();
   }
 
-  // В истории страницы нужны только ключи выбора. Личный текст остаётся в поле ввода.
+  // В ссылку попадают только проверенные ключи модуля и главы.
   function rememberChoice() {
-    const curator = {module:book.value, chapter:chapter.value};
-    history.replaceState({...history.state, curator}, '');
+    const url = new URL(location.href);
+    url.search = '';
+    if (modules.some(m => m.key === book.value)) {
+      url.searchParams.set('module', book.value);
+      url.searchParams.set('chapter', chapter.value);
+    } else if (book.value === 'all') {
+      url.searchParams.set('module', 'all');
+    }
+    history.replaceState(null, '', url);
   }
 
   function restoreChoice() {
-    const saved = history.state?.curator;
-    book.value = saved?.module ?? source?.key ?? '';
-    fillChapters(saved?.chapter ?? params.get('chapter'));
+    const current = new URLSearchParams(location.search);
+    const key = current.get('module');
+    book.value = modules.some(m => m.key === key) || key === 'all' ? key : '';
+    fillChapters(current.get('chapter'));
+    setMode(modes.find(input => input.checked)?.value);
   }
 
   book.onchange = () => { fillChapters(); rememberChoice(); };
   chapter.onchange = () => { draft(); rememberChoice(); };
+  byId('resetChoice').onclick = () => { book.value = ''; fillChapters(); rememberChoice(); };
+  modes.forEach(input => input.onchange = () => { if (input.checked) setMode(input.value); });
+  document.querySelectorAll('[data-draft-mode]').forEach(link => {
+    link.addEventListener('click', () => setMode(link.dataset.draftMode));
+  });
   memo.oninput = draft;
   // При возврате браузер может восстановить поля уже после pageshow, без события input.
   window.addEventListener('pageshow', () => requestAnimationFrame(restoreChoice));
-  window.addEventListener('popstate', () => {
-    if (history.state?.curator) requestAnimationFrame(restoreChoice);
-    else rememberChoice();
-  });
+  window.addEventListener('popstate', () => requestAnimationFrame(restoreChoice));
   byId('openMail').onclick = draft;
   copy.onclick = async () => {
     const text = draft();

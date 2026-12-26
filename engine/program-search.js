@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   window.A101.programSearch = lessons => {
-    const {tasks,cases} = window.A101.search;
+    const {tasks,cases,labs} = window.A101.search;
     const results = document.getElementById('searchResults');
     let rows, search;
     function add(parent, tag, cls, text) {
@@ -30,12 +30,21 @@
           p, slot:p.link.parentElement, mod:p.link.closest('.subject').dataset.key,
           label:p.label + ' ' + p.mod, chapter:p.unit, terms:JSON.parse(p.link.dataset.terms), task:tasks[p.id]
         }));
-        search = window.A101.searchIndex(rows, cases);
+        search = window.A101.searchIndex(rows, cases, labs);
       }
       const {hits, correction} = search(raw, allowed, bookmarks);
-      let count = 0;
-      for (const {row, term, item, byTask, step} of hits) {
-        const li = add(results, 'li', item ? 'case-hit' : 'lesson-hit', '');
+      let count = 0, trainers = 0;
+      for (const {row, term, item, byTask, step, trainer, lab} of hits) {
+        const li = add(results, 'li', trainer ? 'trainer-hit' : item ? 'case-hit' : 'lesson-hit', '');
+        if (trainer) {
+          trainers++;
+          const a = add(li, 'a', 'case-link', '');
+          a.href = trainer.href;
+          add(a,'span','lesson-num','Тренажёр');
+          const title = add(a,'span','lesson-name',trainer.title);
+          if (trainer !== lab) add(title,'span','term-hit',lab.title);
+          continue;
+        }
         if (item) {
           const a = add(li, 'a', 'case-link', '');
           a.href = 'cases.html?case=' + item.key;
@@ -61,7 +70,7 @@
         }
       }
       results.hidden = false;
-      return {count, cases:hits.length - count, correction};
+      return {count, trainers, cases:hits.length - count - trainers, correction};
     }
     return {clear, render};
   };

@@ -15,7 +15,7 @@
     ...Object.keys(labs.cases).map(id => 'a101-case-' + id)
   ]);
   const owned = key => keys.has(key) || /^a101-device-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(key);
-  const tabKeys = ['a101-context-link', 'a101-program'];
+  const tabKeys = ['a101-context-link', 'a101-program', 'a101-practice-filters'];
 
   function removeData() {
     // Don't turn an empty local profile into a sync operation. Detach first, under the sync lock.

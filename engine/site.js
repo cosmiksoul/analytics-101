@@ -124,9 +124,9 @@
       if (!filtering && initial) { restore(initial); initial = null; }
       search.clear();
       const allowed = id => only ? saved.has(id) : onRoute(id);
-      let count = 0, cases = 0, correction = '';
+      let count = 0, cases = 0, trainers = 0, correction = '';
       if (words) {
-        ({count, cases, correction} = search.render(words, allowed, only, reading.practiceHref));
+        ({count, cases, trainers, correction} = search.render(words, allowed, only, reading.practiceHref));
         for (const mod of subjects) mod.hidden = true;
       } else {
         for (const a of links) {
@@ -147,8 +147,8 @@
       $('searchInfo').hidden = !filtering;
       const hint = !route.core ? '' : only ? ' · Включая уроки на выбор' : ' · Поиск по основному маршруту';
       const totals = [correction && 'По запросу «' + correction + '»', count && 'Уроков — ' + count,
-        cases && 'Кейсов — ' + cases].filter(Boolean).join(' · ');
-      $('foundLessons').textContent = count + cases ? totals + hint :
+        trainers && 'Тренажёры — ' + trainers, cases && 'Кейсов — ' + cases].filter(Boolean).join(' · ');
+      $('foundLessons').textContent = count + cases + trainers ? totals + hint :
         'Уроков не найдено. ' + (route.core && !only ? 'Отключите основной маршрут, чтобы искать по всему курсу.' : 'Попробуйте другое название.');
     };
     const syncHome = () => {

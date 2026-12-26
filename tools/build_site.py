@@ -26,7 +26,7 @@ from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVIC
                    CARD_DIR, lesson_card, esc, share_meta, module_links, NOTEBOOKS)
 
 from tools import design, outcomes  # noqa: E402
-from tools.course_labs import build_labs, lab_catalog, lab_nav, cases  # noqa: E402
+from tools.course_labs import build_labs, lab_catalog, lab_nav, cases, searchable_labs  # noqa: E402
 from tools.module_guides import collect, guide_body  # noqa: E402
 
 from tools.learning import (shortcuts, study_pages, stage_counts, compact_paths,
@@ -165,6 +165,8 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         from tools.personal import dashboard
         data.update(dashboard(COURSE, progress_catalog()))
         data['shortTasks'] = short_tasks
+        data['caseCards'] = [dict(key=c['key'], title=c['title'], lessons=[s['lesson'] for s in c['steps']])
+                             for c in cases()]
         data['labs'] = lab_catalog()
         css += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
                                      for f in ('journal.css', 'personal.css'))
@@ -406,7 +408,7 @@ def index_html(vocabulary, tasks, examples):
         program=program(vocabulary), study=shortcuts(), credit=CREDIT, legal_links=LEGAL_LINKS,
         transfer=(ROOT / 'engine' / 'transfer.html').read_text(encoding='utf-8'))
     return page(f'{COURSE["title"]} — бесплатный интерактивный курс о работе с данными', intro, main, cls='home', share_path='',
-                search_data=dict(tasks=task_prompts(tasks), cases=examples))
+                search_data=dict(tasks=task_prompts(tasks), cases=examples, labs=searchable_labs()))
 
 
 # ---------- оглавление ----------
@@ -526,7 +528,8 @@ def main():
                      steps=[[step['lesson'], step['title']] for step in c['steps']]) for c in cases()]
     # Для поиска среди заданий достаточно названий терминов без ссылок на определения.
     terms = {pid: [entry[:2] for entry in entries] for pid, entries in vocabulary.items()}
-    search = dict(terms=terms, cases=examples, labels={b['key']: b['name'] for b in COURSE['blocks']})
+    search = dict(terms=terms, cases=examples, labs=searchable_labs(),
+                  labels={b['key']: b['name'] for b in COURSE['blocks']})
     study = study_pages(COURSE, page, article, progress_catalog(), tasks, search)
     print('Учебные разделы: ' + ', '.join(study))
     built['index.html'] = index_html(vocabulary, tasks, examples)
@@ -554,7 +557,9 @@ def main():
                                  cls='license', share_path='license.html')
     built['personal.html'] = page('Моё обучение · Аналитика 101', 'Мой маршрут, самопроверка и заметки.',
                                   (ROOT / 'engine' / 'personal.html').read_text(encoding='utf-8'),
-                                  cls='personal', short_tasks=[pid for pid, t in tasks.items() if t['level'] == 1])
+                                  cls='personal', short_tasks={
+                                      pid: dict(tools=t['tools'], action=t.get('action', ''))
+                                      for pid, t in tasks.items() if t['level'] == 1})
     files = [p['file'] for b in COURSE['blocks'] for p in ready_pages(b)]
     missing = [f for f in files if not (DIST / 'standalone' / f'{f}.html').exists()]
     if missing:

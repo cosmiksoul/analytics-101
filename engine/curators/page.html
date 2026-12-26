@@ -15,12 +15,14 @@
     <section class="opening">
       <div class="wrap hero">
         <div class="curator-intro">
-          <h1>Станьте куратором<br>«Аналитики 101»</h1>
-          <p>Я делаю этот учебник с&nbsp;помощью ИИ. Иногда в&nbsp;объяснении не&nbsp;хватает одного шага, который практику кажется очевидным. Помогите новичкам разобраться на&nbsp;примере из&nbsp;вашей работы.</p>
+          <h1>Поделитесь опытом<br>в «Аналитике 101»</h1>
+          <p>Я пишу учебник с&nbsp;помощью ИИ. Иногда в&nbsp;объяснении не&nbsp;хватает шага, который практику кажется очевидным. Как бы вы объяснили его новичку?</p>
+          <p>Для начала хватит одного примера из&nbsp;вашей работы. Я&nbsp;помогу с&nbsp;редактурой и&nbsp;укажу ваше имя в&nbsp;разборе.</p>
           <div class="actions">
-            <a class="primary" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Написать автору</a>
-            <a class="more" href="#examples">Что это даёт<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="primary" href="#contact" data-draft-mode="example"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Предложить пример</a>
+            <a class="more" href="#contact" data-draft-mode="curator">Обсудить кураторство<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
           </div>
+          <a class="more" href="#examples">Что это даёт<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
         $notebook
       </div>
@@ -61,8 +63,7 @@ $tips
       <div class="wrap talk">
         <div class="hello">
           <h2 id="say">Давайте познакомимся</h2>
-          <p>Я ищу первых кураторов. Для начала хватит одного примера. Если интересно поработать над целым модулем или всем учебником, тоже пишите.</p>
-          <p>Напишите в&nbsp;двух словах, чем занимаетесь и&nbsp;что хотели&nbsp;бы объяснить по-своему. Детали обсудим в&nbsp;переписке.</p>
+          <p>Напишите мне напрямую или подготовьте сообщение здесь. Его можно открыть в&nbsp;почте или скопировать в&nbsp;LinkedIn.</p>
           <div class="contact-links">
             <a class="direct" id="email" href="mailto:cosmiksoul@gmail.com">cosmiksoul@gmail.com</a>
             <a class="direct" href="https://www.linkedin.com/in/konstantin-gupalov/" target="_blank" rel="noopener">LinkedIn<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
@@ -70,13 +71,20 @@ $tips
         </div>
         <div class="draft" hidden>
           <h3>Черновик сообщения</h3>
+          <fieldset class="draft-modes">
+            <legend>О чём хотите написать?</legend>
+            <label><input type="radio" name="draftMode" value="example" checked> Предложить пример</label>
+            <label><input type="radio" name="draftMode" value="curator"> Обсудить кураторство</label>
+          </fieldset>
+          <p id="draftHint" class="draft-hint"></p>
           <div class="fields">
             <label>Модуль<span class="select"><select id="book"></select><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></label>
             <label id="chapterLabel">Глава<span class="select"><select id="chapter"></select><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></label>
           </div>
+          <button type="button" class="more" id="resetChoice">Сбросить выбор темы</button>
           <div class="letter">
             <p id="greeting" aria-live="polite"></p>
-            <textarea rows="2" id="details" aria-label="Рассказ о себе и предложение для главы" placeholder="Допишите пару слов о себе…"></textarea>
+            <textarea rows="2" id="details" aria-label="Ваше сообщение" placeholder="Допишите пару слов о себе…"></textarea>
           </div>
           <div class="send">
             <a id="openMail" class="primary" href="mailto:cosmiksoul@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Открыть почту</a>

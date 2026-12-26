@@ -90,8 +90,15 @@
       return {score:40, byTask:true};
     }
   }
-  window.A101.searchIndex = (records, cases) => {
+  window.A101.searchIndex = (records, cases, labs = []) => {
     const rows = records.map(index);
+    const trainers = labs.flatMap(lab => {
+      const context = fold([lab.title, lab.aliases].join(' '));
+      return [lab, ...lab.tasks].map(item => ({
+        trainer: item, lab, title: fold(item.title), context,
+        text: fold([context, item.title, item.aliases].join(' '))
+      }));
+    });
     const catalog = cases.map(c => ({...c, titleKey:fold(c.title),
       text:fold([c.title,c.short,c.lead,topics[c.key]].join(' '))}));
     function find(variants, allowed, bookmarks) {
@@ -121,6 +128,15 @@
           if (existing >= 0) hits.splice(existing,1);
           hits.push({row,step,score:50});
         }
+      }
+      if (!bookmarks && !variants[0].num) for (const {trainer, lab, title, context, text} of trainers) {
+        if (trainer.lesson && !allowed(trainer.lesson)) continue;
+        if (!trainer.lesson && !lab.tasks.some(t => !t.lesson || allowed(t.lesson))) continue;
+        const matches = q => q.phrase.length >= 3 && includes(text, q.words)
+          && (trainer === lab || !includes(context, q.words));
+        if (!variants.some(matches)) continue;
+        const exact = variants.some(q => title === q.phrase);
+        hits.push({trainer, lab, score: exact ? 121 : trainer === lab ? 90 : 45});
       }
       return hits.sort((a,b) => b.score - a.score);
     }

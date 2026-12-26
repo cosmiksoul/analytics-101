@@ -75,8 +75,11 @@ function validate(a: Record<string, unknown>) {
     !allowed(a.goal, "first work switch interview interest explore") ||
     !allowed(a.obstacle, "start time theory practice feedback motivation none new other") ||
     !allowed(a.last_free, past) || !allowed(a.last_paid, past) ||
-    !allowed(a.motivator, "goal routine feedback deadline group money interest none other") ||
+    !allowed(a.motivator, "goal routine feedback deadline group money interest none other not_applicable") ||
+    (a.motivator === "not_applicable") !== (a.last_free === "never" && a.last_paid === "never") ||
+    (a.last_paid === "never" && a.motivator === "money") ||
     !Array.isArray(a.useful) || a.useful.length > 3 || new Set(a.useful).size !== a.useful.length ||
+    (a.useful.length === 0) !== (a.payment === "no_interest") ||
     !a.useful.every((v) => allowed(v, formats)) ||
     typeof a.experience !== "string" || a.experience.length > 400 ||
     typeof a.idea !== "string" || a.idea.length > 200 ||
@@ -86,7 +89,7 @@ function validate(a: Record<string, unknown>) {
   if (contacts.test(a.experience) || contacts.test(a.idea)) return "contacts";
   if (
     a.priority === null
-      ? !allowed(a.payment, "free unsure")
+      ? !allowed(a.payment, "free unsure no_interest")
       : !a.useful.includes(a.priority) || !allowed(a.payment, "month once unknown_price")
   ) return "invalid";
   const price = a.monthly_usd;

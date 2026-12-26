@@ -2,7 +2,7 @@
   <h1>Моё обучение</h1>
   <a class="me-export" href="index.html#progress"><i data-icon="move"></i>Перенос прогресса</a>
 </div>
-<p class="loginNote" id="loginNote" hidden>Прогресс остаётся в этом браузере. Чтобы продолжить на другом устройстве, <button type="button" id="syncSignup">создайте аккаунт без почты</button>.</p>
+<p class="loginNote" id="loginNote" hidden>Прогресс остаётся <a href="#local-data">в этом браузере</a>. Чтобы продолжить на другом устройстве, <button type="button" id="syncSignup">создайте аккаунт без почты</button>.</p>
 <p class="me-warning" id="meWarning" role="status" hidden></p>
 <section class="me-summary" aria-label="Маршрут и прогресс">
   <div class="me-continue">
@@ -14,6 +14,26 @@
       <a class="sample-link" id="previousLesson" hidden>Вернуться к прошлому уроку</a>
     </div>
   </div>
+  <section class="me-quick" id="meQuick" hidden aria-labelledby="meQuickTitle">
+      <div>
+        <h2 id="meQuickTitle" tabindex="-1">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><path d="M12 5v7h7" stroke-linecap="round"/>
+            <path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5H12Z" stroke="none" fill="currentColor" opacity=".22"/>
+          </svg>
+          Есть 15 минут?
+        </h2>
+        <p id="meQuickHint"></p>
+      </div>
+      <div id="meQuickTask">
+        <a id="meQuickOpen" aria-describedby="meQuickLabel"></a>
+        <span id="meQuickLabel"></span>
+      </div>
+      <div class="me-quick-links">
+        <a id="meNoInstall"></a>
+        <a id="meQuickMore"></a>
+      </div>
+  </section>
   <div class="me-total">
     <div class="me-meter">
       <svg viewBox="0 0 124 124" aria-hidden="true">
@@ -32,39 +52,26 @@
   <div class="chapterArt" data-figure="personal"></div>
 </section>
 <nav id="meTabs" class="me-tabs" aria-label="Разделы кабинета"></nav>
-<section class="me-quick" id="meQuick" hidden aria-labelledby="meQuickTitle">
-  <div>
-    <h2 id="meQuickTitle" tabindex="-1">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <circle cx="12" cy="12" r="9.5"/><path d="M12 5v7h7" stroke-linecap="round"/>
-        <path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5H12Z" stroke="none" fill="currentColor" opacity=".22"/>
-      </svg>
-      Есть 15 минут?
-    </h2>
-    <p id="meQuickHint"></p>
-  </div>
-  <div id="meQuickTask">
-    <span id="meQuickLabel"></span>
-    <a id="meQuickOpen" aria-describedby="meQuickLabel"></a>
-  </div>
-  <a id="meQuickMore"></a>
-</section>
 <section id="meContent" aria-labelledby="meHeading">
   <div class="me-head">
     <h2 id="meHeading" tabindex="-1"></h2>
     <a id="meMore" hidden></a>
   </div>
   <p id="meHint"></p>
+  <div id="mePractice" hidden></div>
   <div id="meControls" hidden>
     <input type="search" id="meFind" placeholder="Поиск по названию" aria-label="Поиск в списке">
     <select id="meModule" aria-label="Фильтр по модулю"></select>
   </div>
+  <div id="meFeedback" role="status"></div>
   <div id="meRows"></div>
 </section>
 <section id="local-data" aria-labelledby="meDataTitle">
-  <h2 id="meDataTitle">Данные в браузере</h2>
-  <p class="me-foot">Здесь хранятся ваши отметки, ответы и заметки. Можно <a href="index.html#progress">сохранить копию прогресса</a> для переноса на другое устройство.</p>
-  <p class="me-foot">На странице «Конфиденциальность» можно <a href="privacy.html#statistics">включить или отключить статистику</a>. При удалении данных из браузера эта настройка тоже сбросится.</p>
+  <details>
+    <summary id="meDataTitle">Данные в браузере</summary>
+    <p class="me-foot">Здесь хранятся ваши отметки, ответы и заметки. Можно <a href="index.html#progress">сохранить копию прогресса</a> для переноса на другое устройство.</p>
+    <p class="me-foot">На странице «Конфиденциальность» можно <a href="privacy.html#statistics">включить или отключить статистику</a>. При удалении данных из браузера эта настройка тоже сбросится.</p>
+  </details>
   <button type="button" class="btn ghost" id="clearLocal" aria-haspopup="dialog" hidden>Удалить локальные данные курса</button>
   <p id="clearStatus" role="status" tabindex="-1"></p>
 </section>
