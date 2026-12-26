@@ -101,10 +101,16 @@ async function journey(browser, width) {
   assert.equal(await href(page,'.page-end .next'),b);
   await destinations(page,a+'#code');
   await el(page,'#followPath').click();
-  await el(page,'.page-end [data-done]').click();
+  // Позиция чтения сохраняется в следующем кадре после прокрутки к кнопке.
+  const finish = el(page,'.page-end [data-done]');
+  await finish.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const last = JSON.parse(localStorage['a101-last'] || '{}');
+    return last.id === 'da-11-5' && last.section === 'sources';
+  });
+  await finish.click();
   await page.waitForFunction(() => JSON.parse(localStorage['a101-done']||'[]').includes('da-11-5'));
-  const last = await page.evaluate(() => JSON.parse(localStorage['a101-last']));
-  await destinations(page,b,a+(last.section?'#'+last.section:''));
+  await destinations(page,b,a+'#sources');
   await go(page,'index.html');
   assert.match(await el(page,'#resume').innerText(),/Продуктовый аналитик · 1 из 37/);
   assert.match(await el(page,'#courseProgress').innerText(),new RegExp('Весь курс · 1 из '+pages.length));
