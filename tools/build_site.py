@@ -111,7 +111,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     if cls.startswith('guide '):
         screen = 'guide'
     css = (ROOT / 'engine' / 'base.css').read_text(encoding='utf-8')
-    if screen not in ('home', 'curators', 'outcomes', 'notebooks'):
+    if screen not in ('home', 'curators', 'outcomes', 'notebooks', 'survey'):
         css += '\n' + (ROOT / 'engine' / 'site.css').read_text(encoding='utf-8')
     js = (ROOT / 'engine' / 'site.js').read_text(encoding='utf-8')
     data = {'storageKey': COURSE['storageKey']}
@@ -124,6 +124,9 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         js = (ROOT / 'engine' / 'curators' / 'page.js').read_text(encoding='utf-8')
     if cls == 'outcomes':
         js = (ROOT / 'engine' / 'outcomes' / 'page.js').read_text(encoding='utf-8')
+    if cls == 'survey':
+        data = {}
+        js = (ROOT / 'engine' / 'survey.js').read_text(encoding='utf-8')
     if cls == 'notebooks':
         data = {'modules': [
             dict(key=b['key'], name=design.NAMES[b['key']], topics=[
@@ -183,13 +186,13 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         top += design.intro(screen, heading + '</header>')
         if screen == 'practice':
             main = design.practice_nav(screen, len(data['tasks']), lab_catalog()) + main
-    if cls in ('course', 'personal', 'outcomes', 'notebooks') or study_data is not None:
+    if cls in ('course', 'personal', 'outcomes', 'notebooks', 'survey') or study_data is not None:
         main += '\n' + LICENSE_FOOTER
     if side is not None:
         body = (top + f'<div class="shell {cls}">\n<nav class="side" id="side" aria-label="Оглавление">\n{side}\n</nav>\n'
                 f'<main class="main" id="top">\n<article class="article">\n{main}\n</article>\n</main>\n</div>\n'
                 '<div class="scrim" id="scrim" hidden></div>\n')
-    elif screen in ('home', 'curators', 'outcomes', 'notebooks'):
+    elif screen in ('home', 'curators', 'outcomes', 'notebooks', 'survey'):
         body = top + f'<main class="{screen}" id="top">\n{main}\n</main>\n'
     else:
         body = top + f'<main class="wrap {cls}">\n{main}\n</main>\n' + design.FOOT
@@ -525,6 +528,10 @@ def main():
     study = study_pages(COURSE, page, article, progress_catalog(), tasks, search)
     print('Учебные разделы: ' + ', '.join(study))
     built['index.html'] = index_html(vocabulary, tasks, examples)
+    built['survey.html'] = page('Чего вам не хватает в курсе? · Аналитика 101',
+                                'Короткий опрос о том, что помогает учиться и какие дополнительные возможности нужны ученикам.',
+                                (ROOT / 'engine' / 'survey.html').read_text(encoding='utf-8'),
+                                cls='survey', share_path='survey.html')
     example = next(p for b in COURSE['blocks'] for p in ready_pages(b) if p['id'] == 'bi-11-3')
     built['notebooks.html'] = page('Как учиться с ИИ · Аналитика 101',
                                    'Как пользоваться блокнотами NotebookLM и другими чатами, попросить подсказку и проверить ответ на примере из BI.',

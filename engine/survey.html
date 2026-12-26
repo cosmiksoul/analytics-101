@@ -1,0 +1,124 @@
+<div class="poll-wrap">
+  <header class="poll-intro">
+    <p class="poll-kicker">Опрос об учебнике · 2 минуты</p>
+    <h1>Чего вам не&nbsp;хватает в&nbsp;курсе?</h1>
+    <p>Уроки, задания, личный кабинет и сохранение прогресса останутся бесплатными.</p>
+    <p>Помогите решить, что добавить в учебник и стоит ли делать версию Pro.</p>
+    <svg class="poll-sketch" viewBox="0 0 310 160" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 124Q50 148 161 141T287 113" stroke="var(--border)" stroke-width="2" stroke-dasharray="2 7"/>
+      <g transform="rotate(-9 138 80)">
+        <rect x="64" y="21" width="170" height="114" rx="8" fill="var(--selected)" stroke="var(--brand)" stroke-width="2"/>
+        <rect x="58" y="14" width="170" height="114" rx="8" fill="var(--bg)" stroke="var(--brand)" stroke-width="2"/>
+        <path d="M78 40h72" stroke="var(--brand)" stroke-width="6"/>
+        <path d="M104 63h93m-93 22h68m-68 22h86" stroke="var(--border)" stroke-width="5"/>
+        <path d="M78 56h12v12H78zM78 79h12v12H78zM78 101h12v12H78z" stroke="var(--brand)" stroke-width="1.6"/>
+        <path d="m78 60 5 5 12-14m-17 32 5 5 12-15" stroke="var(--teal)" stroke-width="3"/>
+      </g>
+      <g transform="rotate(39 232 71)" stroke="var(--ink)" stroke-width="1.8">
+        <path d="M224 16h16v86l-8 20-8-20Z" fill="#ffc272"/>
+        <path d="M224 30h16m-16 6h16m-8 2v63"/>
+        <path d="M224 102h16l-8 20Z" fill="#fff1d8"/>
+        <path d="M230 116h4l-2 6Z" fill="var(--ink)"/>
+      </g>
+      <path d="m39 60-14-2m19-8-7-11m229 47 15-6m-15 17 10 4" stroke="var(--warm)" stroke-width="3"/>
+    </svg>
+    <p class="poll-small">Без регистрации и оплаты. Ответы не связаны с вашим аккаунтом.</p>
+  </header>
+
+  <div class="poll-panel">
+    <noscript>Для отправки опроса нужен JavaScript. <a href="course.html">Вернуться к учебнику</a>.</noscript>
+    <form id="surveyForm" hidden novalidate autocomplete="off">
+      <div class="poll-progress"><span id="pollStep"></span><span id="pollStage"></span></div>
+      <div class="poll-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <section data-step="0">
+        <h2 tabindex="-1" id="goalTitle">Зачем вы изучаете аналитику?</h2>
+        <div class="poll-choices" id="goals" role="radiogroup" aria-labelledby="goalTitle"></div>
+        <label class="poll-question" for="obstacle">Что в последний раз помешало вам продолжить учёбу?</label>
+        <select id="obstacle" required>
+          <option value="">Выберите один вариант</option>
+          <option value="new">Я только начинаю</option>
+          <option value="start">Было непонятно, с чего начать</option>
+          <option value="time">Не хватило времени</option>
+          <option value="theory">Не удалось разобраться в объяснении</option>
+          <option value="practice">Застрял на практической задаче</option>
+          <option value="feedback">Не понял, верно ли решил задачу</option>
+          <option value="motivation">Стало трудно заниматься регулярно</option>
+          <option value="none">Ничего не мешало</option>
+          <option value="other">Другая причина</option>
+        </select>
+        <label class="poll-question" for="experience">Чего вам тогда не хватило? <small>Необязательно</small></label>
+        <textarea id="experience" rows="2" maxlength="400" placeholder="Можно вспомнить конкретную задачу или урок" aria-describedby="privateNote"></textarea>
+        <p class="poll-hint" id="privateNote">Пожалуйста, без имён, контактов и рабочих данных.</p>
+      </section>
+
+      <section data-step="1" hidden>
+        <h2 tabindex="-1" id="usefulTitle">Что пригодилось бы вам в учёбе?</h2>
+        <p class="poll-hint" id="count" aria-live="polite"></p>
+        <div class="poll-choices" id="formats" role="group" aria-labelledby="usefulTitle" aria-describedby="count"></div>
+        <div id="ownField" hidden>
+          <label class="poll-question" for="idea">Что вы предлагаете добавить?</label>
+          <textarea id="idea" rows="2" maxlength="200" placeholder="Опишите идею без личных данных"></textarea>
+        </div>
+        <label class="poll-none"><input type="checkbox" id="none"> Мне ничего из этого не нужно</label>
+      </section>
+
+      <section data-step="2" hidden>
+        <h2 tabindex="-1" id="priorityTitle">За что вы готовы заплатить в первую очередь?</h2>
+        <p class="poll-hint" id="priceHint"></p>
+        <div class="poll-choices poll-stack" id="priorities" role="radiogroup" aria-labelledby="priorityTitle"></div>
+        <div id="paymentField" hidden>
+          <label class="poll-question" for="payment">Как вам было бы удобнее платить?</label>
+          <select id="payment">
+            <option value="">Выберите вариант</option>
+            <option value="month">Ежемесячная подписка</option>
+            <option value="once">Только разовая оплата</option>
+            <option value="unknown_price">Подписка возможна, но цену пока не назову</option>
+          </select>
+          <div id="priceField" hidden>
+            <label class="poll-question" for="price">Сколько максимум вы готовы платить за это в месяц?</label>
+            <div class="poll-price"><input type="text" id="price" inputmode="decimal" maxlength="6" aria-describedby="currency"><span id="currency">долларов США</span></div>
+          </div>
+        </div>
+        <p class="poll-hint">Это вопрос о ваших предпочтениях. Подписку вы не оформляете.</p>
+      </section>
+
+      <section data-step="3" hidden>
+        <h2 tabindex="-1">Что помогает дойти до конца?</h2>
+        <p class="poll-hint">Вспомните последний бесплатный онлайн-курс и последний курс, за который вы заплатили сами. Подойдёт любая тема.</p>
+        <label class="poll-question" for="last_free">Как прошёл последний бесплатный курс?</label>
+        <select id="last_free" required></select>
+        <label class="poll-question" for="last_paid">А платный?</label>
+        <select id="last_paid" required></select>
+        <label class="poll-question" for="motivator">Что чаще всего возвращало вас к занятиям?</label>
+        <select id="motivator" required>
+          <option value="">Выберите главную причину</option>
+          <option value="goal">Хотелось решить конкретную задачу</option>
+          <option value="routine">Привычка заниматься по расписанию</option>
+          <option value="feedback">Видел свой прогресс или получал отзывы</option>
+          <option value="deadline">Приближался срок сдачи</option>
+          <option value="group">Ждали другие участники или наставник</option>
+          <option value="money">Уже потратил деньги на курс</option>
+          <option value="interest">Было интересно узнать, что дальше</option>
+          <option value="none">Пока ничего из этого</option>
+          <option value="other">Другая причина</option>
+        </select>
+        <p class="poll-hint">Ответы и комментарии получит автор курса. <a href="privacy.html#survey" target="_blank" rel="noopener">Как хранятся ответы</a></p>
+      </section>
+      <p class="poll-error" role="alert" id="pollError" hidden></p>
+      <a href="https://cosmiksoul.github.io/analytics-101/survey.html" id="pollOnline" hidden>Открыть опрос на сайте курса</a>
+      <div class="poll-actions">
+        <button type="button" class="btn ghost" id="pollBack" hidden>Назад</button>
+        <button type="submit" class="btn accent" id="pollNext">Дальше</button>
+      </div>
+    </form>
+    <section id="pollDone" hidden>
+      <i data-icon="check"></i>
+      <h2 tabindex="-1">Спасибо за ответ!</h2>
+      <p>Мы получили вашу анкету. Она поможет выбрать, за что взяться в первую очередь.</p>
+      <p class="poll-hint">Номер анкеты на случай, если захотите <a href="privacy.html#survey">удалить ответ</a></p>
+      <code id="receipt"></code>
+      <a class="btn accent" href="course.html">К оглавлению</a>
+    </section>
+  </div>
+</div>

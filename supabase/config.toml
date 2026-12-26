@@ -5,6 +5,10 @@ project_id = "analytics-101"
 [functions.course-sync]
 verify_jwt = false
 
+# Independent of account sessions. Each submission needs a short-lived signed ticket.
+[functions.course-survey]
+verify_jwt = false
+
 # Local email previews. Production uses the corresponding Auth templates in the dashboard.
 [auth.email.template.email_change]
 subject = "Подтвердите почту для курса «Аналитика 101»"
