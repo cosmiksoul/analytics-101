@@ -471,7 +471,7 @@
   let closeProg = () => {};
   function renderProgress() {
     const done = getDone(), marks = getMarks();
-    document.querySelectorAll('[data-done]').forEach(b => { const on = done.has(b.dataset.done); b.classList.toggle('on', on); b.innerHTML = on ? '✓ Пройдено<small>снять отметку</small>' : '○ Отметить пройденной'; b.setAttribute('aria-pressed', String(on)); });
+    document.querySelectorAll('[data-done]').forEach(b => { const on = done.has(b.dataset.done); b.classList.toggle('on', on); b.innerHTML = on ? '✓ Урок пройден<small>снять отметку</small>' : '○ Завершить урок'; b.setAttribute('aria-pressed', String(on)); });
     document.querySelectorAll('[data-mark]').forEach(b => { const on = marks.has(b.dataset.mark); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Убрать из закладок' : 'В закладки'); if (b.classList.contains('quickMark')) return; if (b.classList.contains('btn')) b.textContent = on ? '★ В закладках' : '☆ В закладки'; else b.textContent = on ? '★' : '☆'; });
     document.querySelectorAll('.prog input[data-page]').forEach(c => { c.checked = done.has(c.dataset.page); c.closest('li').classList.toggle('done', c.checked); });
     document.querySelectorAll('.toc [data-page]').forEach(li => li.classList.toggle('done', done.has(li.dataset.page)));
@@ -589,7 +589,7 @@ ${next ? `<a class="pe next" href="${next.file}.html"><small>Следующая 
     $('fixBtn').addEventListener('click', () => openFix('', curSec ? curSec.dataset.title : ''));
     document.addEventListener('click', e => {
       const d = e.target.closest('[data-done]'), m = e.target.closest('[data-mark]');
-      if (d) { const s = getDone(); if (s.has(d.dataset.done)) s.delete(d.dataset.done); else s.add(d.dataset.done); store.set(DONE_KEY, [...s]); renderProgress(); toast(s.has(d.dataset.done) ? 'Страница отмечена пройденной' : 'Отметка снята'); }
+      if (d) { const s = getDone(); if (s.has(d.dataset.done)) s.delete(d.dataset.done); else s.add(d.dataset.done); store.set(DONE_KEY, [...s]); renderProgress(); toast(s.has(d.dataset.done) ? 'Урок пройден' : 'Отметка снята'); }
       else if (m) { const s = getMarks(); if (s.has(m.dataset.mark)) s.delete(m.dataset.mark); else s.add(m.dataset.mark); store.set(MARK_KEY, [...s]); renderProgress(); toast(s.has(m.dataset.mark) ? `Закладка: ${BYID[m.dataset.mark] ? BYID[m.dataset.mark].num + ' ' + BYID[m.dataset.mark].title : 'добавлена'}` : 'Закладка убрана'); }
     });
     prog.addEventListener('change', e => { const c = e.target.closest('input[data-page]'); if (!c) return; const s = getDone(); if (c.checked) s.add(c.dataset.page); else s.delete(c.dataset.page); store.set(DONE_KEY, [...s]); renderProgress(); });

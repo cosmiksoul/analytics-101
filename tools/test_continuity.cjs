@@ -129,12 +129,14 @@ async function journey(browser, width) {
   await el(page,'#followPath').click();
   // Позиция чтения сохраняется в следующем кадре после прокрутки к кнопке.
   const finish = el(page,'.page-end [data-done]');
+  assert.match(await finish.innerText(), /Завершить урок/);
   await finish.scrollIntoViewIfNeeded();
   await page.waitForFunction(() => {
     const last = JSON.parse(localStorage['a101-last'] || '{}');
     return last.id === 'da-11-5' && last.section === 'check';
   });
   await finish.click();
+  assert.match(await finish.innerText(), /Урок пройден/);
   await page.waitForFunction(() => JSON.parse(localStorage['a101-done']||'[]').includes('da-11-5'));
   await destinations(page,b,a+'#check');
   await go(page,'index.html');

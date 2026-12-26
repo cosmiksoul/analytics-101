@@ -23,6 +23,7 @@ module.exports = async function checkWelcome(page, width) {
   await find('.badges-row svg').first().waitFor();
   assert.equal(new URL(page.url()).pathname.split('/').pop(), 'start.html');
   assert.equal(await href('#lesson .after>a'), first);
+  assert.match(await find('main').innerText(), /«Завершить урок»/);
   assert.equal(await href('.begin .accent'), first);
   assert(await find('.journey img').evaluate(img => img.naturalWidth > 0));
   await fits();

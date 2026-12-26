@@ -70,6 +70,15 @@ async function run(browser, width) {
   await fit('map');
   assert.equal(await el('.station').count(),chapters.length);
   assert.match(await el('.map-lesson.marked').innerText(),/JOIN/);
+  const relatedVisible = el('.map-relations [data-go]:visible');
+  const directCount = await relatedVisible.count();
+  assert.ok(directCount > 0);
+  const moreRelations = el('.map-more summary');
+  assert.equal(await el('.map-more[open]').count(), 0);
+  await moreRelations.click();
+  assert.ok(await relatedVisible.count() > directCount);
+  await moreRelations.click();
+  assert.equal(await relatedVisible.count(), directCount);
   const checkLines = async () => {
     const paths = await el('#connections path').count();
     assert.equal(paths,await el('.station.related').count());

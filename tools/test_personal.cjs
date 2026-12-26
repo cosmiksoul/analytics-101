@@ -177,12 +177,14 @@ async function personal(browser,width) {
   await page.evaluate(()=>{
     localStorage.setItem('a101-sql-ok-march','1');
     localStorage.setItem('a101-case-payments','3');
+    localStorage.setItem('a101-wb-done-support','1');
   });
   await page.reload();
   const summary=el('#mePractice');
   await openSection(el, '#meTabs a[href="#practice"]');
   await summary.waitFor();
   assert.match(await summary.innerText(),/SQL · решено 1 из/);
+  assert.match(await summary.locator('a[href$="#investigations"]').innerText(),/Исследования · завершено 1 из 5/);
   assert.match(await summary.innerText(),/LTV · решено 0 из/);
   assert.match(await summary.innerText(),/Задания к урокам · отмечено 1/);
   assert.equal(await summary.locator('.me-case').getAttribute('href'),'cases.html?case=payments&step=4');
@@ -192,7 +194,7 @@ async function personal(browser,width) {
   const data=JSON.parse(await fs.readFile(await (await promise).path(),'utf8'));
   assert.equal(data.personal.notes.length,1);
   assert.ok(data.study.practice.includes(id));
-  assert.deepEqual(data.labs,{sql:['march'],cases:{payments:3}});
+  assert.deepEqual(data.labs,{sql:['march'],cases:{payments:3},investigations:['support']});
   await page.close();
 
   const dest=await open(browser,width), locator=s=>dest.locator(s);
@@ -210,10 +212,11 @@ async function personal(browser,width) {
   const restored=await dest.evaluate(()=>({
     sql:localStorage.getItem('a101-sql-ok-march'),
     steps:localStorage.getItem('a101-case-payments'),
+    study:localStorage.getItem('a101-wb-done-support'),
     practice:JSON.parse(localStorage.getItem('a101-practice')),
     marks:JSON.parse(localStorage.getItem('a101-marks'))
   }));
-  assert.deepEqual(restored,{sql:'1',steps:'3',practice:[id],marks:[id]});
+  assert.deepEqual(restored,{sql:'1',steps:'3',study:'1',practice:[id],marks:[id]});
   await dest.goto(url('personal.html')+'#marks');
   for(const [section,action,key] of [['marks','unmark','a101-marks'],['practice','undo','a101-practice']]){
     await openSection(locator, '#meTabs a[href="#'+section+'"]');
@@ -280,7 +283,7 @@ async function personal(browser,width) {
     await jump.click();
     await dest.waitForURL(url(target));
     await fit(dest);
-    await locator('.top a[href="personal.html"]').click();
+    await locator('.top a.to-personal[href="personal.html"]').click();
     await dest.waitForURL(url('personal.html'));
   }
   await dest.close();

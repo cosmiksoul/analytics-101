@@ -45,6 +45,20 @@ async function check(browser, width) {
   const trigger = 'course-nav [aria-controls="' + menu + '"]';
   await click(trigger);
   await show('course-nav #' + menu + ' a[href="practice.html"]');
+  if (menu === 'phone') {
+    assert.equal(await find('#phone > a, #phone > .group, #phone .phone-help > a, #phone .phone-help > button').count(), 7);
+    const labs = 'course-nav [aria-controls="phone-labs"]';
+    const study = 'course-nav [aria-controls="phone-study"]';
+    await click(labs);
+    await show('#phone-labs a[href="practice.html#investigations"]');
+    await click(study);
+    assert.equal(await find(labs).getAttribute('aria-expanded'), 'false');
+    assert.equal(await find(study).getAttribute('aria-expanded'), 'true');
+    await page.keyboard.press('Escape');
+    assert.equal(await find(study).getAttribute('aria-expanded'), 'false');
+    assert.equal(await find(trigger).getAttribute('aria-expanded'), 'true');
+    assert.ok(await find(study).evaluate(button => button.matches(':focus')));
+  }
   await page.keyboard.press('Escape');
   assert.equal(await find(trigger).getAttribute('aria-expanded'), 'false');
   // Обзор возможностей остаётся на #about, а «О курсе» ведёт к вопросам.
