@@ -8327,7 +8327,7 @@
   "ml-9-3": {
    "file": "ml-9-3-latent-ranking",
    "zip": "materials/ml-9-3-latent-ranking.zip",
-   "zipBytes": 12783,
+   "zipBytes": 13311,
    "files": [
     {
      "path": "materials/ml-9-3-latent-ranking/LICENSE.txt",
@@ -8338,7 +8338,7 @@
     {
      "path": "materials/ml-9-3-latent-ranking/answer.md",
      "name": "answer.md",
-     "bytes": 783,
+     "bytes": 908,
      "about": "Разбор и контрольные числа"
     },
     {
@@ -8350,7 +8350,7 @@
     {
      "path": "materials/ml-9-3-latent-ranking/ml-9-3-latent-ranking.md",
      "name": "ml-9-3-latent-ranking.md",
-     "bytes": 22780,
+     "bytes": 24401,
      "about": "Текст урока в Markdown"
     },
     {
@@ -8362,7 +8362,7 @@
     {
      "path": "materials/ml-9-3-latent-ranking/practice.md",
      "name": "practice.md",
-     "bytes": 724,
+     "bytes": 953,
      "about": "Самостоятельное задание"
     },
     {
@@ -8699,7 +8699,7 @@
   "ml-9-4": {
    "file": "ml-9-4-shelf-ranking-metrics",
    "zip": "materials/ml-9-4-shelf-ranking-metrics.zip",
-   "zipBytes": 13208,
+   "zipBytes": 13742,
    "files": [
     {
      "path": "materials/ml-9-4-shelf-ranking-metrics/LICENSE.txt",
@@ -8722,13 +8722,13 @@
     {
      "path": "materials/ml-9-4-shelf-ranking-metrics/ml-9-4-shelf-ranking-metrics.md",
      "name": "ml-9-4-shelf-ranking-metrics.md",
-     "bytes": 23193,
+     "bytes": 24551,
      "about": "Текст урока в Markdown"
     },
     {
      "path": "materials/ml-9-4-shelf-ranking-metrics/practice.md",
      "name": "practice.md",
-     "bytes": 807,
+     "bytes": 982,
      "about": "Самостоятельное задание"
     },
     {
@@ -10819,7 +10819,7 @@
   "bi-11-2": {
    "file": "bi-11-2-reproduce-a-number",
    "zip": "materials/bi-11-2-reproduce-a-number.zip",
-   "zipBytes": 9985,
+   "zipBytes": 10655,
    "files": [
     {
      "path": "materials/bi-11-2-reproduce-a-number/LICENSE.txt",
@@ -10830,7 +10830,7 @@
     {
      "path": "materials/bi-11-2-reproduce-a-number/bi-11-2-reproduce-a-number.md",
      "name": "bi-11-2-reproduce-a-number.md",
-     "bytes": 14256,
+     "bytes": 14918,
      "about": "Урок в формате Markdown"
     },
     {
@@ -10842,7 +10842,7 @@
     {
      "path": "materials/bi-11-2-reproduce-a-number/practice.md",
      "name": "practice.md",
-     "bytes": 806,
+     "bytes": 1297,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -10854,7 +10854,7 @@
     {
      "path": "materials/bi-11-2-reproduce-a-number/solution.py",
      "name": "solution.py",
-     "bytes": 1040,
+     "bytes": 1319,
      "about": "Решение с пояснениями"
     },
     {
@@ -11411,7 +11411,7 @@
   "bi-11-4": {
    "file": "bi-11-4-retire-a-report",
    "zip": "materials/bi-11-4-retire-a-report.zip",
-   "zipBytes": 10176,
+   "zipBytes": 10698,
    "files": [
     {
      "path": "materials/bi-11-4-retire-a-report/LICENSE.txt",
@@ -11422,7 +11422,7 @@
     {
      "path": "materials/bi-11-4-retire-a-report/bi-11-4-retire-a-report.md",
      "name": "bi-11-4-retire-a-report.md",
-     "bytes": 14630,
+     "bytes": 15276,
      "about": "Урок в формате Markdown"
     },
     {
@@ -11446,7 +11446,7 @@
     {
      "path": "materials/bi-11-4-retire-a-report/practice.md",
      "name": "practice.md",
-     "bytes": 897,
+     "bytes": 1449,
      "about": "Самостоятельная работа и состав файлов"
     },
     {
@@ -11464,7 +11464,7 @@
     {
      "path": "materials/bi-11-4-retire-a-report/solution.py",
      "name": "solution.py",
-     "bytes": 922,
+     "bytes": 1138,
      "about": "Решение с пояснениями"
     }
    ],
@@ -12283,7 +12283,7 @@
   "ai-3-3": {
    "file": "ai-3-3-rater-agreement",
    "zip": "materials/ai-3-3-rater-agreement.zip",
-   "zipBytes": 9968,
+   "zipBytes": 10337,
    "files": [
     {
      "path": "materials/ai-3-3-rater-agreement/LICENSE.txt",
@@ -12294,7 +12294,7 @@
     {
      "path": "materials/ai-3-3-rater-agreement/ai-3-3-rater-agreement.md",
      "name": "ai-3-3-rater-agreement.md",
-     "bytes": 16024,
+     "bytes": 17451,
      "about": "Текст урока с заданиями в формате Markdown"
     },
     {
@@ -12312,7 +12312,7 @@
     {
      "path": "materials/ai-3-3-rater-agreement/practice.md",
      "name": "practice.md",
-     "bytes": 949,
+     "bytes": 1160,
      "about": "Условие и данные для проверки"
     },
     {
