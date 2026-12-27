@@ -15501,7 +15501,7 @@
   "team-1-1": {
    "file": "team-1-1-decision-owner",
    "zip": "materials/team-1-1-decision-owner.zip",
-   "zipBytes": 10957,
+   "zipBytes": 11032,
    "files": [
     {
      "path": "materials/team-1-1-decision-owner/LICENSE.txt",
@@ -15512,7 +15512,7 @@
     {
      "path": "materials/team-1-1-decision-owner/practice.md",
      "name": "practice.md",
-     "bytes": 3019,
+     "bytes": 3477,
      "about": "Новая переписка и разбор"
     },
     {
@@ -15524,13 +15524,13 @@
     {
      "path": "materials/team-1-1-decision-owner/team-1-1-decision-owner.md",
      "name": "team-1-1-decision-owner.md",
-     "bytes": 20568,
+     "bytes": 21106,
      "about": "Урок в формате Markdown"
     },
     {
      "path": "materials/team-1-1-decision-owner/team.md",
      "name": "team.md",
-     "bytes": 1108,
+     "bytes": 1278,
      "about": "Шаблон карты участников"
     }
    ],
@@ -15539,12 +15539,12 @@
   "team-1-2": {
    "file": "team-1-2-report-catalog",
    "zip": "materials/team-1-2-report-catalog.zip",
-   "zipBytes": 12012,
+   "zipBytes": 12036,
    "files": [
     {
      "path": "materials/team-1-2-report-catalog/catalog.md",
      "name": "catalog.md",
-     "bytes": 1770,
+     "bytes": 1802,
      "about": "Карточки отчётов и запись о передаче"
     },
     {
@@ -15556,13 +15556,13 @@
     {
      "path": "materials/team-1-2-report-catalog/note.md",
      "name": "note.md",
-     "bytes": 772,
-     "about": "Шаблон справки для Олега"
+     "bytes": 818,
+     "about": "Шаблон справки для руководителя сети"
     },
     {
      "path": "materials/team-1-2-report-catalog/practice.md",
      "name": "practice.md",
-     "bytes": 2993,
+     "bytes": 3098,
      "about": "Условие и разбор самостоятельной работы"
     },
     {
@@ -15574,7 +15574,7 @@
     {
      "path": "materials/team-1-2-report-catalog/team-1-2-report-catalog.md",
      "name": "team-1-2-report-catalog.md",
-     "bytes": 20547,
+     "bytes": 20903,
      "about": "Урок в формате Markdown"
     },
     {
@@ -15589,7 +15589,7 @@
   "team-1-3": {
    "file": "team-1-3-data-access",
    "zip": "materials/team-1-3-data-access.zip",
-   "zipBytes": 11411,
+   "zipBytes": 11369,
    "files": [
     {
      "path": "materials/team-1-3-data-access/LICENSE.txt",
@@ -15618,7 +15618,7 @@
     {
      "path": "materials/team-1-3-data-access/team-1-3-data-access.md",
      "name": "team-1-3-data-access.md",
-     "bytes": 24246,
+     "bytes": 24855,
      "about": "Урок в формате Markdown"
     },
     {
@@ -15633,7 +15633,7 @@
   "team-2-1": {
    "file": "team-2-1-customer-interview",
    "zip": "materials/team-2-1-customer-interview.zip",
-   "zipBytes": 9775,
+   "zipBytes": 9813,
    "files": [
     {
      "path": "materials/team-2-1-customer-interview/LICENSE.txt",
@@ -15662,7 +15662,7 @@
     {
      "path": "materials/team-2-1-customer-interview/team-2-1-customer-interview.md",
      "name": "team-2-1-customer-interview.md",
-     "bytes": 18951,
+     "bytes": 19391,
      "about": "Урок в формате Markdown"
     }
    ],
@@ -15671,7 +15671,7 @@
   "team-2-2": {
    "file": "team-2-2-visit-time",
    "zip": "materials/team-2-2-visit-time.zip",
-   "zipBytes": 9461,
+   "zipBytes": 9518,
    "files": [
     {
      "path": "materials/team-2-2-visit-time/LICENSE.txt",
@@ -15688,7 +15688,7 @@
     {
      "path": "materials/team-2-2-visit-time/practice.md",
      "name": "practice.md",
-     "bytes": 1663,
+     "bytes": 1706,
      "about": "Условие и разбор"
     },
     {
@@ -15700,7 +15700,7 @@
     {
      "path": "materials/team-2-2-visit-time/team-2-2-visit-time.md",
      "name": "team-2-2-visit-time.md",
-     "bytes": 18841,
+     "bytes": 19304,
      "about": "Урок в формате Markdown"
     }
    ],
@@ -15709,7 +15709,7 @@
   "team-2-3": {
    "file": "team-2-3-acceptance",
    "zip": "materials/team-2-3-acceptance.zip",
-   "zipBytes": 10701,
+   "zipBytes": 10881,
    "files": [
     {
      "path": "materials/team-2-3-acceptance/LICENSE.txt",
@@ -15720,7 +15720,7 @@
     {
      "path": "materials/team-2-3-acceptance/practice.md",
      "name": "practice.md",
-     "bytes": 2953,
+     "bytes": 3165,
      "about": "Условие и разбор"
     },
     {
@@ -15738,7 +15738,7 @@
     {
      "path": "materials/team-2-3-acceptance/team-2-3-acceptance.md",
      "name": "team-2-3-acceptance.md",
-     "bytes": 21983,
+     "bytes": 22987,
      "about": "Урок в формате Markdown"
     }
    ],
@@ -15747,7 +15747,7 @@
   "team-3-1": {
    "file": "team-3-1-triage",
    "zip": "materials/team-3-1-triage.zip",
-   "zipBytes": 10243,
+   "zipBytes": 10385,
    "files": [
     {
      "path": "materials/team-3-1-triage/blank.md",
@@ -15764,7 +15764,7 @@
     {
      "path": "materials/team-3-1-triage/practice.md",
      "name": "practice.md",
-     "bytes": 2075,
+     "bytes": 2340,
      "about": "Задание и подробный разбор"
     },
     {
@@ -15782,7 +15782,7 @@
     {
      "path": "materials/team-3-1-triage/team-3-1-triage.md",
      "name": "team-3-1-triage.md",
-     "bytes": 18640,
+     "bytes": 19937,
      "about": "Урок в формате Markdown"
     }
    ],
@@ -15791,7 +15791,7 @@
   "team-3-2": {
    "file": "team-3-2-hypotheses",
    "zip": "materials/team-3-2-hypotheses.zip",
-   "zipBytes": 10204,
+   "zipBytes": 9926,
    "files": [
     {
      "path": "materials/team-3-2-hypotheses/audit.csv",
@@ -15814,7 +15814,7 @@
     {
      "path": "materials/team-3-2-hypotheses/practice.md",
      "name": "practice.md",
-     "bytes": 2316,
+     "bytes": 2406,
      "about": "Задание и подробный разбор"
     },
     {
@@ -15826,7 +15826,7 @@
     {
      "path": "materials/team-3-2-hypotheses/team-3-2-hypotheses.md",
      "name": "team-3-2-hypotheses.md",
-     "bytes": 18247,
+     "bytes": 18945,
      "about": "Урок в формате Markdown"
     }
    ],
@@ -15835,7 +15835,7 @@
   "team-3-3": {
    "file": "team-3-3-rice",
    "zip": "materials/team-3-3-rice.zip",
-   "zipBytes": 10180,
+   "zipBytes": 10112,
    "files": [
     {
      "path": "materials/team-3-3-rice/blank.md",
@@ -15858,7 +15858,7 @@
     {
      "path": "materials/team-3-3-rice/practice.md",
      "name": "practice.md",
-     "bytes": 2057,
+     "bytes": 2030,
      "about": "Задание и подробный разбор"
     },
     {
@@ -15870,7 +15870,7 @@
     {
      "path": "materials/team-3-3-rice/team-3-3-rice.md",
      "name": "team-3-3-rice.md",
-     "bytes": 18926,
+     "bytes": 18817,
      "about": "Урок в формате Markdown"
     }
    ],
@@ -15879,7 +15879,7 @@
   "team-4-1": {
    "file": "team-4-1-reproduce-report",
    "zip": "materials/team-4-1-reproduce-report.zip",
-   "zipBytes": 11695,
+   "zipBytes": 11712,
    "files": [
     {
      "path": "materials/team-4-1-reproduce-report/example.py",
@@ -15896,7 +15896,7 @@
     {
      "path": "materials/team-4-1-reproduce-report/practice.md",
      "name": "practice.md",
-     "bytes": 1947,
+     "bytes": 2016,
      "about": "Условие и разбор"
     },
     {
@@ -15914,7 +15914,7 @@
     {
      "path": "materials/team-4-1-reproduce-report/team-4-1-reproduce-report.md",
      "name": "team-4-1-reproduce-report.md",
-     "bytes": 18265,
+     "bytes": 18402,
      "about": "Урок в формате Markdown"
     },
     {
@@ -15935,7 +15935,7 @@
   "team-4-2": {
    "file": "team-4-2-git-commit",
    "zip": "materials/team-4-2-git-commit.zip",
-   "zipBytes": 11744,
+   "zipBytes": 11749,
    "files": [
     {
      "path": "materials/team-4-2-git-commit/check.sql",
@@ -15958,7 +15958,7 @@
     {
      "path": "materials/team-4-2-git-commit/practice.md",
      "name": "practice.md",
-     "bytes": 1873,
+     "bytes": 1910,
      "about": "Условие и разбор"
     },
     {
@@ -15976,7 +15976,7 @@
     {
      "path": "materials/team-4-2-git-commit/team-4-2-git-commit.md",
      "name": "team-4-2-git-commit.md",
-     "bytes": 16690,
+     "bytes": 16763,
      "about": "Урок в формате Markdown"
     }
    ],
@@ -15985,7 +15985,7 @@
   "team-4-3": {
    "file": "team-4-3-merge-conflict",
    "zip": "materials/team-4-3-merge-conflict.zip",
-   "zipBytes": 12159,
+   "zipBytes": 12204,
    "files": [
     {
      "path": "materials/team-4-3-merge-conflict/example.py",
@@ -16002,7 +16002,7 @@
     {
      "path": "materials/team-4-3-merge-conflict/practice.md",
      "name": "practice.md",
-     "bytes": 2274,
+     "bytes": 2356,
      "about": "Условие и разбор"
     },
     {
@@ -16020,7 +16020,7 @@
     {
      "path": "materials/team-4-3-merge-conflict/team-4-3-merge-conflict.md",
      "name": "team-4-3-merge-conflict.md",
-     "bytes": 18222,
+     "bytes": 18335,
      "about": "Урок в формате Markdown"
     },
     {
@@ -16035,7 +16035,7 @@
   "team-5-1": {
    "file": "team-5-1-calculation-review",
    "zip": "materials/team-5-1-calculation-review.zip",
-   "zipBytes": 9691,
+   "zipBytes": 9667,
    "files": [
     {
      "path": "materials/team-5-1-calculation-review/example.txt",
@@ -16064,7 +16064,7 @@
     {
      "path": "materials/team-5-1-calculation-review/team-5-1-calculation-review.md",
      "name": "team-5-1-calculation-review.md",
-     "bytes": 17948,
+     "bytes": 18055,
      "about": "Урок в формате Markdown"
     },
     {
@@ -16079,12 +16079,12 @@
   "team-5-2": {
    "file": "team-5-2-tracking-event",
    "zip": "materials/team-5-2-tracking-event.zip",
-   "zipBytes": 9613,
+   "zipBytes": 9684,
    "files": [
     {
      "path": "materials/team-5-2-tracking-event/example.txt",
      "name": "example.txt",
-     "bytes": 667,
+     "bytes": 683,
      "about": "Учебный пример"
     },
     {
@@ -16108,7 +16108,7 @@
     {
      "path": "materials/team-5-2-tracking-event/team-5-2-tracking-event.md",
      "name": "team-5-2-tracking-event.md",
-     "bytes": 18688,
+     "bytes": 18815,
      "about": "Урок в формате Markdown"
     },
     {
@@ -16123,12 +16123,12 @@
   "team-5-3": {
    "file": "team-5-3-deadline-change",
    "zip": "materials/team-5-3-deadline-change.zip",
-   "zipBytes": 9439,
+   "zipBytes": 9480,
    "files": [
     {
      "path": "materials/team-5-3-deadline-change/example.txt",
      "name": "example.txt",
-     "bytes": 882,
+     "bytes": 937,
      "about": "Учебный пример"
     },
     {
@@ -16152,7 +16152,7 @@
     {
      "path": "materials/team-5-3-deadline-change/team-5-3-deadline-change.md",
      "name": "team-5-3-deadline-change.md",
-     "bytes": 17768,
+     "bytes": 18491,
      "about": "Урок в формате Markdown"
     },
     {
@@ -16167,7 +16167,7 @@
   "team-6-1": {
    "file": "team-6-1-friday-minute",
    "zip": "materials/team-6-1-friday-minute.zip",
-   "zipBytes": 9768,
+   "zipBytes": 9873,
    "files": [
     {
      "path": "materials/team-6-1-friday-minute/LICENSE.txt",
@@ -16178,13 +16178,13 @@
     {
      "path": "materials/team-6-1-friday-minute/note.txt",
      "name": "note.txt",
-     "bytes": 282,
+     "bytes": 327,
      "about": "Шаблон записки"
     },
     {
      "path": "materials/team-6-1-friday-minute/practice.md",
      "name": "practice.md",
-     "bytes": 1381,
+     "bytes": 1548,
      "about": "Условие и разбор"
     },
     {
@@ -16196,7 +16196,7 @@
     {
      "path": "materials/team-6-1-friday-minute/team-6-1-friday-minute.md",
      "name": "team-6-1-friday-minute.md",
-     "bytes": 19618,
+     "bytes": 20427,
      "about": "Урок в формате Markdown"
     },
     {
@@ -16211,7 +16211,7 @@
   "team-6-2": {
    "file": "team-6-2-correction",
    "zip": "materials/team-6-2-correction.zip",
-   "zipBytes": 10680,
+   "zipBytes": 10898,
    "files": [
     {
      "path": "materials/team-6-2-correction/blank.md",
@@ -16240,7 +16240,7 @@
     {
      "path": "materials/team-6-2-correction/practice.md",
      "name": "practice.md",
-     "bytes": 2108,
+     "bytes": 2526,
      "about": "Задание и подробный разбор"
     },
     {
@@ -16258,7 +16258,7 @@
     {
      "path": "materials/team-6-2-correction/team-6-2-correction.md",
      "name": "team-6-2-correction.md",
-     "bytes": 18907,
+     "bytes": 20239,
      "about": "Урок в формате Markdown"
     }
    ],
@@ -16267,12 +16267,12 @@
   "team-6-3": {
    "file": "team-6-3-handover",
    "zip": "materials/team-6-3-handover.zip",
-   "zipBytes": 16964,
+   "zipBytes": 17022,
    "files": [
     {
      "path": "materials/team-6-3-handover/decisions.md",
      "name": "decisions.md",
-     "bytes": 1545,
+     "bytes": 1695,
      "about": "Журнал решений по «Речному»"
     },
     {
@@ -16314,7 +16314,7 @@
     {
      "path": "materials/team-6-3-handover/practice.md",
      "name": "practice.md",
-     "bytes": 6372,
+     "bytes": 6421,
      "about": "Условие и разбор"
     },
     {
@@ -16332,7 +16332,7 @@
     {
      "path": "materials/team-6-3-handover/team-6-3-handover.md",
      "name": "team-6-3-handover.md",
-     "bytes": 23985,
+     "bytes": 24678,
      "about": "Урок в формате Markdown"
     }
    ],

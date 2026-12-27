@@ -209,7 +209,7 @@ async function checkDraft(page, lesson) {
   });
   assert.ok(md.includes(await fields.first().evaluate(f=>f.labels[0].firstChild.textContent)));
   assert.ok(!md.includes('Вторая строка') && !md.includes('Сохранить во вкладке'));
-  if (lesson==='1-3') assert.ok(md.includes('Небольшой магазин. У Нины и журнал, и отчёт'));
+  if (lesson==='1-3') assert.ok(md.includes('Небольшой магазин. Старший аналитик ведёт и журнал, и отчёт'));
   if (lesson==='4-3' || lesson==='6-3') {
     const snippet = await page.locator('pre[data-snippet]').textContent();
     assert.ok(md.includes(snippet.replace(/^/gm, '    ')), 'В Markdown потерян пример из урока '+lesson);
