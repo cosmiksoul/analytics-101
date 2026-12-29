@@ -5,6 +5,7 @@ const service = secret || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 const webOrigins = new Set(["https://cosmiksoul.github.io","http://127.0.0.1:8517",
   Deno.env.get("A101_ORIGIN") || "https://cosmiksoul.github.io"]);
 const maxSize = 16384;
+const studentBot = (Deno.env.get("A101_STUDENT_BOT") || "analytics_101_bot").toLowerCase();
 type Data = Record<string, unknown>;
 
 async function read(req: Request) {
@@ -82,9 +83,10 @@ Deno.serve(async (req) => {
           m?.chat?.type!=="private" || m.chat.id!==sender || m.from.is_bot!==false ||
           m.forward_origin || m.forward_date || m.via_bot || m.sender_chat || m.business_connection_id ||
           typeof m.text!=="string") return reply(200);
-      const parts=/^\/(start|stop)(?:@[\w]{5,32})?(?: ([a-zA-Z0-9_-]{1,64}))?$/.exec(m.text.trim());
-      if (!parts || (parts[1]==="stop" && parts[2])) return reply(200);
-      await rpc("message",{hook_key,sender,event_id,command:parts[1],ticket_code:parts[2]||""});
+      const parts=/^\/(start|stop|continue)(?:@(\w{5,32}))?(?: ([a-zA-Z0-9_-]{1,64}))?$/.exec(m.text.trim());
+      if (!parts || (parts[2] && parts[2].toLowerCase()!==studentBot) ||
+          (parts[1]!=="start" && parts[3])) return reply(200);
+      await rpc("message",{hook_key,sender,event_id,command:parts[1],ticket_code:parts[3]||""});
       return reply(200);
     }
     const input=fields(body);

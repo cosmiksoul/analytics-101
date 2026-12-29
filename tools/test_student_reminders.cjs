@@ -46,6 +46,8 @@ async function test(){
     end $$;
   `);
   await db.exec(fs.readFileSync(path.join(root,'migrations',migration),'utf8'));
+  const cmd=fs.readdirSync(path.join(root,'migrations')).find(n=>n.endsWith('_student_continue.sql'));
+  await db.exec(fs.readFileSync(path.join(root,'migrations',cmd),'utf8'));
   await db.exec(fs.readFileSync(path.join(root,'.temp/reminder_catalog.sql'),'utf8'));
   const configure="select a101_reminders.configure('abcdefghijklmnopqrst')";
   await assert.rejects(db.exec(configure),/separate student bot/);
@@ -64,6 +66,7 @@ async function test(){
     await db.exec('set role '+role);
     await assert.rejects(db.exec('select * from a101_reminders.settings'),/permission denied/);
     await assert.rejects(db.exec('select a101_reminders.send_due()'),/permission denied/);
+    await assert.rejects(db.exec('select a101_reminders.install_commands()'),/permission denied/);
     await assert.rejects(db.exec(configure),/permission denied/);
     if(role!=='service_role'){
       await assert.rejects(account('link'),/permission denied/);
@@ -84,12 +87,27 @@ async function test(){
   await hook(1,'start',ticket);
   assert.equal(await messages(),1);
   const code=(await last()).text.match(/\d{6}/)[0];
+  const button=async()=>(await last()).reply_markup.inline_keyboard[0][0].url;
+  await hook(10,'continue');
+  assert.ok((await button()).endsWith('/personal.html#reminders')); // Code still pending
   await hook(2,'start',ticket,456);
   assert.doesNotMatch((await last()).text,/\d{6}/);
   assert.equal((await account('confirm',{code},'other')).error,'code');
   assert.equal((await account('confirm',{code:code==='000000'?'000001':'000000'})).error,'code');
   const paired=await account('confirm',{code});
   assert.ok(paired.linked && !paired.enabled);
+  const before=await messages();
+  await hook(11,'continue','',123,'b'.repeat(32));
+  await hook(12,'continue','another_account');
+  assert.equal(await messages(),before);
+  await hook(13,'continue');
+  await hook(13,'continue');
+  assert.equal(await messages(),before+1);
+  assert.match(await button(),/\/da-1-1-.*\.html$/);
+  assert.deepEqual(await account('status'),paired);
+  await hook(14,'continue','',456);
+  assert.equal((await last()).chat_id,456);
+  assert.ok((await button()).endsWith('/personal.html#reminders'));
   assert.equal((await account('confirm',{code})).error,'linked');
   assert.deepEqual(await account('status',{},'other'),{linked:false});
   const prefs={enabled:true,time:'18:30',timezone:'Europe/Warsaw',days:[1,3,5]};
@@ -110,6 +128,23 @@ async function test(){
   assert.equal(notice.chat_id,123);
   assert.equal(notice.reply_markup.inline_keyboard[0][0].url,'https://cosmiksoul.github.io/analytics-101/da-3-2-join.html#check');
   assert.ok(!JSON.stringify(notice).includes('mark/'));
+  const schedule=()=>scalar("select to_jsonb(s) from a101_reminders.settings s where chat_id=123");
+  const saved=await schedule();
+  await db.exec('set role service_role');
+  await hook(15,'continue');
+  await db.exec('reset role');
+  assert.equal(await button(),notice.reply_markup.inline_keyboard[0][0].url);
+  assert.deepEqual(await schedule(),saved);
+  await db.exec(`update a101.accounts set data=data||'{"done/da-3-2":1}'::jsonb`);
+  await hook(16,'continue');
+  assert.match(await button(),/\/da-3-3-.*\.html$/);
+  await db.exec(`update a101.accounts set data=(
+      select jsonb_object_agg('done/'||id,1) from a101_reminders.catalog,
+      jsonb_array_elements_text(book->'sequence') id)`);
+  await hook(17,'continue');
+  assert.ok((await button()).endsWith('/practice.html'));
+  assert.deepEqual(await schedule(),saved);
+  await db.exec("update a101.accounts set data='{}'");
   assert.equal(await due(),0);
   await db.exec('update a101_reminders.settings set next_at=now()');
   assert.equal(await due(),0);
@@ -132,6 +167,8 @@ async function test(){
   };
   await pair(3);
   await hook(4,'stop');
+  await hook(18,'continue');
+  assert.ok((await button()).endsWith('/personal.html#reminders'));
   assert.deepEqual(await account('status'),{linked:false});
   await pair(5);
   assert.deepEqual(await account('unlink'),{linked:false});

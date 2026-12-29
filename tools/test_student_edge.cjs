@@ -100,15 +100,27 @@ async function test() {
     {...update,extra:'я'.repeat(8192)})).status,400);
   for(const u of [
     {update_id:2,edited_message:message},{...update,update_id:-1},
+    ...[{forward_origin:{type:'user'}},{forward_date:1},{chat:{id:42,type:'group'}},
+      {chat:{id:42,type:'supergroup'}},{via_bot:{id:73}}]
+      .map(patch=>({...update,message:{...message,text:'/continue',...patch}})),
     ...[{chat:{id:42,type:'group'}},{chat:{id:73,type:'private'}},{from:{id:42,is_bot:true}},
-      {forward_origin:{type:'user'}},{via_bot:{}},{text:'/stats'},{text:'/start two words'},
+      {forward_origin:{type:'user'}},{via_bot:{}},{text:'/stats'},{text:'/stats@course_stat_bot'},
+      {text:'/start@other_bot '+ticket},{text:'/stop@other_bot'},
+      {text:'/Continue'},{text:'/continue@other_bot'},{text:'/continue@analytics_101_bot extra'},
+      {text:'/continue '+ticket},{text:'/continue extra'},{text:'/start two words'},
       {text:'/start '+'a'.repeat(65)},
       {text:'/stop extra'},{text:'Hello'}].map(patch=>({...update,message:{...message,...patch}}))
-  ])assert.equal((await request(telegram,u)).status,200);
-  assert.equal(calls.length,0);
+  ]){
+    assert.equal((await request(telegram,u)).status,200);
+    assert.equal(calls.length,0,JSON.stringify(u));
+  }
   rpc.result={};
-  for(const [command,ticket_code] of [['start',ticket],['start',''],['stop','']]){
-    const text='/'+command+(ticket_code?' '+ticket_code:'');
+  for(const [text,command,ticket_code] of [
+    ['/start '+ticket,'start',ticket],['/start','start',''],['/stop','stop',''],
+    ['/start@analytics_101_bot '+ticket,'start',ticket],['/stop@analytics_101_bot','stop',''],
+    ['/continue','continue',''],['/continue@analytics_101_bot','continue',''],
+    ['  /continue@Analytics_101_Bot\n','continue','']
+  ]){
     const res=await request(telegram,{...update,message:{...message,text}});
     assert.equal(res.status,200);
     assert.equal(await res.text(),'');
@@ -126,6 +138,6 @@ async function test() {
   assert.equal((await old.request({...account,origin:local},status)).status,200);
   const call=await old.verify('account',{action:'status',proof,input:{}});
   assert.equal(call.headers.get('authorization'),'Bearer legacy-test');
-  console.log('Student Edge · CORS, session proof, schedule, private Telegram commands, errors OK');
+  console.log('Student Edge · CORS, session proof, schedule, private /start, /continue, /stop, errors OK');
 }
 test().catch(error=>{console.error(error);process.exitCode=1;});
