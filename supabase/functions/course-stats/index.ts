@@ -32,6 +32,8 @@ for (const [module, chapters] of Object.entries(sizes)) {
 const allowed = new Set([
   "day",
   "month",
+  "signup",
+  "start",
   "open",
   "end",
   "done",
@@ -69,6 +71,8 @@ async function read(req: Request) {
   if (hasLesson ? !lessons.has(lesson) : lesson !== undefined) return null;
   const levels = metrics.filter((k) => k.startsWith("reach"));
   if (
+    (metrics.includes("signup") && metrics.length !== 1) ||
+    (metrics.includes("start") && !metrics.includes("reach1")) ||
     levels.length > 1 || (levels.length && !metrics.includes("open")) ||
     (metrics.includes("month") && !metrics.includes("day"))
   ) return null;

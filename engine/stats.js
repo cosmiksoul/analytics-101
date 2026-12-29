@@ -15,6 +15,20 @@
     try { return localStorage.getItem(choiceKey); } catch { return 'blocked'; }
   };
   const enabled = () => readChoice() === 'on';
+  function send(payload) {
+    if (!enabled()) return;
+    fetch(endpoint, {
+      method:'POST', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
+      cache:'no-store', keepalive:true,
+      headers:{'Content-Type':'application/json', apikey:publicKey},
+      body:JSON.stringify(payload)
+    }).catch(() => {});
+  }
+  if (screen === 'signup') {
+    // The form only signals successful creation. Never inspect the account or session.
+    window.addEventListener('a101-signup', () => send({metrics:['signup']}));
+    return;
+  }
   let panel = document.getElementById('statsChoice');
   if (screen === 'ask' && !panel) {
     panel = document.createElement('aside');
@@ -22,8 +36,8 @@
     panel.setAttribute('aria-label', 'Добровольная статистика');
     panel.hidden = true;
     panel.innerHTML = `<div class="stats-inner">
-      <div>Можно считать посещения и то, как часто читатели открывают уроки, доходят до конца
-        страницы и отмечают урок пройденным? <a href="privacy.html#statistics">О статистике в Supabase</a></div>
+      <div>Можно считать посещения, регистрации и то, как часто читатели открывают уроки,
+        доходят до конца страницы и отмечают урок пройденным? <a href="privacy.html#statistics">О статистике в Supabase</a></div>
       <div class="stats-buttons"><button type="button" data-choice="on">Разрешить</button>
         <button type="button" data-choice="off">Отказаться</button></div>
     </div>`;
@@ -55,8 +69,10 @@
       const today = new Date().toISOString().slice(0, 10);
       let state = JSON.parse(localStorage.getItem(monthKey) || 'null');
       const metrics = [];
+      // Keep the first opening across months. Existing lesson bits predate this flag.
+      if (state && state.started === undefined) state.started = Object.keys(state.lessons || {}).length > 0;
       if (state?.date?.slice(0, 7) !== today.slice(0, 7)) {
-        state = {date:'', lessons:{}};
+        state = {date:'', lessons:{}, started:state?.started === true};
         metrics.push('month');
       }
       if (state.date !== today) {
@@ -74,19 +90,17 @@
             metrics.push('open');
             const n = Object.keys(state.lessons).length;
             if ([1, 3, 5, 10, 20, 50].includes(n)) metrics.push('reach' + n);
+            if (!state.started) {
+              metrics.push('start');
+              state.started = true;
+            }
           }
           if (action !== 'open') metrics.push(action);
         }
       }
       if (!metrics.length || !enabled()) return;
       localStorage.setItem(monthKey, JSON.stringify(state));
-      if (!enabled()) return;
-      fetch(endpoint, {
-        method:'POST', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
-        cache:'no-store', keepalive:true,
-        headers:{'Content-Type':'application/json', apikey:publicKey},
-        body:JSON.stringify(payload)
-      }).catch(() => {});
+      send(payload);
     };
     try {
       if (navigator.locks) navigator.locks.request('a101-stats', record).catch(() => {});

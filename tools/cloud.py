@@ -36,7 +36,10 @@ def prepare(site, course, paths, labs):
         if name in ('404.html', 'license.html', 'survey.html') or not name.endswith('.html'):
             return html
         scripts = ''
-        if name != 'personal.html':
+        if name == 'personal.html':
+            # No visit tracking in the cabinet. Only a successful signup can count.
+            scripts = '<script src="stats.js" defer data-stats="signup"></script>\n'
+        else:
             lesson = lessons.get(name, '')
             screen = 'settings' if name == 'privacy.html' else (
                 'ask' if lesson or name in ('index.html', 'course.html') else 'public')

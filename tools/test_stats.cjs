@@ -23,7 +23,8 @@ async function test(browser, width) {
     }
     if (req.url()===endpoint && req.method()==='POST') {
       const headers = await req.allHeaders();
-      if(headers.cookie || headers.authorization || headers.referer || !headers.apikey?.startsWith('sb_publishable_'))
+      if(headers.cookie || headers.authorization || headers['x-course-session'] || headers.referer ||
+        !headers.apikey?.startsWith('sb_publishable_'))
         errors.push('Неверные заголовки');
       calls.push(req.postDataJSON());
       if(offline)return r.abort();
@@ -72,9 +73,21 @@ async function test(browser, width) {
     localStorage.setItem('a101-notes','[{"text":"private"}]');
     localStorage.setItem('a101-done','["da-1-3","da-1-4"]');
   });
+  await p.addInitScript(()=>{
+    if(location.search.includes('private=hidden'))
+      Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+  });
   await go(url('da-1-1')+'?path=analyst&private=hidden');
+  await expect(0);
+  assert.equal(await stored(month),null);
+  await p.evaluate(()=>{
+    delete document.visibilityState;
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
   await expect(1);
-  assert.deepEqual(calls[0],{metrics:['month','day','open','reach1'],lesson:'da-1-1'});
+  assert.deepEqual(calls[0],{metrics:['month','day','open','reach1','start'],lesson:'da-1-1'});
+  assert.equal(JSON.parse(await stored(month)).started,true);
+  await p.evaluate(()=>history.replaceState(null,'',location.pathname));
   await p.reload();
   await expect(1);
   await el('.end-actions [data-done]').scrollIntoViewIfNeeded();
@@ -89,10 +102,17 @@ async function test(browser, width) {
   await expect(5);
   assert.deepEqual(calls[3],{metrics:['open'],lesson:'team-1-1'});
   assert.deepEqual(calls[4],{metrics:['open','reach3'],lesson:'team-6-3'});
+  // Upgrade an existing browser. Prior openings prevent a false first start even at rollover.
   await p.evaluate(k=>localStorage.setItem(k,'{"date":"2001-01-01","lessons":{"team-6-3":7}}'),month);
   await p.reload();
   await expect(6);
   assert.deepEqual(calls[5],{metrics:['month','day','open','reach1'],lesson:'team-6-3'});
+  assert.equal(JSON.parse(await stored(month)).started,true);
+  // A month of browsing without lessons must not reset the first opening either.
+  await p.evaluate(k=>localStorage.setItem(k,'{"date":"2001-02-01","lessons":{},"started":true}'),month);
+  await p.reload();
+  await expect(7);
+  assert.deepEqual(calls[6],{metrics:['month','day','open','reach1'],lesson:'team-6-3'});
   const settings=await ctx.newPage();
   await settings.goto(base+'privacy.html#statistics');
   await settings.locator('#statsChoice [data-choice=off]').click();
@@ -102,18 +122,19 @@ async function test(browser, width) {
   await p.bringToFront();
   await el('.end-actions [data-done]').scrollIntoViewIfNeeded();
   await go(url('da-1-4'));
-  await expect(6);
+  await expect(7);
   await p.evaluate(k=>localStorage.removeItem(k),choice);
   await go('index.html');
   await click('on');
-  await expect(7);
-  assert.deepEqual(calls[6],{metrics:['month','day']});
+  await expect(8);
+  assert.deepEqual(calls[7],{metrics:['month','day']});
+  assert.equal(JSON.parse(await stored(month)).started,false);
   offline=true;
   await go(url('da-1-2'));
-  await expect(8);
-  assert.deepEqual(calls[7],{metrics:['open','reach1'],lesson:'da-1-2'});
+  await expect(9);
+  assert.deepEqual(calls[8],{metrics:['open','reach1','start'],lesson:'da-1-2'});
   await p.reload();
-  await expect(8);
+  await expect(9);
   await go('personal.html#local-data');
   await el('#clearLocal').click();
   await el('#clearCheck').check();
@@ -122,11 +143,52 @@ async function test(browser, width) {
   assert.equal(await stored(choice),null);
   assert.equal(await stored(month),null);
   await go('index.html');
-  await expect(8);
+  await expect(9);
+  // Never submit forms in live mode. Local account requests only reach this stub.
+  if (!live) {
+    offline=false;
+    await p.route('**/course-sync', r=>{
+      const req=r.request(), headers={'access-control-allow-origin':'*',
+        'access-control-allow-methods':'POST','access-control-allow-headers':'content-type, x-course-session'};
+      if(req.method()==='OPTIONS')return r.fulfill({headers,status:204});
+      const {op,login}=req.postDataJSON();
+      if(op==='logout')return r.fulfill({headers,json:{ok:true}});
+      if(op!=='signup' && op!=='signin')return r.abort();
+      if(login==='taken')return r.fulfill({headers,status:409,json:{error:'signup'}});
+      return r.fulfill({headers,json:{id:'sample-account',login,token:'test-session',version:0,data:{}}});
+    });
+    async function authenticate(op, login) {
+      await go('personal.html?auth='+op);
+      await el('#syncForm [name=login]').fill(login);
+      await el('#syncForm [name=password]').fill('local-test-only');
+      if(op==='signup')await el('#syncForm [name=repeat]').fill('local-test-only');
+      await el('#syncForm [type=submit]').click();
+      if(login==='taken')await el('#syncError').filter({hasText:'логин недоступен'}).waitFor();
+      else await el('.sync-count').first().waitFor();
+      assert.equal(await stored('a101-cloud-v1'),null);
+    }
+    await authenticate('signup','no_choice');
+    await expect(9);
+    await go('privacy.html#statistics');
+    await click('off');
+    await authenticate('signup','declined');
+    await expect(9);
+    await go('privacy.html#statistics');
+    await click('on');
+    await authenticate('signin','returning');
+    await authenticate('signup','taken');
+    await expect(9);
+    // Creation counts at the preview, even if the reader declines to merge progress.
+    await authenticate('signup','new_reader');
+    await expect(10);
+    assert.deepEqual(calls[9],{metrics:['signup']});
+    assert.equal(await stored(month),null);
+    await el('#syncClose').click();
+  }
   await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get:()=>{throw Error('disabled')}}));
   await go('privacy.html#statistics');
   assert.match(await el('#statsChoice [role=status]').innerText(),/выключена/);
-  await expect(8);
+  await expect(live?9:10);
   assert.deepEqual(errors,[]);
   await ctx.close();
   console.log(width,'px · до согласия 0, дедупликация, отметка, смена месяца, отказ в другой вкладке, сбой сети и сброс OK');

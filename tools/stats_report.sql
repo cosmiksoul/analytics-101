@@ -9,15 +9,18 @@ select period as "Месяц",
        coalesce(sum(total) filter (where metric = 'reach20'), 0) as "20 и более",
        coalesce(sum(total) filter (where metric = 'reach50'), 0) as "50 и более"
   from a101_usage.counts
- where lesson = '' and metric <> 'day'
+ where lesson = '' and metric not in ('day', 'start', 'signup')
  group by period order by period desc;
 
 -- Дневная аудитория за последние 30 дней с первой зарегистрированной активности.
 with dates as (select (now() at time zone 'UTC')::date as today)
-select today - i as "Дата", coalesce(c.total,0) as "Браузеры"
+select today - i as "Дата", coalesce(c.total,0) as "Браузеры",
+       coalesce(r.total,0) as "Регистрации", coalesce(s.total,0) as "Начали обучение"
   from dates cross join generate_series(0,29) as i
   left join a101_usage.counts c on c.period = today - i and c.metric = 'day'
- where today - i >= (select min(period) from a101_usage.counts where metric = 'day')
+  left join a101_usage.counts r on r.period = today - i and r.metric = 'signup'
+  left join a101_usage.counts s on s.period = today - i and s.metric = 'start'
+ where today - i >= (select min(period) from a101_usage.counts where metric in ('day', 'signup', 'start'))
  order by 1;
 
 -- Воронка по отдельным урокам за текущий месяц. Для другого месяца замените

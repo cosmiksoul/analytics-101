@@ -60,6 +60,7 @@ function courseAccount(api) {
       ${login}<small>От 3 до 30 символов. Можно использовать русские и латинские буквы, цифры, дефис и подчёркивание.</small>
       ${field('password','Пароль','password','new-password','minlength="10"')}<small>Не меньше 10 символов.</small>
       ${field('repeat','Повторите пароль','password','new-password')}${awards}${warn}
+      <p class="sync-note">Если вы разрешили <a href="privacy.html#statistics" target="_blank" rel="noopener">статистику</a>, учебник учтёт регистрацию в общем числе за день без логина и пароля.</p>
       <p>После входа сохраните резервный код в настройках. Он понадобится, если вы забудете пароль.</p>
       ${submit('Создать аккаунт')}${button('signin','У меня есть аккаунт','plain')}`);
     if(key==='settings' && user)screen(key,'Аккаунт · '+user.login,`<p>${esc(statusLabel)}</p>${awards}${warn}
@@ -101,6 +102,7 @@ function courseAccount(api) {
     if(['signin','signup'].includes(mode)) {
       const first=mode==='signup';
       const r=await api.authenticate(mode,b);
+      if(first)window.dispatchEvent(new Event('a101-signup'));
       const local=Object.keys(r.local).length>0;
       const text=r.known?'Сверим сохранённые здесь данные этого аккаунта с облаком.':local?
         'Выберите, переносить ли в аккаунт прогресс из этого браузера. Гостевой профиль сохранится.':'После входа загрузим ваш прогресс из облака.';

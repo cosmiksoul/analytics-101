@@ -97,6 +97,11 @@ async function edge() {
   for (const bad of [null,{},[],{...good,login:'alice'},{...good,account_id:4},{...good,lesson:'da-1-5'},
     {...good,lesson:'ai-17-1'},{...good,lesson:'da-1-1?path=analyst'}, {metrics:['done']},
     ...outsideTeam.map(lesson=>({...good,lesson})),
+    {metrics:['signup'],lesson:''},{metrics:['signup'],login:'alice'},{metrics:['signup','day']},
+    {...good,metrics:[...good.metrics,'signup']},{metrics:['start']},{metrics:['start','reach1']},
+    {metrics:['open','reach1','start']},{...good,metrics:['open','start']},
+    {...good,metrics:['open','reach3','start']},{...good,metrics:['end','reach1','start']},
+    {...good,metrics:[...good.metrics,'start','end','done']},
     {metrics:['day','day']},{metrics:['month']},{metrics:['open','reach3','reach5'],lesson:'bi-2-2'},
     {metrics:['day'],lesson:'da-1-1'},{metrics:['sql']},{metrics:['day'],junk:'x'.repeat(512)}])
     assert.equal((await request(bad)).status,400);
@@ -105,6 +110,12 @@ async function edge() {
   assert.deepEqual(calls[0],{metrics:good.metrics,lesson_id:'da-1-1'});
   assert.equal((await request({metrics:['day']})).status,204);
   assert.deepEqual(calls[1],{metrics:['day'],lesson_id:''});
+  assert.equal((await request({metrics:['signup']})).status,204);
+  assert.deepEqual(calls.at(-1),{metrics:['signup'],lesson_id:''});
+  for (const metrics of [['open','reach1','start'],[...good.metrics,'start'],[...good.metrics,'start','end']]) {
+    assert.equal((await request({...good,metrics})).status,204);
+    assert.deepEqual(calls.at(-1),{metrics,lesson_id:good.lesson});
+  }
   for (const lesson of team) {
     const metrics = ['open','end','done'];
     assert.equal((await request({metrics, lesson})).status,204);
