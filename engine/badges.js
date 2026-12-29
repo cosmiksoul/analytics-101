@@ -91,6 +91,11 @@ function describe(s, trigger) {
   for(const [id,title,how,link,icon,tone] of features){
     add(id,'explore',title,how,Number(!!flags[id]||trigger===id),1,link,icon,tone);
   }
+  // The sync client commits the session together with the account's own profile.
+  // A pending signup (including its merge preview) still belongs to the guest.
+  const account=read('a101-cloud-v1',null);
+  add('signup','explore','Новосёл','Создайте аккаунт в разделе «Моё обучение». Если аккаунт уже есть, войдите в него.',
+    account?.id && account.token ? 1 : 0,1,'personal.html?auth=signup','account','ml');
   for(const [i,n] of streakLevels.entries()){
     add('streak-'+n,'streak',n+(n===3?' дня подряд':' дней подряд'),
       'Каждый день отвечайте на вопрос, отмечайте пройденный урок или задание либо решайте шаг кейса. Достаточно одного действия.',
@@ -110,7 +115,7 @@ function collect(trigger='', study=false, announce=false) {
   if (study) registerDay(s,today);
   const items=describe(s,trigger);
   const byId=new Map(items.map(b=>[b.id,b]));
-  const won=new Set(s.won.filter(id=>byId.has(id)));
+  const won=new Set(s.won.filter(id=>byId.has(id) && (id!=='signup' || byId.get(id).now)));
   const fresh=[];
   for(const b of items){
     if (b.now===b.goal && !won.has(b.id)) { won.add(b.id);fresh.push(b); }
@@ -124,7 +129,9 @@ function collect(trigger='', study=false, announce=false) {
     try {localStorage.setItem(key,saved);} catch {failed=true;}
     if(!failed)window.dispatchEvent(new Event('a101-progress-change'));
   }
-  if (announce && fresh.length && !failed) celebrate(fresh);
+  // Registration finishes with a reload, before the usual interaction listeners run.
+  const notices=announce ? fresh : fresh.filter(b=>b.id==='signup');
+  if (notices.length && !failed) celebrate(notices);
   const current=s.last>=today-1 ? s.chain : 0;
   return {items,won:s.won.map(id=>byId.get(id)),current,today:s.last>=today,best:s.best,failed};
 }

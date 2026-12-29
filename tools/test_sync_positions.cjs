@@ -67,6 +67,9 @@ async function test(browser) {
     set('a101-repeats', {'da-11-5:q0':{step:1, due:Math.floor(Date.now()/86400000)+2}});
   });
   await signIn(a);
+  // An existing account gets the medal locally even before the server update.
+  assert.ok(await a.evaluate(()=>JSON.parse(localStorage['a101-badges-v1']).won.includes('signup')));
+  assert.equal(cloud.data['badge/signup'], undefined);
   assert.equal(cloud.data['position/product'], 'da-11-5#code');
   assert.equal(cloud.data.last, 'ml-2-2#code#');
   assert.equal(cloud.data.path, 'product');
@@ -99,10 +102,12 @@ async function test(browser) {
   assert.equal(await b.locator('#meResume').getAttribute('href'),product);
   // A read against the updated server should backfill the point, without another login.
   cloud.positions=1;
+  cloud.signupBadge=1;
   await b.locator('#syncNow').click();
   await b.waitForFunction(()=>JSON.parse(localStorage['a101-cloud-v1']).point?.['position/product']==='da-11-5#code');
   assert.equal(cloud.data['position/product'],'da-11-5#code');
   assert.equal(cloud.data['done/da-1-1'],1);
+  assert.equal(cloud.data['badge/signup'],1);
   assert.equal(cloud.data.last,'ml-2-2#code#');
   const writes=requests.filter(r=>r.op==='write').length;
   await b.locator('#syncNow').click();
@@ -128,6 +133,7 @@ async function test(browser) {
   for (const body of requests) {
     assert.equal(body.positions, 1);
     assert.equal(body.awards, 1);
+    assert.equal(body.signupBadge, 1);
     assert.doesNotMatch(JSON.stringify(body), /private|answers|recent|repeats|notes|quote/i);
     for (const key of Object.keys(body.data || {}))
       assert.match(key, /^(last|path|position\/product|done\/da-1-1|streak-best|streak\/\d+|badge\/[a-z0-9-]+)$/);

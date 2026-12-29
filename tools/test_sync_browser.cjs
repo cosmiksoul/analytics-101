@@ -116,13 +116,14 @@ async function test(){
   await signin(a,true);
   await waitCloud(a,'done/'+id,1);
   await waitCloud(a,'badge/map',1);
+  await waitCloud(a,'badge/signup',1);
   await waitCloud(a,'streak/'+(today-1),6);
   await waitCloud(a,'streak-best',6);
   assert.equal((await get(a,KEY)).base['start/analyst'],6);
   await signin(b,false);
   await waitCloud(b,'mark/bi-1-1',1);
   const restored=await get(b,AWARDS);
-  for(const name of ['map','survey','consent'])assert.ok(restored.won.includes(name));
+  for(const name of ['map','survey','consent','signup'])assert.ok(restored.won.includes(name));
   assert.deepEqual([restored.last,restored.chain,restored.best],[today-1,6,6]);
   assert.equal(await b.evaluate(k=>localStorage.getItem(k),CHOICE),null);
   assert.deepEqual((await get(b,'a101-marks')).sort(),['bi-1-1','da-3-2']);
@@ -207,6 +208,7 @@ async function test(){
   await Promise.all([b.waitForEvent('load'),el(b,'#syncForm [type=submit]').click()]);
   assert.ok(await get(b,KEY)===null);
   assert.ok(!(await get(b,AWARDS))?.won.includes('map'));
+  assert.ok(!(await get(b,AWARDS))?.won.includes('signup'));
   assert.deepEqual(await get(b,'a101-marks'),['bi-1-1']);
   assert.equal(await get(b,'a101-done'),null);
   await el(a,'#syncEntry').click();await action(a,'delete');

@@ -20,8 +20,8 @@ const count = (n, one, few, many) => n + ' ' + ({one, few, many})[rules.select(n
       await page.evaluate(() => document.fonts.ready);
       assert(await page.evaluate(() =>
         [...document.fonts].every(font => font.status === 'loaded') &&
-        document.querySelector('header img').naturalWidth && document.querySelector('aside svg') &&
-        document.querySelector('main').getBoundingClientRect().right <= 645
+        [...document.images].every(img => img.naturalWidth) && document.querySelector('aside svg') &&
+        document.querySelector('main').getBoundingClientRect().right <= document.querySelector('aside').getBoundingClientRect().left
       ), 'Проверьте шрифты, иллюстрацию и ширину текста обложки');
       await page.screenshot({path: path.join(__dirname, '../engine', name)});
       console.log(name);

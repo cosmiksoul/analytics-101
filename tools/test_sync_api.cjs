@@ -50,9 +50,10 @@ async function test(){
     const day=Math.floor(Date.now()/86400000);
     const ids=JSON.parse(require('node:child_process').execFileSync(process.execPath,
       ['tools/public_badges.cjs','site/design/badges.js'],{encoding:'utf8'})).map(b=>b.id);
-    assert.equal(ids.length,110);
+    assert.equal(ids.length,111);
+    assert.ok(ids.includes('signup'));
     const awards={...Object.fromEntries(ids.map(k=>['badge/'+k,1])),['streak/'+day]:30,'streak-best':30};
-    const modern={awards:1};
+    const modern={awards:1,signupBadge:1};
     for(const bad of [{'badge/unknown':1},{'badge/chapter-team-07':1},{'done/team-6-4':1},{'badge/map':2},{'streak/invalid':1},{'streak-best':-2},
       {'streak-best':'private'},{'a101-stats-choice-v1':'on'},{'survey':'answer'}]){
       await call('write',{...modern,version:1,data:bad},a.token,400);
@@ -71,7 +72,7 @@ async function test(){
     assert.deepEqual((await call('read',modern,a.token)).data,{...legacy,...awards});
     assert.deepEqual((await call('read',modern,b.token)).data,{});
     await call('logout',{},oldTab.token);
-    console.log('Supabase: all 110 badges, series, validation, legacy write, profile isolation OK');
+    console.log('Supabase: all',ids.length,'badges, series, validation, legacy write, profile isolation OK');
   } finally{
     for(const u of users){
       await call('delete',{password:u.password},u.token);

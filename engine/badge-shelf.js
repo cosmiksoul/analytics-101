@@ -71,7 +71,7 @@
     const title=batch.length>1?'Награда '+(index+1)+' из '+batch.length+' · '+cap(b):cap(b);
     const hint=b.earned?'В вашей коллекции':b.group==='streak'?'Личный рекорд · '+b.now+' из '+b.goal:
       b.lesson?'Пройдено уроков · '+b.now+' из '+b.goal:b.goal>1?'Выполнено · '+b.now+' из '+b.goal:'Ещё не получено';
-    const action=lesson?'Открыть урок '+lesson.num:b.id==='consent'?'Настройки статистики':
+    const action=lesson?'Открыть урок '+lesson.num:b.id==='signup'?'Создать аккаунт':b.id==='consent'?'Настройки статистики':
       b.id==='survey'?'К опросу':b.id==='map'?'К карте':b.group==='practice'&&b.id!=='first'?'К заданию':'Перейти к уроку';
     dlg.innerHTML=`<div class="pin-detail ${tone(b)}">
       <button type="button" data-pin-close aria-label="Закрыть" autofocus>×</button>

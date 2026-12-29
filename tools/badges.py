@@ -46,7 +46,8 @@ def public_pages(site, design, share_meta, favicon):
         if not (site / cover).is_file():
             raise SystemExit(f'Нет обложки {cover}. Запустите node tools/render_badge_cards.cjs')
         social = share_meta(name, title, desc, cover=(cover, b['caption'] + ' · ' + b['title']))
-        button = {'consent': 'Настройки статистики', 'survey': 'К опросу', 'map': 'К карте знаний'}.get(key)
+        button = {'signup': 'Создать аккаунт', 'consent': 'Настройки статистики',
+                  'survey': 'К опросу', 'map': 'К карте знаний'}.get(key)
         if not button:
             button = 'К заданию' if b['group'] == 'practice' and key != 'first' else 'Открыть урок'
         yield name, f'''<!doctype html>

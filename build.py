@@ -105,7 +105,7 @@ def share_meta(path, title, description, *, kind='website', cover=None):
     """Метаданные ссылки для соцсетей. Пустой путь означает главную."""
     url = SITE_URL + path
     filename, alt = cover or (
-        SHARE_FILENAME, 'Бесплатный курс «Аналитика 101». Синий график поднимается над страницами раскрытой книги.')
+        SHARE_FILENAME, 'Бесплатный курс «Аналитика 101». Лупа выделяет выброс на диаграмме в раскрытом учебнике.')
     image = SITE_URL + filename
     short_description = description
     if len(description) > 200:

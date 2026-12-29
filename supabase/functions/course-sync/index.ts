@@ -182,7 +182,7 @@ async function processRequest(req: Request, b: Body) {
     if (typeof b.version !== "number" || !Number.isSafeInteger(b.version) || b.version < 0 ||
         !validData(b.data)) throw new Fault("invalid");
     const data = b.data as Body;
-    if (b.awards !== 1 || b.positions !== 1) {
+    if (b.awards !== 1 || b.positions !== 1 || b.signupBadge !== 1) {
       // Old tabs replace the entire snapshot. Preserve fields they cannot see.
       // Keep the submitted version for the atomic CAS, including after this read.
       const current = await rpc("read", proof);
@@ -190,6 +190,9 @@ async function processRequest(req: Request, b: Body) {
       if (b.awards !== 1) {
         for (const k of Object.keys(data)) if (awardKey(k)) delete data[k];
         Object.assign(data, mergeAwards(current.data));
+      } else if (b.signupBadge !== 1) {
+        delete data["badge/signup"];
+        if (current.data["badge/signup"] === 1) data["badge/signup"] = 1;
       }
       if (b.positions !== 1 && typeof data.path === "string") {
         const key = "position/" + data.path;
@@ -271,6 +274,8 @@ Deno.serve(async (req: Request) => {
     const result = await processRequest(req, b);
     // Legacy clients would see every unknown field as a pending deletion.
     if (result?.data && b.positions === 1) result.positions = 1;
+    if (result?.data && b.awards === 1 && b.signupBadge === 1) result.signupBadge = 1;
+    if (result?.data && b.signupBadge !== 1) delete result.data["badge/signup"];
     if (result?.data && (b.awards !== 1 || b.positions !== 1)) {
       for (const key of Object.keys(result.data)) {
         if ((b.awards !== 1 && awardKey(key)) || (b.positions !== 1 && key.startsWith("position/")))

@@ -39,6 +39,9 @@ async function check(browser, width) {
   await require('./test_start.cjs')(page, width);
   await open('');
   await show('#book svg');
+  const brand = find('course-nav').getByRole('link', {name:'Аналитика 101', exact:true});
+  assert.equal(await brand.getAttribute('href'), 'index.html');
+  assert.ok(await brand.locator('img[alt="101"]').evaluate(img => img.naturalWidth > 0));
   await show('course-nav .to-personal');
   assert.equal(await find('#about .directions a').count(), 3);
   const menu = width < 915 ? 'phone' : 'labs';

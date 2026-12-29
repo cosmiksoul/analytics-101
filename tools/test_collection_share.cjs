@@ -31,7 +31,7 @@ async function run(){
   const summary=async()=>await (await get(base+'/summary.json')).json();
   const first=await summary();
   assert.deepEqual(Object.keys(first).sort(),['avatar','count','nickname','total','version']);
-  assert.equal(first.count,3);assert.equal(first.total,110);
+  assert.equal(first.count,3);assert.equal(first.total,111);
   assert.equal(first.nickname,'Сова 101');assert.equal(first.avatar,'owl');
   console.log('Public-only count and nickname OK');
   const link=site+'/c/'+key+'?v='+first.version;
@@ -40,7 +40,7 @@ async function run(){
   const html=await (await get(link)).text();
   const meta=k=>html.match(new RegExp('<meta property="og:'+k+'" content="([^"]*)"'))?.[1];
   assert.ok(meta('title')?.includes('Сова 101'));
-  assert.ok(meta('description')?.includes('3 из 110'));
+  assert.ok(meta('description')?.includes('3 из 111'));
   assert.ok(meta('url')===link);
   assert.ok(!html.includes(username)&&!html.includes(token)&&!html.includes('badge/')&&!html.includes('survey'));
   const image=meta('image');

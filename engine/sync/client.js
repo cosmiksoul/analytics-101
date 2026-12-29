@@ -5,7 +5,12 @@ function startCourseSync(config) {
   const KEY='a101-cloud-v1', GUEST='a101-guest-v1', stash=id=>'a101-device-'+id;
   const model=courseModel(config);
   const {snapshot,materialize,merge,equal,commit}=model;
-  const project=(raw,session=current())=>model.project(raw,session?.positions===1);
+  function project(raw,session=current()) {
+    const data=model.project(raw,session?.positions===1);
+    // Older servers reject the entire snapshot if it contains an unknown medal.
+    if(session?.signupBadge!==1)delete data['badge/signup'];
+    return data;
+  }
   const read=k=>JSON.parse(localStorage.getItem(k)||'null');
   // Legacy tabs compare base with the old set of fields. Keep their comparison
   // stable while exposing the full snapshot to the new merge logic.
@@ -37,7 +42,7 @@ function startCourseSync(config) {
     if(token)headers['X-Course-Session']=token;
     let r,data;
     try {
-      r=await fetch(config.url,{method:'POST',headers,body:JSON.stringify({op,...body,awards:1,positions:1}),
+      r=await fetch(config.url,{method:'POST',headers,body:JSON.stringify({op,...body,awards:1,positions:1,signupBadge:1}),
         credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
       data=await r.json();
     } catch { throw Error('network'); }
@@ -54,7 +59,7 @@ function startCourseSync(config) {
   const sessionState=(r,source)=>({
     id:r.id,login:r.login,linked:r.linked,mail:r.mail??source.mail,
     base:r.data,version:r.version,token:source.token,at:Date.now(),paused:false,
-    positions:r.positions===1 ? 1 : 0
+    positions:r.positions===1 ? 1 : 0,signupBadge:r.signupBadge===1 ? 1 : 0
   });
   async function authenticate(op,body) {
     const r=await request(op,body);
@@ -153,7 +158,7 @@ function startCourseSync(config) {
         conflict={local:now,remote:res.data}; refresh('conflict');return;
       }
       conflict=null;
-      const next=sessionState({...s,...res,positions:res.positions},s);
+      const next=sessionState({...s,...res,positions:res.positions,signupBadge:res.signupBadge},s);
       const keys=commit(materialize(raw,result.data),{[KEY]:sessionJSON(next)});
       s=next;
       notify(keys);

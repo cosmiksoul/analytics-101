@@ -36,6 +36,8 @@ async function run(browser,width) {
   assert.equal((await read()).won.length,0);
   assert.equal(await state(),null);
   const items=(await read()).items;
+  assert.equal(items.length,111);
+  assert.equal(items.find(b=>b.id==='signup').earned,false);
   assert.equal(new Set(items.map(i=>i.id)).size,items.length);
   assert.equal(items.filter(b=>b.group==='chapter').length,76);
   assert.equal(items.filter(b=>b.group==='module').length,6);
@@ -159,6 +161,7 @@ async function run(browser,width) {
   assert.ok(!(await state()).won.includes('consent'));
   await el('#statsChoice [data-choice=on]').click();
   assert.ok((await state()).won.includes('consent'));
+  assert.ok(!(await state()).won.includes('signup'));
   await el('#statsChoice [data-choice=off]').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('a101-stats-choice-v1')),'off');
   assert.ok((await state()).won.includes('consent'));
@@ -185,6 +188,63 @@ async function run(browser,width) {
   await el('#clearConfirm').click();
   await el('#clearStatus').waitFor();
   assert.equal(await state(),null);
+  await go('badge-signup.html');
+  assert.equal(await el('main h1').innerText(),'Новосёл');
+  assert.equal(await el('.public-actions a').getAttribute('href'),'personal.html?auth=signup');
+  await fit();
+  await go(gallery);
+  assert.equal((await read()).won.length,0);
+  // Exercise the real account dialog, with all server responses kept in memory.
+  const cloud={id:'example',login:'reader',positions:1,signupBadge:1,version:0,data:{}};
+  await page.route('**/course-sync',route=>{
+    const req=route.request(),headers={'access-control-allow-origin':'*',
+      'access-control-allow-methods':'POST','access-control-allow-headers':'content-type, x-course-session'};
+    if(req.method()==='OPTIONS')return route.fulfill({headers,status:204});
+    const {op,login,data}=req.postDataJSON();
+    if(op==='signup' && login==='taken')return route.fulfill({headers,status:409,json:{error:'signup'}});
+    if(op==='signup')return route.fulfill({headers,json:{...cloud,token:'test-session'}});
+    if(op==='logout')return route.fulfill({headers,json:{ok:true}});
+    if(op==='view-profile'){
+      const badges=Object.keys(cloud.data).filter(k=>k.startsWith('badge/')).map(k=>k.slice(6));
+      return route.fulfill({headers,json:{badges}});
+    }
+    if(op==='write'){cloud.data=data;cloud.version++;}
+    return route.fulfill({headers,json:cloud});
+  });
+  await el('#pinCategory').selectOption('explore');
+  await el('[data-pin=signup]').click();
+  assert.equal(await el('#pinTitle').innerText(),'Новосёл');
+  assert.match(await el('#pinDialog a').innerText(),/Создать аккаунт/);
+  await el('#pinDialog a').click();
+  const submit=el('#syncForm [type=submit]'),login=el('#syncForm [name=login]');
+  await login.fill('taken');
+  for(const k of ['password','repeat'])await el('#syncForm [name='+k+']').fill('local-test-only');
+  await submit.click();
+  await el('#syncError').filter({hasText:'логин недоступен'}).waitFor();
+  assert.equal(await state(),null);
+  await login.fill(cloud.login);
+  await submit.click();
+  await el('.sync-count').first().waitFor();
+  assert.equal((await read()).won.length,0);
+  await submit.click();
+  assert.equal(await el('#courseAward b').innerText(),'Новосёл');
+  await page.waitForFunction(()=>JSON.parse(localStorage['a101-cloud-v1']||'{}').awards?.['badge/signup']===1);
+  assert.deepEqual(cloud.data,{'badge/signup':1});
+  assert.deepEqual((await state()).won,['signup']);
+  assert.equal((await state()).chain,0);
+  await page.reload();
+  await go(gallery);
+  assert.equal(await el('#courseAward').count(),0);
+  assert.equal(await el('[data-pin=signup].earned').count(),1);
+  await el('#syncEntry').click();
+  await el('[data-sync=leave]').click();
+  await Promise.all([page.waitForEvent('load'),submit.click()]);
+  assert.equal(await el('#syncEntry span').innerText(),'Войти');
+  assert.equal((await read()).won.length,0);
+  await go('profile.html#01234567-1234-4123-8123-0123456789ab');
+  assert.equal(await el('#profileCount').innerText(),'Собрано 1 из 111');
+  await el('[data-public-badge=signup]').click();
+  assert.equal(await el('main h1').innerText(),'Новосёл');
   await go(gallery);
   assert.equal((await read()).won.length,0);
   await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get:()=>{throw Error('blocked')}}));
@@ -194,7 +254,7 @@ async function run(browser,width) {
   assert.deepEqual(errors,[]);
   assert.deepEqual(calls,[]);
   await ctx.close();
-  console.log(width,'px ·',items.length,'наград, прогресс, серии, добровольное участие, сброс и запрет хранения OK');
+  console.log(width,'px ·',items.length,'наград, прогресс, серии, регистрация, добровольное участие, сброс и запрет хранения OK');
 }
 
 (async()=>{

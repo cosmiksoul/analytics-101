@@ -83,6 +83,7 @@ async function run(){
   const read=async k=>post('view-profile',{key:k});
   const first=await read(key);
   assert.deepEqual(Object.keys(first),['badges']);
+  assert.ok(first.badges.includes('signup'));
   assert.ok(first.badges.includes('module-team')&&first.badges.includes('chapter-team-06')&&first.badges.includes('module-da')&&!first.badges.includes('consent')&&!first.badges.includes('survey'));
   const published=async k=>{
     await owner.locator('.profile-card img').waitFor();
@@ -131,7 +132,7 @@ async function run(){
   await owner.locator('.profile-card img').waitFor();
   assert.ok((await owner.locator('.profile-card img').getAttribute('alt')).includes(who.nickname));
   assert.ok(await owner.locator('.profile-download').isVisible());
-  assert.ok((await owner.locator('.profile-card img').getAttribute('alt')).includes(first.badges.length+' из 110'));
+  assert.ok((await owner.locator('.profile-card img').getAttribute('alt')).includes(first.badges.length+' из 111'));
   await shot(owner,'profile-identity-settings');
   await guest.reload();
   const publicName=guest.locator('.profile-nickname');

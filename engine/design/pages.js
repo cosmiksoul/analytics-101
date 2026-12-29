@@ -40,8 +40,8 @@
     const mod = location.pathname.split('/').pop().split('-')[0];
     guide.insertAdjacentHTML('afterbegin', ui.volume(mod));
   }
-  document.querySelectorAll('[data-figure]').forEach((el, i) => {
-    el.innerHTML = ui.plate(el.dataset.figure, i);
+  document.querySelectorAll('[data-figure]').forEach(el => {
+    el.innerHTML = ui.plate(el.dataset.figure);
   });
   const cover = document.querySelector('.cover #book');
   if (cover) {

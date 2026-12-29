@@ -33,6 +33,8 @@ async function run(browser,width){
     }}});
   });
   const el=sel=>page.locator(sel);
+  // Deleting the mock exposes the native share sheet on Windows Chrome.
+  const disableShare=()=>page.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:undefined}));
   const fit=async()=>assert.ok(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open]')]
     .every(node=>node.scrollWidth<=node.clientWidth+1)),page.url());
   const checkDialog=async url=>{
@@ -102,7 +104,7 @@ async function run(browser,width){
     const shared=await page.evaluate(()=>window.shared.at(-1));
     assert.equal(shared.url,canonical+publicBadge);
     assert.ok(shared.text.includes('Первый шаг'));
-    await page.evaluate(()=>{delete navigator.share;});
+    await disableShare();
   }
   await badge.click();
   await checkDialog(canonical+publicBadge);
@@ -124,17 +126,20 @@ async function run(browser,width){
     const shared=await page.evaluate(()=>window.shared.at(-1));
     assert.equal(shared.url,profileURL);
     assert.equal(shared.title,'Коллекция наград · Аналитика 101');
-    await page.evaluate(()=>{delete navigator.share;});
+    await disableShare();
   }
   await profile.click();
   await checkDialog(profileURL);
   await profile.evaluate(b=>b.dataset.shareProfile='https://invalid.example/profile.html#must-not-be-shared');
   await profile.click();
   assert.equal(await el('#shareDialog').count(),0);
-  await page.goto(base+publicBadge);
-  await page.evaluate(()=>{delete navigator.share;});
-  await el('button[data-share-badge="first"]').click();
-  await checkDialog(canonical+publicBadge);
+  for(const id of ['first','signup']){
+    const filename='badge-'+id+'.html';
+    await page.goto(base+filename);
+    await disableShare();
+    await el('button[data-share-badge="'+id+'"]').click();
+    await checkDialog(canonical+filename);
+  }
   assert.deepEqual(errors,[]);
   await page.context().close();
   console.log(width,'px · ссылки на курс, коллекцию, уроки и награды, отмена, соцсети, буфер обмена и фокус OK');

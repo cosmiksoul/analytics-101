@@ -91,7 +91,8 @@ customElements.define('course-nav',class extends HTMLElement{
    :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
    a:hover,button:hover,[aria-expanded=true],[aria-current]{color:var(--brand)}
    .brand{font-size:21px;font-weight:745;letter-spacing:-.038em;line-height:1;gap:11px;white-space:nowrap;color:var(--ink)}
-   .brand img{width:34px}
+   .brand>img{width:34px}
+   .brand .number{width:1.76em;vertical-align:-.02em}
    :host-context([data-theme=dark]) .brand img{filter:brightness(1.45)}
    nav{gap:clamp(24px,2.4vw,36px)}nav>a,nav button{font-weight:525;gap:6px}
    .right{margin-left:auto;gap:17px}
@@ -110,7 +111,7 @@ customElements.define('course-nav',class extends HTMLElement{
    #labs,#help{right:auto;left:-18px}
    #help a:last-child,#study a:last-child{border-top:1px solid var(--rule);margin-top:5px;border-radius:0 0 8px 8px}
    .hamb,.phone{display:none}
-   @media(max-width:1030px){.line{gap:3.4vw;font-size:14px}.brand{font-size:19px;gap:8px}.brand img{width:30px}nav{gap:19px}.right{gap:7px}.profile>a{padding-left:10px;gap:7px}}
+   @media(max-width:1060px){.line{gap:3.4vw;font-size:14px}.brand{font-size:19px;gap:8px}.brand>img{width:30px}nav{gap:19px}.right{gap:7px}.profile>a{padding-left:10px;gap:7px}}
    @media(max-width:914px){
      nav{display:none}.hamb{display:flex}.right{gap:4px}
      .phone{display:block;padding:10px var(--gutter) calc(16px + env(safe-area-inset-bottom));font-size:16px;position:absolute;inset:auto 0 auto;background:var(--bg);border-top:1px solid var(--rule);box-shadow:var(--dp);max-height:calc(100dvh - var(--bar));overflow-y:auto;overscroll-behavior:contain}
@@ -132,10 +133,10 @@ customElements.define('course-nav',class extends HTMLElement{
      .profile>a span,.profile button{display:none}
    }
    @media(max-width:371px){
-     .line{gap:4px}.brand{font-size:16px;gap:6px}.brand img{width:26px}
+     .line{gap:4px}.brand{font-size:16px;gap:6px}.brand>img{width:26px}
      .right{gap:0}.icon,.profile>a{width:37px}
    }
-   </style><header class="top"><div class="line"><a class="brand" href="index.html"><img alt="" src="design/logo.svg">Аналитика 101</a>
+   </style><header class="top"><div class="line"><a class="brand" href="index.html"><img alt="" src="design/logo.svg"><span>Аналитика <img class="number" alt="101" src="design/brand-101.svg"></span></a>
    <nav aria-label="Основные разделы">${navLink(prog,'Программа',program)}${navLink('paths.html','Маршруты',page==='paths')}
     <div class="more"><button aria-controls="labs" aria-expanded="false" ${practice?'aria-current="page"':''}>Практика ${i('down')}</button><div class="pop" id="labs" hidden>${links(practiceList)}</div></div>
     <div class="more"><button aria-controls="help" aria-expanded="false" ${reference?'aria-current="page"':''}>Справка ${i('down')}</button>

@@ -33,7 +33,7 @@ vm.runInNewContext(stripTypeScriptTypes(source, {mode:'transform'}), {
   Deno:{env:{get:k=>env[k]}, serve:fn=>{handleRequest=fn}},
   AbortSignal, TextEncoder, Response, crypto, fetch:rpc
 });
-const modern = {positions:1, awards:1};
+const modern = {positions:1, awards:1, signupBadge:1};
 async function request(body, status=200) {
   const res = await handleRequest(new Request(env.SUPABASE_URL, {method:'POST',
     headers:{origin, 'content-type':'application/json', 'x-course-session':'0'.repeat(64)},
@@ -49,7 +49,7 @@ async function test() {
   const outside = {path:'product', last:'ml-2-2#code#'};
   const visible = {...outside, 'badge/map':1};
   const full = {...visible, [key]:position};
-  assert.deepEqual(await write(full), {version:1, data:full, positions:1});
+  assert.deepEqual(await write(full), {version:1, data:full, positions:1, signupBadge:1});
   assert.deepEqual(calls, ['write']);
   for (const [features, data] of [[modern, full], [{awards:1}, visible],
     [{positions:1}, {...outside, [key]:position}], [{}, outside]]) {
@@ -95,7 +95,7 @@ async function test() {
   assert.deepEqual(conflict, {version:version+1, data:outside, conflict:true});
   assert.deepEqual(state.data, full);
   const fresh = await write(visible, modern, version);
-  assert.deepEqual(fresh, {version:version+1, data:full, conflict:true, positions:1});
+  assert.deepEqual(fresh, {version:version+1, data:full, conflict:true, positions:1, signupBadge:1});
   assert.deepEqual(state.data, full);
   assert.equal((await write(old, {}, version)).conflict, true);
   assert.deepEqual(state.data, full);
@@ -109,6 +109,15 @@ async function test() {
   await request({op:'write', awards:1, version:state.version, data:limit}, 400);
   assert.equal(calls.at(-1), 'read');
   assert.equal(state.data[key], position);
+  // A tab with the previous badge catalog can neither unlock nor erase signup.
+  const prior = {positions:1, awards:1}, registered = {...full, 'badge/signup':1};
+  assert.deepEqual((await write(registered, prior)).data, full);
+  assert.deepEqual(state.data, full);
+  assert.deepEqual((await write(registered)).data, registered);
+  assert.deepEqual((await request({op:'read', ...prior})).data, full);
+  assert.deepEqual((await write(visible, prior)).data, visible);
+  assert.deepEqual(state.data, {...visible, 'badge/signup':1});
+  await request({op:'write', ...modern, version:state.version, data:{'badge/signup':2}}, 400);
   console.log('Active route position, legacy clients, awards, validation and concurrent writes OK');
 }
 module.exports = test;
