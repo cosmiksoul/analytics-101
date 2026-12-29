@@ -11,6 +11,7 @@ const link = 'https://t.me/ExampleBot?start=01f37510-94ea-4f85-9e88-120bb86df870
 const token = 'a'.repeat(64);
 
 async function test(browser, width) {
+  assert.match(fs.readFileSync(path.join(site,'personal.html'),'utf8'),/id="reminders"/);
   const ctx = await browser.newContext({serviceWorkers:'block', reducedMotion:'reduce',
     viewport:{width,height:820}, locale:'ru-RU', timezoneId:'Europe/Minsk'});
   const calls = [], errors = [];
