@@ -1,0 +1,71 @@
+/* A cabinet-only control. Keep the sign-in action visible on narrow screens. */
+.personal #reminderEntry{min-height:42px;gap:8px}
+#reminderEntry svg{color:var(--brand);flex:none}
+@media(min-width:721px){
+  .personal #reminderEntry{margin-left:auto}
+  .personal #syncEntry{max-width:min(260px,calc(100% - 500px))}
+}
+@media(max-width:720px){
+  .personal .me-heading:has(#reminderEntry) h1{flex-basis:100%;margin-bottom:4px}
+  .personal #reminderEntry{padding:8px 10px;font-size:14px;gap:6px}
+  #reminderEntry span span{display:none}
+  .personal #syncEntry{flex:0 1 auto;max-width:calc(100% - 168px)}
+}
+#reminderDialog{
+  box-sizing:border-box;margin:auto;width:min(476px,calc(100vw - 24px));max-width:none;
+  max-height:92dvh;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere;
+  padding:26px;border:1px solid var(--border);border-radius:18px;
+  background:var(--bg);box-shadow:var(--dp);color:var(--ink);font:400 15px/1.5 var(--ui)
+}
+#reminderDialog::backdrop{background:#071d436b;backdrop-filter:blur(4px)}
+#reminderDialog header,#reminderDialog .rm-toggle,#reminderDialog .rm-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+#reminderDialog header{margin-bottom:18px}
+#reminderTitle{font:650 25px/1.2 var(--ui);letter-spacing:-.03em;margin:0;outline:none}
+#reminderClose{background:none;border:0;cursor:pointer;font:400 27px/1 var(--ui);color:var(--sub);
+  margin:-5px -9px -5px 0;padding:0;width:40px;height:40px;flex:none}
+#reminderClose:hover{color:var(--brand)}
+#reminderDialog p{margin:0;color:var(--body)}
+#reminderForm{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#reminderForm[inert]{opacity:.7}
+#reminderDialog .btn{min-height:44px;white-space:normal;font-size:15px;text-align:center;gap:9px}
+#reminderDialog .rm-note,#reminderDialog .rm-footer{font-size:14px}
+#reminderDialog .rm-footer{flex-wrap:wrap;gap:0 12px}
+#reminderDialog .rm-footer a{display:inline-flex;align-items:center;min-height:40px}
+#reminderDialog .rm-text{background:none;border:0;font-size:inherit;color:var(--brand);padding:6px 0}
+#reminderDialog .rm-text:hover{text-decoration:underline}
+#reminderForm label,#reminderForm legend{display:grid;gap:6px;min-width:0;font-weight:550}
+#reminderForm fieldset{margin:0;padding:0;border:none;min-width:0}
+#reminderForm legend{padding:0;margin:0 0 7px}
+#reminderForm input,#reminderForm select{box-sizing:border-box;margin:0;min-width:0}
+#reminderForm input:not([type=checkbox]),#reminderForm select{
+  width:100%;min-height:46px;padding:9px 11px;background:var(--ice);color:var(--ink);
+  border:1px solid var(--border);border-radius:11px;font:450 16px/1.4 var(--ui)
+}
+#reminderForm input[name=code]{letter-spacing:.22em;font-variant-numeric:tabular-nums;text-align:center;font-size:20px}
+#reminderForm .rm-toggle{font-size:16px;cursor:pointer;padding:0 0 15px;border-bottom:1px solid var(--rule)}
+#reminderForm input[role=switch]{appearance:none;cursor:pointer;flex:none;width:44px;height:26px;
+  border:1px solid transparent;padding:3px;border-radius:20px;background:var(--sub)}
+#reminderForm input[role=switch]::before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+#reminderForm input[role=switch]:checked{background:var(--btn)}
+#reminderForm input[role=switch]:checked::before{margin-left:auto;background:var(--btn-txt)}
+#reminderForm .rm-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#reminderForm .rm-days label{position:relative}
+#reminderForm .rm-days input{appearance:none;cursor:pointer;width:100%;height:44px;
+  background:var(--bg);border:1px solid var(--border);border-radius:11px}
+#reminderForm .rm-days input:checked{background:var(--selected);border-color:var(--brand)}
+#reminderForm .rm-days input:hover{border-color:var(--brand)}
+#reminderForm .rm-days span{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--body)}
+#reminderForm .rm-days :checked + span{font-weight:650;color:var(--brand)}
+#reminderForm .rm-when{display:grid;grid-template-columns:136px minmax(0,1fr);gap:12px}
+#reminderDialog #reminderError{color:var(--bad,#bc303b)}
+#reminderDialog #reminderStatus{color:var(--brand)}
+#reminderDialog :is(#reminderError,#reminderStatus):not(:empty){margin-top:12px}
+@media(max-width:480px){
+  #reminderDialog{padding:18px}
+  #reminderTitle{font-size:22px}
+  #reminderForm .rm-when{grid-template-columns:minmax(0,1fr)}
+  #reminderForm .rm-days{gap:3px;font-size:14px}
+  #reminderForm .rm-days input{border-radius:9px}
+}

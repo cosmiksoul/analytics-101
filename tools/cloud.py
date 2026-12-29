@@ -28,6 +28,9 @@ def prepare(site, course, paths, labs):
     end = 'startCourseSync(' + json.dumps(config, separators=(',', ':')) + ');\n})();\n'
     (site / 'course-sync.js').write_text("(()=>{\n'use strict';\n" + bundle + end, 'utf8')
     css = (ENGINE / 'account.css').read_text('utf8')
+    reminders = url.rsplit('/', 1)[0] + '/student-reminders'
+    for asset in ('reminders.js', 'reminders.css'):
+        (site / asset).write_bytes((ENGINE / asset).read_bytes())
     lessons = {slug + '.html': pid for pid, slug in config['files'].items()}
     for asset in ('stats.js', 'stats.css'):
         (site / asset).write_bytes((ENGINE.parent / asset).read_bytes())
@@ -50,7 +53,9 @@ def prepare(site, course, paths, labs):
         if name not in ('privacy.html', 'curators.html', 'notebooks.html', 'start.html'):
             scripts += '<script src="course-sync.js" defer></script>\n'
         if name == 'personal.html':
-            html = html.replace('</head>', '<style>\n' + css + '\n</style>\n</head>', 1)
+            scripts += f'<script src="reminders.js" defer data-endpoint="{reminders}"></script>\n'
+            html = html.replace('</head>', '<style>\n' + css + '\n</style>\n'
+                                '<link rel="stylesheet" href="reminders.css">\n</head>', 1)
         start, sep, after = html.rpartition('</body>')
         if not sep:
             raise ValueError(name)

@@ -1,0 +1,131 @@
+// Node 24. Execute the deployed handler source with synthetic sessions and a local RPC stub.
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const {stripTypeScriptTypes} = require('node:module');
+const {createHash,webcrypto} = require('node:crypto');
+const path = require('node:path');
+const vm = require('node:vm');
+const source = readFileSync(path.join(__dirname,'../supabase/functions/student-reminders/index.ts'),'utf8');
+const origin = 'https://cosmiksoul.github.io', local = 'http://127.0.0.1:8517';
+const session = 'beef'.repeat(16), proof = createHash('sha256').update(session).digest('hex');
+const hook = 'X-Telegram-Bot-Api-Secret-Token', key = 'a101'.repeat(8);
+const account = {origin,'x-course-session':session}, telegram = {[hook]:key};
+const ticket = 'dfb49d25-ec31-40f8-8121-70bfca331ba1';
+const message = {from:{id:42,is_bot:false,first_name:'Private'},chat:{type:'private',id:42},text:'/start '+ticket};
+const update = {update_id:1,message};
+
+function server(keys) {
+  const calls=[], rpc={result:{linked:false}};
+  const env={SUPABASE_URL:'https://test.invalid',...keys};
+  let handler;
+  vm.runInNewContext(stripTypeScriptTypes(source), {
+    Deno:{env:{get:k=>env[k]},serve:f=>{handler=f}},
+    crypto:webcrypto,AbortSignal,Headers,Request,Response,TextEncoder,TextDecoder,URL,
+    fetch:async (url,init)=>{
+      calls.push(new Request(url,init));
+      if(rpc.result==='offline')throw Error('private details');
+      if(rpc.result==='error')return new Response('private details',{status:500});
+      return Response.json(rpc.result);
+    }
+  });
+  async function request(headers, data, method='POST', raw) {
+    return handler(new Request('https://test.invalid/functions/v1/student-reminders',{
+      method,headers:{'Content-Type':'application/json; charset=utf-8',cookie:'private',...headers},
+      body:method==='POST'?raw??JSON.stringify(data):undefined
+    }));
+  }
+  async function verify(name,body) {
+    assert.equal(calls.length,1);
+    const call=calls.shift();
+    assert.equal(call.url,'https://test.invalid/rest/v1/rpc/a101_student_'+name);
+    assert.equal(call.method,'POST');
+    for(const h of ['cookie','origin','x-course-session',hook])assert.ok(!call.headers.has(h),h);
+    assert.deepEqual(await call.json(),body);
+    return call;
+  }
+  return {request,calls,rpc,verify};
+}
+
+async function test() {
+  const {request,calls,rpc,verify}=server({SUPABASE_SECRET_KEYS:'{"default":"service-test"}',
+    SUPABASE_SERVICE_ROLE_KEY:'legacy-test'});
+  for(const host of [origin,local]){
+    const r=await request({origin:host},null,'OPTIONS');
+    assert.equal(r.status,204);
+    assert.equal(r.headers.get('access-control-allow-origin'),host);
+    assert.match(r.headers.get('access-control-allow-headers'),/x-course-session/i);
+  }
+  const status={action:'status'};
+  assert.equal((await request(account,status,'GET')).status,405);
+  assert.equal((await request({...account,'Content-Type':'text/plain'},status)).status,415);
+  assert.equal((await request({...account,'content-length':'16400'},status)).status,413);
+  assert.equal((await request(account,status,'POST','{')).status,400);
+  assert.equal((await request({...account,...telegram},status)).status,403);
+  assert.equal((await request({...telegram,'x-course-session':session},update)).status,403);
+  for(const host of ['https://wrong.invalid','http://127.0.0.1:9999','null'])
+    assert.equal((await request({...account,origin:host},status)).status,403);
+  assert.equal((await request({origin},status)).status,401);
+  for(const token of [session.slice(1),session.toUpperCase(),'z'.repeat(64)])
+    assert.equal((await request({origin,'x-course-session':token},status)).status,401);
+  const save={time:'12:00',days:[1,3],timezone:'Europe/Minsk',enabled:true};
+  for(const body of [null,[],{}, {action:'invalid'}, {...status,owner:'other'},
+    {action:'confirm',code:123456},{action:'confirm',code:'abc123'},{action:'confirm',code:'12345'},
+    ...[{days:[]},{days:[0]},{days:[8]},{days:['1']},{days:[1,1]},{time:'24:00'},{time:'12:60'},
+      {timezone:''},{enabled:'true'},{chat_id:1}].map(fields=>({action:'save',...save,...fields}))])
+    assert.equal((await request(account,body)).status,400,JSON.stringify(body));
+  assert.equal(calls.length,0);
+  for(const action of ['status','link','confirm','save','test','unlink']){
+    const input=action==='confirm'?{code:'012345'}:action==='save'?save:{};
+    rpc.result=action==='link'?{url:'https://t.me/ExampleBot?start='+ticket}:{linked:action!=='unlink'};
+    const res=await request(account,{action,...input});
+    assert.equal(res.status,200,action);
+    assert.equal(res.headers.get('access-control-allow-origin'),origin);
+    assert.deepEqual(await res.json(),rpc.result);
+    const call=await verify('account',{action,proof,input});
+    assert.equal(call.headers.get('apikey'),'service-test');
+  }
+  for(const [error,http] of Object.entries({expired:401,limit:429,invalid:400,linked:409,code:400,
+    blocked:409,complete:409,unavailable:503})){
+    rpc.result={error};
+    const res=await request(account,status);
+    assert.equal(res.status,http,error);
+    assert.equal((await res.json()).error,error);
+    await verify('account',{action:'status',proof,input:{}});
+  }
+
+  // Telegram has no browser origin. Messages outside the private command surface are ignored.
+  for(const headers of [{},{[hook]:'bad'},{[hook]:key.toUpperCase()}])
+    assert.equal((await request(headers,update)).status,403);
+  assert.equal((await request({...telegram,'content-length':'12'},
+    {...update,extra:'я'.repeat(8192)})).status,400);
+  for(const u of [
+    {update_id:2,edited_message:message},{...update,update_id:-1},
+    ...[{chat:{id:42,type:'group'}},{chat:{id:73,type:'private'}},{from:{id:42,is_bot:true}},
+      {forward_origin:{type:'user'}},{via_bot:{}},{text:'/stats'},{text:'/start two words'},
+      {text:'/start '+'a'.repeat(65)},
+      {text:'/stop extra'},{text:'Hello'}].map(patch=>({...update,message:{...message,...patch}}))
+  ])assert.equal((await request(telegram,u)).status,200);
+  assert.equal(calls.length,0);
+  rpc.result={};
+  for(const [command,ticket_code] of [['start',ticket],['start',''],['stop','']]){
+    const text='/'+command+(ticket_code?' '+ticket_code:'');
+    const res=await request(telegram,{...update,message:{...message,text}});
+    assert.equal(res.status,200);
+    assert.equal(await res.text(),'');
+    await verify('message',{hook_key:key,sender:42,event_id:1,command,ticket_code});
+  }
+  for(const mode of ['error','offline']){
+    rpc.result=mode;
+    for(const [headers,data] of [[telegram,update],[account,status]]){
+      const res=await request(headers,data);
+      assert.equal(res.status,503);
+      assert.doesNotMatch(await res.text(),/private details/);
+    }
+  }
+  const old=server({SUPABASE_SERVICE_ROLE_KEY:'legacy-test'});
+  assert.equal((await old.request({...account,origin:local},status)).status,200);
+  const call=await old.verify('account',{action:'status',proof,input:{}});
+  assert.equal(call.headers.get('authorization'),'Bearer legacy-test');
+  console.log('Student Edge · CORS, session proof, schedule, private Telegram commands, errors OK');
+}
+test().catch(error=>{console.error(error);process.exitCode=1;});
