@@ -14,6 +14,11 @@ verify_jwt = false
 [functions.course-stats]
 verify_jwt = false
 
+# Telegram supplies its webhook secret instead of a Supabase JWT. The private
+# command handler verifies it and the bound chat before sending anything.
+[functions.telegram-stats]
+verify_jwt = false
+
 # Public, read-only. Only a current publication key can return a card.
 [functions.collection-card]
 verify_jwt = false

@@ -15,6 +15,9 @@ async function test() {
       create role anon; create role authenticated; create role service_role bypassrls;
       create schema vault; create schema cron; create schema extensions;
       create table vault.decrypted_secrets (name text, decrypted_secret text);
+      create view vault.secrets as select * from vault.decrypted_secrets;
+      create function vault.create_secret(text,text) returns void language sql as
+        'insert into vault.decrypted_secrets values ($2,$1)';
       create table cron.jobs (name text, schedule text, command text);
       create function cron.schedule(text,text,text) returns void language sql as
         'insert into cron.jobs values ($1,$2,$3)';
@@ -31,6 +34,8 @@ async function test() {
         insert into extensions.calls values (method, $2::jsonb);
         result := case method when 'getMe' then '{"username":"test_bot"}'::jsonb
           when 'getUpdates' then (select messages from extensions.inbox)
+          when 'getMyCommands' then '[{"command":"help","description":"Help"}]'::jsonb
+          when 'getWebhookInfo' then '{"url":""}'::jsonb
           when 'sendMessage' then '{"message_id":1}'::jsonb end;
         return query select i.status,jsonb_build_object('ok',i.status=200,'result',result)::text
           from extensions.inbox i;
@@ -90,6 +95,50 @@ async function test() {
     assert.equal(daily.chat_id,42);
     assert.match(daily.text,/Открыли сайт — 0\nСоздали аккаунт — 0\nНачали обучение — 0/);
     assert.deepEqual(Object.keys(daily).sort(),['chat_id','text']);
+    await db.exec(migration('telegram_stats_command'));
+    assert.equal(await scalar("select a101_bot.configure_stats('abcdefghijklmnopqrst')"),true);
+    const hook=await scalar("select payload from extensions.calls where method='setWebhook'");
+    assert.equal(hook.url,'https://abcdefghijklmnopqrst.supabase.co/functions/v1/telegram-stats');
+    assert.match(hook.secret_token,/^[a-f0-9]{32}$/);
+    const menu=await scalar("select payload from extensions.calls where method='setMyCommands'");
+    assert.deepEqual(menu.scope,{type:'chat',chat_id:42});
+    assert.deepEqual(menu.commands.map(c=>c.command),['help','stats']);
+    const stats=(id,sender=42,key=hook.secret_token)=>
+      scalar('select public.a101_telegram_stats($1,$2,$3)',[key,sender,id]);
+    for(const role of ['anon','authenticated','service_role']){
+      await db.exec('set role '+role);
+      await assert.rejects(db.exec('select a101_bot.configure_stats(null)'),/permission denied/);
+      await assert.rejects(db.exec('select a101_bot.report(current_date)'),/permission denied/);
+      await assert.rejects(db.exec('select * from a101_bot.delivery'),/permission denied/);
+      if(role!=='service_role')await assert.rejects(stats(3),/permission denied/);
+      await db.exec('reset role');
+    }
+    await db.exec('set role service_role');
+    assert.equal(await stats(1,72),false);
+    assert.equal(await stats(1,42,'f'.repeat(32)),false);
+    assert.equal(await stats(1,42,null),false);
+    assert.equal(await stats(1),true);
+    assert.equal(await stats(1),false);
+    assert.equal(await stats(0),true);
+    assert.equal(await stats(1),false);
+    await db.exec('reset role');
+    const replies=(await db.query("select payload from extensions.calls where method='sendMessage'")).rows;
+    assert.equal(replies.length,4);
+    const commands=replies.filter(r=>r.payload.text.includes('Данные на'));
+    assert.equal(commands.length,2);
+    for(const {payload} of commands){
+      assert.equal(payload.chat_id,42);
+      assert.ok(payload.text.startsWith(report+'\n\nДанные на '));
+      assert.match(payload.text,/Данные на \d\d:\d\d UTC\.$/);
+    }
+    assert.equal(await scalar('select a101_bot.send_yesterday()'),false);
+    await db.exec("update extensions.inbox set status=503");
+    await assert.rejects(stats(2),/HTTP 503/);
+    await db.exec("update extensions.inbox set status=200");
+    assert.equal(await stats(2),true);
+    assert.equal(await scalar('select a101_bot.configure_stats(null)'),false);
+    assert.equal(await stats(3),false);
+    console.log('/stats · UTC, private menu, access control, deduplication, retry, disconnect OK');
     console.log('Telegram · UTC, daily counts, isolated pairing, private chat, schedule, rejection, duplicate run OK');
   } finally {await db.close();}
 }
