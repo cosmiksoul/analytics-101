@@ -69,6 +69,7 @@ async function test() {
     assert.equal((await request({origin,'x-course-session':token},status)).status,401);
   const save={time:'12:00',days:[1,3],timezone:'Europe/Minsk',enabled:true};
   for(const body of [null,[],{}, {action:'invalid'}, {...status,owner:'other'},
+    {action:'login-setting',enabled:true,binding:ticket},{action:'save',...save,allowLogin:true},
     {action:'confirm',code:123456},{action:'confirm',code:'abc123'},{action:'confirm',code:'12345'},
     ...[{days:[]},{days:[0]},{days:[8]},{days:['1']},{days:[1,1]},{time:'24:00'},{time:'12:60'},
       {timezone:''},{enabled:'true'},{chat_id:1}].map(fields=>({action:'save',...save,...fields}))])
@@ -109,6 +110,7 @@ async function test() {
       {text:'/Continue'},{text:'/continue@other_bot'},{text:'/continue@analytics_101_bot extra'},
       {text:'/continue '+ticket},{text:'/continue extra'},{text:'/start two words'},
       {text:'/start '+'a'.repeat(65)},
+      {text:'/transfer extra'},{text:'/transfer@course_stat_bot'},
       {text:'/stop extra'},{text:'Hello'}].map(patch=>({...update,message:{...message,...patch}}))
   ]){
     assert.equal((await request(telegram,u)).status,200);
@@ -119,12 +121,29 @@ async function test() {
     ['/start '+ticket,'start',ticket],['/start','start',''],['/stop','stop',''],
     ['/start@analytics_101_bot '+ticket,'start',ticket],['/stop@analytics_101_bot','stop',''],
     ['/continue','continue',''],['/continue@analytics_101_bot','continue',''],
+    ['/transfer','transfer',''],['/transfer@analytics_101_bot','transfer',''],
+    ['/start login_'+ticket,'start','login_'+ticket],['/start transfer_'+ticket,'start','transfer_'+ticket],
     ['  /continue@Analytics_101_Bot\n','continue','']
   ]){
     const res=await request(telegram,{...update,message:{...message,text}});
     assert.equal(res.status,200);
     assert.equal(await res.text(),'');
     await verify('message',{hook_key:key,sender:42,event_id:1,command,ticket_code});
+  }
+  const nonce='b'.repeat(32);
+  const cb={id:'132',data:'approve:'+nonce,from:message.from,
+    message:{chat:message.chat,from:{id:88,is_bot:true,username:'analytics_101_bot'}}};
+  for(const patch of [{id:123},{data:'approve:'+ticket},{data:'login:'+nonce},{message:null},
+    {from:{...cb.from,id:43}},{from:{...cb.from,is_bot:true}},
+    ...[{forward_origin:{}},{chat:{type:'group',id:42}},{from:{...cb.message.from,username:'other_bot'}}]
+      .map(attrs=>({message:{...cb.message,...attrs}}))]){
+    assert.equal((await request(telegram,{update_id:2,callback_query:{...cb,...patch}})).status,200);
+    assert.equal(calls.length,0);
+  }
+  for(const command of ['approve','deny']){
+    const callback_query={...cb,data:command+':'+nonce};
+    assert.equal((await request(telegram,{update_id:2,callback_query})).status,200);
+    await verify('message',{hook_key:key,sender:42,event_id:2,command,ticket_code:nonce+':132'});
   }
   for(const mode of ['error','offline']){
     rpc.result=mode;

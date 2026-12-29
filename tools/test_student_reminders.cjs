@@ -8,21 +8,27 @@ const migration=fs.readdirSync(path.join(root,'migrations')).find(n=>n.endsWith(
 const db=new PGlite();
 const scalar=async(sql,args=[])=>Object.values((await db.query(sql,args)).rows[0])[0];
 const account=(action,input={},proof='reader')=>scalar(
-  'select public.a101_student_account($1,$2,$3::jsonb)',[proof,action,JSON.stringify(input)]);
+  'select public.a101_student_account($1,$2,$3::jsonb)',[proof.padEnd(64,'0'),action,JSON.stringify(input)]);
 const hook=(id,cmd,ticket='',chat=123,key='a'.repeat(32))=>scalar(
   'select public.a101_student_message($1,$2,$3,$4,$5)',[key,chat,id,cmd,ticket]);
 const messages=()=>scalar('select count(*)::int from extensions.outbox');
 const last=()=>scalar('select body from extensions.outbox order by id desc limit 1');
+const access=(op,args={})=>scalar('select public.a101_student_access($1,$2::jsonb)',
+  [op,JSON.stringify({bucket:'f'.repeat(64),...args})]);
+const apply=suffix=>{
+  const dir=path.join(root,'migrations');
+  return db.exec(fs.readFileSync(path.join(dir,fs.readdirSync(dir).find(n=>n.endsWith(suffix))),'utf8'));
+};
 async function test(){
   await db.exec(`
     create role anon; create role authenticated; create role service_role bypassrls;
-    create schema a101; create schema vault; create schema extensions; create schema cron;
-    create table a101.accounts(owner uuid primary key default gen_random_uuid(), data jsonb default '{}');
-    create table a101.devices(owner uuid references a101.accounts on delete cascade, digest text, expires timestamptz);
-    with a as (insert into a101.accounts default values returning owner)
-      insert into a101.devices select owner,'reader',now()+interval '1 day' from a;
-    with a as (insert into a101.accounts default values returning owner)
-      insert into a101.devices select owner,'other',now()+interval '1 day' from a;
+    create schema auth; create schema vault; create schema extensions; create schema cron;
+    create table auth.users(id uuid primary key default gen_random_uuid(), raw_app_meta_data jsonb, email text);
+  `);
+  await apply('_course_sync.sql');
+  await db.exec(`
+    insert into auth.users(raw_app_meta_data) values ('{"a101_login":"reader"}'),('{"a101_login":"other"}');
+    insert into a101.devices(owner,digest) select owner,rpad(login,64,'0') from a101.accounts;
     create table vault.decrypted_secrets (name text, decrypted_secret text);
     insert into vault.decrypted_secrets values ('a101_student_bot_token','42:abcdefghijklmnopqrstuvwxyz'),
       ('a101_telegram_bot_token','42:abcdefghijklmnopqrstuvwxyz'),('a101_student_webhook',repeat('a',32));
@@ -48,6 +54,7 @@ async function test(){
   await db.exec(fs.readFileSync(path.join(root,'migrations',migration),'utf8'));
   const cmd=fs.readdirSync(path.join(root,'migrations')).find(n=>n.endsWith('_student_continue.sql'));
   await db.exec(fs.readFileSync(path.join(root,'migrations',cmd),'utf8'));
+  await apply('_telegram_access.sql');
   await db.exec(fs.readFileSync(path.join(root,'.temp/reminder_catalog.sql'),'utf8'));
   const configure="select a101_reminders.configure('abcdefghijklmnopqrst')";
   await assert.rejects(db.exec(configure),/separate student bot/);
@@ -65,11 +72,15 @@ async function test(){
   for(const role of ['anon','authenticated','service_role']){
     await db.exec('set role '+role);
     await assert.rejects(db.exec('select * from a101_reminders.settings'),/permission denied/);
+    await assert.rejects(db.exec('select * from a101_reminders.transfers'),/permission denied/);
+    await assert.rejects(db.exec('select * from a101_reminders.logins'),/permission denied/);
+    await assert.rejects(db.exec('select a101_reminders.purge_access()'),/permission denied/);
     await assert.rejects(db.exec('select a101_reminders.send_due()'),/permission denied/);
     await assert.rejects(db.exec('select a101_reminders.install_commands()'),/permission denied/);
     await assert.rejects(db.exec(configure),/permission denied/);
     if(role!=='service_role'){
       await assert.rejects(account('link'),/permission denied/);
+      await assert.rejects(access('login-start'),/permission denied/);
       await assert.rejects(hook(1,'start'),/permission denied/);
     }
     await db.exec('reset role');
@@ -114,7 +125,7 @@ async function test(){
   for(const bad of [{days:[]},{days:[0,7]},{timezone:'Invalid/Region'},{time:'25:60'},{enabled:1}])
     assert.equal((await account('save',{...prefs,...bad})).error,'invalid');
   await db.exec('set role service_role');
-  assert.deepEqual(await account('save',prefs),{linked:true,...prefs});
+  assert.deepEqual(await account('save',prefs),{...paired,...prefs});
   await db.exec('reset role');
   const due=()=>scalar('select a101_reminders.send_due()');
   assert.equal(await due(),0);
@@ -173,8 +184,124 @@ async function test(){
   await pair(5);
   assert.deepEqual(await account('unlink'),{linked:false});
   await pair(6);
+  await testAccess();
   await db.exec("delete from a101.accounts");
   assert.equal(await scalar("select count(*)::int from a101_reminders.settings"),0);
   console.log('Student reminders · pairing, private schedule, DST, latest progress, retries, block, stop, deletion OK');
+}
+async function testAccess(){
+  let event=100;
+  const command=(cmd,data='',chat=123,key)=>hook(++event,cmd,data,chat,key);
+  const digest='1'.repeat(64), sessionDigest='2'.repeat(64);
+  const start=async()=>{
+    const r=await access('login-start',{digest});
+    assert.match(r.matchCode,/^\d{6}$/);
+    assert.equal(r.url,'https://t.me/student_bot?start=login_'+r.requestId);
+    assert.ok(!JSON.stringify(r).includes(digest));
+    return r.requestId;
+  };
+  const poll=(requestId,proof=digest)=>access('login-poll',{requestId,digest:proof,sessionDigest});
+  const pair=await account('status');
+  const allow=enabled=>account('login-setting',{binding:pair.binding,enabled});
+  assert.equal(pair.allowLogin,false);
+  const first=await start();
+  await command('start','login_'+first);
+  assert.deepEqual(await poll(first),{ok:true,status:'denied'});
+  assert.equal((await account('login-setting',{binding:pair.binding,enabled:true},'other')).error,'invalid');
+  assert.equal((await allow(true)).ok,true);
+  const ask=async()=>{
+    const id=await start();
+    assert.deepEqual(await poll(id),{ok:true,status:'pending'});
+    await command('start','login_'+id);
+    const card=await last(), buttons=card.reply_markup.inline_keyboard[0];
+    assert.equal(card.protect_content,true);
+    assert.match(card.text,/\d{6}/);
+    assert.doesNotMatch(JSON.stringify(card),/reader|mark\/|done\//);
+    const nonce=buttons[0].callback_data.split(':')[1];
+    assert.equal(buttons[1].callback_data,'deny:'+nonce);
+    assert.notEqual(nonce,id.replaceAll('-',''));
+    return {id,ticket:nonce+':10001'};
+  };
+  const denied=await ask();
+  await command('deny',denied.ticket);
+  await command('approve',denied.ticket);
+  assert.equal((await poll(denied.id)).status,'denied');
+  const yes=await ask();
+  await command('approve',yes.ticket,456);
+  await command('approve',yes.ticket,123,'f'.repeat(32));
+  await command('approve',yes.id.replaceAll('-','')+':1');
+  assert.deepEqual(await poll(yes.id),{ok:true,status:'pending'});
+  await command('approve',yes.ticket);
+  await command('deny',yes.ticket);
+  assert.deepEqual(await poll(yes.id,'0'.repeat(64)),{ok:true,status:'expired'});
+  const result=await poll(yes.id);
+  assert.equal(result.status,'approved');
+  assert.equal(result.login,'reader');
+  assert.equal((await account('status',{},sessionDigest)).binding,pair.binding);
+  assert.deepEqual(await poll(yes.id),{ok:true,status:'expired'});
+  const abort=await ask();
+  assert.ok((await access('login-cancel',{requestId:abort.id,digest})).ok);
+  await command('approve',abort.ticket);
+  assert.equal((await poll(abort.id)).status,'expired');
+  const revoked=await ask();
+  await command('approve',revoked.ticket);
+  await allow(false);
+  await allow(true);
+  assert.equal((await poll(revoked.id)).status,'expired');
+  const timeout=await ask();
+  await db.exec("update a101_reminders.logins set expires=now()-interval '1 second'");
+  await command('approve',timeout.ticket);
+  assert.equal((await poll(timeout.id)).status,'expired');
+  const detached=await ask();
+  await command('approve',detached.ticket);
+  await command('stop');
+  assert.equal((await poll(detached.id)).status,'expired');
+  const link=await account('link');
+  await command('start',new URL(link.url).searchParams.get('start'));
+  const next=await account('confirm',{code:(await last()).text.match(/\d{6}/)[0]});
+  assert.notEqual(next.binding,pair.binding);
+  assert.equal((await allow(true)).error,'invalid');
+  await account('login-setting',{binding:next.binding,enabled:true});
+  const pending=await ask();
+  await command('approve',pending.ticket);
+  assert.equal(await access('reset-login',{id:result.id}),true);
+  assert.deepEqual(await account('status',{},sessionDigest),{error:'expired'});
+  assert.equal((await poll(pending.id)).status,'expired');
+  assert.equal(await scalar('select allow_login from a101_reminders.settings where chat_id=123'),false);
+
+  // The guest chat has no account. Source id and receipt are distinct.
+  await command('transfer','',789);
+  const url=async()=>(await last()).reply_markup.inline_keyboard[0][0].url;
+  assert.match(await url(),/index.html#transfer$/);
+  const proof='a'.repeat(64),payload='k'.repeat(400), create=()=>access('transfer-create',{proof,payload});
+  const take=(id,p=proof)=>access('transfer-take',{id,proof:p});
+  const receipt=async id=>{
+    await command('start','transfer_'+id,789);
+    const result=await url();
+    assert.match(result,/index.html#receive=/);
+    assert.ok(!JSON.stringify(await last()).includes(proof) && !result.includes(id));
+    return result.split('#receive=')[1];
+  };
+  const sent=await create();
+  assert.equal(sent.url,'https://t.me/student_bot?start=transfer_'+sent.id);
+  assert.equal((await take(sent.id)).error,'invalid');
+  const to=await receipt(sent.id);
+  await command('start','transfer_'+sent.id,123);
+  assert.equal((await last()).reply_markup,undefined);
+  assert.equal((await take(to,'b'.repeat(64))).error,'invalid');
+  assert.equal((await take(sent.id)).error,'invalid');
+  assert.deepEqual(await take(to),{ok:true,payload});
+  assert.equal((await take(to)).error,'invalid');
+  const again=await create(), cancelReceipt=await receipt(again.id);
+  await access('transfer-cancel',{id:again.id,proof});
+  assert.equal((await take(cancelReceipt)).error,'invalid');
+  const old=await receipt((await create()).id);
+  await db.exec("update a101_reminders.transfers set expires=now()-interval '1 second'");
+  assert.equal((await take(old)).error,'invalid');
+  await db.exec('select a101_reminders.purge_access()');
+  assert.equal(await scalar('select count(*)::int from a101_reminders.transfers'),0);
+  for(let i=0;i<7;i++) assert.equal((await create()).ok,true);
+  assert.equal((await create()).error,'limit');
+  console.log('Telegram · password opt-in, private approval, single poll, revocation, guest handoff, expiry and limits OK');
 }
 test().catch(e=>{console.error(e.message,e.detail,e.where,e.stack);process.exitCode=1;}).finally(()=>db.close());

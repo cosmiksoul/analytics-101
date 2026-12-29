@@ -7,7 +7,7 @@ function courseAccount(api) {
   top.insertAdjacentHTML('beforeend','<button class="btn ghost small" type="button" id="syncEntry">'+cloud+'<span>Войти</span></button>');
   top.insertAdjacentHTML('afterend','<div id="syncBar" hidden><span id="syncStatus" role="status"></span><button type="button" id="syncNow">Обновить</button></div>');
   document.body.insertAdjacentHTML('beforeend',`<dialog id="syncDialog" aria-labelledby="syncTitle">
-    <div class="sync-head"><h2 id="syncTitle"></h2><button type="button" aria-label="Закрыть" id="syncClose">×</button></div>
+    <div class="sync-head"><h2 id="syncTitle" tabindex="-1"></h2><button type="button" aria-label="Закрыть" id="syncClose">×</button></div>
     <form id="syncForm"></form><p id="syncError" role="alert"></p></dialog>`);
   const dialog=$('syncDialog'),form=$('syncForm'),entry=$('syncEntry'),bar=$('syncBar'),now=$('syncNow');
   const messages={
@@ -42,19 +42,28 @@ function courseAccount(api) {
       <span>Награды · ${n('badge')} 　Рекорд · ${best} дн.</span></div>`;
   }
   let mode, busy=false, emailEnabled=false, address='', statusLabel='';
+  let telegram=null;
+  function stopTelegram() {
+    const attempt=telegram;
+    telegram=null;
+    clearTimeout(attempt?.timer);
+    if(attempt?.proof)api.telegram('login-cancel',attempt.proof).catch(()=>{});
+  }
   function screen(key,title,html) {
+    if(key!=='telegram' && telegram)stopTelegram();
     mode=key;
     $('syncTitle').textContent=title;
     $('syncError').textContent='';
     form.innerHTML=html;
     if(!dialog.open)dialog.showModal();
     dialog.scrollTop=0;
-    (form.querySelector('input')||form.querySelector('button'))?.focus({preventScroll:true});
+    (form.querySelector('input, a#syncTelegram')||form.querySelector('button'))?.focus({preventScroll:true});
   }
   function view(key) {
     const user=api.current();
     if(key==='signin') screen(key,'Вход в кабинет',`<p>Войдите под тем же логином, чтобы продолжить на другом устройстве.</p>
-      ${login}${password}${awards}${submit('Войти')}${button('signup','Создать аккаунт')}${button('forgot','Забыли пароль?','plain')}
+      ${login}${password}${submit('Войти')}${button('telegram','Войти через Telegram')}
+      ${button('signup','Создать аккаунт')}${button('forgot','Забыли пароль?','plain')}${awards}
       <p class="sync-note">Без входа прогресс остаётся на устройстве. На общем компьютере после занятия удалите локальные данные курса. ${privacy}</p>`);
     if(key==='signup')screen(key,'Создать аккаунт',`<p>Придумайте псевдоним. Имя и почта не нужны.</p>
       ${login}<small>От 3 до 30 символов. Можно использовать русские и латинские буквы, цифры, дефис и подчёркивание.</small>
@@ -65,6 +74,7 @@ function courseAccount(api) {
       ${submit('Создать аккаунт')}${button('signin','У меня есть аккаунт','plain')}`);
     if(key==='settings' && user)screen(key,'Аккаунт · '+user.login,`<p>${esc(statusLabel)}</p>${awards}${warn}
       ${button(user.paused?'resume':'pause', user.paused?'Возобновить синхронизацию':'Приостановить синхронизацию')}
+      ${$('reminderEntry')?button('chat','Настроить вход через Telegram'):''}
       <h3>Восстановление доступа</h3><p>Сохраните одноразовый код в надёжном месте. ${user.linked?'Почта привязана. Если забудете пароль, восстановить доступ можно по письму или резервному коду.':'Без резервного кода'+(user.mail?' или привязанной почты':'')+' восстановить доступ не получится.'}</p>
       ${button('rescue','Получить резервный код')}
       ${user.linked?button('unlink','Отвязать почту'):user.mail?button('link','Привязать почту для восстановления'):''}
@@ -95,22 +105,84 @@ function courseAccount(api) {
     }
   }
   const done=msg=>screen('done','Готово','<p>'+msg+'</p>'+button('signin','Войти','accent'));
+  function preview(session,first=false,fromTelegram=false) {
+    const r=api.prepare(session);
+    const notice=fromTelegram?'<p class="sync-note">Проверьте логин. Если это чужой аккаунт, нажмите «Отмена».</p>':'';
+    const local=Object.keys(r.local).length>0;
+    const text=r.known?'Сверим сохранённые здесь данные этого аккаунта с облаком.':local?
+      'Выберите, переносить ли в аккаунт прогресс из этого браузера. Гостевой профиль сохранится.':'После входа загрузим ваш прогресс из облака.';
+    screen('preview','Синхронизация · '+r.account,`${notice}<p>${text}</p>${summary('В браузере',r.local)}${summary('В облаке',r.cloud)}
+      ${local?'<p>При объединении сохранятся все награды. Один день занятий на двух устройствах засчитается один раз.</p>':''}${warn}
+      ${first?'<p>Аккаунт создан. После входа сохраните резервный код в настройках.</p>':''}
+      ${submit(local?'Объединить и войти':'Включить синхронизацию')}
+      ${!r.known && local?button('cloud','Войти без переноса'):''}${button('close','Отмена','plain')}`);
+    // A reply can arrive while the user is pressing Enter on the bot link.
+    if(fromTelegram)$('syncTitle').focus({preventScroll:true});
+  }
+  function telegramError(message) {
+    screen('retry','Вход через Telegram',`<p role="alert">${esc(message)}</p>
+      ${button('telegram','Запросить новую ссылку','accent')}${button('signin','Войти по паролю')}`);
+  }
+  async function pollTelegram(attempt) {
+    if(telegram!==attempt || !dialog.open)return;
+    if(Date.now()>=attempt.deadline)return telegramError(messages.expired);
+    try{
+      const r=await api.telegram('login-poll',attempt.proof);
+      if(telegram!==attempt || !dialog.open) {
+        // A cancelled poll may have consumed a one-time approval before cancellation arrived.
+        if(r.token)api.request('logout',{},r.token).catch(()=>{});
+        return;
+      }
+      if(r.status==='pending') {
+        attempt.timer=setTimeout(()=>pollTelegram(attempt),3000);
+        return;
+      }
+      attempt.proof=null;
+      if(r.status==='denied')return telegramError('Вход не подтверждён. Проверьте, разрешён ли вход через Telegram в разделе «Напоминания» вашего кабинета.');
+      if(r.status==='expired')return telegramError(messages.expired);
+      if(r.status!=='approved'||!r.token||!r.id||!r.login||!r.data)throw Error('unavailable');
+      preview(r,false,true);
+    }catch(e){
+      if(telegram===attempt && dialog.open) {
+        api.cancel();
+        telegramError(messages[e.message]||messages.unavailable);
+      }
+    }
+  }
+  async function startTelegram() {
+    const attempt=telegram={deadline:Date.now()+300000};
+    const back=button('signin','Отменить и вернуться');
+    screen('telegram','Вход через Telegram','<p role="status">Готовим одноразовую ссылку…</p>'+back);
+    try{
+      const {requestId,secret,url,matchCode}=await api.telegram('login-start');
+      if(!/^[a-f0-9-]{36}$/.test(requestId)||!/^[a-f0-9]{64}$/.test(secret))throw Error('unavailable');
+      if(telegram!==attempt || !dialog.open) {
+        api.telegram('login-cancel',{requestId,secret}).catch(()=>{});
+        return;
+      }
+      attempt.proof={requestId,secret};
+      if(!/^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=login_[a-f0-9-]{36}$/.test(url) ||
+          !url.endsWith(requestId) || !/^\d{6}$/.test(matchCode))throw Error('unavailable');
+      screen('telegram','Вход через Telegram',`<p>Откройте бота, нажмите «Запустить» и сверьте код. Подтвердите вход только при совпадении.</p>
+        <strong id="syncMatch">${matchCode}</strong>
+        <a class="btn accent" id="syncTelegram" target="_blank" rel="noopener noreferrer" href="${url}">Открыть Telegram</a>
+        <p role="status">Ждём подтверждения. Через 5 минут ссылка перестанет работать. Не пересылайте её.</p>
+        <p class="sync-note">Вход нужно заранее разрешить в разделе «Напоминания» своего кабинета. <a href="privacy.html#telegram" target="_blank" rel="noopener">Как хранятся данные</a></p>
+        ${back}`);
+      attempt.timer=setTimeout(()=>pollTelegram(attempt),3000);
+    }catch(e){
+      if(telegram===attempt && dialog.open)telegramError(messages[e.message]||messages.unavailable);
+    }
+  }
   async function submitForm() {
     const b=Object.fromEntries(new FormData(form));
     if(b.repeat!==undefined && b.repeat!==(b.next??b.password))throw Error('match');
     delete b.repeat;
     if(['signin','signup'].includes(mode)) {
       const first=mode==='signup';
-      const r=await api.authenticate(mode,b);
+      const r=await api.request(mode,b);
       if(first)window.dispatchEvent(new Event('a101-signup'));
-      const local=Object.keys(r.local).length>0;
-      const text=r.known?'Сверим сохранённые здесь данные этого аккаунта с облаком.':local?
-        'Выберите, переносить ли в аккаунт прогресс из этого браузера. Гостевой профиль сохранится.':'После входа загрузим ваш прогресс из облака.';
-      return screen('preview','Синхронизация · '+r.account,`<p>${text}</p>${summary('В браузере',r.local)}${summary('В облаке',r.cloud)}
-        ${local?'<p>При объединении сохранятся все награды. Один день занятий на двух устройствах засчитается один раз.</p>':''}${warn}
-        ${first?'<p>Аккаунт создан. После входа сохраните резервный код в настройках.</p>':''}
-        ${submit(local?'Объединить и войти':'Включить синхронизацию')}
-        ${!r.known && local?button('cloud','Войти без переноса'):''}${button('close','Отмена','plain')}`);
+      return preview(r,first);
     }
     if(mode==='preview')return api.connect('merge');
     if(mode==='delete'||mode==='leave')return api.leave(mode==='delete',b.password);
@@ -134,6 +206,12 @@ function courseAccount(api) {
     }
   }
   async function act(action) {
+    if(action==='telegram'){startTelegram();return;}
+    if(action==='chat'){
+      dialog.close();
+      $('reminderEntry').dispatchEvent(new Event('a101-login-settings'));
+      return;
+    }
     if(action==='close')return dialog.close();
     if(action==='cloud')return api.connect('cloud');
     if(action==='forgot') {
@@ -157,7 +235,10 @@ function courseAccount(api) {
   form.onclick=e=>{const b=e.target.closest('[data-sync]');if(b)guard(()=>act(b.dataset.sync));};
   $('syncClose').onclick=()=>{if(!busy)dialog.close();};
   dialog.oncancel=e=>{if(busy)e.preventDefault();};
-  dialog.onclose=()=>{api.cancel();form.replaceChildren();address='';};
+  dialog.onclose=()=>{stopTelegram();api.cancel();form.replaceChildren();address='';};
+  window.addEventListener('pagehide',()=>{
+    if(telegram||mode==='preview'){stopTelegram();api.cancel();dialog.close();}
+  });
   if($('loginNote'))$('loginNote').hidden=!!api.current();
   const signup=$('syncSignup');
   if(signup)signup.onclick=()=>view(api.current()?'settings':'signup');

@@ -1,0 +1,15 @@
+#tgTransfer .btn:disabled{opacity:.58;cursor:default}
+#tgTransfer [role=status]:empty{margin:0}
+#tgConsent{flex:none;width:18px;height:18px;margin:2px 4px 0 0;accent-color:var(--brand)}
+#tgTransfer label:has(#tgConsent){cursor:pointer}
+#tgTransferCode,#tgReceiveCode{
+  box-sizing:border-box;display:block;width:100%;min-width:0;padding:12px;border-radius:10px;
+  font:500 16px/1.5 var(--mono);color:var(--ink);background:var(--ice);border:1px solid var(--border)
+}
+#tgTransferCode{text-align:center;user-select:all;letter-spacing:.025em}
+#tgReceiveCode{margin:0 0 16px}
+#tgTransfer .error{color:var(--warm)}
+/* Для предпросмотра из бота оставляем только общие элементы импорта. */
+#progress:has(#importPreview:not([hidden]) #tgImportNotice:not([hidden])) > :is(p,button,section:not(:has(#importPreview))),
+#progress:has(#importPreview:not([hidden]) #tgImportNotice:not([hidden])) > section:has(#importPreview) > :not(#importPreview,#importMessage){display:none}
+#progress:has(#importPreview:not([hidden]) #tgImportNotice:not([hidden])) #importPreview{margin-top:0;padding-top:0;border:0}

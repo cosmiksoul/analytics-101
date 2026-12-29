@@ -92,7 +92,10 @@ async function issue(id: string) {
 }
 async function reset(id: string, next: string) {
   await call("/auth/v1/admin/users/" + id, { password: next }, admin, "PUT");
-  await rpc("revoke_all", { id });
+  // Invalidate outstanding approvals and disable the optional sign-in method
+  // in the same transaction that revokes existing course sessions.
+  const revoked = await call("/rest/v1/rpc/a101_student_access", {op:"reset-login", args:{id}});
+  if (revoked !== true) throw new Fault("unavailable", 503);
   await rescue(id, await digest(random()), true); // invalidate any previously printed code
   return { ok: true };
 }
@@ -215,6 +218,19 @@ async function processRequest(req: Request, b: Body) {
   if (!state) throw new Fault("expired", 401);
   if (op === "read") return { ...state, mail };
   await checkLimit("settings", state.id, 12);
+  if (op === "telegram-login") {
+    if (typeof b.binding !== "string" || !profileKey.test(b.binding) || typeof b.enabled !== "boolean")
+      throw new Fault("invalid");
+    const checked = b.enabled ? await authorize(state.login, b.password, state.id) : null;
+    try {
+      const change = await call("/rest/v1/rpc/a101_student_account", {
+        action:"login-setting", proof:proof.digest, input:{binding:b.binding, enabled:b.enabled}
+      });
+      if (change?.error === "expired") throw new Fault("expired", 401);
+      if (!change?.ok) throw new Fault("invalid");
+      return { ok:true };
+    } finally { if (checked) await release(checked.access_token); }
+  }
   if (op === "confirm") {
     const address = email(b.email);
     // Verify only the address requested for this device's own account.

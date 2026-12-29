@@ -27,19 +27,22 @@
   margin:-5px -9px -5px 0;padding:0;width:40px;height:40px;flex:none}
 #reminderClose:hover{color:var(--brand)}
 #reminderDialog p{margin:0;color:var(--body)}
-#reminderForm{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-#reminderForm[inert]{opacity:.7}
+#reminderForm,#reminderLogin{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#reminderDialog form[inert]{opacity:.7}
+#reminderLogin:not(:empty){padding-top:16px;margin-top:18px;border-top:1px solid var(--rule)}
+#reminderLogin h3{font:600 18px/1.25 var(--ui);margin:0}
+#reminderDialog .rm-footer:not(:empty){margin-top:14px}
 #reminderDialog .btn{min-height:44px;white-space:normal;font-size:15px;text-align:center;gap:9px}
 #reminderDialog .rm-note,#reminderDialog .rm-footer{font-size:14px}
 #reminderDialog .rm-footer{flex-wrap:wrap;gap:0 12px}
 #reminderDialog .rm-footer a{display:inline-flex;align-items:center;min-height:40px}
 #reminderDialog .rm-text{background:none;border:0;font-size:inherit;color:var(--brand);padding:6px 0}
 #reminderDialog .rm-text:hover{text-decoration:underline}
-#reminderForm label,#reminderForm legend{display:grid;gap:6px;min-width:0;font-weight:550}
+#reminderDialog label,#reminderForm legend{display:grid;gap:6px;min-width:0;font-weight:550}
 #reminderForm fieldset{margin:0;padding:0;border:none;min-width:0}
 #reminderForm legend{padding:0;margin:0 0 7px}
-#reminderForm input,#reminderForm select{box-sizing:border-box;margin:0;min-width:0}
-#reminderForm input:not([type=checkbox]),#reminderForm select{
+#reminderDialog input,#reminderForm select{box-sizing:border-box;margin:0;min-width:0}
+#reminderDialog input:not([type=checkbox]),#reminderForm select{
   width:100%;min-height:46px;padding:9px 11px;background:var(--ice);color:var(--ink);
   border:1px solid var(--border);border-radius:11px;font:450 16px/1.4 var(--ui)
 }

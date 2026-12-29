@@ -29,7 +29,8 @@ def prepare(site, course, paths, labs):
     (site / 'course-sync.js').write_text("(()=>{\n'use strict';\n" + bundle + end, 'utf8')
     css = (ENGINE / 'account.css').read_text('utf8')
     reminders = url.rsplit('/', 1)[0] + '/student-reminders'
-    for asset in ('reminders.js', 'reminders.css'):
+    access = url.rsplit('/', 1)[0] + '/student-access'
+    for asset in ('reminders.js', 'reminders.css', 'telegram-transfer.js', 'telegram-transfer.css'):
         (site / asset).write_bytes((ENGINE / asset).read_bytes())
     lessons = {slug + '.html': pid for pid, slug in config['files'].items()}
     for asset in ('stats.js', 'stats.css'):
@@ -52,6 +53,9 @@ def prepare(site, course, paths, labs):
                        f'data-stats-lesson="{lesson}"></script>\n')
         if name not in ('privacy.html', 'curators.html', 'notebooks.html', 'start.html'):
             scripts += '<script src="course-sync.js" defer></script>\n'
+        if name == 'index.html':
+            scripts += f'<script src="telegram-transfer.js" defer data-endpoint="{access}"></script>\n'
+            html = html.replace('</head>', '<link rel="stylesheet" href="telegram-transfer.css">\n</head>', 1)
         if name == 'personal.html':
             scripts += f'<script src="reminders.js" defer data-endpoint="{reminders}"></script>\n'
             html = html.replace('</head>', '<style>\n' + css + '\n</style>\n'

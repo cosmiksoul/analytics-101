@@ -37,17 +37,23 @@ function startCourseSync(config) {
   const lock=fn=>navigator.locks?navigator.locks.request('a101-course-sync',fn):fn();
   const localCount=(a,b)=>new Set([...Object.keys(a),...Object.keys(b)].filter(k=>a[k]!==b[k])).size;
 
-  async function request(op,body={},token) {
+  async function post(url,body,token,keepalive=false) {
     const headers={'Content-Type':'application/json'};
     if(token)headers['X-Course-Session']=token;
     let r,data;
     try {
-      r=await fetch(config.url,{method:'POST',headers,body:JSON.stringify({op,...body,awards:1,positions:1,signupBadge:1}),
+      r=await fetch(url,{method:'POST',headers,body:JSON.stringify(body),keepalive,
         credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
       data=await r.json();
     } catch { throw Error('network'); }
-    if(!r.ok)throw Error(data.error||'unavailable');
+    if(!r.ok||data.ok===false)throw Error(data.error||'unavailable');
     return data;
+  }
+  function request(op,body={},token) {
+    return post(config.url,{op,...body,awards:1,positions:1,signupBadge:1},token,op==='logout');
+  }
+  function telegram(action,fields={}) {
+    return post(config.url.replace(/\/course-sync$/, '/student-access'),{action,...fields},undefined,action==='login-cancel');
   }
   function notify(keys) {
     // Existing course screens already listen for native storage changes in other tabs.
@@ -61,8 +67,7 @@ function startCourseSync(config) {
     base:r.data,version:r.version,token:source.token,at:Date.now(),paused:false,
     positions:r.positions===1 ? 1 : 0,signupBadge:r.signupBadge===1 ? 1 : 0
   });
-  async function authenticate(op,body) {
-    const r=await request(op,body);
+  function prepare(r) {
     pending=r;
     const saved=read(stash(r.id));
     const local=project(saved?.raw||snapshot(),r);
@@ -220,7 +225,7 @@ function startCourseSync(config) {
       // Local erasure also works offline. Only try to revoke this device's session.
       if(token && navigator.onLine)request('logout',{},token).catch(()=>{});
     });
-    ui=courseAccount({request,authenticate,cancel,connect,setting,sync,leave,pause,current,changed,
+    ui=courseAccount({request,telegram,prepare,cancel,connect,setting,sync,leave,pause,current,changed,
       conflict:()=>conflict});
     profileSharing({
       cardAPI:config.url.replace(/\/course-sync$/, '/collection-card'),

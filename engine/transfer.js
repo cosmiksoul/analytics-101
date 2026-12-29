@@ -180,6 +180,7 @@
   document.querySelector('[data-transfer]').addEventListener('click', open);
   $('closeProgress').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
+    if (dialog.open) return; // Уже открыт повторно по ссылке.
     reset();
     if (location.hash === '#progress') {
       try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* локальная копия */ }
@@ -189,9 +190,17 @@
   window.addEventListener('hashchange', fromLink);
   fromLink();
 
+  const backup = () => {
+    const data = window.A101.personalTransfer.backup(snapshot());
+    // Произвольные поля из хранилища не входят в копию, даже у известных записей.
+    data.personal.notes = data.personal.notes.map(({key,id,section,at,text,quote}) => ({key,id,section,at,text,quote}));
+    data.personal.recent = data.personal.recent.map(({id,at}) => ({id,at}));
+    return data;
+  };
+  const compatible = data => valid(data) && window.A101.personalTransfer.valid(data.personal);
   $('downloadProgress').addEventListener('click', () => {
     try {
-      const blob = new Blob([JSON.stringify(window.A101.personalTransfer.backup(snapshot()))], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(backup())], { type: 'application/json' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = 'analytics-101-' + new Date().toISOString().slice(0, 10) + '.json';
@@ -210,7 +219,7 @@
     try {
       if (file.size > 16 * 1024 * 1024) throw new Error('size');
       data = JSON.parse(await file.text());
-      if (!valid(data) || !window.A101.personalTransfer.valid(data.personal)) throw new Error('format');
+      if (!compatible(data)) throw new Error('format');
     } catch (e) {
       if (input.files[0] === file) {
         reset();
@@ -219,6 +228,9 @@
       return;
     }
     if (input.files[0] !== file) return;
+    showPreview(data);
+  });
+  function showPreview(data) {
     let local;
     try { local = snapshot(); } catch (e) { readError(); return; }
     const delta = additions(local, data);
@@ -237,7 +249,9 @@
     incoming = data;
     preview.hidden = false;
     $('mergeProgress').scrollIntoView({ block: 'nearest' });
-  });
+  }
+  // Для разового переноса используем тот же формат, проверку и явное объединение.
+  window.A101.progressTransfer = { open, reset, backup, compatible, stats, showPreview };
   $('cancelImport').addEventListener('click', () => { reset(); $('chooseProgress').focus(); });
   $('mergeProgress').addEventListener('click', () => {
     if (!incoming) return;

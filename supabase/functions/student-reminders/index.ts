@@ -78,12 +78,22 @@ Deno.serve(async (req) => {
   if (!body || typeof body!=="object" || Array.isArray(body)) return reply(400,{error:"invalid"});
   try {
     if (origin===null) {
-      const m=body.message, sender=m?.from?.id, event_id=body.update_id;
+      const q=body.callback_query, m=q ? q.message : body.message, event_id=body.update_id;
+      const from=q ? q.from : m?.from, sender=from?.id;
       if (!Number.isSafeInteger(event_id) || event_id<0 || !Number.isSafeInteger(sender) || sender<=0 ||
-          m?.chat?.type!=="private" || m.chat.id!==sender || m.from.is_bot!==false ||
-          m.forward_origin || m.forward_date || m.via_bot || m.sender_chat || m.business_connection_id ||
-          typeof m.text!=="string") return reply(200);
-      const parts=/^\/(start|stop|continue)(?:@(\w{5,32}))?(?: ([a-zA-Z0-9_-]{1,64}))?$/.exec(m.text.trim());
+          m?.chat?.type!=="private" || m.chat.id!==sender || from.is_bot!==false ||
+          m.forward_origin || m.forward_date || m.via_bot || m.sender_chat || m.business_connection_id)
+        return reply(200);
+      if (q) {
+        if (body.message || m.from?.is_bot!==true || m.from.username?.toLowerCase()!==studentBot ||
+            typeof q.id!=="string" || !/^[0-9-]{1,30}$/.test(q.id) ||
+            typeof q.data!=="string" || !/^(approve|deny):[0-9a-f]{32}$/.test(q.data)) return reply(200);
+        const [command,nonce]=q.data.split(":");
+        await rpc("message",{hook_key,sender,event_id,command,ticket_code:nonce+":"+q.id});
+        return reply(200);
+      }
+      if (typeof m.text!=="string") return reply(200);
+      const parts=/^\/(start|stop|continue|transfer)(?:@(\w{5,32}))?(?: ([a-zA-Z0-9_-]{1,64}))?$/.exec(m.text.trim());
       if (!parts || (parts[2] && parts[2].toLowerCase()!==studentBot) ||
           (parts[1]!=="start" && parts[3])) return reply(200);
       await rpc("message",{hook_key,sender,event_id,command:parts[1],ticket_code:parts[3]||""});

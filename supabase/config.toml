@@ -23,6 +23,10 @@ verify_jwt = false
 [functions.student-reminders]
 verify_jwt = false
 
+# One-time browser credentials and transfer proofs are checked by the access RPC.
+[functions.student-access]
+verify_jwt = false
+
 # Public, read-only. Only a current publication key can return a card.
 [functions.collection-card]
 verify_jwt = false

@@ -16,10 +16,13 @@
     <header><h2 id="reminderTitle" tabindex="-1">Напоминания в Telegram</h2>
       <button type="button" id="reminderClose" aria-label="Закрыть">×</button></header>
     <form id="reminderForm"></form>
+    <form id="reminderLogin"></form>
+    <div class="rm-footer"></div>
     <p id="reminderStatus" role="status"></p>
     <p id="reminderError" role="alert"></p>
   </dialog>`);
   const entry = $('reminderEntry'), dialog = $('reminderDialog'), form = $('reminderForm');
+  const loginForm = $('reminderLogin'), footer = dialog.querySelector('.rm-footer');
   const status = $('reminderStatus'), error = $('reminderError');
   const token = () => {
     try { return JSON.parse(localStorage.getItem('a101-cloud-v1'))?.token; }
@@ -27,6 +30,7 @@
   };
   const messages = {
     expired:'Сеанс закончился. Войдите в аккаунт снова.',
+    credentials:'Проверьте пароль от аккаунта учебника.',
     invalid:'Проверьте дни, время и часовой пояс.',
     code:'Код неверен или срок его действия истёк. Проверьте код или получите новый.',
     linked:'Чат уже привязан. Отправьте /stop боту, чтобы сменить аккаунт.',
@@ -38,10 +42,12 @@
   const button = (name, label, style='ghost', type='button') =>
     `<button type="${type}" class="btn ${style}" data-remind="${name}">${label}</button>`;
   const privacy = '<a href="privacy.html#telegram" target="_blank" rel="noopener">Как хранятся данные</a>';
-  let active, session;
+  let active, session, focusLogin;
 
   function show(markup) {
     status.textContent = error.textContent = '';
+    loginForm.replaceChildren();
+    footer.replaceChildren();
     form.innerHTML = markup;
     dialog.scrollTop = 0;
     $('reminderTitle').focus({preventScroll:true});
@@ -52,7 +58,7 @@
   }
   function unlinked() {
     show(`<p>В выбранные дни бот пришлёт ссылку на урок, где вы остановились. Он использует последний прогресс, сохранённый в облаке.</p>
-      <p class="rm-note">Чтобы продолжить на другом устройстве, войдите там в тот же аккаунт.</p>
+      <p class="rm-note">После привязки можно отдельно разрешить вход через Telegram. Для этого понадобится пароль от учебника.</p>
       <p class="rm-note">Для напоминаний учебник сохранит номер чата и расписание. ${privacy}</p>
       ${button('link','Подключить Telegram','accent')}${button('code','У меня есть код')}`);
   }
@@ -68,6 +74,23 @@
     else form.elements.code.focus();
   }
   const weekdays = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+  function loginSettings(binding,enabled) {
+    if(!binding)return;
+    loginForm.innerHTML=`<h3>Вход через Telegram</h3>
+      <p class="rm-note">${enabled?'Включён. Бот попросит сверить код и подтвердить вход на новом устройстве. При отключении входа напоминания сохранятся.':
+        'Выключен. Если разрешить вход без пароля, любой человек с доступом к привязанному чату сможет войти в ваш аккаунт.'}</p>
+      ${enabled?'':`<label>Пароль от учебника<input type="password" required autocomplete="current-password" name="password"></label>`}
+      ${button('loginSetting',enabled?'Отключить вход':'Разрешить вход','ghost','submit')}`;
+    loginForm.onsubmit=event=>{
+      event.preventDefault();
+      const fields={binding,enabled:!enabled};
+      if(!enabled){
+        fields.password=loginForm.elements.password.value;
+        loginForm.elements.password.value='';
+      }
+      request('telegram-login',fields);
+    };
+  }
   function settings(data, first=false) {
     const days = data.days?.length ? data.days : [1,3,5];
     show(`<label class="rm-toggle">Присылать напоминания<input type="checkbox" role="switch" name="enabled"></label>
@@ -80,8 +103,9 @@
       </div>
       <p class="rm-note">Бот выберет урок по прогрессу в облаке. При выходе из аккаунта расписание сохранится. Команда /stop в боте отвяжет чат.</p>
       ${button('save','Сохранить расписание','accent','submit')}
-      ${button('test','Прислать ссылку сейчас')}
-      <div class="rm-footer">${privacy}${button('unlink','Отвязать Telegram','rm-text')}</div>`);
+      ${button('test','Прислать ссылку сейчас')}`);
+    loginSettings(data.binding,data.allowLogin===true);
+    footer.innerHTML=privacy+button('unlink','Отвязать Telegram','rm-text');
     const fields = form.elements;
     fields.enabled.checked = !!data.enabled;
     fields.time.value = data.time || '19:00';
@@ -107,18 +131,22 @@
     const timer = setTimeout(() => controller.abort(), 15000);
     status.textContent = action === 'status' ? 'Загружаем настройки…' : 'Подождите…';
     error.textContent = '';
-    form.inert = true;
+    const login = action === 'telegram-login';
+    form.inert = loginForm.inert = footer.inert = true;
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(login ? endpoint.replace(/\/student-reminders$/, '/course-sync') : endpoint, {
         method:'POST', headers:{'Content-Type':'application/json','X-Course-Session':session},
         credentials:'omit', cache:'no-store', redirect:'error', referrerPolicy:'no-referrer',
-        body:JSON.stringify({action,...fields}), signal:controller.signal
+        body:JSON.stringify(login ? {op:action,...fields} : {action,...fields}), signal:controller.signal
       });
       const data = await res.json();
       if (controller !== active || !dialog.open || token() !== session) return;
-      if (!res.ok) throw Error(data.error);
+      if (!res.ok || (login && !data.ok)) throw Error(data.error);
       status.textContent = '';
-      if (action === 'link') {
+      if (login) {
+        loginSettings(fields.binding,fields.enabled);
+        status.textContent = fields.enabled ? 'Вход через Telegram разрешён.' : 'Вход через Telegram отключён.';
+      } else if (action === 'link') {
         if (!/^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=[\w-]{1,64}$/.test(data.url)) throw Error('unavailable');
         confirmCode(data.url);
       } else if (action === 'test') status.textContent = 'Ссылка отправлена в Telegram.';
@@ -134,21 +162,28 @@
       if (e.message === 'blocked') unlinked();
       else if (action === 'status') show(button('retry','Попробовать снова'));
       status.textContent = '';
-      error.textContent = action === 'test' && e.message === 'limit'
+      error.textContent = login && e.message === 'invalid' ? 'Проверьте привязку Telegram. Снова откройте настройки.' :
+        action === 'test' && e.message === 'limit'
         ? 'Запрашивать ссылку можно раз в минуту. Попробуйте чуть позже.'
         : messages[e.message] || messages.unavailable;
     } finally {
       clearTimeout(timer);
       if (controller === active) {
         active = null;
-        form.inert = false;
+        form.inert = loginForm.inert = footer.inert = false;
+        if (focusLogin && loginForm.firstElementChild) {
+          focusLogin = false;
+          loginForm.scrollIntoView({block:'center'});
+          loginForm.querySelector('input,button').focus({preventScroll:true});
+        }
         if (dialog.open && (error.textContent || status.textContent))
           (error.textContent ? error : status).scrollIntoView({block:'nearest'});
       }
     }
   }
-  function open() {
+  function open(event) {
     if (dialog.open || $('syncDialog')?.open) return;
+    focusLogin = event?.type === 'a101-login-settings';
     session = token();
     dialog.showModal();
     show('');
@@ -156,15 +191,18 @@
     else guest();
   }
   entry.onclick = open;
+  entry.addEventListener('a101-login-settings',open);
   $('reminderClose').onclick = () => dialog.close();
   dialog.onclose = () => {
     active?.abort();
     active = session = null;
-    form.inert = false;
+    form.inert = loginForm.inert = footer.inert = false;
     form.replaceChildren();
+    loginForm.replaceChildren();
+    footer.replaceChildren();
     if (!$('syncDialog')?.open) dismiss();
   };
-  form.onclick = event => {
+  form.onclick = footer.onclick = event => {
     const el = event.target.closest('button[type=button]');
     if (!el || active) return;
     const action = el.dataset.remind;
@@ -174,7 +212,7 @@
       (action === 'login' ? account : $('syncSignup')).click();
     } else if (action === 'code') confirmCode();
     else if (action === 'unlink') {
-      show(`<p>Отвязать Telegram и удалить расписание? Уроки и прогресс останутся в аккаунте.</p>
+      show(`<p>Отвязать Telegram и удалить расписание? Вход через бота отключится. Уроки и прогресс останутся в аккаунте.</p>
         ${button('disconnect','Да, отвязать Telegram','accent')}${button('back','Отмена')}`);
     } else if (action === 'disconnect') request('unlink');
     else if (action === 'test' || action === 'link') request(action);
@@ -193,7 +231,7 @@
     }
     request('save',{enabled:values.has('enabled'), days, time:values.get('time'), timezone:values.get('timezone')});
   };
-  form.oninput = () => { status.textContent = error.textContent = ''; };
+  form.oninput = loginForm.oninput = () => { status.textContent = error.textContent = ''; };
   window.addEventListener('storage', () => { if (dialog.open && token() !== session) dialog.close(); });
   window.addEventListener('hashchange', () => {
     if (location.hash === '#reminders') open();
