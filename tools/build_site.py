@@ -25,7 +25,7 @@ from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVIC
                    FONTS, SHARE_IMAGE, SHARE_FILENAME, SHARE_MODULES, SHARE_LESSONS,
                    CARD_DIR, lesson_card, esc, share_meta, module_links, NOTEBOOKS)
 
-from tools import design, outcomes, team_preview  # noqa: E402
+from tools import design, obsidian, outcomes, team_preview  # noqa: E402
 from tools import investigations  # noqa: E402
 from tools.learning_paths import compile_paths  # noqa: E402
 from tools.course_labs import build_labs, lab_catalog, cases, searchable_labs  # noqa: E402
@@ -206,7 +206,11 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         if screen == 'practice':
             hub = (ROOT / 'engine/practice-hub.html').read_text('utf8')
             main = investigations.overview(hub, data['books']) + main
-    if cls in ('course', 'personal', 'outcomes', 'notebooks', 'survey', 'start', 'team') or study_data is not None:
+    if cls == 'download':
+        js = ''
+        header, main = main.split('</header>', 1)
+        top += header + '</header>'
+    if cls in ('course', 'personal', 'outcomes', 'notebooks', 'survey', 'start', 'team', 'download') or study_data is not None:
         main += '\n' + LICENSE_FOOTER
     if side is not None:
         body = (top + f'<div class="shell {cls}">\n<nav class="side" id="side" aria-label="Оглавление">\n{side}\n</nav>\n'
@@ -379,8 +383,32 @@ def program(vocabulary):
   <div class="program-tail">
     <a class="textLink" href="course.html"><i data-icon="list"></i>Полное оглавление</a>
     <a class="textLink" href="map.html"><i data-icon="map"></i>Карта знаний</a>
+    <a class="textLink" href="download.html"><i data-icon="download"></i>Скачать для Obsidian</a>
   </div>
 </section>'''
+
+
+def download_html(full, modules, paths):
+    def size(value):
+        if value < 1024**2:
+            return f'{round(value / 1024)} КБ'
+        return f'{value / 1024**2:.1f} МБ'.replace('.', ',')
+
+    def row(item):
+        key, title, total, href, length = item
+        art = (f'<i data-volume="{key[7:]}"></i>' if key.startswith('module-')
+               else '<i data-icon="route"></i>')
+        return (f'<a class="vault-row" id="{key}" href="{href}" download>'
+                f'{art}<span><strong>{esc(title)}</strong><small>{count(total, LESSONS)} · ZIP · {size(length)}</small></span>'
+                '<i data-icon="download"></i></a>')
+
+    _, _, total, href, length = full
+    source = Template((ROOT / 'engine/download.html').read_text(encoding='utf8'))
+    main = source.substitute(lessons=count(total, LESSONS), href=href, size=size(length),
+                             modules='\n'.join(map(row, modules)), paths='\n'.join(map(row, paths)))
+    return page('Учебник в Obsidian · Аналитика 101',
+                'Скачать уроки в Markdown со связями между темами и словарём терминов.',
+                main, cls='download', share_path='download.html')
 
 
 def portraits():
@@ -602,6 +630,8 @@ def main():
     if SITE.exists():
         shutil.rmtree(SITE)
     SITE.mkdir()
+    built['download.html'] = download_html(*obsidian.build(SITE, COURSE))
+    shutil.copytree(SITE / 'obsidian', DIST / 'standalone/obsidian', dirs_exist_ok=True)
     paths = compact_paths(COURSE)
     decorate = prepare_cloud(SITE, COURSE, {key: p['stages'] for key, p in paths.items()}, lab_catalog())
     for name, text in {**built, **study}.items():

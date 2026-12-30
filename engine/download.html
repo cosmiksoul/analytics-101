@@ -1,0 +1,36 @@
+<header class="introBand">
+  <div class="introBand-in cover">
+    <div>
+      <h1>Учебник в Obsidian</h1>
+      <p class="helper">Все $lessons в Markdown со ссылками между темами и словарём терминов. Читайте без интернета и дополняйте уроки своими заметками.</p>
+      <div class="vault-actions">
+        <a class="btn accent" href="$href" download><i data-icon="download"></i>Скачать весь учебник<span>ZIP · $size</span></a>
+        <a href="#open">Как открыть архив</a>
+      </div>
+    </div>
+    <div class="chapterArt" id="book" aria-hidden="true"></div>
+  </div>
+</header>
+<div class="vault-lists">
+  <section aria-labelledby="modules">
+    <h2 id="modules">По модулям</h2>
+    <p>Все главы одного направления.</p>
+    $modules
+  </section>
+  <section aria-labelledby="paths">
+    <h2 id="paths">По маршрутам</h2>
+    <p>Уроки из разных модулей в порядке изучения.</p>
+    $paths
+  </section>
+</div>
+<section id="open" aria-labelledby="openTitle">
+  <h2 id="openTitle">Как открыть архив</h2>
+  <ol>
+    <li>Распакуйте ZIP в отдельную папку.</li>
+    <li>В Obsidian выберите «Открыть папку как хранилище» и укажите эту папку.</li>
+    <li>Откройте файл <strong>00 Начать здесь.md</strong>. В нём есть оглавление и ссылка на первый урок.</li>
+  </ol>
+  <p>Анимации описаны по шагам. Ссылки на интерактивы и уроки за пределами подборки ведут на сайт.</p>
+  <p>Архив не содержит личных данных. Ваши заметки и прогресс остаются в учебнике. Записи в Obsidian хранятся отдельно.</p>
+  <p>Нужен один урок? В разделе «Материалы и работа с ИИ» нажмите «Скачать урок (.md)».</p>
+</section>

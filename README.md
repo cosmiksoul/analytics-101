@@ -91,6 +91,8 @@ python tools/preview.py
 python3 build.py --all            # 299 страниц → dist/standalone/
 python3 tools/build_site.py       # site/: главная, оглавление, 404, страницы, materials/
 python3 tools/check_site.py       # внутренние ссылки, якоря, файлы материалов
+python3 tools/test_obsidian.py    # состав архивов и связи между заметками
+node tools/test_download.cjs      # скачивание Markdown и ZIP в Chromium
 python3 tools/test_da_notebooks.py  # ссылки на помощников во всех уроках DA
 python3 tools/test_ai_notebooks.py  # ссылки на помощников во всех уроках AI
 python3 tools/test_ai_materials.py  # примеры, решения и итоговый проект AI
@@ -102,6 +104,14 @@ python3 -m http.server -d site 8000   # просмотр: http://localhost:8000/
 Нужен Python 3.13. Для проверок в браузере (`tools/qa.js`, `tools/shot.js`, `tools/export_md.js`) — Node.js и Playwright. Материалы пересобираются отдельно и долго: нужны PostgreSQL 16, Jupyter и библиотеки тех версий, на которых запускался код страниц (Python 3.13, pandas 3.0, NumPy 2.5, DuckDB 2.0); подробности — в `tools/build_materials.py` и `ENGINE.md`.
 
 Ссылки на материалы в страницах относительные (`materials/…`): они работают на сайте и в собранной папке `site/`, а у страниц, открытых прямо из `dist/standalone/`, не находятся.
+
+### Markdown и Obsidian
+
+В разделе «Материалы и работа с ИИ» кнопка «Скачать урок (.md)» сохраняет текст, таблицы, код, вопросы, глоссарий и источники. Она работает также при открытии отдельного HTML из `dist/standalone/`. Ответы и личные заметки в файл не попадают.
+
+Страница `download.html` предлагает ZIP всего учебника, модуля или маршрута. Распакуйте выбранный архив в отдельную папку, откройте её как хранилище Obsidian и начните с `00 Начать здесь.md`. Для своих записей есть папка `Мои заметки`. Ссылки на уроки вне подборки отмечены ↗ и открывают сайт.
+
+`tools/build_site.py` собирает архивы в `site/obsidian/` из готовых Markdown в `dist/materials/`. Связи заданы в `engine/lesson-links.json`, порядок изучения берётся из программы и маршрутов. После изменения текста уроков обновите материалы через `python tools/export_md_all.py materials` и `python tools/build_materials.py --index`, затем заново соберите страницы и сайт.
 
 ### Превью ссылок в соцсетях
 

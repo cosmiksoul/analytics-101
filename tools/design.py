@@ -48,7 +48,9 @@ def head(screen):
     scripts = ['nav']
     if screen in ('home', 'practice', 'paths', 'review', 'personal', 'sql', 'ltv', 'cases', 'map', 'start'):
         scripts.append('drawings')
-    if screen == 'home':
+    if screen == 'download':
+        styles.append('download')
+    if screen in ('home', 'download'):
         scripts.append('book')
     deferred = ['pages', 'join'] if screen == 'home' else ['pages']
     if screen == 'start':

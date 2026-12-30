@@ -289,12 +289,28 @@
 4. В конце ответа задай мне один вопрос, который проверит понимание.`;
   const txt = n => [...n.childNodes].map(c => c.nodeType === 3 ? c.textContent : c.nodeType !== 1 ? '' : c.classList.contains('ref') ? `[${c.textContent}]` : c.classList.contains('sn') ? '' : c.tagName === 'SUB' ? `_{${txt(c)}}` : c.tagName === 'SUP' ? `^{${txt(c)}}` : c.tagName === 'SMALL' ? `\n${txt(c)}` : c.tagName === 'BR' ? '\n' : txt(c)).join('');
   const clean = t => t.replace(/[ \t ]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
+  // Объединённые по вертикали ячейки в Markdown нужно повторять в каждой строке.
+  function tableMd(table) {
+    const rows = Array.from(table.rows, () => []);
+    Array.from(table.rows).forEach((row, i) => {
+      let j = 0;
+      for (const cell of row.cells) {
+        while (rows[i][j] !== undefined) j++;
+        const value = clean(txt(cell)).replace(/\|/g, '\\|').replace(/\n/g, '<br>');
+        for (let r = i; r < Math.min(i + cell.rowSpan, rows.length); r++) {
+          for (let c = 0; c < cell.colSpan; c++) rows[r][j+c] = c ? '' : value;
+        }
+      }
+    });
+    rows.splice(1, 0, rows[0].map(() => '---'));
+    return rows.map(row => '| ' + row.join(' | ') + ' |').join('\n');
+  }
   // Сохраняем переносы внутри примера в Markdown и в контексте для ИИ.
   const secLines = s => [...s.querySelectorAll('h2, h3.sub-h, .deeper > summary, .brief-reply > summary, .team-review > summary, .team-memo label, p:not(.hint):not(.note):not(.scene-hint), li, .formula, .callout, .tbl tr, pre[data-snippet]')]
     .filter(el => el.matches('pre[data-snippet]') || !el.closest('.block:not(.tbl), .check, .scene, .callout p, .gloss, .matlist, .prompts, .sec-end, .team-shelf, .team-memo p'))
     .flatMap(el => {
       if (el.matches('pre[data-snippet]')) return [el.textContent.replace(/^/gm, '    ')];
-      if (el.matches('tr')) return [[...el.children].map(c => clean(txt(c))).join(' | ')];
+      if (el.matches('tr')) return el.rowIndex === 0 ? [tableMd(el.closest('table'))] : [];
       const line = clean(txt(el));
       return line ? line.split('\n') : [];
     });
@@ -362,6 +378,16 @@
   });
 
   /* ---------- материалы ---------- */
+  function downloadMarkdown(event) {
+    const link = event.currentTarget;
+    const file = new Blob([pageMd(true)], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(file);
+    link.href = url;
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+      if (link.href === url) link.href = link.dataset.source;
+    }, 1000);
+  }
   function buildMaterials() {
     const box = $('mat');
     if (box) {
@@ -377,10 +403,22 @@
       };
       const shared = (P.materials || []).some(([f]) => /^data\/[\w-]+\/$/.test(f));
       const all = MAT && MAT.zip ? `<div class="acts mat-all"><a class="btn small accent" href="${MAT.zip}" download>Скачать всё архивом · ${size(MAT.zipBytes)}</a>${shared ? '<span class="hint">Общие данные темы — отдельным архивом в списке: распакуйте его рядом с папкой страницы.</span>' : ''}</div>` : '';
-      box.innerHTML = `${all}<ul class="files">${(P.materials || []).map(([f, d]) => `<li><span><code>${esc(f)}</code><small>${esc(d)}</small></span>${link(f)}</li>`).join('')}</ul>
-<div class="acts"><button type="button" class="btn small" id="mdCopy">Скопировать страницу в Markdown</button><span class="hint">Текст, код, вопросы и глоссарий одним куском — для заметок или своего чата с ИИ.</span></div>`;
+      const name = (PG.file || PG.id) + '.md';
+      const source = esc(MAT?.files?.[name]?.path || '#materials');
+      const files = (P.materials || []).filter(([f]) => f !== name);
+      const obsidian = document.body.dataset.screen === 'lesson'
+        ? `<a class="btn small ghost" id="obsidianDownload" href="download.html#module-${esc(CR.key)}">Скачать для Obsidian</a>`
+        : '';
+      box.innerHTML = `${all}<ul class="files">${files.map(([f, d]) => `<li><span><code>${esc(f)}</code><small>${esc(d)}</small></span>${link(f)}</li>`).join('')}</ul>
+<div class="acts">
+  <a class="btn small" id="mdDownload" href="${source}" data-source="${source}" download="${esc(name)}">Скачать урок (.md)</a>
+  <button type="button" class="btn small ghost" id="mdCopy">Скопировать Markdown</button>
+  ${obsidian}
+  <span class="hint">В Markdown входят текст урока, код, вопросы и глоссарий. Ваши ответы не сохраняются в файле.</span>
+</div>`;
       box.insertAdjacentHTML('afterbegin', '<div class="lesson-task"><a href="' + practiceLink() + '">Открыть задание к уроку</a></div>');
       if (ltvLink) box.querySelector('.lesson-task').append(ltvLink.cloneNode(true));
+      $('mdDownload').addEventListener('click', downloadMarkdown);
       $('mdCopy').addEventListener('click', () => copy(pageMd(true), 'Страница в Markdown скопирована'));
     }
     const pr = $('prompts');

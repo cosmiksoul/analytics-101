@@ -1,5 +1,6 @@
 (()=>{
 const icons={
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
   moon:'M21 13A9 9 0 1 1 11 3a7.1 7.1 0 0 0 10 10Z',
   sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42',
   user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4.5 21c.1-4.1 3.2-6 7.5-6s7.4 1.9 7.5 6',
@@ -64,9 +65,9 @@ customElements.define('course-nav',class extends HTMLElement{
    ];
    const help=[
      ['notebooks.html','Как учиться с ИИ','book'],['outcomes.html','Чему учит курс','check'],
-     [about,'О курсе','about'],['survey.html','Опрос об учебнике','list']
+     ['download.html','Скачать для Obsidian','download'],[about,'О курсе','about'],['survey.html','Опрос об учебнике','list']
    ];
-   const reference=['start','notebooks','outcomes','survey'].includes(page);
+   const reference=['start','notebooks','outcomes','survey','download'].includes(page);
    // On a phone the title is a shortcut. Its neighbouring button shows the other destinations.
    const group=(id,url,label,icon,items,active)=>`<div class="group">
      <div class="group-head">${navLink(url,i(icon)+label,active)}

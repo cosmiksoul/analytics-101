@@ -29,6 +29,7 @@
     }).join('');
     $('pathSelect').value = key;
     $('pathTitle').textContent = route.title;
+    $('pathDownload').href = 'download.html#path-' + key;
     $('pathLead').textContent = route.lead;
     $('diagnostic').hidden = true;
     $('pathOverview').hidden = false;

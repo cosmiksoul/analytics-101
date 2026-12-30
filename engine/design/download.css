@@ -1,0 +1,44 @@
+body[data-screen=download] .introBand-in{padding-block:36px}
+body[data-screen=download] .chapterArt{width:min(27%,310px)}
+.vault-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}
+.vault-actions .btn{gap:9px}
+.vault-actions .btn span{font-size:13px;font-weight:450;opacity:.93}
+.vault-actions a:not(.btn){font-size:15px;color:var(--brand);text-underline-offset:4px}
+.wrap.download{padding-block:42px 0}
+.download h2{font:650 clamp(24px,2.6vw,32px)/1.15 var(--ui);letter-spacing:-.035em;margin:0}
+.download p{color:var(--body);line-height:1.55;margin:9px 0 20px}
+.vault-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%}
+.vault-lists section{min-width:0}
+.vault-row{display:flex;gap:16px;align-items:center;padding:13px 8px;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;scroll-margin-top:16px}
+.vault-row:hover,.vault-row:target,.vault-row:focus-visible{background:var(--sky);color:var(--brand)}
+.vault-row:target{box-shadow:inset 3px 0 var(--brand)}
+.vault-row .mini{width:40px;height:47px;flex:none}
+.vault-row .i-route{margin-inline:6px;width:22px;height:22px;color:var(--sub)}
+.vault-row strong,.vault-row small{display:block}
+.vault-row strong{font:605 18px/1.25 var(--ui);letter-spacing:-.02em}
+.vault-row small{color:var(--sub);margin-top:4px;font-size:14px}
+.vault-row .i-download{margin-left:auto;color:var(--brand)}
+.download #open{border-top:1px solid var(--rule);margin:40px 0 0;padding-top:34px}
+.download #open p,.download ol{max-width:780px}
+.download ol{padding-left:21px;margin:20px 0 24px}
+.download li{margin:9px 0;padding-left:6px}
+.download li::marker{color:var(--brand);font-weight:650}
+@media(max-width:860px){
+  .vault-lists{gap:4%}
+  .vault-row{gap:11px;padding-inline:5px}
+  .vault-row strong{font-size:16px}
+}
+@media(max-width:740px){
+  .vault-lists{grid-template-columns:1fr;gap:34px}
+  .wrap.download{padding-top:28px}
+  .vault-actions{grid-column:1/-1;margin-top:6px}
+  body[data-screen=download] .chapterArt{width:100%}
+  body[data-screen=download] .introBand-in{padding-block:24px}
+  .download p{margin:8px 0 16px}
+}
+@media(max-width:430px){
+  .vault-actions{flex-direction:column;align-items:flex-start}
+  .vault-actions .btn{width:100%;flex-wrap:wrap;padding:12px 8px;gap:6px;font-size:14px}
+  .vault-actions .btn .ico{width:17px}
+  .vault-actions .btn span{font-size:12px}
+}
