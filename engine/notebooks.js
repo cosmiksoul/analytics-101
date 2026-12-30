@@ -29,6 +29,34 @@
   const prompt = $('guidePrompt');
   const status = $('guideStatus');
   const example = 'bi-11-3';
+  const agentGoal = $('agentGoal');
+  let folder = false;
+
+  function agentPrompt() {
+    const {mod,lesson} = lessons.get(lessonSelect.value);
+    const title = mod.name + ' · ' + lesson.num + ' ' + lesson.title;
+    const path = 'lessons/' + lesson.id + '.md';
+    const url = window.A101.courseUrl;
+    const goal = agentGoal.value;
+    $('agentLessonInfo').hidden = goal !== 'lesson';
+    $('agentLessonTitle').textContent = title + ' · сменить урок';
+    $('agentMarkdown').href = 'agents/' + path;
+    $('agentContext').hidden = goal !== 'review';
+    $('agentModeTip').textContent = folder
+      ? 'Распакуйте ZIP в отдельную папку и откройте её в приложении, где работает агент. Скопируйте запрос и вставьте его в чат.'
+      : 'Вставьте запрос в чат с агентом, который умеет открывать ссылки. Если у него нет доступа к сайту, выберите «Из папки».';
+    const intro = folder ? 'Открой AGENTS.md в папке учебника «Аналитика 101».'
+      : 'Используй учебник «Аналитика 101». Путеводитель по курсу — ' + url + 'llms.txt';
+    const tasks = {
+      route: 'Уточни мою цель, опыт и сколько времени я могу заниматься. Дождись ответа, выбери подходящий маршрут и открой его оглавление. Предложи три ближайших урока со ссылками. Объясни, почему стоит начать с них.',
+      lesson: 'Разбери со мной урок «' + title + '». Прочитай ' + (folder ? path : url + 'agents/' + path) +
+        '\nОбъясни идею на примере из урока. Укажи раздел, задай один вопрос и дождись моей попытки.',
+      review: 'Используй только переданный мной файл analytics-101-context.json. Если файла нет, попроси его прикрепить. Сопоставь идентификаторы уроков с каталогом. Предложи, что повторить и где продолжить. Задавай по одному вопросу и жди моей попытки.'
+    };
+    $('agentPrompt').value = intro + '\n' + tasks[goal] +
+      '\nЕсли материал недоступен, скажи об этом и попроси нужный файл.';
+    $('agentStatus').textContent = '';
+  }
 
   function updatePrompt() {
     const {mod, lesson} = lessons.get(lessonSelect.value);
@@ -58,15 +86,23 @@
     else $('guideNotebook').removeAttribute('href');
     $('guideReturn').href = lesson.file + '.html';
     updatePrompt();
+    agentPrompt();
   }
   const query = new URLSearchParams(location.search).get('lesson');
+  if (lessons.has(query)) agentGoal.value = 'lesson';
+  if (new URLSearchParams(location.search).get('goal') === 'review') agentGoal.value = 'review';
   showLesson(lessons.has(query) ? query : example);
   if (query && !lessons.has(query)) status.textContent = 'Такого урока нет в программе. Для примера выбран урок BI 11.3.';
   moduleSelect.addEventListener('change', () => {
+    agentGoal.value = 'lesson';
     const mod = modules.find(m => m.key === moduleSelect.value);
     showLesson(mod.topics[0].lessons[0].id);
   });
-  lessonSelect.addEventListener('change', () => showLesson(lessonSelect.value));
+  lessonSelect.addEventListener('change', () => {
+    agentGoal.value = 'lesson';
+    showLesson(lessonSelect.value);
+  });
+  agentGoal.onchange = agentPrompt;
 
   function switches(selector, onSelect) {
     const buttons = document.querySelectorAll(selector);
@@ -79,6 +115,10 @@
     goal = button.dataset.goal;
     updatePrompt();
   });
+  switches('[data-agent-mode]', button => {
+    folder = button.dataset.agentMode === 'folder';
+    agentPrompt();
+  });
   const firstVerdict = $('guideVerdict').textContent;
   switches('[data-threshold]', button => {
     const threshold = Number(button.dataset.threshold);
@@ -88,16 +128,18 @@
       ? firstVerdict
       : 'Нет. В 14 часов доля осталась выше 10%. Уведомления отключены, поэтому в 15 часов письма не будет.';
   });
-  $('guideCopy').addEventListener('click', async () => {
+  async function copyRequest(node, feedback) {
     try {
-      await navigator.clipboard.writeText(prompt.value);
-      status.textContent = 'Запрос скопирован. Вставьте его в выбранный чат.';
+      await navigator.clipboard.writeText(node.value);
+      feedback.textContent = 'Запрос скопирован. Вставьте его в выбранный чат.';
     } catch {
-      prompt.focus();
-      prompt.select();
-      status.textContent = 'Текст выделен. Скопируйте его вручную и вставьте в чат.';
+      node.focus();
+      node.select();
+      feedback.textContent = 'Текст выделен. Скопируйте его вручную и вставьте в чат.';
     }
-  });
+  }
+  $('guideCopy').onclick = () => copyRequest(prompt, status);
+  $('agentCopy').onclick = () => copyRequest($('agentPrompt'), $('agentStatus'));
   document.querySelector('.ai-case .ai-switch').hidden = false;
   $('guideBuilder').hidden = false;
 })();

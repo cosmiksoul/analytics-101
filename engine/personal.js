@@ -8,7 +8,7 @@
   const known = id => typeof id === 'string' && Object.hasOwn(lessons,id);
   const count = (n,forms=['урок','урока','уроков']) => n+' '+forms[n%100>=11 && n%100<=14?2:n%10===1?0:n%10>=2 && n%10<=4?1:2];
   const duration = minutes => { const m = 5*Math.round(minutes/5); return [m>=60 ? Math.floor(m/60)+' ч':'', m%60 ? m%60+' мин':''].filter(Boolean).join(' ') || '0 мин'; };
-  const sections = {overview:'Обзор',practice:'Моя практика',review:'Самопроверка',badges:'Награды',marks:'Закладки',notes:'Заметки',history:'История',obsidian:'Obsidian'};
+  const sections = {overview:'Обзор',practice:'Моя практика',review:'Самопроверка',badges:'Награды',marks:'Закладки',notes:'Заметки',history:'История',obsidian:'Obsidian и ИИ'};
   const symbols = {overview:'list',practice:'cases',review:'check',badges:'medal',marks:'saved',notes:'book',history:'refresh',obsidian:'download'};
   const questions = n => count(n,['вопрос','вопроса','вопросов']);
   const icon = key => window.CourseUI.icon(key);
@@ -297,7 +297,7 @@
     if(active==='obsidian'){
       rows.replaceChildren();
       vault(state);
-      head('Экспорт в Obsidian','', $('vaultEmpty').hidden?'download.html':'','Учебник без личных данных →');
+      head('Экспорт в Obsidian и для ИИ','', $('vaultEmpty').hidden?'download.html':'','Учебник без личных данных →');
       return;
     }
     if(active==='overview'){

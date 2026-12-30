@@ -46,7 +46,8 @@ def safe_text(text):
     return '```'.join(parts)
 
 
-def read_lesson(page):
+def lesson_markdown(page):
+    """Общее содержание урока для Obsidian и ИИ-агентов, без выходных данных."""
     slug = page['file']
     path = ROOT / 'dist/materials' / slug / (slug + '.md')
     text = path.read_text(encoding='utf8').strip()
@@ -56,16 +57,22 @@ def read_lesson(page):
         # Издания до добавления подписи не содержат подвала.
         if text.endswith('LICENSES/MIT.txt).'):
             text = text.rsplit('\n---\n', 1)[0].rstrip()
-        intro, rest = text.split('\n## Глоссарий\n', 1)
-        glossary, sources = rest.split('\n## Источники\n', 1)
-        terms = []
-        for line in glossary.strip().splitlines():
-            match = TERM.fullmatch(line)
-            if not match:
-                raise ValueError(f'{slug}: не удалось прочесть определение {line!r}')
-            terms.append(match.groups())
-        return safe_text(intro), terms, safe_text(sources.strip())
+        return text
     raise ValueError(f'{path}: обновите Markdown урока через tools/export_md_all.py')
+
+
+def definitions(glossary, slug):
+    for line in glossary.strip().splitlines():
+        match = TERM.fullmatch(line)
+        if not match:
+            raise ValueError(f'{slug}: не удалось прочесть определение {line!r}')
+        yield match.groups()
+
+
+def read_lesson(page):
+    intro, rest = lesson_markdown(page).split('\n## Глоссарий\n', 1)
+    glossary, sources = rest.split('\n## Источники\n', 1)
+    return safe_text(intro), list(definitions(glossary, page['file'])), safe_text(sources.strip())
 
 
 def archive(path, entries):

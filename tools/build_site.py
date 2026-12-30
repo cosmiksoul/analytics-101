@@ -25,7 +25,7 @@ from build import (CREDIT, LICENSE_FOOTER, LEGAL_LINKS, SITE_URL, FAVICON, FAVIC
                    FONTS, SHARE_IMAGE, SHARE_FILENAME, SHARE_MODULES, SHARE_LESSONS,
                    CARD_DIR, lesson_card, esc, share_meta, module_links, NOTEBOOKS)
 
-from tools import design, obsidian, outcomes, team_preview  # noqa: E402
+from tools import agent_export, design, obsidian, outcomes, team_preview  # noqa: E402
 from tools import investigations  # noqa: E402
 from tools.learning_paths import compile_paths  # noqa: E402
 from tools.course_labs import build_labs, lab_catalog, cases, searchable_labs  # noqa: E402
@@ -139,7 +139,7 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
         data = {}
         js = (ROOT / 'engine' / 'survey.js').read_text(encoding='utf-8')
     if cls == 'notebooks':
-        data = {'modules': [
+        data = {'courseUrl': SITE_URL, 'modules': [
             dict(key=b['key'], name=design.NAMES[b['key']], topics=[
                 dict(name=t['name'], url=NOTEBOOKS.get(f'{b["key"]}-{t["n"]}', {}).get('url', ''),
                      lessons=[{k: p[k] for k in ('id', 'num', 'title', 'file')} for p in topic_pages(t)])
@@ -635,6 +635,9 @@ def main():
         shutil.rmtree(SITE)
     SITE.mkdir()
     built['download.html'] = download_html(*obsidian.build(SITE, COURSE))
+    agent_export.build(SITE, COURSE, tasks)
+    shutil.copytree(SITE / 'agents', DIST / 'standalone/agents', dirs_exist_ok=True)
+    shutil.copyfile(SITE / 'llms.txt', DIST / 'standalone/llms.txt')
     shutil.copytree(SITE / 'obsidian', DIST / 'standalone/obsidian', dirs_exist_ok=True)
     paths = compact_paths(COURSE)
     decorate = prepare_cloud(SITE, COURSE, {key: p['stages'] for key, p in paths.items()}, lab_catalog())

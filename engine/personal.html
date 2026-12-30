@@ -68,6 +68,7 @@
     <div id="vaultEmpty" hidden>
       <p>В этом браузере пока нет записей для экспорта. Добавьте урок в закладки, оставьте заметку или отметьте пройденный урок.</p>
       <a class="btn accent" href="download.html">Скачать учебник для Obsidian</a>
+      <a class="btn ghost" href="notebooks.html#agents">Начать с ИИ без личных данных</a>
     </div>
     <form id="vaultForm" hidden>
       <fieldset>
@@ -97,14 +98,21 @@
           <label><input type="radio" name="vaultMode" id="vaultOnly">
             <span><b>Только мои данные</b><small>Для тех, у кого уже есть полный учебник в Obsidian</small></span>
           </label>
+          <label><input type="radio" name="vaultMode" id="vaultAgent">
+            <span><b>Для ИИ-агента</b><small>Файл JSON с выбранными данными без учебника</small></span>
+          </label>
         </div>
       </fieldset>
       <div class="vault-submit">
-        <button class="btn accent" type="submit" id="vaultSave"><i data-icon="download"></i>Скачать ZIP</button>
-        <small>Браузер собирает архив из данных на этом устройстве. В нём могут быть личные записи. Не публикуйте его.</small>
+        <button class="btn accent" type="submit" id="vaultSave"><i data-icon="download"></i><span id="vaultLabel">Скачать ZIP</span></button>
+        <small id="vaultPrivacy">Браузер собирает архив из данных на этом устройстве. В нём могут быть личные записи. Не публикуйте его.</small>
       </div>
       <p id="vaultStatus" role="status"></p>
-      <div class="vault-help">
+      <div class="vault-help" id="vaultAgentHelp" hidden>
+        <details id="agentPreview"><summary>Посмотреть содержимое JSON</summary><pre id="agentJson" tabindex="0"></pre></details>
+        <p>Вручную прикрепите файл к чату или откройте его в папке учебника. <a href="notebooks.html?goal=review#agents">Составить запрос для агента</a></p>
+      </div>
+      <div class="vault-help" id="vaultBookHelp">
         <h3>Как открыть в Obsidian</h3>
         <p id="vaultNew">Распакуйте ZIP в отдельную папку и откройте её как хранилище.</p>
         <p id="vaultUpdate" hidden>Перенесите папку «Из кабинета» в корень хранилища учебника. При обновлении сначала сохраните прежнюю папку за пределами хранилища, чтобы не потерять свои правки.</p>

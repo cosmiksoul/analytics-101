@@ -130,10 +130,31 @@
     return response.arrayBuffer();
   }
 
-  function download(blob, full) {
+  // В JSON попадают только явно перечисленные поля. Идентификаторы совпадают с agents/index.json.
+  function agentContext(s, stats, selection) {
+    const out = {schema_version:1, exported_at:new Date().toISOString(), catalog_url:courseUrl+'agents/index.json'};
+    if (selection.progress) {
+      out.progress = {
+        route_id:s.key || null, route_start:s.start+1,
+        next:s.next ? {id:s.next.id, section:s.section || null} : null,
+        completed:stats.done.map(p=>p.id), completed_tasks:stats.tasks.map(p=>p.id),
+        review:s.answers.filter(a=>a.misses).map(a=>({id:a.p.id, due:a.misses})),
+        practice:{sql:s.sql.length,ltv:s.ltv.length,investigations:stats.studies.length,
+          cases:s.cases.filter(c=>c.passed===c.steps).length}
+      };
+    }
+    if (selection.marks) out.bookmarks = stats.marked.map(p=>p.id);
+    if (selection.notes) out.notes = s.notes.map(({id,section,quote,text,at}) => ({
+      id,section:Object.hasOwn(lessons[id].sections,section) ? section : null,
+      quote,text,updated_at:new Date(at).toISOString()
+    }));
+    return JSON.stringify(out,null,2)+'\n';
+  }
+
+  function download(blob, filename) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = full ? 'analytics-101-personal.zip' : 'analytics-101-my-data.zip';
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -143,21 +164,48 @@
   window.A101.personalObsidian = measure => {
     const form = $('vaultForm'), save = $('vaultSave'), status = $('vaultStatus');
     const notes = $('vaultNotes'), marks = $('vaultMarks'), progress = $('vaultProgress');
-    const book = $('vaultBook'), only = $('vaultOnly');
-    let pending;
+    const book = $('vaultBook'), only = $('vaultOnly'), agent = $('vaultAgent');
+    const preview = $('agentPreview'), json = $('agentJson'), privacy = $('vaultPrivacy');
+    const zipWarning = privacy.textContent;
+    let pending, zipSelection;
     if (location.protocol==='file:') {
       book.disabled = true;
       only.checked = true;
       book.nextElementSibling.querySelector('small').textContent='Для загрузки учебника откройте кабинет на сайте';
     }
+    if (new URLSearchParams(location.search).get('export') === 'agent') agent.checked = true;
     const selected = () => ({
       notes:notes.checked && !notes.disabled, marks:marks.checked && !marks.disabled,
       progress:progress.checked && !progress.disabled
     });
+    function showPreview() {
+      json.textContent = '';
+      if (!preview.open || !agent.checked || form.hidden) return;
+      const s = measure();
+      json.textContent = save.disabled ? 'Выберите данные для экспорта.' : agentContext(s,overview(s),selected());
+    }
+    preview.ontoggle = showPreview;
     function update() {
+      if (agent.checked && !zipSelection) {
+        zipSelection = selected();
+        notes.checked = marks.checked = false;
+        progress.checked = !progress.disabled;
+      } else if (!agent.checked && zipSelection) {
+        notes.checked = !notes.disabled && zipSelection.notes;
+        marks.checked = !marks.disabled && zipSelection.marks;
+        progress.checked = !progress.disabled && zipSelection.progress;
+        zipSelection = null;
+        preview.open = false;
+      }
       save.disabled = !!pending || !Object.values(selected()).some(Boolean);
       $('vaultNew').hidden = !book.checked;
       $('vaultUpdate').hidden = book.checked;
+      $('vaultBookHelp').hidden = agent.checked;
+      $('vaultAgentHelp').hidden = !agent.checked;
+      $('vaultLabel').textContent = agent.checked ? 'Скачать JSON' : 'Скачать ZIP';
+      privacy.textContent = !agent.checked ? zipWarning : save.disabled ? 'Выберите данные для экспорта выше.' :
+        'Сайт не отправляет файл агенту. Проверьте содержимое перед передачей. Заметки и закладки добавляются только по вашему выбору.';
+      showPreview();
     }
     function show(s) {
       const stats = overview(s);
@@ -166,7 +214,7 @@
       form.hidden = empty;
       for (const [el,enabled,count] of [[notes,s.notes.length,s.notes.length],
         [marks,stats.marked.length,stats.marked.length],[progress,stats.started,stats.done.length+' / '+all.length]]) {
-        if (!enabled || el.disabled) el.checked = !!enabled;
+        if (!enabled || el.disabled) el.checked = !!enabled && (!agent.checked || el===progress);
         el.disabled = !enabled;
         $(el.id+'Count').textContent = count;
       }
@@ -185,7 +233,14 @@
       const s = measure(), stats = show(s);
       const current = selected();
       if (save.disabled || Object.keys(selection).some(key => selection[key]!==current[key])) {
-        status.textContent = 'Данные изменились. Проверьте выбранные разделы и скачайте архив ещё раз.';
+        status.textContent = 'Данные изменились. Проверьте выбранные разделы и скачайте файл ещё раз.';
+        return;
+      }
+      if (agent.checked) {
+        const data = agentContext(s,stats,selection);
+        if (preview.open) json.textContent = data;
+        download(new Blob([data],{type:'application/json;charset=utf-8'}),'analytics-101-context.json');
+        status.textContent = 'Файл готов. Передайте его агенту вместе с запросом.';
         return;
       }
       const controller = new AbortController();
@@ -198,7 +253,7 @@
         const files = build(s,stats,selection);
         const base = full ? await textbook(controller.signal) : null;
         if ($('obsidian').hidden) return;
-        download(obsidianZip(files,base),full);
+        download(obsidianZip(files,base),full ? 'analytics-101-personal.zip' : 'analytics-101-my-data.zip');
         status.textContent = 'Архив готов. Инструкция по открытию — ниже.';
       } catch {
         status.textContent = full

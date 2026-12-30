@@ -375,6 +375,12 @@
     closeMenu();
     if (b.dataset.ai === 'sec') copyPrompt(secPrompt(), curSec.dataset.sec === 'watch' ? 'по шагу анимации' : `по разделу «${curSec.dataset.title}»`);
     else if (b.dataset.ai === 'chapter') copyPrompt(chapterPrompt(), 'по всей странице');
+    else if (b.dataset.ai === 'agent') {
+      const url = new URL('agents/lessons/' + PG.id + '.md', window.A101.source);
+      copy('Помоги мне разобраться в уроке «' + H1 + '». Прочитай его в Markdown по ссылке ' + url.href +
+        '\nЕсли ссылка недоступна, попроси прикрепить файл урока. Объясни основную идею на примере из текста, укажи раздел и задай один вопрос для самопроверки. Дождись моей попытки, прежде чем объяснять ответ.',
+        'Запрос для ИИ-агента скопирован');
+    }
   });
 
   /* ---------- материалы ---------- */

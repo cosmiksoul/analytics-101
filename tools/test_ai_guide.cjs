@@ -19,6 +19,8 @@ function checkLinks() {
   for (const { id, file, url } of lessons) {
     assert.ok(url, id);
     const html = fs.readFileSync(path.join(site, file), 'utf8');
+    assert.ok(html.includes('type="text/markdown" href="agents/lessons/' + id + '.md"'), id);
+    assert.ok(html.includes('data-ai="agent"'), id);
     const href = 'href="notebooks.html?lesson=' + id + '"';
     assert.ok(html.slice(html.indexOf('id="aiMenu"'), html.indexOf('</header>')).includes(href), id + ' · меню');
     assert.ok(html.slice(html.indexOf('<article '), html.indexOf('</article>')).includes(href), id + ' · урок');
@@ -80,9 +82,22 @@ async function check(browser, width) {
   await toggle('goal', ['hint', 'practice', 'review'], '#guidePrompt');
   await el('#guideCopy').click();
   assert.equal(await page.evaluate(() => window.copied), await el('#guidePrompt').inputValue());
+  await el('#agentGoal').selectOption('route');
+  assert.ok((await el('#agentPrompt').inputValue()).includes('https://cosmiksoul.github.io/analytics-101/llms.txt'));
+  await el('#agentGoal').selectOption('lesson');
+  await el('[data-agent-mode="folder"]').click();
+  assert.ok((await el('#agentPrompt').inputValue()).includes('lessons/bi-11-3.md'));
+  await el('#agentCopy').click();
+  assert.equal(await page.evaluate(() => window.copied), await el('#agentPrompt').inputValue());
+  await el('#agentGoal').selectOption('review');
+  assert.ok((await el('#agentPrompt').inputValue()).includes('analytics-101-context.json'));
+  assert.ok(await el('#agentContext').isVisible());
   await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw Error('blocked'); }; });
   await el('#guideCopy').click();
   assert.match(await el('#guideStatus').innerText(), /вручную/);
+  await el('#agentCopy').click();
+  assert.match(await el('#agentStatus').innerText(), /вручную/);
+  assert.ok(await el('#agentPrompt').evaluate(t => t.selectionEnd - t.selectionStart === t.value.length));
   assert.ok(await el('#guidePrompt').evaluate(t => t.selectionEnd - t.selectionStart === t.value.length));
   await layout();
 
@@ -107,6 +122,7 @@ async function check(browser, width) {
       select(lesson, p.id);
       const prompt = document.querySelector('#guidePrompt').value;
       return lesson.value !== p.id || !prompt.includes(p.num) || !prompt.includes(p.title) ||
+        !document.querySelector('#agentPrompt').value.includes('agents/lessons/' + p.id + '.md') ||
         document.querySelector('#guideNotebook').getAttribute('href') !== p.url ||
         document.querySelector('#guideNotebook').hidden !== !p.url ||
         document.querySelector('#guideReturn').pathname.split('/').pop() !== p.file;
@@ -114,6 +130,12 @@ async function check(browser, width) {
   }, lessons);
   assert.deepEqual(failures, []);
   await layout();
+  await page.goto(pathToFileURL(path.join(site,'da-3-2-join.html')).href);
+  await el('#aiBtn').click();
+  await el('[data-ai="agent"]').click();
+  const copied = await page.evaluate(() => window.copied);
+  assert.ok(copied.includes('https://cosmiksoul.github.io/analytics-101/agents/lessons/da-3-2.md'));
+  assert.doesNotMatch(copied,/Мои ответы|Мой ответ|file:\/\/|localhost/);
   assert.deepEqual(errors, []);
   await page.context().close();
   console.log('Гайд по ИИ, %d px — %d уроков, %d блокнотов', width, lessons.length, new Set(lessons.map(p => p.url).filter(Boolean)).size);

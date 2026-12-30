@@ -122,7 +122,7 @@ def lesson(text, block, topic, page, fonts):
              f'<span>{name}</span></a>')
     slots = {
         '<body>': '<body data-screen="lesson">' + NAV,
-        '</head>': head('lesson') + '</head>',
+        '</head>': head('lesson') + f'<link rel="alternate" type="text/markdown" href="agents/lessons/{page["id"]}.md">\n</head>',
         '<!--site-module-->': label,
         '<!--site-survey-->': SURVEY_INVITE,
         '<footer class="rights">': curator_invite(block, topic, page) + '<footer class="rights">',

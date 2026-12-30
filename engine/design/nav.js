@@ -64,7 +64,8 @@ customElements.define('course-nav',class extends HTMLElement{
      ['cases.html','Сквозные кейсы','cases'],['practice.html#investigations','Исследования','search']
    ];
    const help=[
-     ['notebooks.html','Как учиться с ИИ','book'],['outcomes.html','Чему учит курс','check'],
+     ['notebooks.html','Как учиться с ИИ','book'],['notebooks.html#agents','Для ИИ-агентов','sql'],
+     ['outcomes.html','Чему учит курс','check'],
      ['download.html','Скачать для Obsidian','download'],[about,'О курсе','about'],['survey.html','Опрос об учебнике','list']
    ];
    const reference=['start','notebooks','outcomes','survey','download'].includes(page);

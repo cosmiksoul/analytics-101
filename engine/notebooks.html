@@ -11,6 +11,7 @@
       <div class="ai-actions">
         <a class="btn accent" href="#request">Составить запрос <i data-icon="down"></i></a>
         <a href="#tools">Где найти ИИ в уроке</a>
+        <a href="#agents">Для ИИ-агентов</a>
       </div>
     </div>
     <figure class="ai-case" aria-labelledby="caseTitle">
@@ -90,6 +91,41 @@
       </div>
     </div>
     <noscript>Включите JavaScript для выбора урока или возьмите этот пример. «Разбираю задание из BI 11.3. Доля отмен составила 12%. Какое условие мне нужно проверить в первую очередь? Задай один наводящий вопрос и подожди моего ответа».</noscript>
+  </div>
+</section>
+
+<section class="ai-width ai-section" id="agents" aria-labelledby="agentsTitle">
+  <h2 id="agentsTitle">Учебник для ИИ-агента</h2>
+  <div class="ai-form">
+    <div class="ai-fields">
+      <label>Чем займёмся
+        <select id="agentGoal">
+          <option value="route">Подобрать маршрут</option>
+          <option value="lesson">Разобрать выбранный урок</option>
+          <option value="review">Повторить по моему прогрессу</option>
+        </select>
+      </label>
+      <p id="agentLessonInfo" hidden><a href="#guideModule" id="agentLessonTitle"></a> · <a id="agentMarkdown">Markdown</a></p>
+      <p id="agentContext" hidden>В <a href="personal.html?export=agent#obsidian">личном кабинете</a> выберите данные для ИИ и скачайте JSON. Проверьте файл перед тем, как передать его агенту.</p>
+      <p id="agentModeTip"></p>
+      <div class="ai-actions">
+        <a class="btn ghost" href="agents/analytics-101-agents.zip" download><i data-icon="download"></i>Скачать учебник для ИИ</a>
+      </div>
+    </div>
+    <div class="ai-draft">
+      <div class="ai-switch" role="group" aria-label="Как агент читает учебник">
+        <button type="button" data-agent-mode="web" aria-pressed="true">По ссылке</button>
+        <button type="button" data-agent-mode="folder" aria-pressed="false">Из папки</button>
+      </div>
+      <textarea id="agentPrompt" rows="6" readonly aria-label="Запрос для ИИ-агента"></textarea>
+      <button id="agentCopy" type="button" class="btn accent">Скопировать запрос для агента</button>
+      <span id="agentStatus" role="status"></span>
+    </div>
+  </div>
+  <div class="agent-files">
+    <a href="llms.txt">Путеводитель · llms.txt</a>
+    <a href="agents/index.json">Каталог · JSON</a>
+    <a href="agents/AGENTS.md">Памятка · AGENTS.md</a>
   </div>
 </section>
 

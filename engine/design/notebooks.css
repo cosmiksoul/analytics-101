@@ -68,7 +68,14 @@
 .ai-draft p,.ai-fields p,#guideStatus{font-size:15px;line-height:1.45}
 .ai-fields p{margin-top:12px}
 .ai-draft .ai-actions{margin-top:18px}
-#guideStatus:not(:empty){display:block;color:var(--teal);margin-top:10px}
+#guideStatus:not(:empty),#agentStatus:not(:empty){display:block;color:var(--teal);margin-top:10px;font-size:15px}
+#agents{scroll-margin-top:var(--bar)}
+#agents .btn.ghost{border:1px solid var(--border);gap:8px}
+#agents .ai-actions{margin-top:14px}
+.agent-files{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);font-size:15px}
+#agentPrompt{min-height:190px;overflow-wrap:anywhere}
+#agentCopy{max-width:100%;white-space:normal}
+#agentLessonInfo{overflow-wrap:anywhere}
 .notebooks .rights{margin:0 auto;padding-block:16px 24px}
 @media(max-width:980px){
   .ai-spread,.ai-tools,.ai-safety,.ai-form{gap:4%}

@@ -1,5 +1,6 @@
 #obsidian{margin-top:18px;line-height:1.5}
 #obsidian #vaultEmpty p{margin:0 0 18px;max-width:570px;font-size:16px;color:var(--body)}
+#vaultEmpty a{margin:0 8px 8px 0;white-space:normal}
 #vaultForm fieldset{padding:0;border:0;margin:0 0 24px;min-width:0}
 #vaultForm legend,#vaultForm h3{font:600 18px/1.3 var(--ui);padding:0;margin:0 0 12px;letter-spacing:-.02em}
 #vaultForm label{display:flex;align-items:center;gap:14px;cursor:pointer;padding:14px 2px;border-top:1px solid var(--rule)}
@@ -9,7 +10,9 @@
 #vaultForm label>span[id]{color:var(--brand);font:580 16px var(--ui);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 #vaultForm label:has(:disabled){cursor:default}
 #vaultForm label:has(input:disabled) b,#vaultForm input:disabled~span:last-child{color:var(--sub)}
-.vault-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vault-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px}
+#agentPreview summary{color:var(--brand);cursor:pointer;font-weight:550}
+#agentJson{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sky);padding:16px;border-radius:12px;max-height:310px;overflow:auto;font-size:14px}
 #vaultForm .vault-modes label{border:1px solid var(--rule);border-radius:14px;padding:16px;align-items:flex-start}
 #vaultForm .vault-modes input{margin-top:2px}
 #vaultForm .vault-modes label:has(:checked){background:var(--sky);border-color:var(--brand)}
