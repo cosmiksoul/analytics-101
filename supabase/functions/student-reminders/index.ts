@@ -93,7 +93,7 @@ Deno.serve(async (req) => {
         return reply(200);
       }
       if (typeof m.text!=="string") return reply(200);
-      const parts=/^\/(start|stop|pause|continue|transfer)(?:@(\w{5,32}))?(?: ([a-zA-Z0-9_-]{1,64}))?$/.exec(m.text.trim());
+      const parts=/^\/(start|stop|pause|resume|continue|transfer)(?:@(\w{5,32}))?(?: ([a-zA-Z0-9_-]{1,64}))?$/.exec(m.text.trim());
       if (!parts || (parts[2] && parts[2].toLowerCase()!==studentBot) ||
           (parts[1]!=="start" && parts[3])) return reply(200);
       await rpc("message",{hook_key,sender,event_id,command:parts[1],ticket_code:parts[3]||""});

@@ -56,6 +56,7 @@ async function test(){
   await db.exec(fs.readFileSync(path.join(root,'migrations',cmd),'utf8'));
   await apply('_telegram_access.sql');
   await apply('_student_pause.sql');
+  await apply('_student_resume.sql');
   await db.exec(fs.readFileSync(path.join(root,'.temp/reminder_catalog.sql'),'utf8'));
   const configure="select a101_reminders.configure('abcdefghijklmnopqrst')";
   await assert.rejects(db.exec(configure),/separate student bot/);
@@ -104,6 +105,8 @@ async function test(){
   assert.ok((await button()).endsWith('/personal.html#reminders')); // Code still pending
   await hook(20,'pause');
   assert.match((await last()).text,/пока не привязан/); // Pending pairing must survive.
+  await hook(30,'resume');
+  assert.match((await last()).text,/пока не привязан/);
   await hook(2,'start',ticket,456);
   assert.doesNotMatch((await last()).text,/\d{6}/);
   assert.equal((await account('confirm',{code},'other')).error,'code');
@@ -155,6 +158,7 @@ async function test(){
   await db.exec('reset role');
   assert.equal(await messages(),sentBefore+1);
   assert.match((await last()).text,/приостановлены/);
+  assert.match((await last()).text,/\/resume/);
   assert.match((await last()).text,/Вход через Telegram выключен/);
   assert.ok((await button()).endsWith('/personal.html#reminders'));
   assert.deepEqual(await schedule(),{...active,next_at:null});
@@ -164,6 +168,44 @@ async function test(){
   await hook(26,'continue');
   assert.ok((await button()).endsWith('da-3-2-join.html#check'));
   assert.deepEqual(await account('status'),{...paired,...prefs,enabled:false});
+  await hook(31,'resume','',456);
+  assert.match((await last()).text,/пока не привязан/);
+  await hook(32,'resume','',123,'b'.repeat(32));
+  await hook(33,'resume','extra');
+  await db.exec('update extensions.statuses set result=403');
+  await hook(34,'resume');
+  await db.exec('update extensions.statuses set result=200');
+  assert.deepEqual(await schedule(),{...active,next_at:null});
+  const prior=await messages();
+  await db.exec('set role service_role');
+  await hook(35,'resume');
+  await hook(35,'resume');
+  await db.exec('reset role');
+  assert.equal(await messages(),prior+1);
+  const resumed=await schedule();
+  assert.deepEqual(resumed,{...active,next_at:resumed.next_at,failures:0});
+  const expected=await scalar(`select to_char(next_at at time zone zone,'DD.MM.YYYY') from a101_reminders.settings
+    where chat_id=123 and next_at>now() and extract(isodow from next_at at time zone zone)::int=any(weekdays)
+      and (next_at at time zone zone)::time=local_time`);
+  assert.ok((await last()).text.includes(expected+' в 18:30 (Europe/Warsaw)'));
+  assert.match((await last()).text,/возобновлены/);
+  assert.deepEqual(await account('status'),{...paired,...prefs});
+  assert.equal(await due(),0);
+  // Repeating the command must never displace a queued send or a retry.
+  await db.exec("update a101_reminders.settings set next_at=now()+interval '5 minutes',failures=1 where chat_id=123");
+  const retry=await schedule();
+  await hook(36,'resume');
+  assert.match((await last()).text,/уже включены/);
+  assert.deepEqual(await schedule(),retry);
+  await hook(37,'pause');
+  await hook(35,'resume'); // old update delivered again after another pause
+  assert.equal((await schedule()).next_at,null);
+  // Only today's weekday is selected and a notification already went out today.
+  await db.exec(`update a101_reminders.settings set last_day=(now() at time zone zone)::date,
+    weekdays=array[extract(isodow from now() at time zone zone)::int],local_time='23:59' where chat_id=123`);
+  await hook(38,'resume');
+  assert.equal(await scalar(`select (next_at at time zone zone)::date=last_day+7 and failures=0
+    from a101_reminders.settings where chat_id=123`),true);
   assert.deepEqual(await account('save',prefs),{...paired,...prefs});
   assert.ok((await schedule()).next_at);
   await hook(24,'pause'); // a replay cannot pause a resumed schedule
@@ -212,6 +254,9 @@ async function test(){
   };
   await pair(3);
   await hook(4,'stop');
+  await hook(39,'resume');
+  assert.match((await last()).text,/пока не привязан/);
+  assert.deepEqual(await account('status'),{linked:false});
   await hook(18,'continue');
   assert.ok((await button()).endsWith('/personal.html#reminders'));
   assert.deepEqual(await account('status'),{linked:false});
@@ -266,6 +311,9 @@ async function testAccess(){
   assert.deepEqual(await account('status'),{...enabled,enabled:false});
   assert.match((await last()).text,/по-прежнему доступен/);
   const yes=await ask();
+  await command('resume');
+  assert.deepEqual(await account('status'),enabled);
+  await command('pause');
   await command('pause'); // a second pause cannot cancel an in-flight login
   await command('approve',yes.ticket,456);
   await command('approve',yes.ticket,123,'f'.repeat(32));
