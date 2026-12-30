@@ -103,12 +103,13 @@ async function test() {
     {update_id:2,edited_message:message},{...update,update_id:-1},
     ...[{forward_origin:{type:'user'}},{forward_date:1},{chat:{id:42,type:'group'}},
       {chat:{id:42,type:'supergroup'}},{via_bot:{id:73}}]
-      .map(patch=>({...update,message:{...message,text:'/continue',...patch}})),
+      .flatMap(patch=>['/continue','/pause'].map(text=>({...update,message:{...message,text,...patch}}))),
     ...[{chat:{id:42,type:'group'}},{chat:{id:73,type:'private'}},{from:{id:42,is_bot:true}},
       {forward_origin:{type:'user'}},{via_bot:{}},{text:'/stats'},{text:'/stats@course_stat_bot'},
       {text:'/start@other_bot '+ticket},{text:'/stop@other_bot'},
       {text:'/Continue'},{text:'/continue@other_bot'},{text:'/continue@analytics_101_bot extra'},
       {text:'/continue '+ticket},{text:'/continue extra'},{text:'/start two words'},
+      {text:'/pause 1'},{text:'/pause@analytics_101_bot extra'},{text:'/pause@other_bot'},
       {text:'/start '+'a'.repeat(65)},
       {text:'/transfer extra'},{text:'/transfer@course_stat_bot'},
       {text:'/stop extra'},{text:'Hello'}].map(patch=>({...update,message:{...message,...patch}}))
@@ -121,6 +122,7 @@ async function test() {
     ['/start '+ticket,'start',ticket],['/start','start',''],['/stop','stop',''],
     ['/start@analytics_101_bot '+ticket,'start',ticket],['/stop@analytics_101_bot','stop',''],
     ['/continue','continue',''],['/continue@analytics_101_bot','continue',''],
+    ['/pause','pause',''],['/pause@analytics_101_bot','pause',''],
     ['/transfer','transfer',''],['/transfer@analytics_101_bot','transfer',''],
     ['/start login_'+ticket,'start','login_'+ticket],['/start transfer_'+ticket,'start','transfer_'+ticket],
     ['  /continue@Analytics_101_Bot\n','continue','']
@@ -157,6 +159,6 @@ async function test() {
   assert.equal((await old.request({...account,origin:local},status)).status,200);
   const call=await old.verify('account',{action:'status',proof,input:{}});
   assert.equal(call.headers.get('authorization'),'Bearer legacy-test');
-  console.log('Student Edge · CORS, session proof, schedule, private /start, /continue, /stop, errors OK');
+  console.log('Student Edge · CORS, session proof, schedule, private /start, /continue, /pause, /stop, errors OK');
 }
 test().catch(error=>{console.error(error);process.exitCode=1;});

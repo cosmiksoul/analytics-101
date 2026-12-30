@@ -55,6 +55,7 @@ async function test(){
   const cmd=fs.readdirSync(path.join(root,'migrations')).find(n=>n.endsWith('_student_continue.sql'));
   await db.exec(fs.readFileSync(path.join(root,'migrations',cmd),'utf8'));
   await apply('_telegram_access.sql');
+  await apply('_student_pause.sql');
   await db.exec(fs.readFileSync(path.join(root,'.temp/reminder_catalog.sql'),'utf8'));
   const configure="select a101_reminders.configure('abcdefghijklmnopqrst')";
   await assert.rejects(db.exec(configure),/separate student bot/);
@@ -101,6 +102,8 @@ async function test(){
   const button=async()=>(await last()).reply_markup.inline_keyboard[0][0].url;
   await hook(10,'continue');
   assert.ok((await button()).endsWith('/personal.html#reminders')); // Code still pending
+  await hook(20,'pause');
+  assert.match((await last()).text,/пока не привязан/); // Pending pairing must survive.
   await hook(2,'start',ticket,456);
   assert.doesNotMatch((await last()).text,/\d{6}/);
   assert.equal((await account('confirm',{code},'other')).error,'code');
@@ -132,14 +135,45 @@ async function test(){
   assert.equal((await account('test')).linked,true);
   assert.equal((await account('test')).error,'limit');
   const force=()=>db.exec("update a101_reminders.settings set next_at=now(), last_day=null");
+  await db.exec('update extensions.statuses set result=403');
+  await hook(27,'pause'); // Failed confirmation still pauses without unlinking.
+  assert.deepEqual(await account('status'),{...paired,...prefs,enabled:false});
+  await db.exec('update extensions.statuses set result=200');
   await db.exec(`update a101.accounts set data='{"last":"da-3-2#check#","mark/da-1-1":1}'`);
+  await force();
+  const schedule=()=>scalar("select to_jsonb(s) from a101_reminders.settings s where chat_id=123");
+  const active=await schedule();
+  await hook(21,'pause','',456);
+  assert.match((await last()).text,/пока не привязан/);
+  await hook(22,'pause','',123,'b'.repeat(32));
+  await hook(23,'pause','extra');
+  assert.deepEqual(await schedule(),active);
+  const sentBefore=await messages();
+  await db.exec('set role service_role');
+  await hook(24,'pause');
+  await hook(24,'pause');
+  await db.exec('reset role');
+  assert.equal(await messages(),sentBefore+1);
+  assert.match((await last()).text,/приостановлены/);
+  assert.match((await last()).text,/Вход через Telegram выключен/);
+  assert.ok((await button()).endsWith('/personal.html#reminders'));
+  assert.deepEqual(await schedule(),{...active,next_at:null});
+  assert.equal(await due(),0);
+  await hook(25,'pause');
+  assert.match((await last()).text,/уже выключены/);
+  await hook(26,'continue');
+  assert.ok((await button()).endsWith('da-3-2-join.html#check'));
+  assert.deepEqual(await account('status'),{...paired,...prefs,enabled:false});
+  assert.deepEqual(await account('save',prefs),{...paired,...prefs});
+  assert.ok((await schedule()).next_at);
+  await hook(24,'pause'); // a replay cannot pause a resumed schedule
+  assert.ok((await schedule()).next_at);
   await force();
   assert.equal(await due(),1);
   const notice=await last();
   assert.equal(notice.chat_id,123);
   assert.equal(notice.reply_markup.inline_keyboard[0][0].url,'https://cosmiksoul.github.io/analytics-101/da-3-2-join.html#check');
   assert.ok(!JSON.stringify(notice).includes('mark/'));
-  const schedule=()=>scalar("select to_jsonb(s) from a101_reminders.settings s where chat_id=123");
   const saved=await schedule();
   await db.exec('set role service_role');
   await hook(15,'continue');
@@ -187,7 +221,7 @@ async function test(){
   await testAccess();
   await db.exec("delete from a101.accounts");
   assert.equal(await scalar("select count(*)::int from a101_reminders.settings"),0);
-  console.log('Student reminders · pairing, private schedule, DST, latest progress, retries, block, stop, deletion OK');
+  console.log('Student reminders · pairing, private schedule, DST, pause, resume, retries, block, stop, deletion OK');
 }
 async function testAccess(){
   let event=100;
@@ -226,7 +260,13 @@ async function testAccess(){
   await command('deny',denied.ticket);
   await command('approve',denied.ticket);
   assert.equal((await poll(denied.id)).status,'denied');
+  const enabled=await account('save',{enabled:true,days:[2,4],time:'12:00',timezone:'Europe/Minsk'});
+  assert.ok(enabled.allowLogin && enabled.enabled);
+  await command('pause');
+  assert.deepEqual(await account('status'),{...enabled,enabled:false});
+  assert.match((await last()).text,/по-прежнему доступен/);
   const yes=await ask();
+  await command('pause'); // a second pause cannot cancel an in-flight login
   await command('approve',yes.ticket,456);
   await command('approve',yes.ticket,123,'f'.repeat(32));
   await command('approve',yes.id.replaceAll('-','')+':1');
@@ -237,7 +277,7 @@ async function testAccess(){
   const result=await poll(yes.id);
   assert.equal(result.status,'approved');
   assert.equal(result.login,'reader');
-  assert.equal((await account('status',{},sessionDigest)).binding,pair.binding);
+  assert.deepEqual(await account('status',{},sessionDigest),{...enabled,enabled:false});
   assert.deepEqual(await poll(yes.id),{ok:true,status:'expired'});
   const abort=await ask();
   assert.ok((await access('login-cancel',{requestId:abort.id,digest})).ok);

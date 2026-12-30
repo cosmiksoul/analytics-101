@@ -101,7 +101,7 @@
         <label>Время<input type="time" name="time" required></label>
         <label>Часовой пояс<select name="timezone" required></select></label>
       </div>
-      <p class="rm-note">Бот выберет урок по прогрессу в облаке. При выходе из аккаунта расписание сохранится. Команда /stop в боте отвяжет чат.</p>
+      <p class="rm-note">Бот выберет урок по прогрессу в облаке. При выходе из аккаунта расписание сохранится. Команда /pause приостановит напоминания, а /stop отвяжет чат и отключит вход через Telegram.</p>
       ${button('save','Сохранить расписание','accent','submit')}
       ${button('test','Прислать ссылку сейчас')}`);
     loginSettings(data.binding,data.allowLogin===true);
