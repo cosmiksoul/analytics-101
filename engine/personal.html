@@ -64,6 +64,54 @@
     <a id="meMore" hidden></a>
   </div>
   <p id="meHint"></p>
+  <div id="obsidian" hidden>
+    <div id="vaultEmpty" hidden>
+      <p>В этом браузере пока нет записей для экспорта. Добавьте урок в закладки, оставьте заметку или отметьте пройденный урок.</p>
+      <a class="btn accent" href="download.html">Скачать учебник для Obsidian</a>
+    </div>
+    <form id="vaultForm" hidden>
+      <fieldset>
+        <legend>Что сохранить</legend>
+        <label>
+          <input type="checkbox" id="vaultNotes" checked>
+          <span><b>Заметки</b><small>Ваши записи, выделенные цитаты и ссылки на разделы уроков</small></span>
+          <span id="vaultNotesCount"></span>
+        </label>
+        <label>
+          <input type="checkbox" id="vaultMarks" checked>
+          <span><b>Закладки</b><small>Сохранённые уроки по модулям</small></span>
+          <span id="vaultMarksCount"></span>
+        </label>
+        <label>
+          <input type="checkbox" id="vaultProgress" checked>
+          <span><b>Прогресс</b><small>Пройденные уроки, место в маршруте, задания и результаты самопроверки</small></span>
+          <span id="vaultProgressCount" title="Прочитано уроков за весь курс"></span>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Как скачать</legend>
+        <div class="vault-modes">
+          <label><input type="radio" name="vaultMode" id="vaultBook" checked>
+            <span><b>Вместе с учебником</b><small>Все уроки и ваши данные в одном хранилище</small></span>
+          </label>
+          <label><input type="radio" name="vaultMode" id="vaultOnly">
+            <span><b>Только мои данные</b><small>Для тех, у кого уже есть полный учебник в Obsidian</small></span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="vault-submit">
+        <button class="btn accent" type="submit" id="vaultSave"><i data-icon="download"></i>Скачать ZIP</button>
+        <small>Браузер собирает архив из данных на этом устройстве. В нём могут быть личные записи. Не публикуйте его.</small>
+      </div>
+      <p id="vaultStatus" role="status"></p>
+      <div class="vault-help">
+        <h3>Как открыть в Obsidian</h3>
+        <p id="vaultNew">Распакуйте ZIP в отдельную папку и откройте её как хранилище.</p>
+        <p id="vaultUpdate" hidden>Перенесите папку «Из кабинета» в корень хранилища учебника. При обновлении сначала сохраните прежнюю папку за пределами хранилища, чтобы не потерять свои правки.</p>
+        <p>Откройте <strong>Из кабинета → 00 Моё обучение.md</strong>. Для новых записей используйте папку «Мои заметки». Изменения в Obsidian не переносятся на сайт.</p>
+      </div>
+    </form>
+  </div>
   <div id="mePractice" hidden></div>
   <h3 id="meCompleted" hidden>Выполненные задания к урокам</h3>
   <div id="meControls" hidden>

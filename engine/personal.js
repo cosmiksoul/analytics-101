@@ -8,8 +8,8 @@
   const known = id => typeof id === 'string' && Object.hasOwn(lessons,id);
   const count = (n,forms=['урок','урока','уроков']) => n+' '+forms[n%100>=11 && n%100<=14?2:n%10===1?0:n%10>=2 && n%10<=4?1:2];
   const duration = minutes => { const m = 5*Math.round(minutes/5); return [m>=60 ? Math.floor(m/60)+' ч':'', m%60 ? m%60+' мин':''].filter(Boolean).join(' ') || '0 мин'; };
-  const sections = {overview:'Обзор',practice:'Моя практика',review:'Самопроверка',badges:'Награды',marks:'Закладки',notes:'Заметки',history:'История'};
-  const symbols = {overview:'list',practice:'cases',review:'check',badges:'medal',marks:'saved',notes:'book',history:'refresh'};
+  const sections = {overview:'Обзор',practice:'Моя практика',review:'Самопроверка',badges:'Награды',marks:'Закладки',notes:'Заметки',history:'История',obsidian:'Obsidian'};
+  const symbols = {overview:'list',practice:'cases',review:'check',badges:'medal',marks:'saved',notes:'book',history:'refresh',obsidian:'download'};
   const questions = n => count(n,['вопрос','вопроса','вопросов']);
   const icon = key => window.CourseUI.icon(key);
   const book = key => `<span class="me-symbol" aria-hidden="true">${CourseUI.volume(key) || esc(key.toUpperCase())}</span>`;
@@ -284,6 +284,7 @@
     if(visible.length>limit)rows.insertAdjacentHTML('beforeend',
       `<button class="btn ghost me-more" type="button" data-action="more">Показать ещё ${Math.min(visible.length-limit,20)}</button>`);
   }
+  const vault = window.A101.personalObsidian(measure);
   function render() {
     const {active,lesson}=tab();
     $('meMore').classList.toggle('me-start-review',active==='review' && state.due>0);
@@ -292,6 +293,13 @@
     if (!$('meQuick').hidden) quickPractice();
     $('mePractice').hidden = $('meCompleted').hidden = active!=='practice';
     $('meControls').hidden = $('meResults').hidden = true;
+    $('obsidian').hidden=active!=='obsidian';
+    if(active==='obsidian'){
+      rows.replaceChildren();
+      vault(state);
+      head('Экспорт в Obsidian','', $('vaultEmpty').hidden?'download.html':'','Учебник без личных данных →');
+      return;
+    }
     if(active==='overview'){
       overview();
       if(state.awards)rows.insertAdjacentHTML('beforeend',window.A101.badgeShelf.preview(state.awards));

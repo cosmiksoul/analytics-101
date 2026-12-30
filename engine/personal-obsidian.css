@@ -1,0 +1,29 @@
+#obsidian{margin-top:18px;line-height:1.5}
+#obsidian #vaultEmpty p{margin:0 0 18px;max-width:570px;font-size:16px;color:var(--body)}
+#vaultForm fieldset{padding:0;border:0;margin:0 0 24px;min-width:0}
+#vaultForm legend,#vaultForm h3{font:600 18px/1.3 var(--ui);padding:0;margin:0 0 12px;letter-spacing:-.02em}
+#vaultForm label{display:flex;align-items:center;gap:14px;cursor:pointer;padding:14px 2px;border-top:1px solid var(--rule)}
+#vaultForm input{appearance:auto;width:19px;height:19px;flex:none;margin:0;accent-color:var(--brand)}
+#vaultForm b{display:block;font-weight:570}
+#vaultForm small,#vaultEmpty p{display:block;color:var(--sub);font:400 14px/1.45 var(--ui)}
+#vaultForm label>span[id]{color:var(--brand);font:580 16px var(--ui);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#vaultForm label:has(:disabled){cursor:default}
+#vaultForm label:has(input:disabled) b,#vaultForm input:disabled~span:last-child{color:var(--sub)}
+.vault-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#vaultForm .vault-modes label{border:1px solid var(--rule);border-radius:14px;padding:16px;align-items:flex-start}
+#vaultForm .vault-modes input{margin-top:2px}
+#vaultForm .vault-modes label:has(:checked){background:var(--sky);border-color:var(--brand)}
+.vault-submit{display:flex;align-items:center;gap:18px}
+#vaultSave{flex:none;gap:8px}
+#vaultSave:disabled{opacity:.55;cursor:default}
+#vaultStatus:empty{display:none}
+#vaultStatus{margin:12px 0 0;font-size:15px}
+.vault-help{border-top:1px solid var(--rule);margin-top:26px;padding-top:22px}
+.vault-help p{margin:8px 0;font-size:15px;color:var(--body)}
+@media(max-width:680px){
+  .vault-modes{grid-template-columns:1fr;gap:8px}
+  #vaultForm label{gap:10px;align-items:flex-start}
+  #vaultForm input{margin-top:3px}
+  #vaultForm .vault-modes label{padding:12px}
+  .vault-submit{display:grid;gap:10px}
+}

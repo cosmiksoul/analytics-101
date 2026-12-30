@@ -120,7 +120,8 @@ async function personal(browser,width) {
   assert.match(await el('#meQuickLabel').innerText(),/в браузере без установки/);
   assert.doesNotMatch(await el('#meQuickLabel').innerText(),/скачать файлы/);
   assert.match(await el('#meNoInstall').getAttribute('href'),/^cases\.html\?case=/);
-  assert.equal(await el('#meTabs a').count(),7);
+  assert.equal(await el('#meTabs a').count(),8);
+  assert.equal(await el('#meTabs a[href="#obsidian"]').textContent(),'Obsidian');
   assert.equal(await el('.me-tools a[href="survey.html"]').textContent(),'Опрос об учебнике');
   await openSection(el, '#meTabs a[href="#marks"]');
   await el('#meRows a').filter({hasText:'К текущему уроку'}).waitFor();

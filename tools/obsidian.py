@@ -25,6 +25,10 @@ def filename(title):
     return re.sub(r'[\\/:*?"<>|#\[\]^%\s]+', ' ', title).strip(' .')
 
 
+def lesson_name(mod, page):
+    return filename(f'{mod.upper()} {page["num"]} {page["title"]}')
+
+
 def wiki(name, label=None):
     return f'[[{name}|{label}]]' if label and name != label else f'[[{name}]]'
 
@@ -146,8 +150,9 @@ def vault(pages, chapters, lessons, links, selected, routes, title):
               'Перед обновлением учебника сохраните свои записи отдельно.',
               'Все определения собраны в ' + wiki(GLOSSARY, 'глоссарии') +
               '. На странице термина указаны уроки, где он встречается.',
-              'Архив не содержит ваших ответов и прогресса. Записи в Obsidian '
-              'не синхронизируются с кабинетом учебника.', '---', LICENSE]
+              f'[Выгрузить заметки, закладки и прогресс]({SITE_URL}personal.html#obsidian) можно из кабинета. '
+              'Если вы уже добавили их к учебнику, откройте «Из кабинета/00 Моё обучение.md». '
+              'Изменения в Obsidian не синхронизируются с учебником.', '---', LICENSE]
     yield START + '.md', '\n\n'.join(start)
     glossary = ['# ' + GLOSSARY, wiki(START, 'К началу')]
     letter = None
@@ -180,7 +185,7 @@ def build(site, course):
             for p in topic['pages']:
                 if p.get('file'):
                     label = f'{mod.upper()} {p["num"]} {p["title"]}'
-                    pages[p['id']] = dict(p, module=mod, note=filename(label), label=label,
+                    pages[p['id']] = dict(p, module=mod, note=lesson_name(mod, p), label=label,
                                           url=SITE_URL + p['file'] + '.html')
                     chapters[p['id']] = topic['n'] + '. ' + topic['name']
     lessons = {pid: read_lesson(p) for pid, p in pages.items()}

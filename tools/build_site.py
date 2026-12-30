@@ -181,14 +181,18 @@ def page(title, desc, main, nav='', crumbs='', side=None, cls='', *, share_path=
     if cls == 'personal':
         from tools.personal import dashboard
         data.update(dashboard(COURSE, progress_catalog()))
+        data['courseUrl'] = SITE_URL
+        for lesson in data['lessons'].values():
+            lesson['vaultName'] = obsidian.lesson_name(lesson['mod'], lesson)
         data['shortTasks'] = short_tasks
         data['caseCards'] = [dict(key=c['key'], title=c['title'], lessons=[s['lesson'] for s in c['steps']])
                              for c in cases()]
         data['labs'] = lab_catalog()
         css += '\n' + '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
-                                     for f in ('journal.css', 'personal.css'))
+                                     for f in ('journal.css', 'personal.css', 'personal-obsidian.css'))
         js = '\n'.join((ROOT / 'engine' / f).read_text(encoding='utf-8')
-                       for f in ('route.js', 'journal.js', 'badge-shelf.js', 'personal.js', 'local-data.js'))
+                       for f in ('route.js', 'journal.js', 'badge-shelf.js', 'obsidian-zip.js',
+                                 'personal-obsidian.js', 'personal.js', 'local-data.js'))
     if cls in ('home', 'study practice'):
         js = (ROOT / 'engine/search.js').read_text(encoding='utf-8') + '\n' + js
     if cls in ('home', 'personal', 'study paths', 'study practice'):
