@@ -103,7 +103,7 @@ async function test() {
     {update_id:2,edited_message:message},{...update,update_id:-1},
     ...[{forward_origin:{type:'user'}},{forward_date:1},{chat:{id:42,type:'group'}},
       {chat:{id:42,type:'supergroup'}},{via_bot:{id:73}}]
-      .flatMap(patch=>['/continue','/pause','/resume'].map(text=>({...update,message:{...message,text,...patch}}))),
+      .flatMap(patch=>['/continue','/pause','/resume','/schedule'].map(text=>({...update,message:{...message,text,...patch}}))),
     ...[{chat:{id:42,type:'group'}},{chat:{id:73,type:'private'}},{from:{id:42,is_bot:true}},
       {forward_origin:{type:'user'}},{via_bot:{}},{text:'/stats'},{text:'/stats@course_stat_bot'},
       {text:'/start@other_bot '+ticket},{text:'/stop@other_bot'},
@@ -111,6 +111,8 @@ async function test() {
       {text:'/continue '+ticket},{text:'/continue extra'},{text:'/start two words'},
       {text:'/pause 1'},{text:'/pause@analytics_101_bot extra'},{text:'/pause@other_bot'},
       {text:'/resume 1'},{text:'/resume@analytics_101_bot extra'},{text:'/resume@other_bot'},
+      {text:'/schedule 1'},{text:'/schedule@analytics_101_bot extra'},{text:'/schedule@other_bot'},
+      {text:'/sched'},{text:'/Schedule'},
       {text:'/start '+'a'.repeat(65)},
       {text:'/transfer extra'},{text:'/transfer@course_stat_bot'},
       {text:'/stop extra'},{text:'Hello'}].map(patch=>({...update,message:{...message,...patch}}))
@@ -125,6 +127,7 @@ async function test() {
     ['/continue','continue',''],['/continue@analytics_101_bot','continue',''],
     ['/pause','pause',''],['/pause@analytics_101_bot','pause',''],
     ['/resume','resume',''],['/resume@analytics_101_bot','resume',''],
+    ['/schedule','schedule',''],['/schedule@analytics_101_bot','schedule',''],
     ['/transfer','transfer',''],['/transfer@analytics_101_bot','transfer',''],
     ['/start login_'+ticket,'start','login_'+ticket],['/start transfer_'+ticket,'start','transfer_'+ticket],
     ['  /continue@Analytics_101_Bot\n','continue','']
@@ -149,6 +152,30 @@ async function test() {
     assert.equal((await request(telegram,{update_id:2,callback_query})).status,200);
     await verify('message',{hook_key:key,sender:42,event_id:2,command,ticket_code:nonce+':132'});
   }
+  const sched={...cb,data:'sched:'+nonce+':save',message:{...cb.message,message_id:123}};
+  for(const patch of [
+    {id:'123:0'},{from:{...cb.from,id:43}},{from:{...cb.from,is_bot:true}},
+    {data:'sched:'+nonce.toUpperCase()+':save'},{data:'sched:'+nonce.slice(1)+':save'},
+    {data:'sched:'+nonce},{data:'approve:'+nonce+':save'},
+    ...['','_day','1day','SAVE','day-1','save:bad','a'.repeat(19)]
+      .map(verb=>({data:'sched:'+nonce+':'+verb})),
+    ...[undefined,null,0,-1,'123',0.5,10000000000,Number.MAX_SAFE_INTEGER+1]
+      .map(message_id=>({message:{...sched.message,message_id}})),
+    ...[{forward_origin:{}},{chat:{type:'private',id:43}},{chat:{type:'group',id:42}},
+      {from:{...cb.message.from,is_bot:false}},{from:{...cb.message.from,username:'other_bot'}}]
+      .map(attrs=>({message:{...sched.message,...attrs}}))
+  ]){
+    assert.equal((await request(telegram,{update_id:3,callback_query:{...sched,...patch}})).status,200);
+    assert.equal(calls.length,0,JSON.stringify(patch));
+  }
+  for(const [verb,message_id] of [['d',1],['day_2',123],['a'.repeat(18),9999999999]]){
+    const callback_query={...sched,data:'sched:'+nonce+':'+verb,message:{...sched.message,message_id}};
+    const response=await request(telegram,{update_id:3,callback_query});
+    assert.equal(response.status,200);
+    assert.equal(await response.text(),'');
+    await verify('message',{hook_key:key,sender:42,event_id:3,command:'sched',
+      ticket_code:nonce+':'+verb+':132:'+message_id});
+  }
   for(const mode of ['error','offline']){
     rpc.result=mode;
     for(const [headers,data] of [[telegram,update],[account,status]]){
@@ -161,6 +188,6 @@ async function test() {
   assert.equal((await old.request({...account,origin:local},status)).status,200);
   const call=await old.verify('account',{action:'status',proof,input:{}});
   assert.equal(call.headers.get('authorization'),'Bearer legacy-test');
-  console.log('Student Edge · CORS, session proof, schedule, private /start, /continue, /pause, /resume, /stop, errors OK');
+  console.log('Student Edge · CORS, session proof, /start, /continue, /pause, /resume, /schedule, /stop, callbacks, errors OK');
 }
 test().catch(error=>{console.error(error);process.exitCode=1;});

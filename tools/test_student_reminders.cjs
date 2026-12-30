@@ -45,8 +45,9 @@ async function test(){
     declare method text:=split_part($1,'/',5); answer jsonb;
     begin
       if $1 not like 'https://api.telegram.org/bot42:%' or $3<>'application/json' then raise exception 'wrong URL'; end if;
-      if method='sendMessage' then insert into extensions.outbox(body) values($2::jsonb); end if;
-      answer:=case method when 'getMe' then '{"username":"student_bot"}'::jsonb
+      if method in ('sendMessage','editMessageText') then insert into extensions.outbox(body) values($2::jsonb); end if;
+      answer:=case method when 'sendMessage' then '{"message_id":77}'::jsonb
+        when 'getMe' then '{"username":"student_bot"}'::jsonb
         when 'getWebhookInfo' then '{"url":""}'::jsonb else 'true'::jsonb end;
       return query select result,jsonb_build_object('ok',result=200,'result',answer)::text from extensions.statuses;
     end $$;
@@ -57,6 +58,7 @@ async function test(){
   await apply('_telegram_access.sql');
   await apply('_student_pause.sql');
   await apply('_student_resume.sql');
+  await apply('_student_schedule.sql');
   await db.exec(fs.readFileSync(path.join(root,'.temp/reminder_catalog.sql'),'utf8'));
   const configure="select a101_reminders.configure('abcdefghijklmnopqrst')";
   await assert.rejects(db.exec(configure),/separate student bot/);
@@ -74,6 +76,8 @@ async function test(){
   for(const role of ['anon','authenticated','service_role']){
     await db.exec('set role '+role);
     await assert.rejects(db.exec('select * from a101_reminders.settings'),/permission denied/);
+    await assert.rejects(db.exec('select * from a101_reminders.schedule_drafts'),/permission denied/);
+    await assert.rejects(db.exec("select a101_reminders.schedule_chat(123,'schedule','')"),/permission denied/);
     await assert.rejects(db.exec('select * from a101_reminders.transfers'),/permission denied/);
     await assert.rejects(db.exec('select * from a101_reminders.logins'),/permission denied/);
     await assert.rejects(db.exec('select a101_reminders.purge_access()'),/permission denied/);
@@ -217,6 +221,8 @@ async function test(){
   assert.equal(notice.reply_markup.inline_keyboard[0][0].url,'https://cosmiksoul.github.io/analytics-101/da-3-2-join.html#check');
   assert.ok(!JSON.stringify(notice).includes('mark/'));
   const saved=await schedule();
+  await testSchedule(schedule,prefs);
+  assert.deepEqual(await schedule(),saved);
   await db.exec('set role service_role');
   await hook(15,'continue');
   await db.exec('reset role');
@@ -254,6 +260,9 @@ async function test(){
   };
   await pair(3);
   await hook(4,'stop');
+  await hook(1900,'schedule');
+  assert.ok((await button()).endsWith('/personal.html#reminders'));
+  assert.deepEqual(await account('status'),{linked:false});
   await hook(39,'resume');
   assert.match((await last()).text,/пока не привязан/);
   assert.deepEqual(await account('status'),{linked:false});
@@ -267,6 +276,114 @@ async function test(){
   await db.exec("delete from a101.accounts");
   assert.equal(await scalar("select count(*)::int from a101_reminders.settings"),0);
   console.log('Student reminders · pairing, private schedule, DST, pause, resume, retries, block, stop, deletion OK');
+}
+async function testSchedule(schedule,prefs){
+  let event=1000;
+  const open=()=>hook(++event,'schedule');
+  const keys=async()=>(await last()).reply_markup.inline_keyboard.flat().map(b=>b.callback_data).filter(Boolean);
+  const button=async verb=>{
+    const choices=await keys(), data=choices.find(x=>x.endsWith(':'+verb));
+    assert.ok(data,'Missing '+verb+' among '+choices.map(x=>x.split(':')[2]).join(', '));
+    assert.match(data,/^sched:[0-9a-f]{32}:[a-z][a-z0-9_]{0,17}$/);
+    assert.ok(Buffer.byteLength(data)<=64);
+    return data;
+  };
+  const click=(data,chat=123,message=77)=>hook(++event,'sched',data.slice('sched:'.length)+':12345:'+message,chat);
+  const press=async (...steps)=>{for(const verb of steps)await click(await button(verb));};
+
+  // Start with a real reminder already delivered today. Restore the schedule for the delivery tests.
+  await db.exec('begin');
+  try{
+    const original=await schedule(), status=await account('status');
+    const countDrafts=()=>scalar('select count(*)::int from a101_reminders.schedule_drafts');
+    await hook(++event,'schedule','',123,'b'.repeat(32));
+    await hook(++event,'schedule','unexpected');
+    assert.equal(await countDrafts(),0);
+    await open();
+    await press('time','h8','main','save'); // Back without confirming minutes.
+    assert.deepEqual(await schedule(),original);
+    assert.equal(await countDrafts(),0);
+    await open();
+    await press('d6');
+    const expired=await button('save');
+    await db.exec("update a101_reminders.schedule_drafts set expires=now()-interval '1 second'");
+    await click(expired);
+    assert.deepEqual(await schedule(),original);
+    await db.exec('select a101_reminders.purge_access()');
+    assert.equal(await countDrafts(),0);
+    await open();
+    assert.match((await last()).text,/18:30/);
+    assert.match((await last()).text,/Europe\/Warsaw/);
+    await press('d2','time','h8','m15');
+    const cancelled=await button('save');
+    assert.deepEqual(await schedule(),original);
+    await press('cancel');
+    assert.equal(await countDrafts(),0);
+    await click(cancelled);
+    assert.deepEqual(await schedule(),original);
+
+    await open();
+    const toggle=await button('d2');
+    await click(toggle.replace(/:d2$/,':m23')); // Not on the current keyboard.
+    await click(toggle);
+    assert.notEqual(toggle,await button('d2'));
+    const save=await button('save');
+    await click(toggle); // New update id, old keyboard.
+    await click(save,456);
+    await click(save,123,88);
+    assert.deepEqual(await schedule(),original);
+    await click(save);
+    assert.deepEqual(await account('status'),{...status,days:[1,2,3,5]});
+
+    // Minute precision and a different time zone while enabled.
+    const minsk=await scalar("select id from a101_reminders.schedule_zones() where zone='Europe/Minsk'");
+    const beforeTime=await schedule();
+    await open();
+    await press('time','h7','more','t2','m23','zone','z'+minsk);
+    assert.deepEqual(await schedule(),beforeTime);
+    await press('save');
+    const edited={...status,days:[1,2,3,5],time:'07:23',timezone:'Europe/Minsk'};
+    assert.deepEqual(await account('status'),edited);
+    assert.equal(await scalar(`select next_at=a101_reminders.next_time(weekdays,local_time,zone,now(),last_day)
+      from a101_reminders.settings where chat_id=123`),true);
+    assert.equal((await schedule()).last_day,original.last_day);
+
+    // Browse a second page of zones, then leave exactly one weekday selected.
+    await hook(++event,'pause');
+    await open();
+    const europe=await scalar("select region_id from a101_reminders.schedule_zones() where zone='Europe/Minsk'");
+    await press('zone','regions','r'+europe+'_0','r'+europe+'_1');
+    const zoneKey=(await keys()).find(x=>/:z\d+$/.test(x));
+    assert.ok(zoneKey);
+    const zone=await scalar("select zone from a101_reminders.schedule_zones() where id=$1",[Number(zoneKey.split(':z')[1])]);
+    await click(zoneKey);
+    await press('d2','d3','d5','d1'); // Last day cannot be unchecked.
+    await press('save');
+    assert.deepEqual(await account('status'),{...edited,enabled:false,days:[1],timezone:zone});
+    assert.equal((await schedule()).next_at,null);
+
+    // A stale draft cannot silently overwrite newer changes in the cabinet.
+    await open();
+    await press('d7');
+    const stale=await button('save');
+    const web=await account('save',{...prefs,time:'15:45'});
+    assert.equal(web.time,'15:45');
+    await click(stale);
+    assert.deepEqual(await account('status'),web);
+    await open();
+    await press('d6');
+    const saveWhilePaused=await button('save');
+    await hook(++event,'pause');
+    await click(saveWhilePaused);
+    assert.deepEqual(await account('status'),{...web,enabled:false,days:[1,3,5,6]});
+    await open();
+    const beforeUnlink=await button('save');
+    await hook(++event,'stop');
+    assert.equal(await countDrafts(),0);
+    await click(beforeUnlink);
+    assert.deepEqual(await account('status'),{linked:false});
+    console.log('Telegram /schedule · buttons, preview, save, cancel, stale draft, private chat, time zones, pause OK');
+  }finally{await db.exec('rollback');}
 }
 async function testAccess(){
   let event=100;
